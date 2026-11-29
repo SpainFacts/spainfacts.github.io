@@ -139,26 +139,38 @@ jobs:
           sudo apt-get install -y -qq tippecanoe
           bash tools/geo/teselas_mapas.sh
 
+      # El empaquetado de ~880 páginas (5 idiomas) no cabe en los 16 GB de RAM del ejecutor: con 12 GB de
+      # heap Node falló por memoria el 29-11-2026, al añadir 180 páginas. Se añade intercambio en /mnt (el
+      # disco temporal del ejecutor) para poder dar al build un heap mayor que la RAM.
+      - name: Memoria de intercambio para el build
+        run: |
+          DESTINO=/mnt/intercambio-build
+          if ! sudo fallocate -l 16G "$DESTINO" 2>/dev/null; then DESTINO=/intercambio-build; sudo fallocate -l 12G "$DESTINO"; fi
+          sudo chmod 600 "$DESTINO"
+          sudo mkswap "$DESTINO" > /dev/null
+          sudo swapon "$DESTINO"
+          free -h
+          df -h / /mnt 2>/dev/null || true
+
       - name: build
         env:
           BASE_PATH: '/'
-          # 5 idiomas: el empaquetado necesita más memoria que el límite por defecto de Node
-          NODE_OPTIONS: '--max-old-space-size=12288'
+          # 5 idiomas: el empaquetado necesita más memoria que el límite por defecto de Node y que la RAM
+          # del ejecutor (ver el paso anterior). tools/evidence-build.mjs fija el heap con esta variable.
+          EVIDENCE_BUILD_HEAP_MB: '20480'
         run: |
           export SPAINFACTS_CACHE_VECTORES="$HOME/.cache/catalogo-vectores.json"
           export SPAINFACTS_CACHE_CONSULTAS="$HOME/.cache/consultas-prerender"
           mkdir -p "$SPAINFACTS_CACHE_CONSULTAS"
           echo "Consultas en caché: $(find "$SPAINFACTS_CACHE_CONSULTAS" -name '*.arrow' | wc -l)"
           touch "$RUNNER_TEMP/inicio-build"
-          # Catálogo de tablas para el chat (/chat) y el servidor MCP (tools/mcp): no necesita
-          # el sitio construido, así que se calcula a la vez que el build y se copia al final
-          NODE_OPTIONS= node tools/chat/catalogo.mjs --salida "$RUNNER_TEMP/catalogo.json" > "$RUNNER_TEMP/catalogo.log" 2>&1 &
-          CATALOGO=$!
           npm run build:strict
           # Fuera los resultados que este build no ha usado (cada acierto renueva la fecha del fichero)
           find "$SPAINFACTS_CACHE_CONSULTAS" -name '*.arrow' ! -newer "$RUNNER_TEMP/inicio-build" -delete
           echo "Consultas guardadas para el próximo deploy: $(find "$SPAINFACTS_CACHE_CONSULTAS" -name '*.arrow' | wc -l)"
-          if ! wait $CATALOGO; then cat "$RUNNER_TEMP/catalogo.log"; exit 1; fi
+          # Catálogo de tablas para el chat (/chat) y el servidor MCP (tools/mcp). Va después del build y no
+          # a la vez: el modelo de embeddings compite por la RAM con el empaquetado, que ya va justo
+          if ! NODE_OPTIONS= node tools/chat/catalogo.mjs --salida "$RUNNER_TEMP/catalogo.json" > "$RUNNER_TEMP/catalogo.log" 2>&1; then cat "$RUNNER_TEMP/catalogo.log"; exit 1; fi
           cat "$RUNNER_TEMP/catalogo.log"
           mkdir -p build/chat && cp "$RUNNER_TEMP/catalogo.json" build/chat/catalogo.json
           node tools/sitemap.mjs

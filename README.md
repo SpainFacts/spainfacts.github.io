@@ -33,7 +33,7 @@ Copia `.env.example` a `.env` y rellena las variables. El `.env` **nunca** se ve
 ```bash
 npm install
 npm run sources     # ejecuta las consultas contra MotherDuck (necesita EVIDENCE_SOURCE__mother__token)
-npm run build       # por defecto permite hasta 12 GB de heap para compilar los cinco idiomas
+npm run build       # por defecto permite hasta 12 GB de heap; el sitio completo en cinco idiomas ya no cabe (el deploy usa EVIDENCE_BUILD_HEAP_MB=20480 con intercambio)
 npm run dev         # abre http://localhost:3000
 ```
 
