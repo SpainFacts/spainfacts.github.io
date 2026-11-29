@@ -1,0 +1,50 @@
+legislatura,grupo_siglas,grupo,grupo_corto,siglas_familia,color,es_mixto,orden
+10,GP,Grupo Parlamentario Popular en el Congreso,Popular,PP,#1d84ce,false,1
+10,GS,Grupo Parlamentario Socialista,Socialista,PSOE,#e30613,false,2
+10,GC-CiU,Grupo Parlamentario Catalán de Convergència i d'Unió,Catalán (CiU),Junts,#20c0b2,false,3
+10,GIP,"Grupo Parlamentario de IU, ICV-EUiA, CHA: La Izquierda Plural",La Izquierda Plural,IU-Podemos-Sumar,#7b2d8e,false,4
+10,GUPyD,Grupo Parlamentario de Unión Progreso y Democracia,UPyD,UPyD,#e5007d,false,5
+10,GV (EAJ-PNV),Grupo Parlamentario Vasco (EAJ-PNV),Vasco (PNV),PNV,#006b2d,false,6
+10,GMx,Grupo Parlamentario Mixto,Mixto,,#9ca3af,true,9
+11,GP,Grupo Parlamentario Popular en el Congreso,Popular,PP,#1d84ce,false,1
+11,GS,Grupo Parlamentario Socialista,Socialista,PSOE,#e30613,false,2
+11,GP-EC-EM,Grupo Parlamentario Podemos-En Comú Podem-En Marea,Podemos-En Comú-En Marea,IU-Podemos-Sumar,#7b2d8e,false,3
+11,GCs,Grupo Parlamentario Ciudadanos,Ciudadanos,Cs,#eb6109,false,4
+11,GER,Grupo Parlamentario de Esquerra Republicana,Esquerra Republicana,ERC,#ffb232,false,5
+11,GC-DL,Grupo Parlamentario Catalán (Democràcia i Llibertat),Catalán (DL),Junts,#20c0b2,false,6
+11,GV (EAJ-PNV),Grupo Parlamentario Vasco (EAJ-PNV),Vasco (PNV),PNV,#006b2d,false,7
+11,GMx,Grupo Parlamentario Mixto,Mixto,,#9ca3af,true,9
+12,GP,Grupo Parlamentario Popular en el Congreso,Popular,PP,#1d84ce,false,1
+12,GS,Grupo Parlamentario Socialista,Socialista,PSOE,#e30613,false,2
+12,GCUP-EC-EM,Grupo Parlamentario Confederal de Unidos Podemos-En Comú Podem-En Marea,Unidos Podemos,IU-Podemos-Sumar,#7b2d8e,false,3
+12,GCs,Grupo Parlamentario Ciudadanos,Ciudadanos,Cs,#eb6109,false,4
+12,GER,Grupo Parlamentario de Esquerra Republicana,Esquerra Republicana,ERC,#ffb232,false,5
+12,GV (EAJ-PNV),Grupo Parlamentario Vasco (EAJ-PNV),Vasco (PNV),PNV,#006b2d,false,6
+12,GMx,Grupo Parlamentario Mixto,Mixto,,#9ca3af,true,9
+13,GS,Grupo Parlamentario Socialista,Socialista,PSOE,#e30613,false,1
+13,GP,Grupo Parlamentario Popular,Popular,PP,#1d84ce,false,2
+13,GCs,Grupo Parlamentario Ciudadanos,Ciudadanos,Cs,#eb6109,false,3
+13,GCUP-EC-GC,Grupo Parlamentario Confederal de Unidas Podemos-En Comú Podem-Galicia en Común,Unidas Podemos,IU-Podemos-Sumar,#7b2d8e,false,4
+13,GVOX,Grupo Parlamentario VOX,Vox,Vox,#5ac035,false,5
+13,GR,Grupo Parlamentario Republicano,Republicano (ERC),ERC,#ffb232,false,6
+13,GV (EAJ-PNV),Grupo Parlamentario Vasco (EAJ-PNV),Vasco (PNV),PNV,#006b2d,false,7
+13,GMx,Grupo Parlamentario Mixto,Mixto,,#9ca3af,true,9
+14,GS,Grupo Parlamentario Socialista,Socialista,PSOE,#e30613,false,1
+14,GP,Grupo Parlamentario Popular en el Congreso,Popular,PP,#1d84ce,false,2
+14,GVOX,Grupo Parlamentario VOX,Vox,Vox,#5ac035,false,3
+14,GCUP-EC-GC,Grupo Parlamentario Confederal de Unidas Podemos-En Comú Podem-Galicia en Común,Unidas Podemos,IU-Podemos-Sumar,#7b2d8e,false,4
+14,GR,Grupo Parlamentario Republicano,Republicano (ERC),ERC,#ffb232,false,5
+14,GCs,Grupo Parlamentario Ciudadanos,Ciudadanos,Cs,#eb6109,false,6
+14,GV (EAJ-PNV),Grupo Parlamentario Vasco (EAJ-PNV),Vasco (PNV),PNV,#006b2d,false,7
+14,GEH Bildu,Grupo Parlamentario Euskal Herria Bildu,EH Bildu,EH Bildu,#a8c81c,false,8
+14,GPlu,Grupo Parlamentario Plural,Plural (Junts y otros),,#64748b,true,9
+14,GMx,Grupo Parlamentario Mixto,Mixto,,#9ca3af,true,10
+15,GS,Grupo Parlamentario Socialista,Socialista,PSOE,#e30613,false,1
+15,GP,Grupo Parlamentario Popular en el Congreso,Popular,PP,#1d84ce,false,2
+15,GVOX,Grupo Parlamentario VOX,Vox,Vox,#5ac035,false,3
+15,GSUMAR,Grupo Parlamentario Plurinacional SUMAR,Sumar,IU-Podemos-Sumar,#7b2d8e,false,4
+15,GR,Grupo Parlamentario Republicano,Republicano (ERC),ERC,#ffb232,false,5
+15,GJxCAT,Grupo Parlamentario Junts per Catalunya,Junts,Junts,#20c0b2,false,6
+15,GEH Bildu,Grupo Parlamentario Euskal Herria Bildu,EH Bildu,EH Bildu,#a8c81c,false,7
+15,GV (EAJ-PNV),Grupo Parlamentario Vasco (EAJ-PNV),Vasco (PNV),PNV,#006b2d,false,8
+15,GMx,Grupo Parlamentario Mixto,Mixto,,#9ca3af,true,9

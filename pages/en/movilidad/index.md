@@ -174,6 +174,10 @@ How people get around in Spain: the cars being bought and the ones on the road, 
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🛢️</span> Oil and gas pipelines</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Exolum's oil pipeline network, how much fuel goes by pipe, ship or lorry, the gas pipelines and regasification plants, and where the gas comes from.</p>
     </a>
+    <a href="/en/movilidad/seguridad-vial" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚦</span> Road safety</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Road traffic deaths and injuries since 1970: per inhabitant and per km, who dies, on which roads and at what times, alcohol and drugs, provinces and Europe.</p>
+    </a>
 </div>
 
 <LastRefreshed prefix="Data updated" />

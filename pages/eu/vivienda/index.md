@@ -245,6 +245,14 @@ Metro koadroaren prezio erreala azken hiruhilekoan. Sakatu erkidego batean haren
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏘️</span> Alokairuko etxebizitza publikoa</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Alokairuko etxebizitza publikoak 1.000 biztanleko, erkidego, probintzia eta udalerriaren arabera, Herbehereekin, Austriarekin, Frantziarekin eta Europako batez bestekoarekin alderatuta, eta alderdika.</p>
     </a>
+    <a href="/eu/vivienda/parque-y-tenencia" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏘️</span> Parkea eta edukitza</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Etxebizitzak 1.000 biztanleko eta etxeko, zenbat dauden hutsik, zein urtetakoak diren, nor bizi den jabetzan edo alokairuan, eta etxe berriak amaitutako etxebizitzen aldean.</p>
+    </a>
+    <a href="/eu/vivienda/desahucios-y-sin-hogar" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏚️</span> Etxegabetzeak, okupazioak eta etxerik gabeko pertsonak</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Alokairu eta hipotekagatiko etxegabetzeak erkidego eta probintziaka, alokairuko etxeko arriskua, hipoteka-betearazpenak, legez kanpoko okupazioa, etxerik gabeko pertsonak eta aterpe-plazak.</p>
+    </a>
 </div>
 
 ---

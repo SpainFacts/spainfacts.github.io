@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: raw_proteccion
+    description: "Protección social: gasto ESSPROS y pobreza antes y después de transferencias (Eurostat), Ingreso Mínimo Vital (Seguridad Social), prestaciones por desempleo y pensiones no contributivas (Ministerio de Trabajo), rentas mínimas autonómicas (Ministerio de Derechos Sociales) y población bajo umbrales de renta (INE ADRH), cargados por ingestion/proteccion.py"
+    schema: raw
+    tables:
+      - name: proteccion_eurostat_funcion
+        description: "Eurostat spr_exp_func: gasto en prestaciones de protección social (spdeps=SPR) por función, en % del PIB, euros por habitante, PPS por habitante y millones de euros; todos los países y agregados, desde 1990."
+      - name: proteccion_eurostat_tipo
+        description: "Eurostat spr_exp_fol/fsu/fsi/fdi/ffa/fun/fho/fex: gasto por función en todas las prestaciones (SPR) y en dinero (CASH), total y condicionado a la renta (MT), en % del PIB y millones de euros."
+      - name: proteccion_eurostat_pobreza
+        description: "Eurostat ilc_li02, ilc_li09 e ilc_li10: tasa de riesgo de pobreza (60 % de la mediana) después de transferencias, antes de todas las transferencias y antes de transferencias sin contar las pensiones, por edad (año de la encuesta EU-SILC)."
+      - name: proteccion_imv_nomina
+        description: "Seguridad Social: nómina mensual del Ingreso Mínimo Vital por España, comunidad y provincia (prestaciones = hogares, beneficiarios, menores, hogares con complemento de infancia, importe bruto y cuantía media por hogar), desde enero de 2024."
+      - name: proteccion_desempleo_evolucion
+        description: "Ministerio de Trabajo, PRD-E1 y PRD-E2: beneficiarios de prestaciones por desempleo por tipo, tasa de cobertura y gasto (miles de euros), media anual desde 2004 y meses de los años recientes."
+      - name: proteccion_desempleo_territorio
+        description: "Ministerio de Trabajo, PRD-7: beneficiarios de prestaciones por desempleo por tipo, comunidad y provincia, último día de diciembre de cada año desde 2015 y último mes publicado."
+      - name: proteccion_pnc_territorio
+        description: "Ministerio de Trabajo, Anuario, PNC-12 y PNC-15 (datos del IMSERSO): beneficiarios de pensiones no contributivas (media anual) por clase y sexo e importe mensual medio de la nómina, por España, comunidad y provincia, desde 2013."
+      - name: proteccion_rmi_ccaa
+        description: "Ministerio de Derechos Sociales, Informe de Rentas Mínimas de Inserción (cuadro 2.1): cuantía básica, gasto ejecutado, titulares y perceptores por comunidad autónoma, informes 2024 y 2025."
+      - name: proteccion_rmi_serie
+        description: "Ministerio de Derechos Sociales, Informe de Rentas Mínimas de Inserción (cuadro 9): serie nacional de cuantías medias, titulares, dependientes, perceptores y gasto ejecutado desde 2003."
+      - name: proteccion_adrh_umbrales
+        description: "INE ADRH, tabla 53694: % de población con ingresos por unidad de consumo por debajo del 40, 50 y 60 % de la mediana, por España, comunidad y provincia (nombres del INE, sin códigos), desde 2015."

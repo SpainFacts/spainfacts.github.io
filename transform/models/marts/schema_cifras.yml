@@ -1,0 +1,280 @@
+version: 2
+
+# España en cifras (pages/analisis/espana-en-cifras.md): informe anual de elaboración propia con
+# 50 indicadores sacados de tablas ya publicadas. Catálogo en seeds/cifras_catalogo.csv; método
+# en docs/elaboracion-propia/cifras.md.
+
+models:
+  - name: stg_cifras_valores
+    description: >
+      Valor anual bruto de cada indicador del catálogo (antes de ajustarlo por población o
+      inflación), generado por la macro cifras_extraer a partir de las expresiones del seed
+      cifras_catalogo. Intermedio, no se publica.
+    columns:
+      - name: indicador_id
+        description: Indicador del catálogo.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: valor_bruto
+        description: Valor sin ajustar (agregado anual de la tabla de origen).
+
+  - name: cifras_indicadores
+    description: >
+      España en cifras: una fila por indicador y año con el valor ya ajustado (por habitante,
+      por 1.000 o 100.000 habitantes, en euros constantes, en % o en tasa, según el catálogo) y
+      su comparación con el año anterior, con hace cinco y con hace diez años. Solo años
+      completos (hasta el último con IPC de doce meses). Elaboración propia sobre tablas
+      publicadas de SpainFacts (INE, Eurostat, ministerios, Seguridad Social, AEMET, REE...).
+    columns:
+      - name: indicador_id
+        description: Identificador del indicador (seed cifras_catalogo).
+        tests: [not_null]
+      - name: tema
+        description: Bloque temático (Población, Economía y empleo, Precios, salarios y renta, Vivienda, Cuentas públicas, Salud, Educación, Seguridad, Energía y clima, Movilidad, Instituciones y transparencia).
+        tests: [not_null]
+      - name: orden_tema
+        description: Orden del bloque temático en la página.
+      - name: orden
+        description: Orden del indicador en la página.
+      - name: nombre
+        description: Nombre del indicador.
+        tests: [not_null]
+      - name: unidad
+        description: Unidad del valor.
+        tests: [not_null]
+      - name: decimales
+        description: Decimales con los que se muestra.
+      - name: sentido
+        description: "'positivo' si subir es mejor, 'negativo' si subir es peor, 'neutro' si no se valora."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['positivo', 'negativo', 'neutro']
+      - name: variacion
+        description: "Cómo se enseña el cambio: 'absoluta' (columnas dif_*) o 'relativa' (columnas var_*_pct)."
+      - name: anio
+        description: Año del dato.
+        tests: [not_null]
+      - name: valor
+        description: Valor ajustado en la unidad del indicador.
+        tests: [not_null]
+      - name: anio_base
+        description: Año de los euros constantes (solo indicadores en euros).
+      - name: valor_1
+        description: Valor del año anterior (NULL si no hay dato ese año).
+      - name: anio_5
+        description: Año de referencia «hace cinco años» (el último con dato entre anio-7 y anio-5).
+      - name: valor_5
+        description: Valor de hace cinco años.
+      - name: anio_10
+        description: Año de referencia «hace diez años» (el último con dato entre anio-12 y anio-10).
+      - name: valor_10
+        description: Valor de hace diez años.
+      - name: dif_1
+        description: Diferencia con el año anterior, en la unidad del indicador (puntos si es un porcentaje).
+      - name: dif_5
+        description: Diferencia con hace cinco años, en la unidad del indicador.
+      - name: dif_10
+        description: Diferencia con hace diez años, en la unidad del indicador.
+      - name: var_1_pct
+        description: Variación relativa frente al año anterior, en % (sobre el valor absoluto del año de referencia).
+      - name: var_5_pct
+        description: Variación relativa frente a hace cinco años, en %.
+      - name: var_10_pct
+        description: Variación relativa frente a hace diez años, en %.
+      - name: tabla_origen
+        description: Tabla publicada de SpainFacts de la que sale el indicador.
+      - name: tema_origen
+        description: "'spainfacts' o el tema de la ronda de huecos de 2026-11 que creó la tabla."
+      - name: fuente
+        description: Organismo de la fuente oficial.
+      - name: url_fuente
+        description: Enlace a la tabla oficial.
+      - name: pagina
+        description: Página de SpainFacts con el detalle.
+
+  - name: cifras_europa
+    description: >
+      España en cifras: puesto de España entre los países de la UE-27 en los indicadores del
+      catálogo con comparación europea, en el último año con dato de España y de al menos 20
+      países, con la media de la UE-27 y los valores de Alemania, Francia, Italia y Portugal.
+      Valores de internacional_europa (Eurostat) o transparencia_internacional (índices de
+      gobernanza). Puesto 1 = el mejor según el sentido del indicador; en los neutros, el más
+      alto.
+    columns:
+      - name: indicador_id
+        description: Indicador del catálogo.
+        tests: [not_null, unique]
+      - name: europa_id
+        description: Indicador europeo usado (internacional_europa, o 'ti:<id>' de transparencia_internacional).
+        tests: [not_null]
+      - name: nombre_europa
+        description: Nombre del indicador europeo.
+      - name: unidad_europa
+        description: Unidad del indicador europeo.
+      - name: fuente_europa
+        description: Fuente del indicador europeo.
+      - name: anio
+        description: Año de la comparación.
+        tests: [not_null]
+      - name: valor_espana
+        description: Valor de España en la fuente europea (puede diferir del dato nacional del catálogo).
+        tests: [not_null]
+      - name: puesto_ue
+        description: Puesto de España entre los países de la UE con dato (1 = el mejor; en neutros, el más alto).
+        tests: [not_null]
+      - name: n_paises_ue
+        description: Países de la UE con dato ese año.
+        tests: [not_null]
+      - name: orden_puesto
+        description: "'de menor a mayor' (indicadores negativos) o 'de mayor a menor'."
+      - name: valor_ue27
+        description: Valor del agregado UE-27 (NULL si la fuente no lo da).
+      - name: valor_alemania
+        description: Valor de Alemania el mismo año.
+      - name: valor_francia
+        description: Valor de Francia el mismo año.
+      - name: valor_italia
+        description: Valor de Italia el mismo año.
+      - name: valor_portugal
+        description: Valor de Portugal el mismo año.
+
+  - name: cifras_ultimo
+    description: >
+      España en cifras: una fila por indicador con el último año completo con dato, las
+      variaciones a 1, 5 y 10 años, el máximo y el mínimo de la serie, el cambio típico entre
+      observaciones consecutivas, la clasificación de la evolución en diez años (evolucion_10)
+      y la posición en la UE. Elaboración propia; método en docs/elaboracion-propia/cifras.md.
+    columns:
+      - name: indicador_id
+        description: Indicador del catálogo.
+        tests: [not_null, unique]
+      - name: tema
+        description: Bloque temático.
+        tests: [not_null]
+      - name: orden_tema
+        description: Orden del bloque temático.
+      - name: orden
+        description: Orden del indicador.
+      - name: nombre
+        description: Nombre del indicador.
+      - name: unidad
+        description: Unidad del valor.
+      - name: decimales
+        description: Decimales con los que se muestra.
+      - name: sentido
+        description: "'positivo', 'negativo' o 'neutro'."
+      - name: variacion
+        description: "'absoluta' o 'relativa' (qué cambio enseña la página)."
+      - name: anio
+        description: Año del último dato.
+        tests: [not_null]
+      - name: valor
+        description: Último valor ajustado.
+        tests: [not_null]
+      - name: anio_base
+        description: Año de los euros constantes (solo indicadores en euros).
+      - name: valor_1
+        description: Valor del año anterior.
+      - name: anio_5
+        description: Año de referencia de hace cinco años.
+      - name: valor_5
+        description: Valor de hace cinco años.
+      - name: anio_10
+        description: Año de referencia de hace diez años.
+      - name: valor_10
+        description: Valor de hace diez años.
+      - name: dif_1
+        description: Diferencia con el año anterior (unidad del indicador).
+      - name: dif_5
+        description: Diferencia con hace cinco años.
+      - name: dif_10
+        description: Diferencia con hace diez años.
+      - name: var_1_pct
+        description: Variación relativa frente al año anterior, en %.
+      - name: var_5_pct
+        description: Variación relativa frente a hace cinco años, en %.
+      - name: var_10_pct
+        description: Variación relativa frente a hace diez años, en %.
+      - name: anio_inicio
+        description: Primer año de la serie.
+      - name: n_anios
+        description: Años con dato.
+      - name: maximo
+        description: Valor máximo de la serie.
+      - name: anio_maximo
+        description: Año del máximo.
+      - name: minimo
+        description: Valor mínimo de la serie.
+      - name: anio_minimo
+        description: Año del mínimo.
+      - name: cambio_tipico
+        description: Mediana del valor absoluto de las diferencias entre observaciones consecutivas (umbral de «Estable»).
+      - name: evolucion_10
+        description: "Evolución en diez años: 'Mejora', 'Empeora', 'Estable', 'Sin valoración' (neutros) o 'Sin serie de diez años'."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Mejora', 'Empeora', 'Estable', 'Sin valoración', 'Sin serie de diez años']
+      - name: anio_ue
+        description: Año de la comparación europea.
+      - name: valor_espana_ue
+        description: Valor de España en la fuente europea.
+      - name: puesto_ue
+        description: Puesto de España en la UE (1 = el mejor; en neutros, el más alto).
+      - name: n_paises_ue
+        description: Países de la UE con dato.
+      - name: orden_puesto
+        description: Orden del puesto ('de menor a mayor' o 'de mayor a menor').
+      - name: valor_ue27
+        description: Media de la UE-27 en la fuente europea.
+      - name: valor_alemania
+        description: Alemania en la fuente europea.
+      - name: valor_francia
+        description: Francia en la fuente europea.
+      - name: valor_italia
+        description: Italia en la fuente europea.
+      - name: valor_portugal
+        description: Portugal en la fuente europea.
+      - name: unidad_europa
+        description: Unidad del indicador europeo.
+      - name: fuente_europa
+        description: Fuente del indicador europeo.
+      - name: tabla_origen
+        description: Tabla publicada de la que sale el indicador.
+      - name: tema_origen
+        description: "'spainfacts' o el tema de la ronda de huecos que creó la tabla."
+      - name: fuente
+        description: Organismo de la fuente oficial.
+      - name: url_fuente
+        description: Enlace a la tabla oficial.
+      - name: pagina
+        description: Página de SpainFacts con el detalle.
+
+  - name: cifras_textos
+    description: >
+      España en cifras: tema, nombre y unidad de cada indicador en castellano (es) y traducidos
+      (en, ca, gl, eu), para las páginas traducidas.
+    columns:
+      - name: indicador_id
+        description: Indicador del catálogo.
+        tests: [not_null]
+      - name: idioma
+        description: Código del idioma (es, en, ca, gl, eu).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['es', 'en', 'ca', 'gl', 'eu']
+      - name: tema
+        description: Bloque temático en ese idioma.
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del indicador en ese idioma.
+        tests: [not_null]
+      - name: unidad
+        description: Unidad en ese idioma.
+        tests: [not_null]

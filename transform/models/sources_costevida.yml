@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: raw_costevida
+    description: "Coste de la vida y poder adquisitivo: IPC por subclases y subgrupos, Encuesta de Presupuestos Familiares y coste salarial por hora (INE); niveles de precios y salario neto en PPS (Eurostat). Cargado por ingestion/costevida.py."
+    schema: raw
+    tables:
+      - name: costevida_ipc_subclases
+        description: "INE tabla 76128 (IPC base 2025, ECOICOP v2): series «Índice» y «Variación anual» de las 197 subclases y del índice general, mensual. Cada subclase empieza en un año distinto (2002, 2007, 2017...; las nuevas, en 2026)."
+      - name: costevida_ipc_ponderaciones
+        description: "INE tabla 76159: ponderaciones (por mil) de las subclases del IPC en el año en curso."
+      - name: costevida_ipc_subgrupos
+        description: "INE tabla 76126: índices nacionales de los subgrupos ECOICOP v2 (3 dígitos) y del índice general, mensual."
+      - name: costevida_epf_quintiles
+        description: "INE tabla 73828 (EPF base 2016, COICOP 2018): gasto medio por hogar y por persona y distribución porcentual por grupos de gasto, total y por quintiles de gasto, 2016-2025. Incluye el alquiler imputado de las viviendas en propiedad."
+      - name: costevida_epf_ccaa
+        description: "INE tabla 73991 (EPF): gasto medio por hogar, por persona y distribución porcentual por grupos de gasto según comunidad autónoma, 2016-2025."
+      - name: costevida_epf_ingresos
+        description: "INE tabla 73823 (EPF): distribución porcentual del gasto de los hogares por subgrupos de gasto (3 dígitos) según el nivel de ingresos mensuales netos regulares del hogar, 2016-2025."
+      - name: costevida_epf_precios
+        description: "INE tabla 73844 (EPF): cantidad consumida media por persona y valor unitario (euros por kilo, litro, unidad, kWh...) de alimentos, bebidas, tabaco y energía, 2016-2025."
+      - name: costevida_epf_serie2006
+        description: "INE tabla 10627 (EPF base 2006): gasto medio por hogar y por persona del total nacional, 2006-2015."
+      - name: costevida_etcl_salario_hora
+        description: "INE tabla 6040 (ETCL): coste salarial total y ordinario por hora efectiva por tipo de jornada y sector, trimestral desde 2008."
+      - name: costevida_eurostat_pli
+        description: "Eurostat prc_ppp_ind: índices de nivel de precios (UE-27 = 100) por categoría de consumo, anual desde 1995, todos los países."
+      - name: costevida_eurostat_salario_neto
+        description: "Eurostat earn_nt_net: ganancia neta anual en PPS de un soltero sin hijos que gana el 50, 67, 80, 100, 125 o 167 % del salario medio, desde 2000."

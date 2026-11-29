@@ -1,0 +1,470 @@
+[
+  {
+    "tabla": "balance_financiero",
+    "usar": true,
+    "tema": "Balance financiero de las administraciones públicas: activos, pasivos y patrimonio financiero neto por instrumento, en España y en los países europeos",
+    "preguntas": [
+      "¿Cuántos activos financieros tienen las administraciones públicas españolas?",
+      "¿Cuál es el patrimonio financiero neto del Estado en % del PIB frente a la UE?",
+      "¿Cuánto deben las administraciones a sus proveedores?",
+      "¿Cuánto valen las acciones de empresas que tiene el sector público?"
+    ],
+    "medidas": [
+      {
+        "columna": "valor_eur_hab_real",
+        "nombre": "saldo por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "nivel",
+        "principal": true
+      },
+      {
+        "columna": "valor_pct_pib",
+        "nombre": "saldo en porcentaje del PIB",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "valor_meur",
+        "nombre": "saldo en millones de euros",
+        "unidad": "millones de €",
+        "tipo": "nivel",
+        "real": "valor_meur_real"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "lado",
+        "nombre": "activos, pasivos o patrimonio neto",
+        "total": null,
+        "defecto": "Pasivos"
+      },
+      {
+        "columna": "instrumento",
+        "nombre": "tipo de activo o pasivo financiero",
+        "total": "Total"
+      }
+    ],
+    "filtros": [],
+    "notas": "Eurostat nasa_10_f_bs, sector S13 consolidado, a valor de mercado a 31 de diciembre. Los pasivos no son la deuda PDE. El patrimonio financiero neto son las filas con lado Patrimonio financiero neto."
+  },
+  {
+    "tabla": "balance_capital",
+    "usar": true,
+    "tema": "Edificios, infraestructuras, equipos y software de las administraciones públicas (stock de capital neto), en España y en Europa",
+    "preguntas": [
+      "¿Cuánto valen las infraestructuras públicas de España?",
+      "¿Cuánto capital fijo tiene el sector público por habitante?",
+      "¿Qué país de la UE tiene más capital público en % del PIB?"
+    ],
+    "medidas": [
+      {
+        "columna": "valor_eur_hab_real",
+        "nombre": "capital neto por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "nivel",
+        "principal": true
+      },
+      {
+        "columna": "valor_pct_pib",
+        "nombre": "capital neto en porcentaje del PIB",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "valor_meur",
+        "nombre": "capital neto en millones de euros",
+        "unidad": "millones de €",
+        "tipo": "nivel",
+        "real": "valor_meur_real"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "activo",
+        "nombre": "tipo de activo",
+        "total": "Capital fijo (total)"
+      }
+    ],
+    "filtros": [],
+    "notas": "Eurostat nama_10_nfa_bs, sector S13, valor de reposición menos desgaste. España: detalle desde 2012; sin terrenos."
+  },
+  {
+    "tabla": "balance_cuenta",
+    "usar": true,
+    "tema": "Cuenta de resultados de las administraciones públicas: ingresos, gasto corriente, ahorro bruto, inversión, desgaste del capital y saldo, en España y en Europa",
+    "preguntas": [
+      "¿Tienen ahorro las administraciones públicas españolas?",
+      "¿Cuánto gasta el Estado en sueldos de empleados públicos por habitante?",
+      "¿Cuánto invierte España en capital público frente a otros países?"
+    ],
+    "medidas": [
+      {
+        "columna": "valor_eur_hab_real",
+        "nombre": "importe por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "flujo",
+        "principal": true
+      },
+      {
+        "columna": "valor_pct_pib",
+        "nombre": "importe en porcentaje del PIB",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "valor_meur",
+        "nombre": "importe en millones de euros",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "valor_meur_real"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "partida",
+        "nombre": "partida de la cuenta",
+        "total": null,
+        "defecto": "Ahorro bruto"
+      }
+    ],
+    "filtros": [],
+    "notas": "Eurostat gov_10a_main, S13. Gasto corriente (aprox.) e inversión neta son cálculos propios. Las partidas no se suman entre sí."
+  },
+  {
+    "tabla": "balance_inversion",
+    "usar": true,
+    "tema": "Inversión pública, desgaste del capital público e inversión neta, y la inversión neta acumulada desde 2008, en España y en la UE",
+    "preguntas": [
+      "¿Se está reponiendo el capital público en España?",
+      "¿Cuánto ha crecido el capital público desde 2008?",
+      "¿Invierte España menos de lo que se desgasta?"
+    ],
+    "medidas": [
+      {
+        "columna": "inversion_neta_eur_hab_real",
+        "nombre": "inversión neta por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "flujo",
+        "principal": true
+      },
+      {
+        "columna": "inversion_neta_pct_pib",
+        "nombre": "inversión neta en porcentaje del PIB",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "fbcf_pct_pib",
+        "nombre": "inversión pública bruta en porcentaje del PIB",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "ccf_pct_pib",
+        "nombre": "desgaste del capital público en porcentaje del PIB",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "inversion_neta_acum_2008_eur_hab_real",
+        "nombre": "inversión neta acumulada desde 2008 por habitante",
+        "unidad": "€ por habitante",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "inversion_neta_acum_2008_pct_pib",
+        "nombre": "inversión neta acumulada desde 2008 en porcentaje del PIB",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat gov_10a_main (P51G y P51C). La acumulada desde 2008 es elaboración propia en euros constantes."
+  },
+  {
+    "tabla": "balance_contingentes",
+    "usar": true,
+    "tema": "Avales, deudas de empresas públicas, colaboraciones público-privadas fuera de balance y préstamos dudosos de las administraciones públicas: lo que no está en la deuda oficial",
+    "preguntas": [
+      "¿Cuántos avales ha concedido el Estado?",
+      "¿Cuánto deben las empresas públicas que no cuentan como deuda pública?",
+      "¿Qué país de la UE tiene más garantías públicas en % del PIB?"
+    ],
+    "medidas": [
+      {
+        "columna": "valor_pct_pib",
+        "nombre": "importe en porcentaje del PIB",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "valor_eur_hab_real",
+        "nombre": "importe por habitante en euros constantes (solo España)",
+        "unidad": "€ por habitante",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "valor_meur",
+        "nombre": "importe en millones de euros (solo España)",
+        "unidad": "millones de €",
+        "tipo": "nivel"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "partida",
+        "nombre": "tipo de pasivo contingente",
+        "total": null,
+        "defecto": "Garantías concedidas (total)"
+      },
+      {
+        "columna": "subsector",
+        "nombre": "administración",
+        "total": "Total administraciones públicas"
+      }
+    ],
+    "filtros": [],
+    "notas": "Eurostat gov_cl_guar, gov_cl_liab (sin consolidar), gov_cl_ppp y gov_cl_npl, desde 2010. Los euros solo están para España."
+  },
+  {
+    "tabla": "balance_pensiones_devengadas",
+    "usar": true,
+    "tema": "Derechos de pensión ya devengados (valor actual de las pensiones ya generadas con las reglas vigentes), por país y sistema; no es deuda",
+    "preguntas": [
+      "¿Cuánto valen las pensiones ya prometidas en España?",
+      "¿Qué país de la UE tiene más compromisos de pensiones en % del PIB?",
+      "¿Cuánto suman los derechos de pensión de la Seguridad Social por habitante?"
+    ],
+    "medidas": [
+      {
+        "columna": "valor_pct_pib",
+        "nombre": "derechos devengados en porcentaje del PIB",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "valor_eur_hab_real",
+        "nombre": "derechos devengados por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "valor_meur",
+        "nombre": "derechos devengados en millones de euros",
+        "unidad": "millones de €",
+        "tipo": "nivel",
+        "real": "valor_meur_real"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "esquema",
+        "nombre": "sistema de pensiones",
+        "total": "Todos los sistemas de pensiones",
+        "defecto": "Públicos sin fondos (Seguridad Social y clases pasivas)"
+      }
+    ],
+    "filtros": [],
+    "notas": "Eurostat nasa_10_pens1 (tabla 29), F63_LE. Solo años 2012, 2015, 2018 y 2021. No es deuda exigible."
+  },
+  {
+    "tabla": "balance_fondo_reserva",
+    "usar": true,
+    "tema": "Fondo de Reserva de la Seguridad Social (la hucha de las pensiones) a 31 de diciembre de cada año desde 2000",
+    "preguntas": [
+      "¿Cuánto dinero tiene la hucha de las pensiones?",
+      "¿Cuándo se vació el Fondo de Reserva de la Seguridad Social?",
+      "¿Cuánto llegó a tener el Fondo de Reserva?"
+    ],
+    "medidas": [
+      {
+        "columna": "saldo_meur",
+        "nombre": "valor del fondo en millones de euros",
+        "unidad": "millones de €",
+        "tipo": "nivel",
+        "principal": true,
+        "real": "saldo_meur_real"
+      },
+      {
+        "columna": "saldo_eur_hab_real",
+        "nombre": "valor del fondo por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "saldo_pct_pib",
+        "nombre": "valor del fondo en porcentaje del PIB",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "variacion_meur",
+        "nombre": "cambio respecto al año anterior en millones de euros",
+        "unidad": "millones de €",
+        "tipo": "flujo"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Seguridad Social, informe anual a las Cortes Generales (activos a precio de adquisición). España."
+  },
+  {
+    "tabla": "balance_resumen",
+    "usar": true,
+    "tema": "Balance resumido de las administraciones públicas españolas por residente: activos y pasivos financieros, patrimonio neto, capital fijo, pasivos contingentes, pensiones devengadas y Fondo de Reserva",
+    "preguntas": [
+      "¿Cuánto debe el sector público por cada español?",
+      "¿Cuál es el patrimonio neto del Estado por habitante?",
+      "¿Cuánto suman los pasivos contingentes por habitante?"
+    ],
+    "medidas": [
+      {
+        "columna": "valor_eur_hab_real",
+        "nombre": "importe por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "nivel",
+        "principal": true
+      },
+      {
+        "columna": "valor_pct_pib",
+        "nombre": "importe en porcentaje del PIB",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "valor_meur",
+        "nombre": "importe en millones de euros",
+        "unidad": "millones de €",
+        "tipo": "nivel",
+        "real": "valor_meur_real"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": null,
+    "dimensiones": [
+      {
+        "columna": "concepto",
+        "nombre": "concepto del balance",
+        "total": null,
+        "defecto": "Patrimonio financiero neto"
+      }
+    ],
+    "filtros": [],
+    "notas": "España. Mezcla datos oficiales de Eurostat y sumas propias (es_elaboracion_propia); los conceptos no se suman entre sí. Método en docs/elaboracion-propia/balance.md."
+  }
+]

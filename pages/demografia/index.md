@@ -196,6 +196,14 @@ En {crecimiento_ultimo[0]?.anio} la población creció {formatNumber(crecimiento
         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Tamaño medio del hogar y hogares de una sola persona, por comunidad y provincia.</p>
         <span class="sf-card-cta">Explorar datos →</span>
     </a>
+    <a href="/demografia/familias" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Familias</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Bodas y divorcios por habitante, edad al casarse y al primer hijo, custodia compartida, hijos fuera del matrimonio y escuela infantil.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
 </div>
 
 <div class="sf-sources-footer">

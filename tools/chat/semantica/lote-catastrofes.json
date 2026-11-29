@@ -1,0 +1,185 @@
+[
+  {
+    "tabla": "catastrofes_danos_asegurados",
+    "usar": true,
+    "tema": "Daños por inundaciones, temporales, terremotos y otros riesgos extraordinarios que paga cada año el Consorcio de Compensación de Seguros en España",
+    "preguntas": [
+      "¿Cuánto pagó el Consorcio de Compensación de Seguros por la DANA?",
+      "¿Cuánto cuestan cada año las catástrofes a los seguros en España?",
+      "¿Cuántos euros por habitante suponen los daños por riesgos extraordinarios?"
+    ],
+    "medidas": [
+      { "columna": "danos_eur_hab_real", "nombre": "daños asegurados por habitante, descontada la inflación", "unidad": "€ por habitante", "tipo": "flujo", "principal": true },
+      { "columna": "danos_meur", "nombre": "daños asegurados", "unidad": "millones de €", "tipo": "flujo", "real": "danos_meur_real" },
+      { "columna": "danos_meur_real", "nombre": "daños asegurados, descontada la inflación", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "danos_eur_hab", "nombre": "daños asegurados por habitante", "unidad": "€ por habitante", "tipo": "flujo", "real": "danos_eur_hab_real" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Total de España desde 2008 (INE, indicadores de la Agenda 2030, serie ODS225, dato del Ministerio de Economía). Sin reparto por causa ni provincia."
+  },
+  {
+    "tabla": "catastrofes_perdidas_paises",
+    "usar": true,
+    "tema": "Pérdidas económicas por tormentas, inundaciones, olas de calor, sequías e incendios en cada país europeo desde 1980",
+    "preguntas": [
+      "¿Cuánto dinero pierde España por fenómenos meteorológicos extremos?",
+      "¿Qué país europeo tiene más pérdidas por inundaciones y tormentas por habitante?",
+      "¿Cómo han evolucionado las pérdidas por catástrofes climáticas en Europa?"
+    ],
+    "medidas": [
+      { "columna": "perdidas_eur_hab_real", "nombre": "pérdidas por habitante, descontada la inflación", "unidad": "€ por habitante", "tipo": "flujo", "principal": true },
+      { "columna": "perdidas_meur_real", "nombre": "pérdidas económicas, descontada la inflación", "unidad": "millones de €", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat cli_iad_loss (CATDAT/RiskLayer vía la Agencia Europea de Medio Ambiente): pérdidas totales, aseguradas o no; sin terremotos ni volcanes. EU27_2020 es la UE."
+  },
+  {
+    "tabla": "catastrofes_concentracion_paises",
+    "usar": true,
+    "tema": "Cuánto de las pérdidas por fenómenos meteorológicos desde 1980 se concentra en los peores años, por país europeo (elaboración propia)",
+    "preguntas": [
+      "¿Qué parte de las pérdidas por catástrofes se concentra en los diez peores años?",
+      "¿Cuál fue el peor año de catástrofes climáticas en España?",
+      "¿Han aumentado las pérdidas por catástrofes en los últimos diez años?"
+    ],
+    "medidas": [
+      { "columna": "pct_10_peores_anios", "nombre": "parte de las pérdidas de toda la serie en los diez peores años", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "perdidas_meur_real", "nombre": "pérdidas acumuladas desde 1980, descontada la inflación", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "pct_peor_anio", "nombre": "parte de las pérdidas en el peor año", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "perdidas_peor_anio_meur_real", "nombre": "pérdidas del peor año", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "perdidas_eur_hab_real_media", "nombre": "pérdidas medias por habitante y año", "unidad": "€ por habitante", "tipo": "media" },
+      { "columna": "perdidas_eur_hab_real_media_10a", "nombre": "pérdidas medias por habitante y año en los últimos diez años", "unidad": "€ por habitante", "tipo": "media" },
+      { "columna": "perdidas_eur_hab_real_media_antes", "nombre": "pérdidas medias por habitante y año antes de los últimos diez años", "unidad": "€ por habitante", "tipo": "media" }
+    ],
+    "tiempo": null,
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia con Eurostat cli_iad_loss, 1980-último año; método en docs/elaboracion-propia/catastrofes.md."
+  },
+  {
+    "tabla": "catastrofes_fallecidos",
+    "usar": true,
+    "tema": "Muertes por inundaciones, temporales, calor o frío extremos, aludes, rayos y terremotos en España y otros países europeos cada año",
+    "preguntas": [
+      "¿Cuántas personas murieron en inundaciones en España?",
+      "¿Cuántas muertes por golpe de calor hay cada año?",
+      "¿Cuántos mueren por rayos o aludes en España?",
+      "¿Hay más muertes por catástrofes naturales en España que en Francia?"
+    ],
+    "medidas": [
+      { "columna": "defunciones", "nombre": "muertes", "unidad": "personas", "tipo": "flujo", "principal": true },
+      { "columna": "defunciones_por_millon_hab", "nombre": "muertes por millón de habitantes", "unidad": "por millón de habitantes", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "fenomeno", "nombre": "fenómeno natural", "total": null }
+    ],
+    "filtros": [],
+    "notas": "OMS (WHO Mortality Database), causas CIE-10 X30-X39: solo muertes atribuidas directamente al fenómeno, no el exceso de mortalidad de las olas de calor. Sin fila de total: se suman los fenómenos."
+  },
+  {
+    "tabla": "catastrofes_terremotos",
+    "usar": true,
+    "tema": "Terremotos de magnitud 4 o más desde 1900 y terremotos históricos destructivos en España y alrededores, del catálogo del Instituto Geográfico Nacional",
+    "preguntas": [
+      "¿Cuál ha sido el mayor terremoto de España?",
+      "¿Cuándo fue el último terremoto fuerte en Granada?",
+      "¿Qué terremotos han causado más daños en España?"
+    ],
+    "medidas": [
+      { "columna": "magnitud", "nombre": "magnitud", "unidad": "grados de magnitud", "tipo": "media", "principal": true },
+      { "columna": "intensidad_num", "nombre": "intensidad máxima", "unidad": "grados de intensidad", "tipo": "media" },
+      { "columna": "profundidad_km", "nombre": "profundidad", "unidad": "km", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "diario", "parcial": false },
+    "territorio": {
+      "niveles": ["provincia"],
+      "nivel": null,
+      "codigo": "cod_prov",
+      "nombre": "provincia",
+      "espana": null
+    },
+    "dimensiones": [
+      { "columna": "ambito", "nombre": "ámbito del epicentro", "total": null, "defecto": "España" }
+    ],
+    "filtros": [],
+    "notas": "Un terremoto por fila. Incluye el norte de África, Portugal y el Atlántico (ámbito «Otros países y mar abierto»). Los históricos no tienen magnitud, solo intensidad."
+  },
+  {
+    "tabla": "catastrofes_terremotos_anual",
+    "usar": true,
+    "tema": "Número de terremotos de magnitud 4 o más cada año en España y su mar próximo desde 1900",
+    "preguntas": [
+      "¿Cuántos terremotos de magnitud 4 hay al año en España?",
+      "¿Qué año hubo más terremotos en España?",
+      "¿Cuántos terremotos de más de 5 ha habido este año?"
+    ],
+    "medidas": [
+      { "columna": "terremotos_m4", "nombre": "terremotos de magnitud 4 o más", "unidad": "terremotos", "tipo": "flujo", "principal": true },
+      { "columna": "terremotos_m4_tierra", "nombre": "terremotos de magnitud 4 o más con epicentro en tierra o islas", "unidad": "terremotos", "tipo": "flujo" },
+      { "columna": "terremotos_m4_49", "nombre": "terremotos de magnitud 4 a 4,9", "unidad": "terremotos", "tipo": "flujo" },
+      { "columna": "terremotos_m5_59", "nombre": "terremotos de magnitud 5 a 5,9", "unidad": "terremotos", "tipo": "flujo" },
+      { "columna": "terremotos_m6", "nombre": "terremotos de magnitud 6 o más", "unidad": "terremotos", "tipo": "flujo" },
+      { "columna": "magnitud_max", "nombre": "mayor magnitud del año", "unidad": "grados de magnitud", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Catálogo del IGN; más completo cuanto más reciente, no sirve para tendencias del siglo XX. El año en curso está incompleto (es_parcial)."
+  },
+  {
+    "tabla": "catastrofes_terremotos_provincia",
+    "usar": true,
+    "tema": "Provincias de España con más terremotos: número de terremotos de magnitud 4 o más e históricos destructivos y el mayor registrado en cada una",
+    "preguntas": [
+      "¿Cuál es la provincia con más terremotos?",
+      "¿Cuál es el mayor terremoto registrado en Murcia?",
+      "¿Cuántos terremotos fuertes ha habido en Granada?"
+    ],
+    "medidas": [
+      { "columna": "terremotos_m4_desde_1900", "nombre": "terremotos de magnitud 4 o más desde 1900", "unidad": "terremotos", "tipo": "flujo", "principal": true },
+      { "columna": "terremotos_m4_desde_1975", "nombre": "terremotos de magnitud 4 o más desde 1975", "unidad": "terremotos", "tipo": "flujo" },
+      { "columna": "terremotos_i6_desde_1000", "nombre": "terremotos con intensidad VI o más desde el año 1000", "unidad": "terremotos", "tipo": "flujo" },
+      { "columna": "magnitud_max", "nombre": "mayor magnitud registrada", "unidad": "grados de magnitud", "tipo": "media" },
+      { "columna": "intensidad_max_num", "nombre": "mayor intensidad registrada", "unidad": "grados de intensidad", "tipo": "media" }
+    ],
+    "tiempo": null,
+    "territorio": {
+      "niveles": ["provincia"],
+      "nivel": null,
+      "codigo": "cod_prov",
+      "nombre": "provincia",
+      "espana": null
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia con el catálogo del IGN: provincia del municipio al que el IGN refiere el epicentro."
+  }
+]

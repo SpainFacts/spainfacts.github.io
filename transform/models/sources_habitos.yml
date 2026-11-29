@@ -1,0 +1,32 @@
+version: 2
+
+sources:
+  - name: raw_habitos
+    description: "Tema Hábitos de vida, drogas y salud mental (página /sociedad/habitos-y-salud-mental): tablas cargadas por ingestion/habitos.py"
+    schema: raw
+    tables:
+      - name: habitos_ine_encuestas
+        description: >
+          INE, encuestas de salud (ENSE 2006, 2011 y 2017; EESE 2009, 2014 y 2020; ESdE 2023),
+          descarga CSV de las tablas PC-Axis y tpx. Una fila por edición, indicador (tabaco o imc),
+          corte (ccaa o estudios), sexo, edad, nivel de estudios, territorio y categoría (fumador
+          diario, obesidad...). Valor en miles de personas, con la categoría «No consta» aparte.
+      - name: habitos_eurostat
+        description: >
+          Eurostat (API JSON-stat), formato largo: una fila por dataset, país (geo, código
+          Eurostat), año y combinación de dimensiones. Datasets: hlth_ehis_sk1e, hlth_ehis_bm1e,
+          hlth_ehis_al1e, hlth_ehis_pe9e, hlth_ehis_fv3e, hlth_ehis_mh1e, hlth_ehis_cd1e,
+          sdg_02_10, hlth_cd_asdr2, hlth_rs_spec, hlth_co_disch2, hlth_ps_immu, demo_fabort y
+          demo_pjangroup (mujeres por edad). Solo UE-27 (EU27_2020) y sus países.
+      - name: habitos_oeda
+        description: >
+          Observatorio Español de las Drogas y las Adicciones, informe Estadísticas 2025 (PDF):
+          prevalencias de consumo de EDADES 1995-2024 (tablas 1.1.12-1.1.14), admisiones a
+          tratamiento por droga 2019-2023 (tabla 2.1.4) y defunciones por reacción aguda a
+          sustancias psicoactivas 1983-2023 (tabla 2.3.1). Una fila por tabla, serie, categoría
+          (sustancia o registro) y año.
+      - name: habitos_ive
+        description: >
+          Ministerio de Sanidad, Interrupción Voluntaria del Embarazo, datos definitivos 2023 y 2024
+          (PDF). Una fila por PDF (anio_pdf), tabla (EV.2 tasas por comunidad, EV.4 % por tipo de
+          centro, CA.2 y G.3 número por tipo de centro), territorio, concepto y año.

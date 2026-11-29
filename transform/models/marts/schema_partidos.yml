@@ -1,0 +1,265 @@
+version: 2
+
+models:
+  - name: partidos_subvenciones_estado
+    description: >
+      Subvención estatal anual (funcionamiento ordinario y seguridad) a cada partido con
+      representación en el Congreso, por año de abono (1996-), según las resoluciones
+      trimestrales del Ministerio del Interior publicadas en el BOE. Euros corrientes y
+      constantes (ref deflactor). 2004-2006 tienen trimestres sin resolución publicada.
+    columns:
+      - name: anio
+        description: "Año en que se abona la subvención"
+        tests: [not_null]
+      - name: partido
+        description: "Partido (seed partidos_formaciones)"
+        tests: [not_null]
+      - name: familia
+        description: "Familia política (seed elecciones_bloques)"
+        tests: [not_null]
+      - name: bloque
+        description: "Bloque de la familia"
+      - name: color
+        description: "Color de la familia para las gráficas"
+      - name: subv_funcionamiento_eur
+        description: "Subvención de funcionamiento ordinario (euros corrientes)"
+      - name: subv_seguridad_eur
+        description: "Subvención para gastos de seguridad (euros corrientes; desde 2007)"
+      - name: subv_total_eur
+        description: "Funcionamiento + seguridad (euros corrientes)"
+        tests: [not_null]
+      - name: subv_total_eur_real
+        description: "Funcionamiento + seguridad en euros constantes de anio_base"
+        tests: [not_null]
+      - name: anio_base
+        description: "Año de los euros constantes"
+      - name: trimestres_con_dato
+        description: "Trimestres del año con resolución de funcionamiento publicada (1-4)"
+      - name: es_completo
+        description: "Verdadero si el año tiene los cuatro trimestres y no es el último año cargado"
+    tests:
+      - unique:
+          column_name: "cast(anio as varchar) || '|' || cast(partido as varchar)"
+
+  - name: partidos_subvenciones_anual
+    description: >
+      Total anual de la subvención estatal a los partidos (funcionamiento y seguridad) por año de
+      abono (1996-), en euros corrientes, constantes y por habitante. Fuente: BOE (Ministerio del
+      Interior).
+    columns:
+      - name: anio
+        description: "Año de abono"
+        tests: [unique, not_null]
+      - name: subv_funcionamiento_eur
+        description: "Funcionamiento ordinario (euros corrientes)"
+      - name: subv_seguridad_eur
+        description: "Seguridad (euros corrientes)"
+      - name: subv_total_eur
+        description: "Total (euros corrientes)"
+        tests: [not_null]
+      - name: subv_total_eur_real
+        description: "Total en euros constantes de anio_base"
+        tests: [not_null]
+      - name: subv_eur_hab_real
+        description: "Total por habitante en euros constantes"
+      - name: anio_base
+        description: "Año de los euros constantes"
+      - name: poblacion
+        description: "Población residente en España (ref poblacion_territorios)"
+      - name: partidos
+        description: "Partidos distintos que cobran ese año"
+      - name: trimestres_con_dato
+        description: "Trimestres con resolución de funcionamiento publicada"
+      - name: es_completo
+        description: "Cuatro trimestres publicados y no es el último año cargado"
+      - name: es_parcial
+        description: "Último año cargado (en curso)"
+
+  - name: partidos_subvenciones_por_voto
+    description: >
+      Elaboración propia. Subvención estatal media anual (funcionamiento + seguridad, euros
+      constantes) por voto y por escaño obtenidos en las elecciones al Congreso, por legislatura y
+      familia política. Cada resolución del BOE se asigna a la legislatura vigente el primer día
+      del trimestre que paga.
+    columns:
+      - name: fecha_eleccion
+        description: "Fecha de las elecciones al Congreso que abren la legislatura"
+        tests: [not_null]
+      - name: anio_eleccion
+        description: "Año de esas elecciones"
+      - name: familia
+        description: "Familia política"
+        tests: [not_null]
+      - name: bloque
+        description: "Bloque de la familia"
+      - name: color
+        description: "Color de la familia"
+      - name: trimestres
+        description: "Trimestres de la legislatura con resolución de funcionamiento publicada"
+      - name: subv_eur_real
+        description: "Subvención total cobrada en la legislatura (euros constantes)"
+      - name: subv_anual_eur_real
+        description: "Subvención media por año de la legislatura (euros constantes)"
+      - name: votos
+        description: "Votos al Congreso de la familia en esas elecciones"
+      - name: escanos
+        description: "Escaños en el Congreso de la familia en esas elecciones"
+      - name: eur_real_por_voto_anio
+        description: "Euros constantes al año por voto obtenido"
+      - name: eur_real_por_escano_anio
+        description: "Euros constantes al año por escaño obtenido"
+      - name: anio_base
+        description: "Año de los euros constantes"
+    tests:
+      - unique:
+          column_name: "cast(fecha_eleccion as varchar) || '|' || cast(familia as varchar)"
+
+  - name: partidos_cuentas
+    description: >
+      Cuentas de cada formación fiscalizada por el Tribunal de Cuentas (ejercicios 2007-2020):
+      recursos públicos ordinarios por origen, recursos privados por origen, subvenciones
+      electorales y deuda con entidades de crédito al cierre. Una fila por formación tal como la
+      fiscaliza el Tribunal (no se suman coaliciones y partidos que las forman). Incluye tres
+      indicadores de elaboración propia: dependencia del dinero público, años de ingresos que
+      representa la deuda bancaria y peso de las donaciones en los ingresos privados.
+    columns:
+      - name: anio
+        description: "Ejercicio"
+        tests: [not_null]
+      - name: clave
+        description: "Nombre normalizado de la formación"
+        tests: [not_null]
+      - name: formacion
+        description: "Nombre de la formación tal como lo escribe el Tribunal (el más frecuente)"
+      - name: partido
+        description: "Partido (seed partidos_formaciones)"
+        tests: [not_null]
+      - name: familia
+        description: "Familia política"
+        tests: [not_null]
+      - name: bloque
+        description: "Bloque de la familia"
+      - name: color
+        description: "Color de la familia"
+      - name: subv_estatal_eur
+        description: "Subvención estatal de funcionamiento y seguridad (en 2016 incluye electorales)"
+      - name: subv_autonomica_eur
+        description: "Subvenciones de funcionamiento de las comunidades autónomas"
+      - name: cortes_generales_eur
+        description: "Aportaciones de los grupos parlamentarios de las Cortes Generales"
+      - name: asambleas_autonomicas_eur
+        description: "Aportaciones de los grupos de las asambleas legislativas autonómicas"
+      - name: entidades_locales_eur
+        description: "Aportaciones de los grupos de las entidades locales"
+      - name: otras_subvenciones_eur
+        description: "Otras subvenciones públicas (solo algunos ejercicios)"
+      - name: ingresos_publicos_eur
+        description: "Recursos públicos ordinarios (total del cuadro o suma de sus columnas)"
+      - name: subv_electoral_eur
+        description: "Subvenciones electorales percibidas en el ejercicio"
+      - name: cuotas_afiliados_eur
+        description: "Cuotas de afiliados"
+      - name: aportaciones_cargos_eur
+        description: "Aportaciones de cargos públicos (desde 2016 aparte; antes dentro de cuotas)"
+      - name: donaciones_eur
+        description: "Donaciones privadas"
+      - name: otros_privados_eur
+        description: "Otros ingresos privados"
+      - name: ingresos_privados_eur
+        description: "Total de recursos privados"
+      - name: deuda_credito_eur
+        description: "Deuda con entidades de crédito al cierre del ejercicio"
+      - name: deuda_total_eur
+        description: "Deuda total (solo ejercicios en que el Tribunal la da)"
+      - name: ingresos_publicos_eur_real
+        description: "Recursos públicos ordinarios en euros constantes"
+      - name: ingresos_privados_eur_real
+        description: "Recursos privados en euros constantes"
+      - name: donaciones_eur_real
+        description: "Donaciones en euros constantes"
+      - name: deuda_credito_eur_real
+        description: "Deuda con entidades de crédito en euros constantes"
+      - name: subv_electoral_eur_real
+        description: "Subvenciones electorales en euros constantes"
+      - name: ingresos_ordinarios_eur_real
+        description: "Públicos ordinarios + privados en euros constantes"
+      - name: anio_base
+        description: "Año de los euros constantes"
+      - name: dependencia_publica_pct
+        description: "Elaboración propia: recursos públicos ordinarios / (públicos + privados) x 100"
+      - name: anios_ingresos_deuda
+        description: "Elaboración propia: deuda con entidades de crédito / (públicos + privados)"
+      - name: donaciones_pct
+        description: "Elaboración propia: donaciones / recursos privados x 100"
+      - name: incluye_electorales
+        description: "Verdadero en 2016: la subvención estatal del cuadro incluye las electorales"
+    tests:
+      - unique:
+          column_name: "cast(anio as varchar) || '|' || cast(clave as varchar)"
+
+  - name: partidos_cuentas_totales
+    description: >
+      Totales de todas las formaciones fiscalizadas por el Tribunal de Cuentas cada ejercicio
+      (2007-2020; filas TOTAL de los cuadros resumen), en euros corrientes, constantes y por
+      habitante, con la dependencia del dinero público y la deuda bancaria en años de ingresos
+      (elaboración propia).
+    columns:
+      - name: anio
+        description: "Ejercicio"
+        tests: [unique, not_null]
+      - name: formaciones
+        description: "Formaciones con recursos públicos en el cuadro"
+      - name: subv_estatal_eur
+        description: "Subvención estatal (en 2016 incluye electorales)"
+      - name: subv_autonomica_eur
+        description: "Subvenciones autonómicas"
+      - name: cortes_generales_eur
+        description: "Aportaciones de grupos de las Cortes Generales"
+      - name: asambleas_autonomicas_eur
+        description: "Aportaciones de grupos de las asambleas autonómicas"
+      - name: entidades_locales_eur
+        description: "Aportaciones de grupos de las entidades locales"
+      - name: otras_subvenciones_eur
+        description: "Otras subvenciones"
+      - name: ingresos_publicos_eur
+        description: "Recursos públicos ordinarios"
+      - name: subv_electoral_eur
+        description: "Subvenciones electorales"
+      - name: cuotas_afiliados_eur
+        description: "Cuotas de afiliados"
+      - name: aportaciones_cargos_eur
+        description: "Aportaciones de cargos públicos"
+      - name: donaciones_eur
+        description: "Donaciones"
+      - name: ingresos_privados_eur
+        description: "Recursos privados"
+      - name: deuda_credito_eur
+        description: "Deuda con entidades de crédito al cierre"
+      - name: ingresos_publicos_eur_real
+        description: "Recursos públicos ordinarios en euros constantes"
+      - name: ingresos_privados_eur_real
+        description: "Recursos privados en euros constantes"
+      - name: subv_electoral_eur_real
+        description: "Subvenciones electorales en euros constantes"
+      - name: donaciones_eur_real
+        description: "Donaciones en euros constantes"
+      - name: deuda_credito_eur_real
+        description: "Deuda con entidades de crédito en euros constantes"
+      - name: ingresos_publicos_eur_hab_real
+        description: "Recursos públicos ordinarios por habitante (euros constantes)"
+      - name: ingresos_privados_eur_hab_real
+        description: "Recursos privados por habitante (euros constantes)"
+      - name: subv_electoral_eur_hab_real
+        description: "Subvenciones electorales por habitante (euros constantes)"
+      - name: deuda_credito_eur_hab_real
+        description: "Deuda con entidades de crédito por habitante (euros constantes)"
+      - name: anio_base
+        description: "Año de los euros constantes"
+      - name: poblacion
+        description: "Población residente en España"
+      - name: dependencia_publica_pct
+        description: "Elaboración propia: públicos / (públicos + privados) x 100"
+      - name: anios_ingresos_deuda
+        description: "Elaboración propia: deuda bancaria / (públicos + privados)"
+      - name: incluye_electorales
+        description: "Verdadero en 2016 (subvención estatal con electorales)"

@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw_deuda
+    description: "Deuda pública del conjunto de las administraciones (Banco de España, Eurostat y Tesoro Público), cargada por ingestion/deuda.py"
+    schema: raw
+    tables:
+      - name: deuda_bde_series
+        description: "Banco de España, Boletín Estadístico, capítulo 11 (be11.zip), en formato largo (cuadro, serie, descripción, unidad, fecha a fin de periodo, valor en miles de euros): be11b deuda PDE mensual de las AAPP y de cada subsector desde 1995 y be1113 deuda PDE trimestral por tenedores desde 1994."
+      - name: deuda_eurostat_pde
+        description: "Eurostat gov_10dd_edpt1 (notificación del Procedimiento de Déficit Excesivo), anual desde 1995, todos los países: deuda bruta consolidada (GD), capacidad/necesidad de financiación (B9), intereses (D41PAY) y PIB (B1GQ) de las AAPP (S13) y sus subsectores, en millones de euros, de moneda nacional y % del PIB."
+      - name: deuda_eurostat_cofog
+        description: "Eurostat gov_10a_exp: gasto de las AAPP (S13, TE) por función COFOG (TOTAL, GF0107 transacciones de la deuda pública, GF02 defensa, GF07 sanidad, GF09 educación, GF10 protección social), millones de euros y % del PIB, todos los países, desde 1990."
+      - name: deuda_eurostat_gasto
+        description: "Eurostat gov_10a_main: gasto total de las AAPP (S13, TE) en millones de euros y de moneda nacional, todos los países."
+      - name: deuda_eurostat_bono10
+        description: "Eurostat irt_lt_mcby_m: rendimiento mensual de la deuda pública a 10 años (criterio de convergencia de Maastricht), % anual, países de la UE, zona euro y Reino Unido, desde 1980."
+      - name: deuda_tesoro
+        description: "Tesoro Público, estadísticas mensuales de la deuda del Estado (XLSX 02, 03, 10 y los históricos de tipo medio y nuevas emisiones): vida media en años, tipo de interés medio de la deuda viva y tipo efectivo medio de las nuevas emisiones, en formato largo (indicador, año, mes; mes NULL = dato del año) con el fichero de origen."

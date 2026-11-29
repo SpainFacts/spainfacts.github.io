@@ -247,6 +247,62 @@ Fluxu-diagrama honek erakusten du nondik datozen Administrazio Publikoen diru-sa
             Ikusi Pentsioei buruzko txostena →
         </a>
     </div>
+
+    <div class="p-4 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+        <h3 class="font-bold text-rose-900 dark:text-rose-300 mb-1"><span aria-hidden="true">💳</span> Zor publikoa</h3>
+        <p class="text-xs text-rose-700 dark:text-rose-400 mb-2">Biztanle bakoitzak zenbat zor duen, nork duen zorra, interesek zenbat balio duten eta arrisku-prima.</p>
+        <a href="/eu/cuentas-publicas/deuda" class="text-xs font-bold text-rose-700 dark:text-rose-300 hover:underline">
+            Ikusi txostena →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800">
+        <h3 class="font-bold text-indigo-900 dark:text-indigo-300 mb-1"><span aria-hidden="true">🧾</span> Zergak: nork ordaintzen du eta zenbat</h3>
+        <p class="text-xs text-indigo-700 dark:text-indigo-400 mb-2">Nork ordaintzen duen PFEZa dezilka, kuotarik gabeko aitorpenak, batez besteko tasa errentaren arabera, zerga bakoitzaren bilketa, zerga-presioa eta zerga-ziria EB eta ELGArekin alderatuta.</p>
+        <a href="/eu/cuentas-publicas/impuestos" class="text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:underline">
+            Ikusi txostena →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+        <h3 class="font-bold text-emerald-900 dark:text-emerald-300 mb-1"><span aria-hidden="true">💶</span> Zure nomina eta zure zergak</h3>
+        <p class="text-xs text-emerald-700 dark:text-emerald-400 mb-2">Kalkulagailua: zenbat kostatzen zaion zure soldata enpresari, zenbat ordaintzen duzun kotizazioetan, PFEZean eta BEZean, zenbat geratzen zaizun eta zertara doan.</p>
+        <a href="/eu/cuentas-publicas/tu-nomina" class="text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:underline">
+            Ikusi txostena →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+        <h3 class="font-bold text-sky-900 dark:text-sky-300 mb-1"><span aria-hidden="true">🧩</span> Autonomia-erkidegoen finantzaketa</h3>
+        <p class="text-xs text-sky-700 dark:text-sky-400 mb-2">Erkidego bakoitzak finantzaketa-sistematik zenbat jasotzen duen biztanle doituko eta euro errealetan, funts bakoitzak zer jartzen duen, konturako entregak, balantza fiskalak eta Euskadiren eta Nafarroaren kasua.</p>
+        <a href="/eu/cuentas-publicas/financiacion-autonomica" class="text-xs font-bold text-sky-700 dark:text-sky-300 hover:underline">
+            Ikusi txostena →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800">
+        <h3 class="font-bold text-orange-900 dark:text-orange-300 mb-1"><span aria-hidden="true">🛡️</span> Defentsa</h3>
+        <p class="text-xs text-orange-700 dark:text-orange-400 mb-2">Defentsa-gastua, NATOren % 2ko helburua, aurrekontua eta benetako gastua, eta arma-esportazioak.</p>
+        <a href="/eu/cuentas-publicas/defensa" class="text-xs font-bold text-orange-700 dark:text-orange-300 hover:underline">
+            Ikusi txostena →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800">
+        <h3 class="font-bold text-cyan-900 dark:text-cyan-300 mb-1"><span aria-hidden="true">🇪🇺</span> Espainia eta EBko dirua</h3>
+        <p class="text-xs text-cyan-700 dark:text-cyan-400 mb-2">Espainiak Europako aurrekontuari ematen diona eta jasotzen duena, Next Generation funtsak eta kohesio-funtsen xurgapena.</p>
+        <a href="/eu/cuentas-publicas/fondos-europeos" class="text-xs font-bold text-cyan-700 dark:text-cyan-300 hover:underline">
+            Ikusi txostena →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-lime-50 dark:bg-lime-950/40 border border-lime-200 dark:border-lime-800">
+        <h3 class="font-bold text-lime-900 dark:text-lime-300 mb-1"><span aria-hidden="true">🧾</span> Espainiaren balantzea</h3>
+        <p class="text-xs text-lime-700 dark:text-lime-400 mb-2">Sektore publikoak zer duen eta zer zor duen: ondare garbia, azpiegiturak, inbertsio garbia, abalak, sortutako pentsioak eta Erreserba Funtsa, egoiliarreko.</p>
+        <a href="/eu/cuentas-publicas/balance-del-estado" class="text-xs font-bold text-lime-700 dark:text-lime-300 hover:underline">
+            Ikusi txostena →
+        </a>
+    </div>
 </Grid>
 
 ---

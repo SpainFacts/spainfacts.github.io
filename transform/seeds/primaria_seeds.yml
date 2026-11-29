@@ -1,0 +1,24 @@
+version: 2
+
+seeds:
+  - name: primaria_mir_plazas
+    description: >
+      Plazas de Formación Sanitaria Especializada de Medicina (MIR) y de Medicina Familiar y
+      Comunitaria (MFyC) ofertadas en cada convocatoria, según las notas de prensa del
+      Ministerio de Sanidad (enlace en fuente_url; copiadas a mano el 2026-11-16).
+      anio_examen es el año del examen (enero-marzo); la plaza se incorpora ese mismo año.
+      La nota de 2026 (17-7-2025) no da las plazas de MFyC: se deja vacío. Actualizar cada
+      verano, cuando el Ministerio aprueba la oferta de la convocatoria siguiente.
+    config:
+      column_types:
+        anio_examen: integer
+        convocatoria: varchar
+        plazas_medicina: integer
+        plazas_mfyc: integer
+        fuente_url: varchar
+        fecha_nota: date
+    columns:
+      - name: anio_examen
+        tests: [not_null, unique]
+      - name: plazas_medicina
+        tests: [not_null]

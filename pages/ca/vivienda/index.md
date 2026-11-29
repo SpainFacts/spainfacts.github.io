@@ -238,6 +238,14 @@ Preu real del metre quadrat en l'últim trimestre. Fes clic en una comunitat per
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏘️</span> Habitatge públic de lloguer</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Habitatges públics de lloguer per 1.000 habitants per comunitat, província i municipi, davant dels Països Baixos, Àustria, França i la mitjana europea, i per partit.</p>
     </a>
+    <a href="/ca/vivienda/parque-y-tenencia" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏘️</span> Parc i tinença</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Habitatges per 1.000 habitants i per llar, quants són buits, de quin any són, qui viu en propietat o de lloguer i llars noves davant habitatges acabats.</p>
+    </a>
+    <a href="/ca/vivienda/desahucios-y-sin-hogar" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏚️</span> Desnonaments, ocupacions i persones sense llar</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Desnonaments per lloguer i hipoteca per comunitat i província, risc per llar de lloguer, execucions hipotecàries, ocupació il·legal, persones sense llar i places d'alberg.</p>
+    </a>
 </div>
 
 ---

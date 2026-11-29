@@ -357,6 +357,50 @@ ORDER BY anio ASC, sector ASC
     <span class="sf-card-cta">Ver la electrificación →</span>
 </a>
 
+<a href="/energia-clima/calidad-del-aire" class="sf-subtopic-card no-underline">
+    <div class="sf-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+    </div>
+    <h3 class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-1">Calidad del aire</h3>
+    <p class="text-sm text-slate-600 dark:text-slate-400 m-0 leading-relaxed">
+        NO₂, partículas y ozono por estación, población por encima de los límites de 2030 y de la OMS, muertes atribuibles y emisiones.
+    </p>
+    <span class="sf-card-cta">Ver la calidad del aire →</span>
+</a>
+
+<a href="/energia-clima/residuos-y-agua" class="sf-subtopic-card no-underline">
+    <div class="sf-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></svg>
+    </div>
+    <h3 class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-1">Residuos, reciclaje y agua</h3>
+    <p class="text-sm text-slate-600 dark:text-slate-400 m-0 leading-relaxed">
+        Basura por habitante y su destino, objetivos de reciclaje de la UE y años de retraso, recogida separada por comunidad, envases y plástico, consumo y fugas de agua, coste del agua y depuración.
+    </p>
+    <span class="sf-card-cta">Ver residuos y agua →</span>
+</a>
+
+<a href="/energia-clima/catastrofes-naturales" class="sf-subtopic-card no-underline">
+    <div class="sf-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+    </div>
+    <h3 class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-1">Catástrofes naturales</h3>
+    <p class="text-sm text-slate-600 dark:text-slate-400 m-0 leading-relaxed">
+        Inundaciones, temporales y terremotos: daños pagados por el Consorcio, pérdidas frente a Europa y víctimas.
+    </p>
+    <span class="sf-card-cta">Ver las catástrofes →</span>
+</a>
+
+<a href="/energia-clima/precio-de-la-luz" class="sf-subtopic-card no-underline">
+    <div class="sf-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+    </div>
+    <h3 class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-1">El precio de la electricidad</h3>
+    <p class="text-sm text-slate-600 dark:text-slate-400 m-0 leading-relaxed">
+        Mercado mayorista, horas a precio cero, la solar y el mediodía, PVPC, impuestos, Europa y pobreza energética.
+    </p>
+    <span class="sf-card-cta">Ver el precio de la luz →</span>
+</a>
+
 </Grid>
 
 <div class="sf-sources-footer">

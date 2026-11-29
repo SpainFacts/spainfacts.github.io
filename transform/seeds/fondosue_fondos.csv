@@ -1,0 +1,23 @@
+fondo_fuente,fondo_cod,fondo,grupo
+ERDF,FEDER,Fondo Europeo de Desarrollo Regional (FEDER),Cohesión
+ESF,FSE,Fondo Social Europeo (FSE),Cohesión
+ESF+,FSE,Fondo Social Europeo (FSE / FSE+),Cohesión
+CF,FC,Fondo de Cohesión,Cohesión
+YEI,IEJ,Iniciativa de Empleo Juvenil,Cohesión
+YEI ESF Matching Component,,Iniciativa de Empleo Juvenil (parte FSE; ya incluida en YEI),Excluido
+YEI Specific Allocation,,Iniciativa de Empleo Juvenil (asignación específica; ya incluida en YEI),Excluido
+FEAD,FEAD,Fondo de Ayuda Europea para las Personas Más Desfavorecidas,Cohesión
+JTF,FTJ,Fondo de Transición Justa,Cohesión
+EAFRD,FEADER,Fondo Europeo Agrícola de Desarrollo Rural (FEADER),Desarrollo rural y pesca
+EMFF,FEMP,Fondo Europeo Marítimo y de Pesca (FEMP / FEMPA),Desarrollo rural y pesca
+EMFAF,FEMP,Fondo Europeo Marítimo y de Pesca (FEMP / FEMPA),Desarrollo rural y pesca
+AMIF,AMIF,"Fondo de Asilo, Migración e Integración",Excluido
+BMVI,BMVI,Instrumento de Gestión de Fronteras y Visados,Excluido
+ISF,ISF,Fondo de Seguridad Interior,Excluido
+ENI,,Instrumento Europeo de Vecindad (cooperación exterior),Excluido
+ENI-contribution from ERDF,,Instrumento Europeo de Vecindad (aportación FEDER),Excluido
+ENI-contribution from IPAE,,Instrumento Europeo de Vecindad (aportación IPA),Excluido
+IPA III,,Instrumento de Ayuda Preadhesión,Excluido
+IPAE,,Instrumento de Ayuda Preadhesión,Excluido
+IPAE-contribution from ERDF,,Instrumento de Ayuda Preadhesión (aportación FEDER),Excluido
+NDICI,,Instrumento de Vecindad y Cooperación Internacional,Excluido

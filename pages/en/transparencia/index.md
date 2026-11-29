@@ -161,6 +161,12 @@ SELECT * FROM ${liquidaciones} ORDER BY anio DESC LIMIT 1
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">How many appeals over refused information are resolved by the Transparency Council, how often the citizen wins and which ministries accumulate the most.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">See the appeals →</span>
     </a>
+    <a href="/en/transparencia/financiacion-de-partidos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
+        <span class="text-3xl" aria-hidden="true">💶</span>
+        <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">What political parties live on</h3>
+        <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">State grants, public and private funding, donations and debt of political parties; euros per vote and seat.</p>
+        <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">See party funding →</span>
+    </a>
 </Grid>
 
 Spain's open data sources are listed in [Open data in Spain](/en/varios/datos-abiertos).

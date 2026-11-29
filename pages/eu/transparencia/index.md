@@ -164,6 +164,12 @@ SELECT * FROM ${liquidaciones} ORDER BY anio DESC LIMIT 1
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Ukatutako informazioagatiko zenbat erreklamazio ebazten dituen Gardentasun eta Gobernu Onaren Kontseiluak (CTBG) eta zer ministeriori eragiten dieten.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ikusi erreklamazioak →</span>
     </a>
+    <a href="/eu/transparencia/financiacion-de-partidos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
+        <span class="text-3xl" aria-hidden="true">💶</span>
+        <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Zertatik bizi dira alderdiak</h3>
+        <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Estatuaren diru-laguntzak, diru publiko eta pribatua, dohaintzak eta alderdien zorra; euroak botoko eta eserlekuko.</p>
+        <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ikusi finantzaketa →</span>
+    </a>
 </Grid>
 
 Espainiako datu irekien iturriak [Datu irekiak Espainian](/eu/varios/datos-abiertos) orrian bilduta daude.

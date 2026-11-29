@@ -1,0 +1,201 @@
+indicador_id,idioma,tema,nombre,unidad
+pob_crecimiento,en,Population,Population growth,"per 1,000 inhabitants"
+pob_crecimiento,ca,Població,Creixement de la població,per 1.000 habitants
+pob_crecimiento,gl,Poboación,Crecemento da poboación,por 1.000 habitantes
+pob_crecimiento,eu,Biztanleria,Biztanleriaren hazkundea,1.000 biztanleko
+pob_fecundidad,en,Population,Fertility rate,children per woman
+pob_fecundidad,ca,Població,Fecunditat,fills per dona
+pob_fecundidad,gl,Poboación,Fecundidade,fillos por muller
+pob_fecundidad,eu,Biztanleria,Ugalkortasuna,seme-alaba emakume bakoitzeko
+pob_mayores_65,en,Population,Population aged 65 or over,% of the population
+pob_mayores_65,ca,Població,Població de 65 anys o més,% de la població
+pob_mayores_65,gl,Poboación,Poboación de 65 anos ou máis,% da poboación
+pob_mayores_65,eu,Biztanleria,65 urte edo gehiagoko biztanleria,biztanleriaren %
+pob_nacidos_extranjero,en,Population,Population born abroad,% of the population
+pob_nacidos_extranjero,ca,Població,Població nascuda a l'estranger,% de la població
+pob_nacidos_extranjero,gl,Poboación,Poboación nada no estranxeiro,% da poboación
+pob_nacidos_extranjero,eu,Biztanleria,Atzerrian jaiotako biztanleria,biztanleriaren %
+eco_pib_hab,en,Economy and jobs,GDP per person,constant euros per person
+eco_pib_hab,ca,Economia i ocupació,PIB per habitant,euros constants per habitant
+eco_pib_hab,gl,Economía e emprego,PIB por habitante,euros constantes por habitante
+eco_pib_hab,eu,Ekonomia eta enplegua,BPG biztanleko,euro konstanteak biztanleko
+eco_productividad_hora,en,Economy and jobs,Productivity per hour worked,% of the EU average (PPS)
+eco_productividad_hora,ca,Economia i ocupació,Productivitat per hora treballada,% de la mitjana de la UE (en PPA)
+eco_productividad_hora,gl,Economía e emprego,Produtividade por hora traballada,% da media da UE (en PPA)
+eco_productividad_hora,eu,Ekonomia eta enplegua,Lan-orduko produktibitatea,EBko batez bestekoaren % (EAP)
+emp_tasa_paro,en,Economy and jobs,Unemployment rate,% of the labour force
+emp_tasa_paro,ca,Economia i ocupació,Taxa d'atur,% de la població activa
+emp_tasa_paro,gl,Economía e emprego,Taxa de paro,% da poboación activa
+emp_tasa_paro,eu,Ekonomia eta enplegua,Langabezia-tasa,biztanleria aktiboaren %
+emp_paro_juvenil,en,Economy and jobs,Unemployment among under-25s,% of the labour force aged 16 to 24
+emp_paro_juvenil,ca,Economia i ocupació,Atur dels menors de 25 anys,% de la població activa de 16 a 24 anys
+emp_paro_juvenil,gl,Economía e emprego,Paro dos menores de 25 anos,% da poboación activa de 16 a 24 anos
+emp_paro_juvenil,eu,Ekonomia eta enplegua,25 urtetik beherakoen langabezia,16-24 urteko biztanleria aktiboaren %
+emp_tasa_empleo,en,Economy and jobs,"Employment rate, ages 20 to 64",% of people aged 20 to 64
+emp_tasa_empleo,ca,Economia i ocupació,Taxa d'ocupació de 20 a 64 anys,% de la població de 20 a 64 anys
+emp_tasa_empleo,gl,Economía e emprego,Taxa de emprego de 20 a 64 anos,% da poboación de 20 a 64 anos
+emp_tasa_empleo,eu,Ekonomia eta enplegua,"Enplegu-tasa, 20-64 urte",20-64 urteko biztanleriaren %
+emp_temporalidad,en,Economy and jobs,Employees on temporary contracts,% of employees
+emp_temporalidad,ca,Economia i ocupació,Assalariats amb contracte temporal,% dels assalariats
+emp_temporalidad,gl,Economía e emprego,Asalariados con contrato temporal,% dos asalariados
+emp_temporalidad,eu,Ekonomia eta enplegua,Aldi baterako kontratua duten soldatapekoak,soldatapekoen %
+pre_inflacion,en,"Prices, wages and income",Inflation (CPI),average % rise over the year
+pre_inflacion,ca,"Preus, salaris i renda",Inflació (IPC),% de pujada mitjana a l'any
+pre_inflacion,gl,"Prezos, salarios e renda",Inflación (IPC),% de suba media no ano
+pre_inflacion,eu,"Prezioak, soldatak eta errenta",Inflazioa (KPI),urteko batez besteko igoera %
+pre_salario_real,en,"Prices, wages and income",Average gross wage,constant euros per year
+pre_salario_real,ca,"Preus, salaris i renda",Salari brut mitjà,euros constants per any
+pre_salario_real,gl,"Prezos, salarios e renda",Salario bruto medio,euros constantes ao ano
+pre_salario_real,eu,"Prezioak, soldatak eta errenta",Batez besteko soldata gordina,euro konstanteak urtean
+pre_renta_persona,en,"Prices, wages and income",Average income per person,constant euros per year
+pre_renta_persona,ca,"Preus, salaris i renda",Renda mitjana per persona,euros constants per any
+pre_renta_persona,gl,"Prezos, salarios e renda",Renda media por persoa,euros constantes ao ano
+pre_renta_persona,eu,"Prezioak, soldatak eta errenta",Batez besteko errenta pertsonako,euro konstanteak urtean
+pre_pension_real,en,"Prices, wages and income",Average retirement pension,constant euros per month
+pre_pension_real,ca,"Preus, salaris i renda",Pensió mitjana de jubilació,euros constants al mes
+pre_pension_real,gl,"Prezos, salarios e renda",Pensión media de xubilación,euros constantes ao mes
+pre_pension_real,eu,"Prezioak, soldatak eta errenta",Erretiro-pentsioaren batez bestekoa,euro konstanteak hilean
+pre_arope,en,"Prices, wages and income",At risk of poverty or social exclusion (AROPE),% of the population
+pre_arope,ca,"Preus, salaris i renda",Risc de pobresa o exclusió social (AROPE),% de la població
+pre_arope,gl,"Prezos, salarios e renda",Risco de pobreza ou exclusión social (AROPE),% da poboación
+pre_arope,eu,"Prezioak, soldatak eta errenta",Pobrezia edo gizarte-bazterkeria arriskua (AROPE),biztanleriaren %
+viv_anios_salario,en,Housing,Years of wages to buy a 90 m² flat,years of gross wages
+viv_anios_salario,ca,Habitatge,Anys de sou per comprar un pis de 90 m²,anys de salari brut
+viv_anios_salario,gl,Vivenda,Anos de soldo para mercar un piso de 90 m²,anos de salario bruto
+viv_anios_salario,eu,Etxebizitza,90 m²-ko etxebizitza erosteko soldata-urteak,soldata gordinaren urteak
+viv_alquiler_salario,en,Housing,Median rent as a share of wages,% of the average gross wage
+viv_alquiler_salario,ca,Habitatge,Lloguer mitjà sobre el salari,% del salari brut mitjà
+viv_alquiler_salario,gl,Vivenda,Aluguer mediano sobre o salario,% do salario bruto medio
+viv_alquiler_salario,eu,Etxebizitza,Alokairu mediana soldatarekiko,batez besteko soldata gordinaren %
+viv_precio_real,en,Housing,House prices after inflation,"real index, 2015 = 100"
+viv_precio_real,ca,Habitatge,Preu de l'habitatge descomptada la inflació,"índex real, 2015 = 100"
+viv_precio_real,gl,Vivenda,Prezo da vivenda descontada a inflación,"índice real, 2015 = 100"
+viv_precio_real,eu,Etxebizitza,"Etxebizitzaren prezioa, inflazioa kenduta","indize erreala, 2015 = 100"
+viv_terminadas,en,Housing,New homes completed,"per 1,000 inhabitants"
+viv_terminadas,ca,Habitatge,Habitatges acabats,per 1.000 habitants
+viv_terminadas,gl,Vivenda,Vivendas rematadas,por 1.000 habitantes
+viv_terminadas,eu,Etxebizitza,Amaitutako etxebizitzak,1.000 biztanleko
+viv_sobrecarga,en,Housing,Housing cost overburden,% of the population
+viv_sobrecarga,ca,Habitatge,Sobrecàrrega pel cost de l'habitatge,% de la població
+viv_sobrecarga,gl,Vivenda,Sobrecarga polo custo da vivenda,% da poboación
+viv_sobrecarga,eu,Etxebizitza,Etxebizitzaren kostuaren gainkarga,biztanleriaren %
+cp_deuda_pib,en,Public finances,Public debt,% of GDP
+cp_deuda_pib,ca,Comptes públics,Deute públic,% del PIB
+cp_deuda_pib,gl,Contas públicas,Débeda pública,% do PIB
+cp_deuda_pib,eu,Kontu publikoak,Zor publikoa,BPGren %
+cp_deuda_hab,en,Public finances,Public debt per person,constant euros per person
+cp_deuda_hab,ca,Comptes públics,Deute públic per habitant,euros constants per habitant
+cp_deuda_hab,gl,Contas públicas,Débeda pública por habitante,euros constantes por habitante
+cp_deuda_hab,eu,Kontu publikoak,Zor publikoa biztanleko,euro konstanteak biztanleko
+cp_saldo_pib,en,Public finances,General government deficit (−) or surplus,% of GDP
+cp_saldo_pib,ca,Comptes públics,Dèficit (−) o superàvit de les administracions,% del PIB
+cp_saldo_pib,gl,Contas públicas,Déficit (−) ou superávit das administracións,% do PIB
+cp_saldo_pib,eu,Kontu publikoak,Administrazioen defizita (−) edo superabita,BPGren %
+cp_gasto_hab,en,Public finances,Public spending per person,constant euros per person
+cp_gasto_hab,ca,Comptes públics,Despesa pública per habitant,euros constants per habitant
+cp_gasto_hab,gl,Contas públicas,Gasto público por habitante,euros constantes por habitante
+cp_gasto_hab,eu,Kontu publikoak,Gastu publikoa biztanleko,euro konstanteak biztanleko
+cp_presion_fiscal,en,Public finances,Tax burden (taxes and social contributions),% of GDP
+cp_presion_fiscal,ca,Comptes públics,Pressió fiscal (impostos i cotitzacions),% del PIB
+cp_presion_fiscal,gl,Contas públicas,Presión fiscal (impostos e cotizacións),% do PIB
+cp_presion_fiscal,eu,Kontu publikoak,Zerga-presioa (zergak eta kotizazioak),BPGren %
+sal_esperanza_vida,en,Health,Life expectancy at birth,years
+sal_esperanza_vida,ca,Salut,Esperança de vida en néixer,anys
+sal_esperanza_vida,gl,Saúde,Esperanza de vida ao nacer,anos
+sal_esperanza_vida,eu,Osasuna,Bizi-itxaropena jaiotzean,urte
+sal_gasto_publico_hab,en,Health,Public health spending per person,constant euros per person
+sal_gasto_publico_hab,ca,Salut,Despesa sanitària pública per habitant,euros constants per habitant
+sal_gasto_publico_hab,gl,Saúde,Gasto sanitario público por habitante,euros constantes por habitante
+sal_gasto_publico_hab,eu,Osasuna,Osasun-gastu publikoa biztanleko,euro konstanteak biztanleko
+sal_medicos,en,Health,Practising doctors,"per 1,000 inhabitants"
+sal_medicos,ca,Salut,Metges en exercici,per 1.000 habitants
+sal_medicos,gl,Saúde,Médicos en exercicio,por 1.000 habitantes
+sal_medicos,eu,Osasuna,Lanean ari diren medikuak,1.000 biztanleko
+sal_espera_quirurgica,en,Health,Average wait for surgery,days (at 31 December)
+sal_espera_quirurgica,ca,Salut,Espera mitjana per a una operació,dies (a 31 de desembre)
+sal_espera_quirurgica,gl,Saúde,Espera media para unha operación,días (a 31 de decembro)
+sal_espera_quirurgica,eu,Osasuna,Ebakuntza baterako batez besteko itxaronaldia,egun (abenduaren 31n)
+sal_suicidio,en,Health,Suicides,"per 100,000 inhabitants"
+sal_suicidio,ca,Salut,Suïcidis,per 100.000 habitants
+sal_suicidio,gl,Saúde,Suicidios,por 100.000 habitantes
+sal_suicidio,eu,Osasuna,Suizidioak,100.000 biztanleko
+edu_abandono,en,Education,Early leavers from education and training,% of people aged 18 to 24
+edu_abandono,ca,Educació,Abandonament prematur dels estudis,% dels joves de 18 a 24 anys
+edu_abandono,gl,Educación,Abandono temperán dos estudos,% dos mozos de 18 a 24 anos
+edu_abandono,eu,Hezkuntza,Eskola-uzte goiztiarra,18-24 urteko gazteen %
+edu_superiores_25_34,en,Education,People aged 25 to 34 with tertiary education,% of people aged 25 to 34
+edu_superiores_25_34,ca,Educació,Joves de 25 a 34 anys amb estudis superiors,% de la població de 25 a 34 anys
+edu_superiores_25_34,gl,Educación,Mozos de 25 a 34 anos con estudos superiores,% da poboación de 25 a 34 anos
+edu_superiores_25_34,eu,Hezkuntza,Goi-mailako ikasketak dituzten 25-34 urteko gazteak,25-34 urteko biztanleriaren %
+edu_pisa_matematicas,en,Education,15-year-olds who are low achievers in maths (PISA),% of students tested
+edu_pisa_matematicas,ca,Educació,Alumnes de 15 anys amb rendiment baix en matemàtiques (PISA),% dels alumnes avaluats
+edu_pisa_matematicas,gl,Educación,Alumnos de 15 anos con baixo rendemento en matemáticas (PISA),% dos alumnos avaliados
+edu_pisa_matematicas,eu,Hezkuntza,Matematiketan errendimendu txikia duten 15 urteko ikasleak (PISA),ebaluatutako ikasleen %
+edu_gasto_hab,en,Education,Public education spending per person,constant euros per person
+edu_gasto_hab,ca,Educació,Despesa pública en educació per habitant,euros constants per habitant
+edu_gasto_hab,gl,Educación,Gasto público en educación por habitante,euros constantes por habitante
+edu_gasto_hab,eu,Hezkuntza,Hezkuntzako gastu publikoa biztanleko,euro konstanteak biztanleko
+seg_infracciones,en,Crime and justice,Recorded criminal offences,"per 1,000 inhabitants"
+seg_infracciones,ca,Seguretat,Infraccions penals conegudes,per 1.000 habitants
+seg_infracciones,gl,Seguridade,Infraccións penais coñecidas,por 1.000 habitantes
+seg_infracciones,eu,Segurtasuna,Ezagututako arau-hauste penalak,1.000 biztanleko
+seg_homicidios,en,Crime and justice,Completed homicides and murders,"per 100,000 inhabitants"
+seg_homicidios,ca,Seguretat,Homicidis i assassinats consumats,per 100.000 habitants
+seg_homicidios,gl,Seguridade,Homicidios e asasinatos consumados,por 100.000 habitantes
+seg_homicidios,eu,Segurtasuna,Burututako hilketak eta erailketak,100.000 biztanleko
+seg_ciberdelitos,en,Crime and justice,Recorded cybercrime,"per 1,000 inhabitants"
+seg_ciberdelitos,ca,Seguretat,Ciberdelictes coneguts,per 1.000 habitants
+seg_ciberdelitos,gl,Seguridade,Ciberdelitos coñecidos,por 1.000 habitantes
+seg_ciberdelitos,eu,Segurtasuna,Ezagututako ziberdelituak,1.000 biztanleko
+seg_presos,en,Crime and justice,Prison population,"per 100,000 inhabitants"
+seg_presos,ca,Seguretat,Població reclusa,per 100.000 habitants
+seg_presos,gl,Seguridade,Poboación reclusa,por 100.000 habitantes
+seg_presos,eu,Segurtasuna,Presoen kopurua,100.000 biztanleko
+ene_gei_hab,en,Energy and climate,Greenhouse gas emissions,tonnes of CO2 equivalent per person
+ene_gei_hab,ca,Energia i clima,Emissions de gasos d'efecte d'hivernacle,tones de CO2 equivalent per habitant
+ene_gei_hab,gl,Enerxía e clima,Emisións de gases de efecto invernadoiro,toneladas de CO2 equivalente por habitante
+ene_gei_hab,eu,Energia eta klima,Berotegi-efektuko gasen isuriak,CO2 baliokide tona biztanleko
+ene_renovable_electricidad,en,Energy and climate,Electricity from renewable sources,% of electricity generation
+ene_renovable_electricidad,ca,Energia i clima,Electricitat d'origen renovable,% de la generació elèctrica
+ene_renovable_electricidad,gl,Enerxía e clima,Electricidade de orixe renovable,% da xeración eléctrica
+ene_renovable_electricidad,eu,Energia eta klima,Jatorri berriztagarriko elektrizitatea,sorkuntza elektrikoaren %
+ene_renovable_final,en,Energy and climate,Renewables in final energy consumption,% of gross final energy consumption
+ene_renovable_final,ca,Energia i clima,Renovables en el consum final d'energia,% del consum final brut d'energia
+ene_renovable_final,gl,Enerxía e clima,Renovables no consumo final de enerxía,% do consumo final bruto de enerxía
+ene_renovable_final,eu,Energia eta klima,Berriztagarriak energiaren azken kontsumoan,energiaren azken kontsumo gordinaren %
+ene_anomalia_temperatura,en,Energy and climate,Mean temperature compared with normal,degrees above 1991-2020
+ene_anomalia_temperatura,ca,Energia i clima,Temperatura mitjana respecte a la normal,graus respecte a 1991-2020
+ene_anomalia_temperatura,gl,Enerxía e clima,Temperatura media fronte á normal,graos respecto a 1991-2020
+ene_anomalia_temperatura,eu,Energia eta klima,Batez besteko tenperatura ohikoarekin alderatuta,gradu 1991-2020rekiko
+mov_enchufables,en,Mobility,Battery electric and plug-in hybrid cars,% of new cars registered
+mov_enchufables,ca,Mobilitat,Cotxes elèctrics i híbrids endollables,% dels turismes nous matriculats
+mov_enchufables,gl,Mobilidade,Coches eléctricos e híbridos enchufables,% dos turismos novos matriculados
+mov_enchufables,eu,Mugikortasuna,Auto elektrikoak eta hibrido entxufagarriak,matrikulatutako auto berrien %
+mov_transporte_publico,en,Mobility,Public transport journeys,journeys per person per year
+mov_transporte_publico,ca,Mobilitat,Viatges en transport públic,viatges per habitant i any
+mov_transporte_publico,gl,Mobilidade,Viaxes en transporte público,viaxes por habitante ao ano
+mov_transporte_publico,eu,Mugikortasuna,Garraio publikoko bidaiak,bidaia biztanleko urtean
+mov_muertes_trafico,en,Mobility,Road traffic deaths,"per 100,000 inhabitants"
+mov_muertes_trafico,ca,Mobilitat,Morts en accidents de trànsit,per 100.000 habitants
+mov_muertes_trafico,gl,Mobilidade,Mortes en accidentes de tráfico,por 100.000 habitantes
+mov_muertes_trafico,eu,Mugikortasuna,Trafiko-istripuetako hildakoak,100.000 biztanleko
+mov_turismos,en,Mobility,Passenger cars,"per 1,000 inhabitants"
+mov_turismos,ca,Mobilitat,Turismes,per 1.000 habitants
+mov_turismos,gl,Mobilidade,Turismos,por 1.000 habitantes
+mov_turismos,eu,Mugikortasuna,Turismoak,1.000 biztanleko
+ins_participacion,en,Institutions and transparency,Turnout in general elections,% of registered voters
+ins_participacion,ca,Institucions i transparència,Participació a les eleccions generals,% del cens
+ins_participacion,gl,Institucións e transparencia,Participación nas eleccións xerais,% do censo
+ins_participacion,eu,Erakundeak eta gardentasuna,Hauteskunde orokorretako parte-hartzea,erroldaren %
+ins_cpi,en,Institutions and transparency,Corruption Perceptions Index,score from 0 (highly corrupt) to 100 (very clean)
+ins_cpi,ca,Institucions i transparència,Índex de Percepció de la Corrupció,punts de 0 (molt corrupte) a 100 (molt net)
+ins_cpi,gl,Institucións e transparencia,Índice de Percepción da Corrupción,puntos de 0 (moi corrupto) a 100 (moi limpo)
+ins_cpi,eu,Erakundeak eta gardentasuna,Ustelkeriaren Pertzepzio Indizea,0 (oso ustela) eta 100 (oso garbia) arteko puntuak
+ins_decretos_ley,en,Institutions and transparency,Laws passed as decree-laws,% of the year's laws and decree-laws
+ins_decretos_ley,ca,Institucions i transparència,Normes amb rang de llei aprovades per decret llei,% de les lleis i decrets llei de l'any
+ins_decretos_ley,gl,Institucións e transparencia,Normas con rango de lei aprobadas por decreto lei,% das leis e decretos lei do ano
+ins_decretos_ley,eu,Erakundeak eta gardentasuna,"Lege-mailako arauak, lege-dekretu bidez onartuak",urteko lege eta lege-dekretuen %
+ins_prorroga,en,Institutions and transparency,Days under an extended State Budget,days of the year
+ins_prorroga,ca,Institucions i transparència,Dies amb els Pressupostos de l'Estat prorrogats,dies de l'any
+ins_prorroga,gl,Institucións e transparencia,Días cos Orzamentos do Estado prorrogados,días do ano
+ins_prorroga,eu,Erakundeak eta gardentasuna,Estatuko Aurrekontuak luzatuta egon diren egunak,urteko egunak

@@ -1,0 +1,321 @@
+version: 2
+
+models:
+  - name: stg_costevida_grupos_epf
+    description: "Nombres cortos y orden de los 13 grupos de gasto COICOP 2018 de la EPF (iguales a los del IPC base 2025); «Índice general» es el total."
+    columns:
+      - name: grupo
+        description: "Nombre del grupo en el INE."
+        tests: [not_null, unique]
+      - name: grupo_corto
+        description: "Nombre corto para la web."
+      - name: orden
+        description: "Orden de presentación (0 = total)."
+
+  - name: costevida_precios_ipc
+    description: >
+      IPC mensual de cada producto: las 197 subclases ECOICOP v2 del INE (tabla 76128,
+      base 2025) y el índice general, con su índice, su tasa anual, el índice con la media
+      de 2019 y de 2021 = 100 y la ponderación de la cesta del año en curso. Los productos
+      destacados en la web llevan nombre corto y categoría (seed costevida_productos_ipc).
+      Cada subclase empieza en un año distinto (2002, 2007, 2017...).
+    columns:
+      - name: fecha
+        description: "Primer día del mes."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: subclase
+        description: "Nombre de la subclase en el INE («Índice general» para el total)."
+        tests: [not_null]
+      - name: producto
+        description: "Nombre corto del producto para los destacados; para el resto, el de la subclase. «IPC general» para el total."
+        tests: [not_null]
+      - name: categoria
+        description: "Categoría del destacado (Alimentación, Vivienda y suministros, Transporte, Servicios, Bienes); «Otros» para el resto y «General» para el total."
+      - name: es_general
+        description: "Verdadero en la fila del índice general."
+      - name: destacado
+        description: "Verdadero en los productos destacados en la web."
+      - name: orden
+        description: "Orden de presentación de los destacados."
+      - name: indice
+        description: "Índice del INE (base 2025 = 100)."
+        tests: [not_null]
+      - name: var_anual_pct
+        description: "Variación del índice respecto al mismo mes del año anterior, en %, publicada por el INE."
+      - name: indice_2019
+        description: "Índice con la media de 2019 = 100 (nulo si la subclase no tiene los 12 meses de 2019)."
+      - name: indice_2021
+        description: "Índice con la media de 2021 = 100 (nulo si la subclase no tiene los 12 meses de 2021)."
+      - name: ponderacion_por_mil
+        description: "Peso de la subclase en la cesta del IPC del año en curso, por mil (INE 76159)."
+      - name: anio_ponderacion
+        description: "Año de la ponderación."
+
+  - name: costevida_productos_subida
+    description: >
+      Una fila por producto (subclase del IPC) con el dato del último mes publicado:
+      variación anual, subida acumulada desde la media de 2019 y de 2021 y diferencia en
+      puntos con la subida del IPC general en el mismo periodo.
+    columns:
+      - name: fecha
+        description: "Último mes publicado."
+        tests: [not_null]
+      - name: subclase
+        description: "Nombre de la subclase en el INE."
+        tests: [not_null, unique]
+      - name: producto
+        description: "Nombre corto (destacados) o de la subclase."
+      - name: categoria
+        description: "Categoría del destacado; «Otros» para el resto."
+      - name: es_general
+        description: "Verdadero en el índice general."
+      - name: destacado
+        description: "Verdadero en los productos destacados en la web."
+      - name: orden
+        description: "Orden de presentación de los destacados."
+      - name: var_anual_pct
+        description: "Variación anual en el último mes, en %."
+      - name: subida_2019_pct
+        description: "Subida del precio desde la media de 2019, en %."
+      - name: subida_2021_pct
+        description: "Subida del precio desde la media de 2021, en %."
+      - name: dif_general_2019_pp
+        description: "Diferencia entre el índice 2019 = 100 del producto y el del IPC general, en puntos (positivo: ha subido más que la media)."
+      - name: dif_general_2021_pp
+        description: "Igual, con la media de 2021 = 100."
+      - name: ponderacion_por_mil
+        description: "Peso en la cesta del IPC del año en curso, por mil."
+
+  - name: costevida_precios_euros
+    description: >
+      Precio medio pagado por los hogares por producto (valor unitario de la Encuesta de
+      Presupuestos Familiares del INE, tabla 73844) en euros por kilo, litro, docena,
+      cajetilla o kWh, en euros corrientes y constantes, y cantidad media consumida por
+      persona y año, 2016-2025.
+    columns:
+      - name: anio
+        description: "Año de la encuesta."
+        tests: [not_null]
+      - name: producto_epf
+        description: "Nombre del producto en el INE."
+        tests: [not_null]
+      - name: producto
+        description: "Nombre corto."
+        tests: [not_null]
+      - name: unidad
+        description: "Unidad del precio (kilo, litro, docena, cajetilla, kWh, m³, unidad)."
+      - name: en_cesta
+        description: "Verdadero si entra en la cesta semanal de alimentos y bebidas no alcohólicas."
+      - name: destacado
+        description: "Verdadero si se destaca en la web."
+      - name: orden
+        description: "Orden de presentación."
+      - name: precio_eur
+        description: "Precio medio en euros corrientes por unidad."
+        tests: [not_null]
+      - name: precio_eur_real
+        description: "Precio medio en euros constantes del año base (IPC general del INE)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+      - name: cantidad_persona
+        description: "Cantidad media consumida por persona y año, en la unidad del precio."
+
+  - name: costevida_nivel_precios_ue
+    description: >
+      Índices de nivel de precios por país y grupo de consumo, con la media de la UE-27 =
+      100, anual desde 1995 (Eurostat prc_ppp_ind). Compara niveles entre países en un
+      mismo año.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: es_ue
+        description: "Verdadero si es un Estado miembro de la UE."
+      - name: es_agregado
+        description: "Verdadero si es un agregado (UE-27)."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_categoria
+        description: "Código de la categoría de Eurostat (ppp_cat)."
+        tests: [not_null]
+      - name: categoria
+        description: "Grupo de consumo en castellano."
+      - name: orden
+        description: "Orden de presentación de la categoría."
+      - name: nivel_precios
+        description: "Índice de nivel de precios, UE-27 = 100."
+        tests: [not_null]
+
+  - name: costevida_salario_neto_ue
+    description: >
+      Salario neto anual en paridad de poder de compra (PPS) de un soltero sin hijos que
+      gana el 50, 67, 80, 100, 125 o 167 % del salario medio de su país (Eurostat
+      earn_nt_net), desde 2000.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: es_ue
+        description: "Verdadero si es un Estado miembro de la UE."
+      - name: es_agregado
+        description: "Verdadero si es un agregado."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: pct_salario_medio
+        description: "Salario del caso en % del salario medio del país (100 = salario medio)."
+        tests: [not_null]
+      - name: salario_neto_pps
+        description: "Salario neto anual (bruto menos impuestos y cotizaciones del trabajador) en PPS."
+        tests: [not_null]
+
+  - name: costevida_gasto_hogares
+    description: >
+      Gasto de los hogares por grupo de gasto, total y por quintil de gasto (EPF del INE,
+      base 2016, tabla 73828), 2016-2025, por hogar y por persona en euros corrientes y
+      constantes y peso de cada grupo. Incluye el total nacional de la base 2006 (2006-2015,
+      base_epf = 2006), que no se empalma con la base 2016. El gasto incluye el alquiler
+      imputado de las viviendas en propiedad.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: base_epf
+        description: "Base de la encuesta (2006 o 2016)."
+        tests: [not_null]
+      - name: quintil
+        description: "Quintil de gasto del hogar (Quintil 1 = el 20 % que menos gasta) o Total."
+        tests: [not_null]
+      - name: orden_quintil
+        description: "0 el total, 1-5 los quintiles."
+      - name: grupo
+        description: "Grupo de gasto COICOP 2018 en el INE («Índice general» = gasto total)."
+        tests: [not_null]
+      - name: grupo_corto
+        description: "Nombre corto del grupo («Total» para el gasto total)."
+      - name: orden
+        description: "Orden del grupo."
+      - name: gasto_hogar_eur
+        description: "Gasto medio anual por hogar, euros corrientes."
+      - name: gasto_persona_eur
+        description: "Gasto medio anual por persona, euros corrientes."
+      - name: gasto_hogar_eur_real
+        description: "Gasto medio anual por hogar, euros constantes del año base."
+      - name: gasto_persona_eur_real
+        description: "Gasto medio anual por persona, euros constantes del año base."
+      - name: anio_base
+        description: "Año de los euros constantes."
+      - name: peso_pct
+        description: "Peso del grupo en el gasto total del hogar (porcentajes verticales), en %."
+
+  - name: costevida_gasto_ccaa
+    description: >
+      Gasto de los hogares por comunidad autónoma y grupo de gasto (EPF del INE, tabla
+      73991), 2016-2025, por hogar y por persona en euros corrientes y constantes y peso de
+      cada grupo. España en la fila nivel = 'pais'. No descuenta las diferencias de precios
+      entre comunidades.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: nivel
+        description: "pais o ccaa."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa']
+      - name: cod
+        description: "Código INE ('00' España, '01'-'19' comunidades)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio (mother.territorios)."
+      - name: grupo
+        description: "Grupo de gasto COICOP 2018 en el INE («Índice general» = gasto total)."
+        tests: [not_null]
+      - name: grupo_corto
+        description: "Nombre corto del grupo."
+      - name: orden
+        description: "Orden del grupo."
+      - name: gasto_hogar_eur
+        description: "Gasto medio anual por hogar, euros corrientes."
+      - name: gasto_persona_eur
+        description: "Gasto medio anual por persona, euros corrientes."
+      - name: gasto_hogar_eur_real
+        description: "Gasto medio anual por hogar, euros constantes."
+      - name: gasto_persona_eur_real
+        description: "Gasto medio anual por persona, euros constantes."
+      - name: anio_base
+        description: "Año de los euros constantes."
+      - name: peso_pct
+        description: "Peso del grupo en el gasto total, en %."
+
+  - name: costevida_inflacion_ingresos
+    description: >
+      Inflación por nivel de ingresos del hogar (elaboración propia): IPC recalculado con la
+      cesta de gasto de cada tramo de ingresos mensuales netos de la EPF (INE 73823, sin
+      alquiler imputado) y los índices de subgrupos del IPC (INE 76126), Laspeyres
+      encadenado cada diciembre; más el IPC general oficial con la misma base. Mensual
+      desde enero de 2018.
+    columns:
+      - name: fecha
+        description: "Primer día del mes."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: nivel_ingresos
+        description: "Tramo de ingresos mensuales netos regulares del hogar, «Todos los hogares (cesta de la EPF)» o «IPC general (INE)»."
+        tests: [not_null]
+      - name: orden
+        description: "Orden de presentación (0 todos los hogares, 1-8 tramos de menos a más ingresos, 9 el IPC oficial)."
+      - name: es_elaboracion_propia
+        description: "Falso solo en el IPC general oficial."
+      - name: anio_pesos_epf
+        description: "Año de la EPF cuyos pesos se usan en ese mes."
+      - name: indice_dic2017
+        description: "Índice con diciembre de 2017 = 100."
+        tests: [not_null]
+      - name: indice_2019
+        description: "Índice con la media de 2019 = 100."
+      - name: var_anual_pct
+        description: "Variación respecto al mismo mes del año anterior, en %."
+
+  - name: costevida_minutos_trabajo
+    description: >
+      Minutos (y horas) de trabajo que cuesta cada producto o servicio con el salario bruto
+      medio por hora (elaboración propia): precio en euros de la EPF, el Boletín Petrolero,
+      Eurostat o la Estadística de Vivienda en Alquiler, dividido por el coste salarial
+      total por hora efectiva de la ETCL del INE. Anual, solo años completos.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: concepto
+        description: "Producto o servicio con su cantidad («Un litro de aceite de oliva»...)."
+        tests: [not_null]
+      - name: orden
+        description: "Orden de presentación."
+      - name: precio_eur
+        description: "Precio en euros corrientes del año."
+        tests: [not_null]
+      - name: precio_eur_real
+        description: "Precio en euros constantes del año base."
+      - name: anio_base
+        description: "Año de los euros constantes."
+      - name: salario_hora_eur
+        description: "Coste salarial total por hora efectiva (bruto), media del año, euros (INE ETCL 6040)."
+        tests: [not_null]
+      - name: minutos_trabajo
+        description: "Minutos de trabajo con el salario bruto medio por hora necesarios para pagarlo."
+        tests: [not_null]
+      - name: horas_trabajo
+        description: "Lo mismo en horas."
+      - name: fuente_precio
+        description: "Fuente del precio."

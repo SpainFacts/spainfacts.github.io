@@ -1,0 +1,63 @@
+version: 2
+
+seeds:
+  - name: exterior_capitulos_sa
+    description: >
+      Capítulos del Sistema Armonizado (2 cifras) con un nombre corto en castellano, su gran
+      sección y si son energía (capítulo 27). Redactado a mano a partir de la Nomenclatura
+      Combinada (Reglamento (CEE) 2658/87, anexo I, versión 2025) porque Eurostat Comext solo
+      publica las etiquetas en inglés, francés y alemán. Revisado el 2026-11-16. Cambia solo si
+      la OMA reforma el Sistema Armonizado (próxima versión, HS 2028).
+    config:
+      column_types: {capitulo: varchar, capitulo_nombre: varchar, seccion: varchar, es_energia: boolean}
+    columns:
+      - name: capitulo
+        description: "Código de dos cifras del capítulo (01-99; el 77 está reservado y no existe)."
+        tests: [not_null, unique]
+      - name: capitulo_nombre
+        description: "Nombre corto del capítulo en castellano."
+        tests: [not_null]
+      - name: seccion
+        description: "Agrupación propia de capítulos en 13 grandes sectores para las gráficas."
+      - name: es_energia
+        description: "Verdadero solo para el capítulo 27 (combustibles minerales, petróleo, gas y electricidad)."
+  - name: exterior_datainvex_ccaa
+    description: >
+      Traducción de los nombres de comunidad autónoma de DataInvex (mayúsculas, sin tildes) a
+      código INE. Ceuta y Melilla vienen juntas en DataInvex y no se traducen. Revisado el
+      2026-11-16 con el informe «Histórico por Comunidad Autónoma».
+    config:
+      column_types: {nombre_datainvex: varchar, cod_ccaa: varchar}
+    columns:
+      - name: nombre_datainvex
+        tests: [not_null, unique]
+      - name: cod_ccaa
+        tests: [not_null, unique]
+  - name: exterior_datainvex_paises
+    description: >
+      Alias de los nombres de país de DataInvex que no coinciden (sin tildes ni mayúsculas) con
+      el nombre de paises_iso, con su código ISO2. Revisado el 2026-11-16 con los informes
+      «Histórico por País Último» (inversión extranjera) y «Histórico por País Inmediato»
+      (inversión española). Hay que repasarlo si aparecen países nuevos en «Otros».
+    config:
+      column_types: {nombre_datainvex: varchar, cod_pais: varchar}
+    columns:
+      - name: nombre_datainvex
+        tests: [not_null, unique]
+      - name: cod_pais
+        tests: [not_null]
+  - name: exterior_paises_extra
+    description: >
+      Códigos de país de Eurostat Comext (y de DataInvex, por cod_pais) que no están en paises_iso:
+      Taiwán (TW), Serbia con el código antiguo de Comext (XS -> RS), Ceuta y Melilla (XC y XL, fuera
+      del territorio aduanero; código propio XC) e Islas Malvinas (FK). Se usa para nombrarlos en vez
+      de mandarlos a «Otros». Revisado el 2026-11-16. Si se añaden a paises_iso, se puede quitar.
+    config:
+      column_types: {codigo_fuente: varchar, cod_pais: varchar, pais: varchar}
+    columns:
+      - name: codigo_fuente
+        tests: [not_null, unique]
+      - name: cod_pais
+        tests: [not_null]
+      - name: pais
+        tests: [not_null]

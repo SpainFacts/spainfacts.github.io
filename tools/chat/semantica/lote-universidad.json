@@ -1,0 +1,203 @@
+[
+  {
+    "tabla": "universidad_estudiantes",
+    "usar": true,
+    "tema": "Estudiantes universitarios matriculados y titulados por comunidad, nivel, tipo de universidad, sexo y rama",
+    "preguntas": ["¿Cuántos estudiantes universitarios hay en España?", "¿Cuántos alumnos de máster hay en universidades privadas?", "¿Cuántos universitarios hay por cada 1.000 jóvenes?", "¿Cuántos titulados universitarios salen cada año en Andalucía?"],
+    "medidas": [
+      { "columna": "matriculados", "nombre": "estudiantes matriculados", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "egresados", "nombre": "estudiantes que terminan los estudios", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "matriculados_por_1000_jovenes", "nombre": "matriculados por cada 1.000 jóvenes de 18 a 24 años", "unidad": "por cada 1.000 jóvenes", "tipo": "ratio" },
+      { "columna": "poblacion_18_24", "nombre": "población de 18 a 24 años", "unidad": "personas", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "nivel_academico", "nombre": "nivel de estudios", "total": "Total" },
+      { "columna": "tipo_universidad", "nombre": "universidad pública o privada", "total": "Total" },
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" },
+      { "columna": "rama", "nombre": "rama de enseñanza", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "anio es el año del final del curso. Comunidad de la universidad, no del estudiante; las universidades a distancia privadas inflan La Rioja, Cataluña y Madrid. La UNED solo cuenta en España."
+  },
+  {
+    "tabla": "universidad_campos",
+    "usar": true,
+    "tema": "Estudiantes de grado por carrera (campo de estudio) y sexo en España",
+    "preguntas": ["¿Cuántos estudian Medicina?", "¿Qué porcentaje de estudiantes de informática son mujeres?", "¿Cuántos estudiantes hay en carreras STEM?"],
+    "medidas": [
+      { "columna": "matriculados", "nombre": "estudiantes matriculados", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "egresados", "nombre": "estudiantes que terminan", "unidad": "personas", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "campo", "nombre": "campo de estudio", "total": null },
+      { "columna": "ambito", "nombre": "ámbito de estudio", "total": null },
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" }
+    ],
+    "filtros": [],
+    "notas": "Grado y licenciaturas o diplomaturas anteriores, todas las universidades, total nacional. Clasificación CINE-F 2013; el total se obtiene sumando campos."
+  },
+  {
+    "tabla": "universidad_precios",
+    "usar": true,
+    "tema": "Precio de la matrícula universitaria pública por comunidad, en euros por crédito y por curso",
+    "preguntas": ["¿Cuánto cuesta la matrícula de la universidad en Madrid?", "¿Qué comunidad tiene la universidad más barata?", "¿Cuánto ha bajado el precio del crédito desde 2015?", "¿Cuánto cuesta un máster habilitante?"],
+    "medidas": [
+      { "columna": "curso_60_eur_real", "nombre": "precio de un curso completo (60 créditos) en euros constantes", "unidad": "€", "tipo": "precio", "principal": true },
+      { "columna": "curso_60_eur", "nombre": "precio de un curso completo (60 créditos)", "unidad": "€", "tipo": "precio", "real": "curso_60_eur_real" },
+      { "columna": "precio_credito_eur", "nombre": "precio medio del crédito en primera matrícula", "unidad": "€", "tipo": "precio", "real": "precio_credito_eur_real" },
+      { "columna": "precio_credito_eur_real", "nombre": "precio medio del crédito en euros constantes", "unidad": "€", "tipo": "precio" },
+      { "columna": "meses_bcm_grado", "nombre": "meses de base de cotización de un titulado que cuesta un grado completo (elaboración propia)", "unidad": "meses", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "nivel_academico", "nombre": "grado o máster", "total": null, "defecto": "Grado" },
+      { "columna": "rama", "nombre": "rama de enseñanza", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Universidades públicas, primera matrícula, media simple de las titulaciones. anio es el año del final del curso. Sin bonificaciones por créditos aprobados."
+  },
+  {
+    "tabla": "universidad_becas",
+    "usar": true,
+    "tema": "Becas generales del Estado para universitarios: becarios, importe y porcentaje de becados por comunidad",
+    "preguntas": ["¿Cuántos universitarios tienen beca?", "¿Cuánto es la beca media?", "¿En qué comunidad hay más becarios universitarios?"],
+    "medidas": [
+      { "columna": "beneficiarios", "nombre": "estudiantes con beca", "unidad": "personas", "tipo": "flujo", "principal": true },
+      { "columna": "importe_meur_real", "nombre": "importe de las becas en euros constantes", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "importe_meur", "nombre": "importe de las becas", "unidad": "millones de €", "tipo": "flujo", "real": "importe_meur_real" },
+      { "columna": "importe_medio_eur_real", "nombre": "beca media en euros constantes", "unidad": "€", "tipo": "media" },
+      { "columna": "becarios_por_100_matriculados", "nombre": "becarios por cada 100 matriculados", "unidad": "por cada 100 matriculados", "tipo": "ratio" },
+      { "columna": "becados_pct", "nombre": "porcentaje de estudiantes de grado con beca", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "nivel_academico", "nombre": "nivel de estudios", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Becas generales de la AGE y del País Vasco; sin becas propias de comunidades ni universidades. Comunidad de la universidad."
+  },
+  {
+    "tabla": "universidad_insercion",
+    "usar": true,
+    "tema": "Empleo y base de cotización de los titulados universitarios de cada carrera 1 y 4 años después de acabar",
+    "preguntas": ["¿Qué carreras tienen más salidas?", "¿Cuánto cotizan los titulados en informática a los cuatro años?", "¿Qué porcentaje de titulados de Derecho trabaja al año de acabar?", "¿Ganan más los titulados de universidades privadas?"],
+    "medidas": [
+      { "columna": "tasa_afiliacion_pct", "nombre": "porcentaje de titulados afiliados a la Seguridad Social", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "bcm_eur_real", "nombre": "base media de cotización anual en euros constantes", "unidad": "€", "tipo": "media" },
+      { "columna": "bcm_eur", "nombre": "base media de cotización anual", "unidad": "€", "tipo": "media", "real": "bcm_eur_real" },
+      { "columna": "indefinidos_pct", "nombre": "porcentaje con contrato indefinido", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "tiempo_completo_pct", "nombre": "porcentaje a tiempo completo", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "grupo_titulados_pct", "nombre": "porcentaje que cotiza en el grupo de titulados universitarios", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "rendimiento_eur_real", "nombre": "rendimiento: base media real por tasa de afiliación (elaboración propia)", "unidad": "€", "tipo": "media" },
+      { "columna": "puesto", "nombre": "puesto en el ranking de rendimiento", "unidad": "puesto", "tipo": "indice" }
+    ],
+    "tiempo": { "columna": "anio_egreso", "grano": "curso", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "campo", "nombre": "carrera o campo de estudio", "total": "Todos los campos" },
+      { "columna": "nivel_campo", "nombre": "nivel de detalle del campo", "total": null, "defecto": "campo" },
+      { "columna": "tipo_universidad", "nombre": "universidad pública o privada", "total": "Total" },
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" }
+    ],
+    "filtros": [ { "columna": "anios_despues", "valor": 4 } ],
+    "notas": "Egresados de grado; anios_despues 1 o 4 (por defecto 4). Base y contratos solo de asalariados: profesiones con muchos autónomos salen peor."
+  },
+  {
+    "tabla": "universidad_rendimiento",
+    "usar": true,
+    "tema": "Abandono, graduación y duración de los estudios de grado por ámbito",
+    "preguntas": ["¿Cuántos universitarios abandonan el primer año?", "¿Qué carreras tienen más abandono?", "¿Cuántos años se tarda en acabar un grado de cuatro años?"],
+    "medidas": [
+      { "columna": "valor", "nombre": "valor del indicador", "unidad": "% o años", "tipo": "tasa", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "indicador", "nombre": "indicador", "total": null, "defecto": "abandono_1" },
+      { "columna": "ambito", "nombre": "ámbito de estudio", "total": "Todos los ámbitos" },
+      { "columna": "tipo_universidad", "nombre": "universidad pública o privada", "total": "Total" },
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" }
+    ],
+    "filtros": [],
+    "notas": "Formato largo: filtrar siempre por indicador; unidad pct o anios. En abandono y graduación el curso es el de ingreso."
+  },
+  {
+    "tabla": "universidad_profesorado",
+    "usar": true,
+    "tema": "Profesorado de las universidades públicas por categoría, sexo y edad",
+    "preguntas": ["¿Cuántos profesores tienen las universidades públicas?", "¿Cuántos catedráticos son mujeres?", "¿Está envejeciendo el profesorado universitario?"],
+    "medidas": [
+      { "columna": "personas", "nombre": "profesores e investigadores", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "pct_categoria", "nombre": "porcentaje dentro de su categoría", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "categoria", "nombre": "categoría", "total": "Todas las categorías" },
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" },
+      { "columna": "grupo_edad", "nombre": "grupo de edad", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "PDI de centros propios de universidades públicas, personas (no a tiempo completo). No sumar filas con es_total_grupo verdadero con sus categorías."
+  },
+  {
+    "tabla": "universidad_ingresos",
+    "usar": true,
+    "tema": "Ingresos de las universidades públicas por capítulo y comunidad, total y por estudiante",
+    "preguntas": ["¿Cuánto ingresan las universidades públicas por estudiante?", "¿Cuánto pagan las matrículas de los gastos de la universidad?", "¿Qué comunidad financia más a sus universidades?"],
+    "medidas": [
+      { "columna": "eur_por_estudiante_real", "nombre": "ingresos por estudiante en euros constantes", "unidad": "€", "tipo": "ratio", "principal": true },
+      { "columna": "ingresos_meur_real", "nombre": "ingresos en euros constantes", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "ingresos_meur", "nombre": "ingresos", "unidad": "millones de €", "tipo": "flujo", "real": "ingresos_meur_real" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "capitulo", "nombre": "capítulo de ingresos", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Derechos reconocidos netos. Los artículos (Art.) desglosan capítulos y no se suman con ellos. Sin UNED en las comunidades."
+  },
+  {
+    "tabla": "universidad_internacional",
+    "usar": true,
+    "tema": "Estudiantes universitarios extranjeros y de Erasmus (entrantes y salientes)",
+    "preguntas": ["¿Cuántos estudiantes extranjeros hay en las universidades españolas?", "¿Cuántos estudiantes de Erasmus vienen a España?", "¿De dónde vienen los universitarios extranjeros?"],
+    "medidas": [
+      { "columna": "estudiantes", "nombre": "estudiantes", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "pct_matriculados", "nombre": "porcentaje sobre los matriculados", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "indicador", "nombre": "tipo de estudiante", "total": null, "defecto": "Extranjeros matriculados" },
+      { "columna": "zona", "nombre": "zona de origen o destino", "total": "Total" },
+      { "columna": "nivel_academico", "nombre": "nivel de estudios", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Filtrar siempre por indicador: extranjeros matriculados, entrantes o salientes por programas de movilidad."
+  },
+  {
+    "tabla": "universidad_europa",
+    "usar": true,
+    "tema": "Universidad en Europa: jóvenes titulados, empleo de los recién titulados, sobrecualificación y gasto por estudiante",
+    "preguntas": ["¿Tiene España más titulados universitarios que la media europea?", "¿Hay más sobrecualificación en España que en Europa?", "¿Cuánto gasta España por estudiante universitario comparado con Alemania?"],
+    "medidas": [
+      { "columna": "valor", "nombre": "valor del indicador", "unidad": "% o euros", "tipo": "porcentaje", "principal": true },
+      { "columna": "valor_real", "nombre": "gasto por estudiante en euros constantes", "unidad": "€", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "indicador", "nombre": "indicador", "total": null, "defecto": "titulados_25_34" }
+    ],
+    "filtros": [],
+    "notas": "Formato largo con unidad (pct, pps, eur). Estudios superiores incluye la FP de grado superior. UE-27 es EU27_2020."
+  }
+]

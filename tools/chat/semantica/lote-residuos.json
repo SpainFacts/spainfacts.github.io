@@ -1,0 +1,236 @@
+[
+  {
+    "tabla": "residuos_municipales_paises",
+    "usar": true,
+    "tema": "Basura (residuos municipales) que genera cada habitante y adónde va: reciclaje, compostaje, incineración y vertedero, España y países de Europa desde 1995",
+    "preguntas": [
+      "¿Cuántos kilos de basura genera cada español al año?",
+      "¿Qué porcentaje de la basura se recicla en España?",
+      "¿Cuánta basura va al vertedero en España frente a Alemania?",
+      "¿Qué país europeo recicla más residuos municipales?"
+    ],
+    "medidas": [
+      { "columna": "generados_kg_hab", "nombre": "residuos municipales generados por habitante", "unidad": "kg por habitante", "tipo": "flujo", "principal": true },
+      { "columna": "generados_kt", "nombre": "residuos municipales generados", "unidad": "miles de toneladas", "tipo": "flujo" },
+      { "columna": "reciclaje_pct", "nombre": "tasa de reciclaje (materiales y compostaje)", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "reciclaje_material_pct", "nombre": "reciclaje de materiales", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "compostaje_pct", "nombre": "compostaje y digestión", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "incineracion_pct", "nombre": "incineración", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "vertedero_pct", "nombre": "residuos que van a vertedero", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "vertedero_kg_hab", "nombre": "kilos por habitante que van a vertedero", "unidad": "kg por habitante", "tipo": "flujo" },
+      { "columna": "reciclaje_kg_hab", "nombre": "kilos por habitante reciclados", "unidad": "kg por habitante", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat env_wasmun; porcentajes sobre lo generado; los destinos no suman exactamente 100. Objetivo de reciclaje 55 % en 2025; vertido máximo 10 % en 2035."
+  },
+  {
+    "tabla": "residuos_retraso_paises",
+    "usar": true,
+    "tema": "Elaboración propia: en qué año llegaría cada país europeo a los objetivos de reciclaje (55 %, 60 %, 65 %) y de vertido (10 %) a su ritmo de los últimos diez años y cuántos años de retraso lleva",
+    "preguntas": [
+      "¿Cuándo llegará España al 55 % de reciclaje?",
+      "¿Cuántos años de retraso lleva España en los objetivos de reciclaje?",
+      "¿Qué países ya cumplen el objetivo de reciclaje de 2025?"
+    ],
+    "medidas": [
+      { "columna": "retraso_2025_anios", "nombre": "años de retraso respecto al objetivo del 55 % en 2025", "unidad": "años", "tipo": "media", "principal": true },
+      { "columna": "anio_reciclaje_55", "nombre": "año en que llegaría al 55 % de reciclaje", "unidad": "año", "tipo": "nivel" },
+      { "columna": "anio_reciclaje_60", "nombre": "año en que llegaría al 60 % de reciclaje", "unidad": "año", "tipo": "nivel" },
+      { "columna": "anio_reciclaje_65", "nombre": "año en que llegaría al 65 % de reciclaje", "unidad": "año", "tipo": "nivel" },
+      { "columna": "retraso_2030_anios", "nombre": "años de retraso respecto al objetivo del 60 % en 2030", "unidad": "años", "tipo": "media" },
+      { "columna": "reciclaje_pct", "nombre": "tasa de reciclaje del último año", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "reciclaje_pend_puntos_anio", "nombre": "ritmo de mejora del reciclaje", "unidad": "puntos al año", "tipo": "tasa" },
+      { "columna": "vertedero_pct", "nombre": "vertido del último año", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "anio_vertedero_10", "nombre": "año en que el vertido bajaría al 10 %", "unidad": "año", "tipo": "nivel" },
+      { "columna": "retraso_vertedero_2035_anios", "nombre": "años de retraso en el objetivo de vertido de 2035", "unidad": "años", "tipo": "media" }
+    ],
+    "tiempo": null,
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "situacion_2025", "nombre": "situación frente al objetivo de 2025", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Aproximación por recta de tendencia de diez años (docs/elaboracion-propia/residuos.md); no es una previsión. Cruces después de 2100 nulos."
+  },
+  {
+    "tabla": "residuos_ccaa",
+    "usar": true,
+    "tema": "Basura recogida en cada comunidad autónoma por tipo (mezclados, papel, vidrio, envases, orgánica) en kilos por habitante y porcentaje de recogida separada, desde 2010",
+    "preguntas": [
+      "¿Qué comunidad genera más basura por habitante?",
+      "¿Cuánto vidrio se recoge por habitante en Cataluña?",
+      "¿Qué porcentaje de la basura se recoge por separado en Andalucía?",
+      "¿Cómo ha evolucionado la recogida de residuos en Madrid?"
+    ],
+    "medidas": [
+      { "columna": "kg_hab", "nombre": "residuos recogidos por habitante", "unidad": "kg por habitante", "tipo": "flujo", "principal": true },
+      { "columna": "toneladas", "nombre": "residuos recogidos", "unidad": "t", "tipo": "flujo" },
+      { "columna": "cuota_pct", "nombre": "porcentaje del total recogido", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "tipo", "nombre": "tipo de residuo", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "INE, tabla 67547; total sin residuos de construcción ni otros; sin Ceuta ni Melilla. Recogida separada incluye papel, vidrio, envases, orgánica y otros: no sumar con sus partes."
+  },
+  {
+    "tabla": "residuos_retraso_ccaa",
+    "usar": true,
+    "tema": "Elaboración propia: ritmo de la recogida separada de basura de cada comunidad y año en que llegaría al 55 % de lo recogido si siguiera su tendencia de diez años",
+    "preguntas": [
+      "¿Qué comunidad separa más la basura?",
+      "¿Cuándo llegará Andalucía al 55 % de recogida separada?",
+      "¿Qué comunidades han mejorado más la recogida separada en diez años?"
+    ],
+    "medidas": [
+      { "columna": "separada_pct", "nombre": "recogida separada en % de lo recogido", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "separada_pct_hace_10", "nombre": "recogida separada hace diez años", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "separada_kg_hab", "nombre": "kilos por habitante recogidos por separado", "unidad": "kg por habitante", "tipo": "flujo" },
+      { "columna": "pendiente_puntos_anio", "nombre": "ritmo de mejora de la recogida separada", "unidad": "puntos al año", "tipo": "tasa" },
+      { "columna": "anio_separada_55", "nombre": "año en que llegaría al 55 % de recogida separada", "unidad": "año", "tipo": "nivel" },
+      { "columna": "retraso_anios", "nombre": "años después de 2025 en que llegaría al 55 %", "unidad": "años", "tipo": "media" }
+    ],
+    "tiempo": null,
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "situacion", "nombre": "cuándo llegaría al 55 %", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Aproximación: el 55 % es una referencia, no una obligación de cada comunidad; recogida separada no es tasa de reciclaje (docs/elaboracion-propia/residuos.md)."
+  },
+  {
+    "tabla": "residuos_envases_paises",
+    "usar": true,
+    "tema": "Reciclado de envases por material (papel, vidrio, metal, plástico, madera) y envases generados por habitante, España y Europa, con los objetivos de 2025 y 2030",
+    "preguntas": [
+      "¿Cuánto plástico de envases se recicla en España?",
+      "¿Cumple España el objetivo de reciclado de vidrio?",
+      "¿Cuántos kilos de envases genera cada español?"
+    ],
+    "medidas": [
+      { "columna": "reciclado_pct", "nombre": "tasa de reciclado de envases", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "generados_kg_hab", "nombre": "residuos de envases generados por habitante", "unidad": "kg por habitante", "tipo": "flujo" },
+      { "columna": "reciclados_kg_hab", "nombre": "envases reciclados por habitante", "unidad": "kg por habitante", "tipo": "flujo" },
+      { "columna": "objetivo_2025_pct", "nombre": "objetivo de reciclado para 2025", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "objetivo_2030_pct", "nombre": "objetivo de reciclado para 2030", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "material", "nombre": "material del envase", "total": "Todos los envases" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat cei_wm020 (método de 2020) y env_waspac; salto de serie en 2020 por el cambio de método."
+  },
+  {
+    "tabla": "residuos_generacion_paises",
+    "usar": true,
+    "tema": "Residuos de toda la economía por actividad (construcción, minería, industria, hogares, servicios) y residuos peligrosos por habitante, España y Europa",
+    "preguntas": [
+      "¿Cuántos residuos genera la construcción en España?",
+      "¿Cuántos residuos peligrosos se generan por habitante?",
+      "¿Genera España más residuos que la media europea?"
+    ],
+    "medidas": [
+      { "columna": "total_kg_hab", "nombre": "residuos generados por habitante", "unidad": "kg por habitante", "tipo": "flujo", "principal": true },
+      { "columna": "peligrosos_kg_hab", "nombre": "residuos peligrosos por habitante", "unidad": "kg por habitante", "tipo": "flujo" },
+      { "columna": "total_t", "nombre": "residuos generados", "unidad": "t", "tipo": "flujo" },
+      { "columna": "peligrosos_t", "nombre": "residuos peligrosos generados", "unidad": "t", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "actividad", "nombre": "actividad que genera el residuo", "total": "Total (actividades y hogares)" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat env_wasgen, cada dos años (años pares)."
+  },
+  {
+    "tabla": "residuos_indicadores_paises",
+    "usar": true,
+    "tema": "Economía circular, estrés hídrico, depuración de aguas, aguas de baño, nitratos y espacios protegidos por país europeo",
+    "preguntas": [
+      "¿Qué parte de los materiales que usa España procede del reciclaje?",
+      "¿Tiene España estrés hídrico?",
+      "¿Qué porcentaje de la población está conectada a una depuradora?",
+      "¿Qué porcentaje del territorio está protegido en España?"
+    ],
+    "medidas": [
+      { "columna": "circularidad_pct", "nombre": "tasa de uso circular de materiales", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "wei_pct", "nombre": "índice de explotación hídrica (WEI+)", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "depuracion_pct", "nombre": "población conectada a depuradora", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "depuracion_secundaria_pct", "nombre": "población con depuración secundaria", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "protegida_terrestre_pct", "nombre": "superficie terrestre protegida", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "protegida_marina_pct", "nombre": "superficie marina protegida", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "banos_costa_excelente_pct", "nombre": "zonas de baño costeras con calidad excelente", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "banos_interior_excelente_pct", "nombre": "zonas de baño interiores con calidad excelente", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "nitratos_mg_l", "nombre": "nitratos en aguas subterráneas", "unidad": "mg/l", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat (env_ac_cur, sdg_06_60, env_ww_con, env_bio4, sdg_14_40, sdg_06_40); cada indicador tiene sus años, con huecos."
+  },
+  {
+    "tabla": "residuos_agua_captacion_paises",
+    "usar": true,
+    "tema": "Agua dulce captada por sector (agricultura, abastecimiento, industria, refrigeración eléctrica) en España y Europa",
+    "preguntas": [
+      "¿Cuánta agua usa la agricultura en España?",
+      "¿Qué porcentaje del agua va al regadío?",
+      "¿Cuánta agua se capta por habitante en España frente a Francia?"
+    ],
+    "medidas": [
+      { "columna": "m3_hab", "nombre": "agua captada por habitante", "unidad": "m³ por habitante", "tipo": "flujo", "principal": true },
+      { "columna": "hm3", "nombre": "agua captada", "unidad": "hm³", "tipo": "flujo" },
+      { "columna": "cuota_pct", "nombre": "porcentaje del agua captada", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "sector", "nombre": "sector que usa el agua", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat env_wat_abs (agua dulce superficial y subterránea); España hasta 2020; los sectores no siempre suman el total."
+  },
+  {
+    "tabla": "residuos_agua_ccaa",
+    "usar": true,
+    "tema": "Agua de los hogares por comunidad autónoma: litros por habitante y día, pérdidas en la red, coste del agua en euros constantes y agua desalada, desde 2000",
+    "preguntas": [
+      "¿Cuántos litros de agua gasta cada habitante al día en casa?",
+      "¿Qué comunidad pierde más agua en fugas?",
+      "¿Cuánto cuesta el metro cúbico de agua en Murcia?",
+      "¿A cuántos hogares equivale el agua que se pierde en la red?"
+    ],
+    "medidas": [
+      { "columna": "hogares_l_hab_dia", "nombre": "agua distribuida a los hogares por habitante", "unidad": "litros por habitante y día", "tipo": "media", "principal": true },
+      { "columna": "suministrada_l_hab_dia", "nombre": "agua suministrada a la red por habitante", "unidad": "litros por habitante y día", "tipo": "media" },
+      { "columna": "registrada_l_hab_dia", "nombre": "agua registrada por habitante", "unidad": "litros por habitante y día", "tipo": "media" },
+      { "columna": "no_registrada_l_hab_dia", "nombre": "agua no registrada por habitante", "unidad": "litros por habitante y día", "tipo": "media" },
+      { "columna": "perdidas_reales_l_hab_dia", "nombre": "pérdidas reales (fugas) por habitante", "unidad": "litros por habitante y día", "tipo": "media" },
+      { "columna": "perdidas_aparentes_l_hab_dia", "nombre": "pérdidas aparentes por habitante", "unidad": "litros por habitante y día", "tipo": "media" },
+      { "columna": "perdidas_reales_pct", "nombre": "pérdidas reales en % del agua suministrada", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "no_registrada_pct", "nombre": "agua no registrada en % del agua suministrada", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "coste_eur_m3", "nombre": "coste unitario del agua", "unidad": "€/m³", "tipo": "precio", "real": "coste_eur_m3_real" },
+      { "columna": "coste_eur_m3_real", "nombre": "coste unitario del agua en euros constantes", "unidad": "€/m³", "tipo": "precio" },
+      { "columna": "coste_suministro_eur_m3_real", "nombre": "coste del suministro en euros constantes", "unidad": "€/m³", "tipo": "precio" },
+      { "columna": "coste_saneamiento_eur_m3_real", "nombre": "coste del alcantarillado y la depuración en euros constantes", "unidad": "€/m³", "tipo": "precio" },
+      { "columna": "hogares_miles_m3", "nombre": "agua distribuida a los hogares", "unidad": "miles de m³", "tipo": "flujo" },
+      { "columna": "perdidas_reales_miles_m3", "nombre": "pérdidas reales de agua", "unidad": "miles de m³", "tipo": "flujo" },
+      { "columna": "desalada_pct", "nombre": "agua desalada en % de la captada para abastecimiento", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "hogares_equivalentes_perdidas", "nombre": "hogares cuyo consumo igualaría las fugas", "unidad": "hogares", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "INE, Estadística sobre el suministro y saneamiento del agua (bienal desde 2020); sin Ceuta ni Melilla; hogares equivalentes de elaboración propia (desde 2021)."
+  }
+]

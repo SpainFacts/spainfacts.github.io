@@ -1,0 +1,216 @@
+[
+  {
+    "tabla": "desahucios_lanzamientos_anual",
+    "usar": true,
+    "tema": "Desahucios practicados por los juzgados cada año, por causa (alquiler, hipoteca u otras), en España, cada comunidad y cada provincia, por habitante y por hogar",
+    "preguntas": [
+      "¿Cuántos desahucios hubo en España el año pasado?",
+      "¿Qué comunidad tiene más desahucios por habitante?",
+      "¿En qué provincia es más probable que desahucien a un inquilino?",
+      "¿Cómo han evolucionado los desahucios por ejecución hipotecaria desde 2013?"
+    ],
+    "medidas": [
+      { "columna": "lanzamientos_por_100k_hab", "nombre": "desahucios practicados por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "lanzamientos", "nombre": "desahucios practicados (lanzamientos)", "unidad": "desahucios", "tipo": "flujo" },
+      { "columna": "lanzamientos_lau", "nombre": "desahucios por alquiler (Ley de Arrendamientos Urbanos)", "unidad": "desahucios", "tipo": "flujo" },
+      { "columna": "lanzamientos_eh", "nombre": "desahucios por ejecución hipotecaria", "unidad": "desahucios", "tipo": "flujo" },
+      { "columna": "lanzamientos_otros", "nombre": "desahucios por otras causas", "unidad": "desahucios", "tipo": "flujo" },
+      { "columna": "ejecuciones_hipotecarias", "nombre": "demandas de ejecución hipotecaria presentadas", "unidad": "demandas", "tipo": "flujo" },
+      { "columna": "verbales_ocupacion", "nombre": "juicios verbales por ocupación ilegal de viviendas presentados", "unidad": "juicios", "tipo": "flujo" },
+      { "columna": "concursos_pn_no_empresarios", "nombre": "concursos de acreedores de personas no empresarias", "unidad": "concursos", "tipo": "flujo" },
+      { "columna": "lanzamientos_lau_por_100k_hab", "nombre": "desahucios por alquiler por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "lanzamientos_eh_por_100k_hab", "nombre": "desahucios por ejecución hipotecaria por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "ejecuciones_hipotecarias_por_100k_hab", "nombre": "demandas de ejecución hipotecaria por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "verbales_ocupacion_por_100k_hab", "nombre": "juicios verbales por ocupación por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "lanzamientos_por_1000_hogares", "nombre": "desahucios practicados por cada 1.000 hogares", "unidad": "por cada 1.000 hogares", "tipo": "tasa" },
+      { "columna": "lau_por_1000_hogares_alquiler", "nombre": "desahucios por alquiler por cada 1.000 hogares que viven de alquiler", "unidad": "por cada 1.000 hogares en alquiler", "tipo": "tasa" },
+      { "columna": "lau_pct", "nombre": "porcentaje de desahucios por alquiler", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": {
+      "niveles": ["pais", "ccaa", "provincia"],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": { "columna": "nivel", "valor": "pais" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "CGPJ. España desde 2013 (el año en curso suma solo los trimestres publicados, es_parcial); comunidades desde 2020 (Andalucía incluye Ceuta y Melilla) y provincias desde 2021. Los desahucios por alquiler incluyen locales. Hogares en alquiler del Censo 2021."
+  },
+  {
+    "tabla": "desahucios_lanzamientos_trimestral",
+    "usar": true,
+    "tema": "Desahucios practicados y demandas de ejecución hipotecaria en España trimestre a trimestre, por causa",
+    "preguntas": [
+      "¿Cuántos desahucios hubo en el último trimestre?",
+      "¿Cuántas ejecuciones hipotecarias se presentaron en 2012?",
+      "¿Cómo han cambiado los desahucios por alquiler cada trimestre?"
+    ],
+    "medidas": [
+      { "columna": "lanzamientos", "nombre": "desahucios practicados (lanzamientos)", "unidad": "desahucios", "tipo": "flujo", "principal": true },
+      { "columna": "lanzamientos_lau", "nombre": "desahucios por alquiler (Ley de Arrendamientos Urbanos)", "unidad": "desahucios", "tipo": "flujo" },
+      { "columna": "lanzamientos_eh", "nombre": "desahucios por ejecución hipotecaria", "unidad": "desahucios", "tipo": "flujo" },
+      { "columna": "lanzamientos_otros", "nombre": "desahucios por otras causas", "unidad": "desahucios", "tipo": "flujo" },
+      { "columna": "ejecuciones_hipotecarias", "nombre": "demandas de ejecución hipotecaria presentadas", "unidad": "demandas", "tipo": "flujo" },
+      { "columna": "lanzamientos_sc_recibidos", "nombre": "lanzamientos recibidos en los servicios comunes", "unidad": "lanzamientos", "tipo": "flujo" },
+      { "columna": "lanzamientos_sc_cumplidos", "nombre": "lanzamientos cumplidos por los servicios comunes", "unidad": "lanzamientos", "tipo": "flujo" },
+      { "columna": "lanzamientos_por_100k_hab", "nombre": "desahucios practicados por cada 100.000 habitantes en el trimestre", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "ejecuciones_hipotecarias_por_100k_hab", "nombre": "demandas de ejecución hipotecaria por cada 100.000 habitantes en el trimestre", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "lau_pct", "nombre": "porcentaje de desahucios por alquiler", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "trimestral", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "CGPJ, solo España. Lanzamientos desde 2013 y ejecuciones hipotecarias desde 2007. Los trimestres de 2026 cambian mucho el reparto por causa (posible efecto de los tribunales de instancia)."
+  },
+  {
+    "tabla": "desahucios_ejecuciones_hipotecarias",
+    "usar": true,
+    "tema": "Viviendas con una ejecución hipotecaria iniciada e inscrita en el Registro, por titular (familias o empresas) y si son vivienda habitual, en España y cada comunidad",
+    "preguntas": [
+      "¿Cuántas ejecuciones hipotecarias de viviendas hubo el año pasado?",
+      "¿Cuántas ejecuciones hipotecarias afectaron a la vivienda habitual de una familia?",
+      "¿Qué comunidad tiene más ejecuciones hipotecarias por habitante?"
+    ],
+    "medidas": [
+      { "columna": "viviendas_por_100k_hab", "nombre": "viviendas con ejecución hipotecaria por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "viviendas", "nombre": "viviendas con ejecución hipotecaria iniciada", "unidad": "viviendas", "tipo": "flujo" },
+      { "columna": "viviendas_persona_fisica", "nombre": "viviendas de personas físicas con ejecución hipotecaria", "unidad": "viviendas", "tipo": "flujo" },
+      { "columna": "viviendas_persona_juridica", "nombre": "viviendas de empresas con ejecución hipotecaria", "unidad": "viviendas", "tipo": "flujo" },
+      { "columna": "viviendas_habituales_pf", "nombre": "viviendas habituales de personas físicas con ejecución hipotecaria", "unidad": "viviendas", "tipo": "flujo" },
+      { "columna": "fincas", "nombre": "fincas con ejecución hipotecaria (todas)", "unidad": "fincas", "tipo": "flujo" },
+      { "columna": "viviendas_persona_fisica_por_100k_hab", "nombre": "viviendas de personas físicas con ejecución por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "viviendas_habituales_pf_por_100k_hab", "nombre": "viviendas habituales con ejecución por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "viviendas_por_1000_hogares", "nombre": "viviendas con ejecución hipotecaria por cada 1.000 hogares", "unidad": "por cada 1.000 hogares", "tipo": "tasa" },
+      { "columna": "persona_fisica_pct", "nombre": "porcentaje de viviendas con ejecución cuyo titular es una persona física", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "ccaa"],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": { "columna": "nivel", "valor": "pais" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "INE, Estadística sobre Ejecuciones Hipotecarias (Registros de la Propiedad), desde 2014. Que se inicie la ejecución no significa que acabe en desahucio. La vivienda habitual solo está para España."
+  },
+  {
+    "tabla": "desahucios_ocupacion",
+    "usar": true,
+    "tema": "Ocupación ilegal de inmuebles: hechos conocidos de allanamiento de morada y usurpación por año, en España, cada comunidad y cada provincia",
+    "preguntas": [
+      "¿Cuántas ocupaciones ilegales hubo en España el año pasado?",
+      "¿Qué provincia tiene más okupaciones por habitante?",
+      "¿Cómo han evolucionado los allanamientos y usurpaciones en Cataluña?"
+    ],
+    "medidas": [
+      { "columna": "hechos_por_100k_hab", "nombre": "allanamientos y usurpaciones conocidos por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "hechos", "nombre": "hechos conocidos de allanamiento de morada y usurpación", "unidad": "hechos", "tipo": "flujo" },
+      { "columna": "hechos_por_100k_viviendas", "nombre": "allanamientos y usurpaciones conocidos por cada 100.000 viviendas", "unidad": "por cada 100.000 viviendas", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "ccaa", "provincia"],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": { "columna": "nivel", "valor": "pais" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ministerio del Interior, desde 2010, con policías autonómicas. Allanamiento y usurpación van juntos y no se separan viviendas de otros inmuebles; son hechos denunciados o descubiertos, no ocupaciones comprobadas."
+  },
+  {
+    "tabla": "desahucios_sinhogar",
+    "usar": true,
+    "tema": "Personas sin hogar en España y por comunidad (2005, 2012 y 2022), por sexo, edad, nacionalidad, motivo y tiempo sin alojamiento",
+    "preguntas": [
+      "¿Cuántas personas sin hogar hay en España?",
+      "¿Qué porcentaje de las personas sin hogar son mujeres?",
+      "¿Por qué perdieron su vivienda las personas sin hogar?",
+      "¿Qué comunidad tiene más personas sin hogar por habitante?"
+    ],
+    "medidas": [
+      { "columna": "personas", "nombre": "personas sin hogar", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "personas_por_100k_hab", "nombre": "personas sin hogar por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "personas_pct", "nombre": "porcentaje de las personas sin hogar", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "ccaa"],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": { "columna": "nivel", "valor": "pais" }
+    },
+    "dimensiones": [
+      { "columna": "dimension", "nombre": "desglose (sexo, edad, nacionalidad, motivo, tiempo sin alojamiento)", "total": "Total" },
+      { "columna": "categoria", "nombre": "categoría del desglose", "total": "Total" }
+    ],
+    "filtros": [{ "columna": "es_desglose", "valor": false }],
+    "notas": "INE, Encuesta a las personas sin hogar: solo usuarios de centros y comedores en municipios de más de 20.000 habitantes. Motivo es respuesta múltiple (no suma 100). Las filas es_desglose=true detallan una categoría (continentes dentro de Extranjera)."
+  },
+  {
+    "tabla": "desahucios_centros",
+    "usar": true,
+    "tema": "Centros de atención a personas sin hogar: plazas de alojamiento, ocupación y gasto, en España y cada comunidad, y plazas por persona sin hogar",
+    "preguntas": [
+      "¿Cuántas plazas de albergue para personas sin hogar hay en España?",
+      "¿Hay plazas suficientes para las personas sin hogar en Madrid?",
+      "¿Cuánto se gasta en centros para personas sin hogar por habitante?"
+    ],
+    "medidas": [
+      { "columna": "plazas_por_100k_hab", "nombre": "plazas de alojamiento por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "plazas_existentes", "nombre": "plazas de alojamiento existentes (media)", "unidad": "plazas", "tipo": "nivel" },
+      { "columna": "plazas_ocupadas", "nombre": "plazas de alojamiento ocupadas (media)", "unidad": "plazas", "tipo": "nivel" },
+      { "columna": "ocupacion_pct", "nombre": "porcentaje de ocupación de las plazas", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "centros", "nombre": "centros de atención a personas sin hogar", "unidad": "centros", "tipo": "nivel" },
+      { "columna": "gasto_medio_eur", "nombre": "gasto medio por centro", "unidad": "€", "tipo": "media" },
+      { "columna": "gasto_meur_real", "nombre": "gasto total estimado de los centros, euros constantes", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "gasto_eur_hab_real", "nombre": "gasto de los centros por habitante, euros constantes", "unidad": "€ por habitante", "tipo": "ratio" },
+      { "columna": "plazas_por_100_sin_hogar", "nombre": "plazas de alojamiento por cada 100 personas sin hogar", "unidad": "plazas por cada 100 personas sin hogar", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "ccaa"],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": { "columna": "nivel", "valor": "pais" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "INE, encuesta bienal de centros (2018-2024). La edición de 2024 incluye centros de exclusión residencial y no es comparable. Gasto total y plazas por 100 personas sin hogar (solo 2022) son elaboración propia."
+  },
+  {
+    "tabla": "desahucios_europa",
+    "usar": true,
+    "tema": "Dificultades para pagar la vivienda en Europa: retrasos en el pago de la hipoteca o el alquiler y sobrecarga del coste de la vivienda por régimen de tenencia, por país",
+    "preguntas": [
+      "¿Qué porcentaje de españoles se retrasa en pagar el alquiler o la hipoteca?",
+      "¿Cuántos inquilinos dedican más del 40 % de su renta a la vivienda en España y en Europa?",
+      "¿En qué país europeo hay más retrasos en el pago de la vivienda?"
+    ],
+    "medidas": [
+      { "columna": "valor_pct", "nombre": "porcentaje de la población", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "indicador", "nombre": "indicador", "total": null, "defecto": "Retrasos en el pago de la hipoteca o el alquiler" },
+      { "columna": "grupo", "nombre": "grupo de población o régimen de tenencia", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat, EU-SILC (ilc_mdes06 e ilc_lvho07c). Sobrecarga = gasto en vivienda de más del 40 % de la renta disponible. UE-27 = EU27_2020."
+  }
+]

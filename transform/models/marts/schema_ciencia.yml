@@ -1,0 +1,301 @@
+version: 2
+
+models:
+  - name: ciencia_financiacion_paises
+    description: >
+      Quién paga la I+D: gasto interno en I+D de todos los sectores por origen de los fondos
+      (empresas, administraciones públicas, educación superior, instituciones sin fines de lucro,
+      extranjero y, dentro de este, Comisión Europea), por país y año (Eurostat rd_e_gerdfund).
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || anio || '|' || origen"
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: cod_pais
+        description: Código ISO2 del país (EU27_2020 la UE-27).
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país en castellano.
+      - name: es_ue
+        description: País miembro de la UE-27.
+      - name: origen
+        description: "Origen de los fondos: Total, Empresas, Administraciones públicas, Educación superior, Instituciones sin fines de lucro, Extranjero, Extranjero: Comisión Europea (parte de Extranjero)."
+        tests: [not_null]
+      - name: orden
+        description: Orden de presentación del origen.
+      - name: gasto_pct_pib
+        description: Gasto en I+D financiado por ese origen, % del PIB.
+      - name: gasto_meur
+        description: Gasto en millones de euros corrientes.
+      - name: gasto_eur_hab
+        description: Gasto en euros corrientes por habitante.
+      - name: gasto_eur_hab_real
+        description: Gasto en euros constantes por habitante (IPCA del país, euros de anio_base).
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: ciencia_gbard_paises
+    description: >
+      Créditos presupuestarios públicos para I+D (GBARD) por país y año, total, civil y defensa
+      (Eurostat gba_nabsfin07).
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || anio || '|' || objetivo"
+    columns:
+      - name: anio
+        description: Año del presupuesto.
+        tests: [not_null]
+      - name: cod_pais
+        description: Código ISO2 del país (EU27_2020 la UE-27).
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país en castellano.
+      - name: es_ue
+        description: País miembro de la UE-27.
+      - name: objetivo
+        description: "Total, Civil (todo menos defensa) o Defensa."
+        tests: [not_null]
+      - name: gbard_pct_pib
+        description: Créditos para I+D en % del PIB.
+      - name: gbard_meur
+        description: Créditos para I+D en millones de euros corrientes.
+      - name: gbard_eur_hab
+        description: Créditos para I+D en euros corrientes por habitante.
+      - name: gbard_eur_hab_real
+        description: Créditos para I+D en euros constantes por habitante (IPCA del país).
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: ciencia_presupuesto_estado
+    description: >
+      Elaboración propia a partir del Ministerio de Ciencia (SICTI) con datos de la IGAE: presupuesto
+      de I+D+I del Estado (con organismos autónomos y agencias) aprobado frente al ejecutado, por grupo
+      (total, Política de gasto 46, otras políticas, Fondos generales universitarios) y partida
+      (total, operaciones no financieras y financieras, capítulos), 2017 en adelante. Método en
+      docs/elaboracion-propia/ciencia.md.
+    tests:
+      - unique:
+          arguments:
+            column_name: "anio || '|' || grupo || '|' || partida"
+    columns:
+      - name: anio
+        description: Ejercicio presupuestario.
+        tests: [not_null]
+      - name: es_provisional
+        description: TRUE si la ejecución del año es provisional.
+      - name: grupo
+        description: "Total I+D+I, Política de gasto 46, Otras políticas o Fondos generales universitarios."
+        tests: [not_null]
+      - name: partida
+        description: "Total, Operaciones no financieras (capítulos 1-7), Operaciones financieras (capítulos 8-9) o un capítulo (Cap. 8 Activos financieros = préstamos y aportaciones de capital)."
+        tests: [not_null]
+      - name: tipo_partida
+        description: "total, operaciones o capitulo."
+      - name: creditos_iniciales_meur
+        description: Créditos iniciales (lo aprobado), millones de euros corrientes.
+      - name: creditos_definitivos_meur
+        description: Créditos definitivos (tras modificaciones), millones de euros corrientes.
+      - name: obligaciones_meur
+        description: Obligaciones reconocidas netas (lo ejecutado), millones de euros corrientes.
+      - name: creditos_iniciales_meur_real
+        description: Créditos iniciales en millones de euros constantes (IPC del INE).
+      - name: creditos_definitivos_meur_real
+        description: Créditos definitivos en millones de euros constantes.
+      - name: obligaciones_meur_real
+        description: Obligaciones reconocidas en millones de euros constantes.
+      - name: sin_ejecutar_meur_real
+        description: Créditos iniciales menos obligaciones reconocidas, millones de euros constantes.
+      - name: ejecucion_pct
+        description: Obligaciones reconocidas en % de los créditos definitivos.
+      - name: ejecucion_inicial_pct
+        description: Obligaciones reconocidas en % de los créditos iniciales (lo aprobado).
+      - name: creditos_iniciales_eur_hab_real
+        description: Créditos iniciales por habitante, euros constantes.
+      - name: obligaciones_eur_hab_real
+        description: Obligaciones reconocidas por habitante, euros constantes.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: ciencia_presupuesto_ccaa
+    description: >
+      Elaboración propia a partir del Ministerio de Ciencia (SICTI): presupuesto de I+D+I de cada
+      comunidad autónoma aprobado frente al ejecutado, por grupo y partida, 2017 en adelante, sin
+      fondos MRR, en euros corrientes, constantes y por habitante. Sin Ceuta ni Melilla.
+    tests:
+      - unique:
+          arguments:
+            column_name: "anio || '|' || cod_ccaa || '|' || grupo || '|' || partida"
+    columns:
+      - name: anio
+        description: Ejercicio presupuestario.
+        tests: [not_null]
+      - name: cod_ccaa
+        description: Código INE de la comunidad.
+        tests: [not_null]
+      - name: ccaa
+        description: Nombre de la comunidad.
+        tests: [not_null]
+      - name: es_provisional
+        description: TRUE si la ejecución del año es provisional.
+      - name: grupo
+        description: "Total I+D+I, Política de gasto 46, Otras políticas o Fondos generales universitarios."
+        tests: [not_null]
+      - name: partida
+        description: "Total, Operaciones no financieras, Operaciones financieras o un capítulo."
+        tests: [not_null]
+      - name: tipo_partida
+        description: "total, operaciones o capitulo."
+      - name: creditos_iniciales_meur
+        description: Créditos iniciales, millones de euros corrientes.
+      - name: creditos_definitivos_meur
+        description: Créditos definitivos, millones de euros corrientes.
+      - name: obligaciones_meur
+        description: Obligaciones reconocidas netas, millones de euros corrientes.
+      - name: creditos_iniciales_meur_real
+        description: Créditos iniciales en millones de euros constantes.
+      - name: obligaciones_meur_real
+        description: Obligaciones reconocidas en millones de euros constantes.
+      - name: sin_ejecutar_meur_real
+        description: Créditos iniciales menos obligaciones reconocidas, millones de euros constantes.
+      - name: ejecucion_pct
+        description: Obligaciones reconocidas en % de los créditos definitivos.
+      - name: ejecucion_inicial_pct
+        description: Obligaciones reconocidas en % de los créditos iniciales.
+      - name: creditos_iniciales_eur_hab_real
+        description: Créditos iniciales por habitante de la comunidad, euros constantes.
+      - name: obligaciones_eur_hab_real
+        description: Obligaciones reconocidas por habitante de la comunidad, euros constantes.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: ciencia_personal_paises
+    description: >
+      Investigadores por país, año y sector de ejecución (Eurostat rd_p_persocc y rd_p_perslf): en
+      equivalencia a jornada completa, en personas, mujeres y por 1.000 ocupados.
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || anio || '|' || sector"
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: cod_pais
+        description: Código ISO2 del país.
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país.
+      - name: es_ue
+        description: País miembro de la UE-27.
+      - name: sector
+        description: "Total, Empresas, Administraciones públicas, Educación superior, Instituciones sin fines de lucro."
+        tests: [not_null]
+      - name: investigadores_ejc
+        description: Investigadores en equivalencia a jornada completa.
+      - name: investigadores_personas
+        description: Investigadores (personas).
+      - name: investigadoras_personas
+        description: Investigadoras (personas).
+      - name: mujeres_pct
+        description: Mujeres en % de los investigadores (personas).
+      - name: investigadores_por_1000_ocupados
+        description: Investigadores (EJC) por 1.000 ocupados.
+
+  - name: ciencia_resultados_paises
+    description: >
+      Resultados de la ciencia y la innovación por país y año en formato largo: patentes europeas y
+      artículos científicos por millón de habitantes, doctorados por 100.000 habitantes y % de
+      mujeres, exportaciones de alta tecnología y empresas innovadoras (Eurostat, Banco Mundial).
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || anio || '|' || indicador"
+    columns:
+      - name: anio
+        description: Año (en la encuesta de innovación, el año de la ola).
+        tests: [not_null]
+      - name: cod_pais
+        description: Código ISO2 del país.
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país.
+      - name: es_ue
+        description: País miembro de la UE-27.
+      - name: indicador
+        description: "Clave: patentes_epo, articulos, doctorados, doctoras_pct, alta_tecnologia_pct, innovadoras_pct, innovadoras_10_49_pct, innovadoras_50_249_pct, innovadoras_250_pct, innovacion_producto_pct."
+        tests: [not_null]
+      - name: nombre_indicador
+        description: Nombre del indicador.
+      - name: unidad
+        description: Unidad del valor.
+      - name: valor
+        description: Valor del indicador en su unidad.
+        tests: [not_null]
+      - name: valor_total
+        description: Número absoluto (patentes, artículos, doctorados) cuando el valor es una tasa.
+
+  - name: ciencia_retraso_ue
+    description: >
+      Elaboración propia: años de retraso de España frente a la UE-27 en gasto en I+D sobre el PIB
+      (Eurostat). Distancia, ritmo de los últimos 10 años y años para alcanzar a la UE y el 3 %.
+      Método en docs/elaboracion-propia/ciencia.md.
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null, unique]
+      - name: es_pct_pib
+        description: Gasto en I+D de España, % del PIB.
+      - name: ue_pct_pib
+        description: Gasto en I+D de la UE-27, % del PIB.
+      - name: diferencia_pp
+        description: UE-27 menos España, puntos del PIB.
+      - name: es_sobre_ue_pct
+        description: España en % del nivel de la UE-27.
+      - name: ritmo_es_pp_anual
+        description: Avance medio anual de España en los 10 años anteriores, puntos del PIB.
+      - name: ritmo_ue_pp_anual
+        description: Avance medio anual de la UE-27 en los 10 años anteriores, puntos del PIB.
+      - name: anios_hasta_ue_actual
+        description: Años que tardaría España, a su ritmo, en llegar al nivel actual de la UE-27.
+      - name: anios_hasta_3pct
+        description: Años que tardaría España, a su ritmo, en llegar al 3 % del PIB.
+      - name: anios_hasta_alcanzar_ue
+        description: Años para alcanzar a la UE-27 si ambas siguen a su ritmo; NULL si a ese ritmo no la alcanza.
+      - name: anio_ue_mismo_nivel
+        description: Último año en que la UE-27 gastaba igual o menos que España ese año (NULL si nunca desde 1995).
+      - name: anios_retraso
+        description: Años de retraso (anio - anio_ue_mismo_nivel).
+      - name: anios_retraso_minimo
+        description: Cota inferior del retraso cuando la UE ya superaba ese nivel en su primer dato (años desde 1995).
+
+  - name: ciencia_retraso_paises
+    description: >
+      Elaboración propia: para el último año con dato de España, cuántos años hace que cada país
+      gastaba en I+D (en % del PIB) lo que España gasta hoy (Eurostat rd_e_gerdfund).
+    columns:
+      - name: anio
+        description: Último año con dato de España.
+        tests: [not_null]
+      - name: cod_pais
+        description: Código ISO2 del país.
+        tests: [not_null, unique]
+      - name: pais
+        description: Nombre del país.
+      - name: es_ue
+        description: País miembro de la UE-27.
+      - name: pct_pib
+        description: Gasto en I+D del país ese año, % del PIB.
+      - name: espana_pct_pib
+        description: Gasto en I+D de España ese año, % del PIB.
+      - name: anio_nivel_espana
+        description: Primer año en que el país gastó al menos lo que gasta hoy España (NULL si hoy gasta menos).
+      - name: anios_ventaja
+        description: Años de ventaja del país sobre España.
+      - name: ventaja_minima
+        description: TRUE si el país ya superaba ese nivel en su primer año con dato (la ventaja es mayor).
+      - name: primer_anio_dato
+        description: Primer año de la serie del país.

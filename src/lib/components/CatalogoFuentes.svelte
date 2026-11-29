@@ -31,11 +31,23 @@
         sermas: ["consejeria de sanidad"],
         "capitulo 1": ["por capitulo"],
         "colegios de aparejadores": ["visados de obra"],
+        bce: ["banco central europeo"],
+        "eurostat comext": ["comext"],
+        aema: ["eea"],
+        siap: ["inclasns"],
+        "ine via oms": ["oms"],
     };
 
     const normalizar = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
     const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const textoFila = (d) => normalizar(`${d.organismo} | ${d.nombre_dataset} | ${d.cod_oficial} | ${d.fuente_id}`);
+
+    // Fuentes marcadas: la metodología empieza por «AVISO: <frase>.» (fuente no oficial, licencia
+    // restrictiva, cifras copiadas a mano...). Devuelve { aviso, resto } o null.
+    function partirAviso(m) {
+        const r = /^AVISO: (.+?\.)(?:\s+|$)/.exec(String(m ?? ""));
+        return r ? { aviso: r[1], resto: String(m).slice(r[0].length).trim() } : null;
+    }
 
     // «INE / EPA», «REE (ESIOS)», «SoilGrids · CORINE 2018» -> grupos de términos alternativos
     function terminos(texto) {
@@ -198,13 +210,14 @@
     <ul class="!m-0 !list-none divide-y divide-gray-200 rounded-lg border border-gray-200 !p-0 dark:divide-gray-800 dark:border-gray-800">
         {#each visibles as d (d.fuente_id)}
             {@const l = linaje[d.fuente_id]}
+            {@const av = partirAviso(d.metodologia)}
             <li id={`fuente-${d.fuente_id}`} class="!m-0 scroll-mt-20 !p-0">
                 <details open={abiertos.has(d.fuente_id)} on:toggle={(e) => alternar(d.fuente_id, e.currentTarget.open)} class="group">
                     <summary class="flex cursor-pointer list-none items-start gap-3 px-3 py-2.5 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 dark:hover:bg-gray-800/50 [&::-webkit-details-marker]:hidden">
                         <svg class="mt-1 h-3.5 w-3.5 shrink-0 text-gray-400 transition-transform group-open:rotate-90" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.2 4.2a.75.75 0 011.06 0l5.25 5.25a.75.75 0 010 1.06L8.26 15.8a.75.75 0 11-1.06-1.06L11.94 10 7.2 5.26a.75.75 0 010-1.06z" /></svg>
                         <span class="min-w-0 flex-1">
                             <span class="block text-sm font-semibold text-gray-900 dark:text-white">{d.nombre_dataset}</span>
-                            <span class="block text-xs text-gray-500 dark:text-gray-400">{d.organismo}{d.frecuencia ? ` · ${d.frecuencia}` : ""}</span>
+                            <span class="block text-xs text-gray-500 dark:text-gray-400">{d.organismo}{d.frecuencia ? ` · ${d.frecuencia}` : ""}{#if av}<span class="ml-1.5 inline-block rounded bg-amber-100 px-1.5 py-px text-[11px] font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">{t('fuente.aviso', lang)}</span>{/if}</span>
                         </span>
                     </summary>
 
@@ -225,9 +238,14 @@
                                         <dd class="!m-0 min-w-0 break-words text-gray-800 dark:text-gray-200">{d.tipo_licencia}</dd>
                                     {/if}
                                 </dl>
-                                {#if d.metodologia}
+                                {#if av}
+                                    <p class="!mb-0 mt-3 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-sm text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-100">
+                                        <span class="font-semibold">{t('fuente.aviso', lang)}:</span> {av.aviso}
+                                    </p>
+                                {/if}
+                                {#if av ? av.resto : d.metodologia}
                                     <p class="!mb-0 mt-3 text-sm text-gray-700 dark:text-gray-300">
-                                        <span class="font-semibold">{t('fuente.metodologia', lang)}:</span> {d.metodologia}
+                                        <span class="font-semibold">{t('fuente.metodologia', lang)}:</span> {av ? av.resto : d.metodologia}
                                     </p>
                                 {/if}
                                 <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">

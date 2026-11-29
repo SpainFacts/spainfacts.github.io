@@ -1,0 +1,358 @@
+version: 2
+
+models:
+  - name: stg_digital_cobertura_mun
+    description: "Intermedio: cobertura de banda ancha por municipio, año y tecnología (proporción 0-1) con los habitantes del padrón de ese año (o los del libro de cobertura si el municipio no está en el padrón de ese año)."
+
+  - name: digital_cobertura_territorios
+    description: >
+      Cobertura de banda ancha oficial por provincia, comunidad autónoma y España, 2013-2024
+      (Secretaría de Estado de Telecomunicaciones e Infraestructuras Digitales, informe anual de
+      cobertura): % de viviendas con acceso a cada tecnología o velocidad. 2013-2015 a diciembre;
+      desde 2016 a junio. Desde 2021 el cálculo es por parcela catastral y desde 2022 las
+      velocidades se miden en condiciones de máxima demanda, así que hay saltos de método.
+    columns:
+      - name: nivel
+        description: "pais, ccaa o provincia."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa', 'provincia']
+      - name: cod
+        description: "Código INE del territorio (00 España)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio (mother.territorios)."
+      - name: anio
+        description: "Año del dato (diciembre hasta 2015, junio desde 2016)."
+        tests: [not_null]
+      - name: tecnologia
+        description: "Código: ftth, hfc, mbps30, mbps100, gbps1, movil_4g, movil_5g."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ftth', 'hfc', 'mbps30', 'mbps100', 'gbps1', 'movil_4g', 'movil_5g']
+      - name: tecnologia_nombre
+        description: "Nombre de la tecnología o velocidad."
+      - name: cobertura_pct
+        description: "% de viviendas (o de hogares/población hasta 2020) con cobertura."
+        tests: [not_null]
+      - name: metodo_parcela
+        description: "true desde 2021, cuando el cálculo pasa a hacerse por parcela catastral."
+
+  - name: digital_cobertura_municipios
+    description: >
+      Cobertura de banda ancha de cada municipio en el último año publicado (junio de 2024), una
+      fila por municipio, con la cobertura de fibra y de 100 Mbps del primer año de la serie
+      (diciembre de 2013) para comparar. Elaboración propia de los habitantes sin fibra y sin
+      100 Mbps: habitantes del padrón x (1 - cobertura).
+    columns:
+      - name: cod_mun
+        description: "Código INE del municipio (5 cifras)."
+        tests: [not_null, unique]
+      - name: municipio
+        description: "Nombre del municipio (padrón del INE)."
+      - name: cod_prov
+        description: "Código INE de la provincia."
+      - name: provincia
+        description: "Nombre de la provincia."
+      - name: cod_ccaa
+        description: "Código INE de la comunidad autónoma."
+      - name: ccaa
+        description: "Nombre de la comunidad autónoma."
+      - name: anio
+        description: "Año del dato de cobertura (junio)."
+      - name: poblacion
+        description: "Habitantes del padrón a 1 de enero de ese año."
+      - name: tramo
+        description: "Tramo de tamaño del municipio por habitantes."
+      - name: ftth_pct
+        description: "% de viviendas con fibra hasta el hogar (FTTH)."
+      - name: hfc_pct
+        description: "% de viviendas con cable (HFC)."
+      - name: mbps30_pct
+        description: "% de viviendas con 30 Mbps o más en condiciones de máxima demanda."
+      - name: mbps100_pct
+        description: "% de viviendas con 100 Mbps o más en condiciones de máxima demanda."
+      - name: gbps1_pct
+        description: "% de viviendas con 1 Gbps o más de descarga."
+      - name: movil_4g_pct
+        description: "% de viviendas con cobertura móvil 4G."
+      - name: movil_5g_pct
+        description: "% de viviendas con cobertura móvil 5G."
+      - name: poblacion_sin_ftth
+        description: "Elaboración propia: habitantes x (1 - cobertura FTTH)."
+      - name: poblacion_sin_100mbps
+        description: "Elaboración propia: habitantes x (1 - cobertura de 100 Mbps)."
+      - name: anio_inicio
+        description: "Primer año de la serie (2013, diciembre)."
+      - name: ftth_inicio_pct
+        description: "% con FTTH en el primer año de la serie (método por entidad de población)."
+      - name: mbps100_inicio_pct
+        description: "% con 100 Mbps en el primer año de la serie."
+      - name: ruta
+        description: "Enlace a la ficha del municipio."
+
+  - name: digital_cobertura_tamano
+    description: >
+      Elaboración propia: cobertura de banda ancha por tamaño de municipio y año, 2013-2024 (la
+      «brecha rural»). Cobertura del tramo = suma(habitantes x cobertura) / habitantes del tramo,
+      con la cobertura municipal de la Secretaría de Estado de Telecomunicaciones y el padrón del INE.
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: tramo
+        description: "Tramo de habitantes del municipio (padrón de ese año)."
+        tests: [not_null]
+      - name: orden
+        description: "Orden del tramo, de menor a mayor."
+      - name: tecnologia
+        description: "ftth, hfc, mbps30, mbps100, gbps1, movil_4g, movil_5g."
+        tests: [not_null]
+      - name: municipios
+        description: "Municipios del tramo con dato."
+      - name: poblacion
+        description: "Habitantes del tramo."
+      - name: poblacion_cubierta
+        description: "Habitantes cubiertos (suma de habitantes x cobertura)."
+      - name: poblacion_sin_cobertura
+        description: "Habitantes sin cobertura (suma de habitantes x (1 - cobertura))."
+      - name: cobertura_pct
+        description: "% de habitantes del tramo con cobertura (media ponderada por habitantes)."
+      - name: municipios_sin_cobertura
+        description: "Municipios del tramo con cobertura 0."
+
+  - name: digital_sin_cobertura
+    description: >
+      Elaboración propia: habitantes sin cobertura de cada tecnología por provincia, comunidad y
+      España, 2013-2024: suma de habitantes x (1 - cobertura) de los municipios del territorio.
+    columns:
+      - name: nivel
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa', 'provincia']
+      - name: cod
+        description: "Código INE del territorio."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: anio
+        tests: [not_null]
+      - name: tecnologia
+        description: "ftth, hfc, mbps30, mbps100, gbps1, movil_4g, movil_5g."
+        tests: [not_null]
+      - name: poblacion
+        description: "Habitantes (padrón) de los municipios con dato."
+      - name: poblacion_sin_cobertura
+        description: "Habitantes sin cobertura."
+      - name: sin_cobertura_pct
+        description: "% de los habitantes sin cobertura."
+      - name: municipios
+        description: "Municipios con dato."
+      - name: municipios_sin_cobertura
+        description: "Municipios con cobertura 0."
+
+  - name: digital_uso_paises
+    description: >
+      Uso de internet de las personas por país de la UE y grupo (edad, renta del hogar, estudios,
+      grado de urbanización, sexo), Eurostat, encuesta TIC en hogares: % que usó internet en los
+      últimos 12 meses, a diario, nunca, compró en línea, tiene competencias digitales básicas, se
+      relacionó con la administración por internet, y % de hogares con internet. Personas de 16 a
+      74 años salvo el grupo de 75 años o más.
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 = UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano."
+      - name: anio
+        tests: [not_null]
+      - name: indicador
+        description: "uso_12m, uso_diario, nunca, compras_12m, competencias_basicas, administracion, hogares_internet."
+        tests: [not_null]
+      - name: indicador_nombre
+        description: "Nombre del indicador."
+      - name: grupo
+        description: "Código de grupo de Eurostat (IND_TOTAL = total)."
+        tests: [not_null]
+      - name: grupo_nombre
+        description: "Nombre del grupo (Total = todas las personas de 16 a 74 años o todos los hogares)."
+      - name: grupo_tipo
+        description: "Total, Edad, Renta del hogar, Estudios, Grado de urbanización o Sexo."
+      - name: valor_pct
+        description: "% de las personas (o de los hogares) del grupo."
+        tests: [not_null]
+
+  - name: digital_uso_ccaa
+    description: >
+      Uso de internet de las personas de 16 a 74 años por comunidad autónoma y España (Eurostat,
+      encuesta TIC en hogares, regiones NUTS 2) y % de hogares con internet.
+    columns:
+      - name: nivel
+        description: "pais o ccaa."
+      - name: cod
+        description: "Código INE (00 España)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: anio
+        tests: [not_null]
+      - name: indicador
+        description: "uso_12m, uso_diario, nunca, compras_12m, administracion, hogares_internet."
+        tests: [not_null]
+      - name: indicador_nombre
+        description: "Nombre del indicador."
+      - name: valor_pct
+        description: "% de las personas de 16 a 74 años (o de los hogares)."
+        tests: [not_null]
+
+  - name: digital_empresas_paises
+    description: >
+      % de empresas de 10 o más personas ocupadas que usan inteligencia artificial, nube de pago
+      o venden por comercio electrónico, por tamaño y país de la UE (Eurostat, encuesta TIC en
+      empresas; sin sector financiero ni primario).
+    columns:
+      - name: cod_pais
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano."
+      - name: anio
+        tests: [not_null]
+      - name: indicador
+        description: "inteligencia_artificial, nube, venta_online."
+        tests: [not_null]
+      - name: indicador_nombre
+        description: "Nombre del indicador."
+      - name: tamano
+        description: "Código de tamaño (GE10, 10-49, 50-249, GE250)."
+        tests: [not_null]
+      - name: tamano_nombre
+        description: "Tamaño por personas ocupadas."
+      - name: orden
+        description: "Orden del tamaño."
+      - name: valor_pct
+        description: "% de las empresas de ese tamaño."
+        tests: [not_null]
+
+  - name: digital_cobertura_ue
+    description: >
+      Cobertura de fibra hasta el hogar (FTTP), redes fijas de muy alta capacidad (VHCN) y 5G en
+      los países de la UE, % de hogares totales y de zonas rurales (Comisión Europea, Década
+      Digital / DESI). anio = año del dato (junio o fin de año según el indicador).
+    columns:
+      - name: cod_pais
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano (EU27_2020 = UE)."
+      - name: anio
+        tests: [not_null]
+      - name: indicador
+        description: "desi_fttp, desi_vhcn, desi_5gcov."
+        tests: [not_null]
+      - name: indicador_nombre
+        description: "Nombre del indicador."
+      - name: zona
+        description: "Total o Zonas rurales."
+        tests: [not_null]
+      - name: cobertura_pct
+        description: "% de hogares cubiertos."
+
+  - name: digital_suscripciones_paises
+    description: >
+      Suscripciones de banda ancha por 100 habitantes (fija por tecnología y móvil) y reparto de
+      la fija por tecnología en España, países de la OCDE y media de la OCDE (OCDE, Broadband database).
+    columns:
+      - name: cod_pais
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano (OECD = OCDE)."
+      - name: anio
+        tests: [not_null]
+      - name: red
+        description: "Fija o Móvil."
+        tests: [not_null]
+      - name: tecnologia
+        description: "Código de la OCDE (_T total, FIB fibra, CAB cable, DSL, FWA, SAT, OTH, 5GS, VD, DO, M2M)."
+        tests: [not_null]
+      - name: tecnologia_nombre
+        description: "Nombre de la tecnología."
+      - name: suscripciones_por_100_hab
+        description: "Suscripciones por 100 habitantes."
+      - name: cuota_fija_pct
+        description: "% de las suscripciones de banda ancha fija con esa tecnología."
+
+  - name: digital_lineas_provincias
+    description: >
+      Líneas de banda ancha fija por provincia y tecnología (FTTH, HFC, xDSL, Otras y Total), en
+      total y por 100 habitantes (CNMC, datos geográficos anuales; padrón del INE).
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_prov
+        description: "Código INE de la provincia."
+        tests: [not_null]
+      - name: provincia
+        description: "Nombre de la provincia."
+      - name: tecnologia
+        description: "FTTH, HFC, xDSL, Otras o Total."
+        tests: [not_null]
+      - name: lineas
+        description: "Líneas de banda ancha fija a fin de año."
+      - name: poblacion
+        description: "Habitantes de la provincia a 1 de enero."
+      - name: lineas_por_100_hab
+        description: "Líneas por 100 habitantes."
+
+  - name: digital_telecom_operadores
+    description: >
+      Líneas de banda ancha fija minorista y de telefonía móvil (sin M2M) por operador, mes a mes
+      desde 2007, cuota de mercado y portabilidades ganadas y perdidas (CNMC, datos mensuales).
+    columns:
+      - name: fecha
+        description: "Primer día del mes."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: servicio
+        description: "Banda ancha fija o Telefonía móvil."
+        tests: [not_null]
+      - name: operador
+        description: "Operador (MasOrange desde abril de 2024; Resto y Operadores móviles virtuales agrupan a los pequeños)."
+        tests: [not_null]
+      - name: lineas
+        description: "Líneas a fin de mes."
+      - name: cuota_pct
+        description: "% de las líneas del servicio."
+      - name: portabilidades_entrada
+        description: "Números móviles que llegan al operador en el mes (portabilidad importada)."
+      - name: portabilidades_salida
+        description: "Números móviles que se van del operador en el mes (portabilidad exportada)."
+      - name: portabilidades_saldo
+        description: "Entrada menos salida."
+
+  - name: digital_telecom_anual
+    description: >
+      Ingresos del sector de telecomunicaciones y audiovisual por tipo de servicio (y total) e
+      inversión en infraestructuras, en millones de euros corrientes, en euros constantes del
+      último año completo y en euros reales por habitante (CNMC, datos generales anuales).
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: concepto
+        description: "Ingresos o Inversión."
+        tests: [not_null]
+      - name: servicio
+        description: "Tipo de servicio (Total = suma de todos)."
+        tests: [not_null]
+      - name: importe_meur
+        description: "Millones de euros corrientes."
+      - name: importe_meur_real
+        description: "Millones de euros constantes de anio_base."
+      - name: importe_eur_hab_real
+        description: "Euros constantes por habitante."
+      - name: anio_base
+        description: "Año de los euros constantes."

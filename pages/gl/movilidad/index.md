@@ -174,6 +174,10 @@ Como nos movemos en España: os coches que se compran e os que circulan, o avanc
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🛢️</span> Oleodutos e gasodutos</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">A rede de oleodutos de Exolum, canto combustible vai por tubo, barco ou camión, os gasodutos e regasificadoras e de onde vén o gas.</p>
     </a>
+    <a href="/gl/movilidad/seguridad-vial" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚦</span> Seguridade viaria</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Mortos e feridos en accidentes de tráfico desde 1970: por habitante e por km, quen morre, en que vías e a que horas, alcohol e drogas, provincias e Europa.</p>
+    </a>
 </div>
 
 <LastRefreshed prefix="Datos actualizados" />

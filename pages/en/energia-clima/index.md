@@ -378,6 +378,66 @@ ORDER BY anio ASC, sector ASC
     </a>
 </div>
 
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-rose-300 dark:hover:border-rose-700 transition-all">
+    <div>
+        <div class="w-10 h-10 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
+            🌫️
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Air quality</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            NO₂, particulates and ozone by station, population above the 2030 and WHO limits, attributable deaths and emissions.
+        </p>
+    </div>
+    <a href="/en/energia-clima/calidad-del-aire" class="text-sm font-semibold text-rose-700 dark:text-rose-400 hover:underline inline-flex items-center">
+        See the report →
+    </a>
+</div>
+
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
+    <div>
+        <div class="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
+            ♻️
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Waste, recycling and water</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            Waste per person and where it goes, EU recycling targets and years of delay, separate collection by region, packaging and plastic, water use and leaks, water cost and treatment.
+        </p>
+    </div>
+    <a href="/en/energia-clima/residuos-y-agua" class="text-sm font-semibold text-indigo-700 dark:text-indigo-400 hover:underline inline-flex items-center">
+        See the report →
+    </a>
+</div>
+
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-emerald-300 dark:hover:border-emerald-700 transition-all">
+    <div>
+        <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
+            🌊
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Natural disasters</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            Floods, storms and earthquakes: damage paid by the Consortium, losses compared with Europe and victims.
+        </p>
+    </div>
+    <a href="/en/energia-clima/catastrofes-naturales" class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center">
+        See the report →
+    </a>
+</div>
+
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-sky-300 dark:hover:border-sky-700 transition-all">
+    <div>
+        <div class="w-10 h-10 rounded-lg bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
+            ⚡
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">The price of electricity</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            Wholesale market, zero-price hours, solar and midday, the PVPC tariff, taxes, Europe and energy poverty.
+        </p>
+    </div>
+    <a href="/en/energia-clima/precio-de-la-luz" class="text-sm font-semibold text-sky-700 dark:text-sky-400 hover:underline inline-flex items-center">
+        See the report →
+    </a>
+</div>
+
 </Grid>
 
 ---

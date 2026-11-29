@@ -283,6 +283,22 @@ Precio real del metro cuadrado en el último trimestre. Pulsa en una comunidad p
         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Viviendas públicas en alquiler por 1.000 habitantes por comunidad, provincia y municipio, frente a Países Bajos, Austria, Francia y la media europea, y por partido.</p>
         <span class="sf-card-cta">Explorar datos →</span>
     </a>
+    <a href="/vivienda/parque-y-tenencia" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Parque y tenencia</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Viviendas por 1.000 habitantes y por hogar, cuántas están vacías, de qué año son, quién vive en propiedad o de alquiler y hogares nuevos frente a viviendas terminadas.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/vivienda/desahucios-y-sin-hogar" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Desahucios, ocupaciones y personas sin hogar</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Desahucios por alquiler e hipoteca por comunidad y provincia, riesgo por hogar en alquiler, ejecuciones hipotecarias, allanamiento y usurpación, personas sin hogar y plazas de albergue.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
 </div>
 
 <div class="sf-sources-footer">

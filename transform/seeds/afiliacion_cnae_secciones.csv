@@ -1,0 +1,22 @@
+cnae,seccion,nombre,sector
+CNAE-2009,A,"Agricultura, ganadería, silvicultura y pesca",Agricultura
+CNAE-2009,B,Industrias extractivas,Industria
+CNAE-2009,C,Industria manufacturera,Industria
+CNAE-2009,D,"Suministro de energía eléctrica, gas, vapor y aire acondicionado",Industria
+CNAE-2009,E,"Suministro de agua, saneamiento, gestión de residuos y descontaminación",Industria
+CNAE-2009,F,Construcción,Construcción
+CNAE-2009,G,Comercio y reparación de vehículos de motor,Servicios
+CNAE-2009,H,Transporte y almacenamiento,Servicios
+CNAE-2009,I,Hostelería,Servicios
+CNAE-2009,J,Información y comunicaciones,Servicios
+CNAE-2009,K,Actividades financieras y de seguros,Servicios
+CNAE-2009,L,Actividades inmobiliarias,Servicios
+CNAE-2009,M,"Actividades profesionales, científicas y técnicas",Servicios
+CNAE-2009,N,Actividades administrativas y servicios auxiliares,Servicios
+CNAE-2009,O,Administración pública y defensa; Seguridad Social obligatoria,Servicios
+CNAE-2009,P,Educación,Servicios
+CNAE-2009,Q,Actividades sanitarias y de servicios sociales,Servicios
+CNAE-2009,R,"Actividades artísticas, recreativas y de entretenimiento",Servicios
+CNAE-2009,S,Otros servicios,Servicios
+CNAE-2009,T,Hogares como empleadores de personal doméstico,Servicios
+CNAE-2009,U,Organismos extraterritoriales,Servicios

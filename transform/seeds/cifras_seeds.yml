@@ -1,0 +1,131 @@
+version: 2
+
+seeds:
+  - name: cifras_catalogo
+    description: >
+      España en cifras (pages/analisis/espana-en-cifras.md): catálogo de los 50 indicadores del
+      informe, mantenido a mano. Una fila por indicador con su tema, nombre, unidad, sentido
+      ('positivo' si subir es mejor, 'negativo' si subir es peor, 'neutro' si no se valora) y
+      cómo se calcula a partir de una tabla ya publicada: tabla, anio_expr (año), valor_expr
+      (agregado del valor), filtro (WHERE), condicion_anio (HAVING para dar un año por
+      completo), por_habitantes (divide por la población de España y multiplica por esa cifra),
+      deflactar (pasa a euros constantes con el deflactor). origen: 'spainfacts' si la tabla
+      ya estaba publicada antes de la ronda de huecos de 2026-11, o el tema de la ronda que la
+      creó (deuda, productividad, parquevivienda, justicia). europa_id: indicador de
+      internacional_europa (o 'ti:<id>' de transparencia_internacional) con el que se calcula el
+      puesto de España en la UE. Revisado el 2026-11-16. Criterios de selección y de sentido en
+      docs/elaboracion-propia/cifras.md. Para añadir un indicador de una tabla nueva hay que
+      declarar esa tabla en transform/models/staging/stg_cifras_valores.sql (depends_on).
+    config:
+      column_types:
+        indicador_id: varchar
+        orden: integer
+        tema: varchar
+        orden_tema: integer
+        nombre: varchar
+        unidad: varchar
+        decimales: integer
+        sentido: varchar
+        variacion: varchar
+        tabla: varchar
+        origen: varchar
+        anio_expr: varchar
+        valor_expr: varchar
+        filtro: varchar
+        condicion_anio: varchar
+        por_habitantes: double
+        deflactar: boolean
+        europa_id: varchar
+        fuente: varchar
+        url_fuente: varchar
+        pagina: varchar
+    columns:
+      - name: indicador_id
+        description: Identificador del indicador (prefijo del tema).
+        tests: [not_null, unique]
+      - name: orden
+        description: Orden de presentación (centenas = tema).
+        tests: [not_null, unique]
+      - name: tema
+        description: Bloque temático de la página.
+        tests: [not_null]
+      - name: orden_tema
+        description: Orden del bloque temático.
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del indicador en castellano.
+        tests: [not_null]
+      - name: unidad
+        description: Unidad del valor ya ajustado.
+        tests: [not_null]
+      - name: decimales
+        description: Decimales con los que se muestra.
+      - name: sentido
+        description: "'positivo' (subir es mejor), 'negativo' (subir es peor) o 'neutro'."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['positivo', 'negativo', 'neutro']
+      - name: variacion
+        description: "Cómo se enseña el cambio: 'absoluta' (diferencia en la unidad del indicador; puntos si es un porcentaje) o 'relativa' (% de cambio)."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['absoluta', 'relativa']
+      - name: tabla
+        description: Tabla publicada de la que sale el indicador.
+        tests: [not_null]
+      - name: origen
+        description: "'spainfacts' o el tema de la ronda de huecos que creó la tabla."
+      - name: anio_expr
+        description: Expresión SQL del año (normalmente anio).
+      - name: valor_expr
+        description: Expresión SQL de agregado del valor bruto.
+        tests: [not_null]
+      - name: filtro
+        description: Condición WHERE sobre la tabla de origen.
+      - name: condicion_anio
+        description: Condición HAVING para dar un año por completo (meses o trimestres con dato).
+      - name: por_habitantes
+        description: Si tiene valor, el valor bruto se divide por la población de España y se multiplica por esta cifra.
+      - name: deflactar
+        description: Si es true, el valor se pasa a euros constantes con el deflactor (IPC).
+      - name: europa_id
+        description: Indicador europeo con el que se calcula el puesto en la UE (vacío si no hay).
+      - name: fuente
+        description: Organismo de la fuente oficial.
+      - name: url_fuente
+        description: Enlace a la tabla oficial.
+      - name: pagina
+        description: Página de SpainFacts con el detalle.
+
+  - name: cifras_traducciones
+    description: >
+      España en cifras: tema, nombre y unidad de cada indicador del catálogo (cifras_catalogo)
+      traducidos al inglés (en), catalán (ca), gallego (gl) y euskera (eu), para las
+      traducciones de la página. Una fila por indicador e idioma. Al añadir un indicador al
+      catálogo hay que añadir sus cuatro filas aquí. Revisado el 2026-11-16.
+    config:
+      column_types: {indicador_id: varchar, idioma: varchar, tema: varchar, nombre: varchar, unidad: varchar}
+    columns:
+      - name: indicador_id
+        description: Indicador del catálogo.
+        tests: [not_null]
+      - name: idioma
+        description: Código del idioma (en, ca, gl, eu).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['en', 'ca', 'gl', 'eu']
+      - name: tema
+        description: Bloque temático traducido.
+        tests: [not_null]
+      - name: nombre
+        description: Nombre traducido del indicador.
+        tests: [not_null]
+      - name: unidad
+        description: Unidad traducida.
+        tests: [not_null]

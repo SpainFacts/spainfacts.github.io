@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: raw_jovenes
+    description: "Tema Jóvenes (página /sociedad/jovenes): tablas de Eurostat e INE cargadas por ingestion/jovenes.py"
+    schema: raw
+    tables:
+      - name: jovenes_eurostat
+        description: >
+          Eurostat (API de difusión JSON-stat), formato largo: una fila por dataset, país (geo,
+          código Eurostat), año y combinación de dimensiones (age, sex, unit, citizen, statinfo,
+          rskpovth, cofog99, sector, na_item, agedef). Datasets: yth_demo_030, ilc_lvps08,
+          une_rt_a, lfsa_etpgan, lfsa_eppgai, lfsa_eoqgan, ilc_li02, ilc_di03, ilc_lvho07a,
+          gov_10a_exp, demo_pjangroup, migr_emi1ctz, migr_imm1ctz y migr_pop1ctz. Solo UE-27
+          (EU27_2020) y sus países miembros.
+      - name: jovenes_ine
+        description: >
+          INE (API Tempus3), formato Tempus: una fila por tabla, serie (nombre con las
+          dimensiones separadas por «. ») y periodo (fecha en milisegundos y año). Tablas
+          28189 (Encuesta anual de estructura salarial por sexo y edad), 9994 (ECV, tenencia
+          de la vivienda por edad de la persona de referencia), 59585 (Estadística continua de
+          población por grupo de edad y nacionalidad) y 36643 (Proyecciones de población por
+          edad simple).

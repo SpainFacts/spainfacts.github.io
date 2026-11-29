@@ -1,0 +1,410 @@
+version: 2
+
+models:
+  - name: stg_aire_mediciones
+    description: >
+      Estadísticas anuales por estación española, contaminante y métrica (media, días y
+      horas de superación), uniendo AirBase (hasta 2014) y el AQ e-Reporting de la EEA
+      (desde 2015), deduplicadas y con cobertura mínima del 75 %.
+  - name: stg_aire_estaciones
+    description: >
+      Estaciones de calidad del aire de España (código europeo) con nombre, tipo, zona,
+      coordenadas y municipio INE sacado del código nacional de 8 cifras.
+    columns:
+      - name: cod_estacion
+        tests: [not_null, unique]
+
+  - name: aire_estaciones_anual
+    description: >
+      Calidad del aire por estación y año (EEA: AirBase hasta 2014, AQ e-Reporting desde
+      2015; España no tiene datos de 2020 en el servicio de la EEA): media anual de NO2,
+      PM10 y PM2.5, días y horas de superación y si la estación supera el límite vigente,
+      el límite de la UE para 2030 y la guía de la OMS de 2021. Una fila por estación,
+      contaminante y año.
+    columns:
+      - name: anio
+        description: "Año natural de la estadística."
+        tests: [not_null]
+      - name: cod_estacion
+        description: "Código europeo de la estación (EoI, p. ej. ES1047A)."
+        tests: [not_null]
+      - name: estacion
+        description: "Nombre de la estación."
+      - name: tipo_estacion
+        description: "Tipo de estación según su fuente principal de contaminación: Tráfico, Fondo o Industrial."
+      - name: zona
+        description: "Zona en que está la estación: Urbana, Suburbana o Rural."
+      - name: tipo_zona
+        description: "Tipo y zona juntos (p. ej. «Tráfico urbana»)."
+      - name: cod_mun
+        description: "Código INE del municipio (5 cifras), de las 5 primeras cifras del código nacional de la estación; nulo si no se puede casar."
+      - name: municipio
+        description: "Nombre del municipio (padrón INE)."
+      - name: cod_prov
+        description: "Código INE de la provincia."
+      - name: provincia
+        description: "Nombre de la provincia."
+      - name: cod_ccaa
+        description: "Código INE de la comunidad autónoma."
+      - name: ccaa
+        description: "Nombre de la comunidad autónoma."
+      - name: lat
+        description: "Latitud de la estación (grados WGS84)."
+      - name: lon
+        description: "Longitud de la estación (grados WGS84)."
+      - name: contaminante
+        description: "NO2 (dióxido de nitrógeno), PM10, PM2.5 (partículas) u O3 (ozono)."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['NO2', 'PM10', 'PM2.5', 'O3']
+      - name: media_ugm3
+        description: "Concentración media anual en µg/m³ (NO2, PM10 y PM2.5)."
+      - name: dias_superacion
+        description: "PM10: días con media diaria > 50 µg/m³; O3: días con máximo de las medias octohorarias > 120 µg/m³."
+      - name: dias_superacion_3a
+        description: "O3: días con máximo octohorario > 120 µg/m³, media de los tres últimos años (criterio del valor objetivo)."
+      - name: horas_superacion
+        description: "NO2: horas con media horaria > 200 µg/m³."
+      - name: cobertura_pct
+        description: "Porcentaje de datos válidos del año (mínimo 75 %)."
+      - name: provisional
+        description: "Dato aún no validado por la EEA (último año)."
+      - name: fuente
+        description: "EEA AirBase o EEA e-Reporting."
+      - name: supera_limite_vigente
+        description: "La estación supera el valor límite vigente (NO2 40, PM10 40, PM2.5 25 µg/m³; O3 más de 25 días)."
+      - name: supera_limite_2030
+        description: "La estación supera el límite de la UE para 2030 (NO2 20, PM10 20, PM2.5 10 µg/m³; O3 más de 18 días)."
+      - name: supera_guia_oms
+        description: "La estación supera la guía de la OMS de 2021 (NO2 10, PM10 15, PM2.5 5 µg/m³); nulo en el ozono."
+
+  - name: aire_espana_anual
+    description: >
+      Evolución de la calidad del aire en España por año, contaminante y grupo de
+      estaciones (todas, tráfico urbano, fondo urbano, fondo suburbano, fondo rural,
+      industrial): media simple de las estaciones, mediana, máximo y % de estaciones por
+      encima de cada umbral. La red de estaciones cambia con los años.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: contaminante
+        description: "NO2, PM10, PM2.5 u O3."
+        tests: [not_null]
+      - name: grupo_estaciones
+        description: "Todas, Tráfico urbano, Fondo urbano, Fondo suburbano, Fondo rural o Industrial."
+        tests: [not_null]
+      - name: n_estaciones
+        description: "Estaciones con dato válido."
+      - name: media_ugm3
+        description: "Media de las medias anuales de las estaciones, µg/m³ (no en O3)."
+      - name: mediana_ugm3
+        description: "Mediana de las medias anuales de las estaciones, µg/m³."
+      - name: max_ugm3
+        description: "Media anual de la estación más alta, µg/m³."
+      - name: dias_superacion_3a_medios
+        description: "O3: media de los días con máximo octohorario > 120 µg/m³ (media de 3 años)."
+      - name: n_supera_limite_vigente
+        description: "Estaciones por encima del límite vigente."
+      - name: supera_limite_vigente_pct
+        description: "% de estaciones por encima del límite vigente."
+      - name: supera_limite_2030_pct
+        description: "% de estaciones por encima del límite de la UE para 2030."
+      - name: supera_guia_oms_pct
+        description: "% de estaciones por encima de la guía de la OMS de 2021 (no en O3)."
+      - name: provisional
+        description: "Algún dato del año es provisional."
+
+  - name: aire_municipios
+    description: >
+      Calidad del aire por municipio (código INE) y año: número de estaciones, media de sus
+      medias anuales, la peor estación y su valor, para NO2, PM10 y PM2.5, con la población
+      del padrón.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_mun
+        description: "Código INE del municipio."
+        tests: [not_null]
+      - name: municipio
+        description: "Nombre del municipio."
+      - name: cod_prov
+        description: "Código INE de la provincia."
+      - name: provincia
+        description: "Provincia."
+      - name: cod_ccaa
+        description: "Código INE de la comunidad."
+      - name: ccaa
+        description: "Comunidad autónoma."
+      - name: contaminante
+        description: "NO2, PM10 o PM2.5."
+      - name: n_estaciones
+        description: "Estaciones del municipio con dato válido."
+      - name: n_estaciones_trafico
+        description: "De ellas, estaciones de tráfico."
+      - name: media_ugm3
+        description: "Media de las medias anuales de sus estaciones, µg/m³."
+      - name: max_ugm3
+        description: "Media anual de la peor estación, µg/m³."
+      - name: estacion_peor
+        description: "Nombre de la peor estación."
+      - name: tipo_estacion_peor
+        description: "Tipo de la peor estación."
+      - name: poblacion
+        description: "Población del municipio (padrón del año o el último disponible)."
+      - name: provisional
+        description: "Algún dato del año es provisional."
+
+  - name: aire_umbral_poblacion
+    description: >
+      Elaboración propia (docs/elaboracion-propia/aire.md): por año, contaminante y umbral
+      (límite vigente, límite UE 2030, guía OMS 2021), estaciones por encima y población
+      española que vive en municipios con al menos una estación por encima, en número y
+      en % de la población de España.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: contaminante
+        description: "NO2, PM10, PM2.5 u O3."
+        tests: [not_null]
+      - name: umbral
+        description: "Límite vigente, Límite UE 2030 o Guía OMS 2021."
+        tests: [not_null]
+      - name: orden
+        description: "Orden del umbral (1 vigente, 2 UE 2030, 3 OMS)."
+      - name: valor_umbral
+        description: "Valor del umbral."
+      - name: unidad
+        description: "Unidad del umbral."
+      - name: n_estaciones
+        description: "Estaciones con dato válido."
+      - name: n_estaciones_sobre
+        description: "Estaciones por encima del umbral."
+      - name: estaciones_sobre_pct
+        description: "% de estaciones por encima del umbral."
+      - name: n_municipios_medidos
+        description: "Municipios con alguna estación de ese contaminante."
+      - name: n_municipios_sobre
+        description: "Municipios con al menos una estación por encima del umbral."
+      - name: poblacion_sobre
+        description: "Población de esos municipios (padrón)."
+      - name: poblacion_cubierta
+        description: "Población de los municipios con alguna estación de ese contaminante."
+      - name: poblacion_sobre_pct
+        description: "Población de municipios con alguna estación por encima, en % de la población de España."
+      - name: poblacion_cubierta_pct
+        description: "Población de municipios con estación, en % de la población de España."
+      - name: anio_padron
+        description: "Año del padrón usado (el del dato o el más cercano anterior; 1996 para años anteriores)."
+
+  - name: aire_ciudades_retraso
+    description: >
+      Elaboración propia (docs/elaboracion-propia/aire.md): para cada municipio que sigue
+      midiendo NO2 o PM2.5, valor de su peor estación en el último año, pendiente de la
+      tendencia lineal de los últimos diez años, año en que la recta bajaría del límite de
+      la UE para 2030 y años de retraso respecto a 2030. Aproximación.
+    columns:
+      - name: cod_mun
+        description: "Código INE del municipio."
+        tests: [not_null]
+      - name: municipio
+        description: "Municipio."
+      - name: cod_prov
+        description: "Código INE de la provincia."
+      - name: provincia
+        description: "Provincia."
+      - name: cod_ccaa
+        description: "Código INE de la comunidad."
+      - name: ccaa
+        description: "Comunidad autónoma."
+      - name: poblacion
+        description: "Población del municipio en el último año con dato."
+      - name: contaminante
+        description: "NO2 o PM2.5."
+        tests: [not_null]
+      - name: limite_2030
+        description: "Límite de la UE para 2030 (µg/m³ de media anual)."
+      - name: anio_desde
+        description: "Primer año de la ventana de tendencia."
+      - name: anio_ultimo
+        description: "Último año con dato."
+      - name: n_anios_tendencia
+        description: "Años con dato en la ventana de diez años."
+      - name: valor_ultimo
+        description: "Media anual de la peor estación en el último año, µg/m³."
+      - name: media_ultimo
+        description: "Media de las estaciones del municipio en el último año, µg/m³."
+      - name: estacion_peor
+        description: "Peor estación en el último año."
+      - name: pendiente_anual
+        description: "Pendiente de la tendencia lineal de la peor estación, µg/m³ por año."
+      - name: anio_cumple
+        description: "Año en que la tendencia bajaría del límite de 2030 (el último año si ya cumple); nulo si no hay tendencia a la baja o serie suficiente."
+      - name: retraso_anios
+        description: "anio_cumple - 2030: años de retraso (positivo) o de adelanto (negativo)."
+      - name: situacion
+        description: "Ya cumple, Cumpliría a tiempo, Llegaría tarde, Sin tendencia a la baja o Sin serie suficiente."
+        tests: [not_null]
+
+  - name: aire_salud_paises
+    description: >
+      Muertes atribuibles a la contaminación del aire por país (y UE-27) y año, 2005-2023
+      (EEA, escenario guías OMS 2021): PM2.5 y NO2 (exposición prolongada, 30 años o más) y
+      ozono (exposición a corto plazo, SOMO35), muertes por 100.000 habitantes y
+      concentración media ponderada por población.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano."
+      - name: es_ue
+        description: "Estado miembro de la UE-27."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: contaminante
+        description: "PM2.5, NO2 u O3."
+        tests: [not_null]
+      - name: conc_ponderada_ugm3
+        description: "Concentración media anual ponderada por población, µg/m³ (PM2.5 y NO2)."
+      - name: somo35_ugm3_dia
+        description: "Ozono: SOMO35 ponderado por población (suma anual de los máximos octohorarios por encima de 70 µg/m³), µg/m³·día."
+      - name: muertes
+        description: "Muertes atribuibles (estimación central)."
+      - name: muertes_min
+        description: "Límite inferior del intervalo de confianza del 95 %."
+      - name: muertes_max
+        description: "Límite superior del intervalo de confianza del 95 %."
+      - name: muertes_por_100k_hab
+        description: "Muertes atribuibles por 100.000 habitantes (población de Eurostat)."
+      - name: poblacion
+        description: "Población usada en la tasa."
+
+  - name: aire_salud_provincias
+    description: >
+      Muertes atribuibles a la contaminación del aire por provincia y año, 2005-2023 (EEA,
+      NUTS3; Baleares suma sus islas; sin Canarias), por 100.000 habitantes del padrón, con
+      la concentración media ponderada por población.
+    columns:
+      - name: cod_prov
+        description: "Código INE de la provincia."
+        tests: [not_null]
+      - name: provincia
+        description: "Provincia."
+      - name: cod_ccaa
+        description: "Código INE de la comunidad."
+      - name: ccaa
+        description: "Comunidad autónoma."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: contaminante
+        description: "PM2.5, NO2 u O3."
+        tests: [not_null]
+      - name: conc_ponderada_ugm3
+        description: "Concentración media anual ponderada por población, µg/m³ (PM2.5 y NO2)."
+      - name: somo35_ugm3_dia
+        description: "Ozono: SOMO35 ponderado por población, µg/m³·día."
+      - name: muertes
+        description: "Muertes atribuibles (estimación central)."
+      - name: muertes_min
+        description: "Límite inferior del intervalo de confianza del 95 %."
+      - name: muertes_max
+        description: "Límite superior del intervalo de confianza del 95 %."
+      - name: muertes_por_100k_hab
+        description: "Muertes atribuibles por 100.000 habitantes (padrón INE)."
+      - name: poblacion
+        description: "Población usada en la tasa."
+
+  - name: aire_ciudades_europa
+    description: >
+      Concentración media de PM2.5 y NO2 ponderada por población y muertes atribuibles en
+      unas 700 ciudades europeas (EEA, límite municipal de la Urban Audit), 2005-2023.
+    columns:
+      - name: cod_ciudad
+        description: "Código de ciudad de la Urban Audit (Eurostat), p. ej. ES001C."
+        tests: [not_null]
+      - name: ciudad
+        description: "Nombre de la ciudad."
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 del país."
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano."
+      - name: es_espana
+        description: "Ciudad española."
+      - name: es_capital
+        description: "Capital del país."
+      - name: cod_mun
+        description: "Código INE del municipio (solo ciudades españolas casadas)."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: contaminante
+        description: "PM2.5 o NO2."
+      - name: conc_ponderada_ugm3
+        description: "Concentración media anual ponderada por población, µg/m³."
+      - name: muertes
+        description: "Muertes atribuibles (estimación central)."
+      - name: muertes_por_100k_afectados
+        description: "Muertes atribuibles por 100.000 personas de 30 años o más."
+      - name: poblacion_afectada
+        description: "Población de 30 años o más."
+
+  - name: aire_emisiones_sectores
+    description: >
+      Emisiones de contaminantes atmosféricos de España (NOx, PM2,5, SOx, NH3, COVNM) por
+      sector y año, en toneladas, kg por habitante y cuota del total (Eurostat env_air_emis).
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_contaminante
+        description: "Código de Eurostat: NOX, PM2_5, SOX, NH3, NMVOC."
+        tests: [not_null]
+      - name: contaminante
+        description: "Nombre del contaminante."
+      - name: sector
+        description: "Sector emisor (agrupación de códigos NFR)."
+        tests: [not_null]
+      - name: toneladas
+        description: "Emisiones en toneladas."
+      - name: kg_hab
+        description: "Emisiones en kg por habitante."
+      - name: cuota_pct
+        description: "Cuota del sector en el total del contaminante y año, %."
+
+  - name: aire_emisiones_paises
+    description: >
+      Emisiones totales de NOx, PM2,5, SOx, NH3 y COVNM por país y año (Eurostat
+      env_air_emis, total para el cumplimiento), en toneladas y kg por habitante, variación
+      frente a 2005 y, para España, compromisos de reducción de la Directiva de techos.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_contaminante
+        description: "Código de Eurostat: NOX, PM2_5, SOX, NH3, NMVOC."
+        tests: [not_null]
+      - name: contaminante
+        description: "Nombre del contaminante."
+      - name: toneladas
+        description: "Emisiones en toneladas."
+      - name: kg_hab
+        description: "Emisiones en kg por habitante."
+      - name: var_2005_pct
+        description: "Variación de las emisiones frente a 2005, %."
+      - name: compromiso_2020_pct
+        description: "España: variación exigida frente a 2005 en cada año de 2020 a 2029, % (negativo)."
+      - name: compromiso_2030_pct
+        description: "España: variación exigida frente a 2005 desde 2030, % (negativo)."

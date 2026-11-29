@@ -1,0 +1,281 @@
+version: 2
+
+models:
+  - name: deuda_sectores
+    description: >
+      Deuda pública de España por subsector de las administraciones (total AAPP,
+      Administración central, comunidades autónomas, corporaciones locales y
+      Seguridad Social), anual desde 1995, según la notificación del Procedimiento
+      de Déficit Excesivo de Eurostat (gov_10dd_edpt1): deuda en millones de euros,
+      % del PIB, por habitante en euros corrientes y constantes y saldo de
+      financiación. La deuda de los subsectores no está consolidada entre
+      ellos: su suma supera el total.
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_sector || '|' || anio"
+    columns:
+      - name: anio
+        description: "Año (deuda a 31 de diciembre; intereses y saldo, del año)."
+        tests: [not_null]
+      - name: cod_sector
+        description: "Código SEC 2010 del subsector (S13, S1311, S1312, S1313, S1314)."
+        tests: [not_null]
+      - name: sector
+        description: "Subsector: Total AAPP, Administración central, Comunidades autónomas, Corporaciones locales o Seguridad Social."
+        tests: [not_null]
+      - name: orden
+        description: "Orden de presentación (0 el total)."
+      - name: deuda_meur
+        description: "Deuda bruta PDE a fin de año, millones de euros corrientes."
+        tests: [not_null]
+      - name: deuda_pib_pct
+        description: "Deuda en % del PIB de España."
+      - name: deuda_eur_hab
+        description: "Deuda por habitante, euros corrientes (padrón del INE)."
+      - name: deuda_eur_hab_real
+        description: "Deuda por habitante en euros constantes del año base (IPC del INE). NULL antes de 1996."
+      - name: saldo_pib_pct
+        description: "Capacidad (+) o necesidad (-) de financiación en % del PIB (déficit si es negativo)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: deuda_mensual
+    description: >
+      Deuda PDE de las administraciones públicas mes a mes desde enero de 1995
+      (Banco de España, Boletín Estadístico, cuadro 11.b): total consolidado y
+      subsectores (Estado, organismos de la Administración central, comunidades,
+      corporaciones locales, Seguridad Social) y la deuda entre administraciones que
+      se resta al consolidar; en millones de euros y por habitante en euros
+      corrientes y constantes.
+    tests:
+      - unique:
+          arguments:
+            column_name: "sector || '|' || fecha"
+    columns:
+      - name: fecha
+        description: "Primer día del mes (el dato es el saldo a fin de mes)."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: mes
+        description: "Mes (1-12)."
+      - name: sector
+        description: "Total AAPP, Estado, Organismos de la Administración central, Comunidades autónomas, Corporaciones locales, Seguridad Social o Deuda entre administraciones."
+        tests: [not_null]
+      - name: orden
+        description: "Orden de presentación (0 el total, 6 la consolidación)."
+      - name: es_consolidacion
+        description: "TRUE en la fila de la deuda que unas administraciones tienen de otras (se resta a la suma de subsectores)."
+      - name: deuda_meur
+        description: "Deuda PDE a fin de mes, millones de euros corrientes."
+        tests: [not_null]
+      - name: deuda_eur_hab
+        description: "Deuda por habitante, euros corrientes."
+      - name: deuda_eur_hab_real
+        description: "Deuda por habitante en euros constantes del año base (deflactor anual del IPC; en el año en curso, media de los meses publicados). NULL antes de 1996."
+      - name: anio_poblacion
+        description: "Año del padrón usado para el cálculo por habitante (el último publicado si el del mes aún no existe)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: deuda_tenedores
+    description: >
+      Deuda PDE de las administraciones públicas a fin de trimestre por tenedor
+      (Banco de España, Boletín Estadístico, cuadro 11.13), desde 1995: Banco de
+      España, otras instituciones financieras residentes, otros residentes y no
+      residentes, y el total; millones de euros y cuota sobre el total.
+    tests:
+      - unique:
+          arguments:
+            column_name: "tenedor || '|' || fecha"
+    columns:
+      - name: fecha
+        description: "Primer día del trimestre (el dato es el saldo a su final)."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: trimestre
+        description: "Trimestre (1-4)."
+      - name: tenedor
+        description: "Banco de España, Otras instituciones financieras residentes (bancos, aseguradoras, fondos), Otros residentes (empresas no financieras, hogares, AAPP), No residentes o Total."
+        tests: [not_null]
+      - name: orden
+        description: "Orden de presentación (0 el total)."
+      - name: deuda_meur
+        description: "Deuda en manos de ese tenedor, millones de euros corrientes."
+        tests: [not_null]
+      - name: cuota_pct
+        description: "Porcentaje de la deuda total en manos de ese tenedor."
+
+  - name: deuda_paises
+    description: >
+      Deuda pública e intereses de las administraciones públicas por país desde
+      1995 (Eurostat): España, países de la UE y UE-27. Deuda en % del PIB, por
+      habitante en euros corrientes y constantes, intereses en % del PIB y por
+      habitante, saldo total y primario, intereses frente al gasto público total
+      (y en días de gasto al año) y frente al gasto en educación, y gasto en
+      educación, sanidad y defensa en % del PIB (COFOG).
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || anio"
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano (UE-27 la media de la Unión)."
+        tests: [not_null]
+      - name: es_ue
+        description: "TRUE si el país es miembro de la UE-27."
+      - name: es_media_ue
+        description: "TRUE en la fila del agregado UE-27."
+      - name: deuda_meur
+        description: "Deuda bruta consolidada PDE a fin de año, millones de euros corrientes."
+      - name: deuda_pib_pct
+        description: "Deuda en % del PIB."
+        tests: [not_null]
+      - name: deuda_eur_hab
+        description: "Deuda por habitante, euros corrientes (población de Eurostat)."
+      - name: deuda_eur_hab_real
+        description: "Deuda por habitante en euros constantes del año base, deflactada con el IPCA de cada país."
+      - name: intereses_meur
+        description: "Intereses pagados en el año, millones de euros corrientes."
+      - name: intereses_pib_pct
+        description: "Intereses pagados en % del PIB."
+      - name: intereses_eur_hab_real
+        description: "Intereses por habitante en euros constantes del año base."
+      - name: saldo_pib_pct
+        description: "Capacidad (+) o necesidad (-) de financiación en % del PIB."
+      - name: saldo_primario_pib_pct
+        description: "Saldo primario (saldo sin contar los intereses) en % del PIB."
+      - name: gasto_total_meur
+        description: "Gasto total de las administraciones públicas (gov_10a_main, TE), millones de euros."
+      - name: intereses_gasto_pct
+        description: "Intereses en % del gasto público total (elaboración propia)."
+      - name: dias_gasto_intereses
+        description: "Días del gasto público de un año que equivalen a los intereses: intereses / gasto total x 365 (elaboración propia)."
+      - name: educacion_pib_pct
+        description: "Gasto de las AAPP en educación (COFOG GF09), % del PIB."
+      - name: sanidad_pib_pct
+        description: "Gasto de las AAPP en sanidad (COFOG GF07), % del PIB."
+      - name: defensa_pib_pct
+        description: "Gasto de las AAPP en defensa (COFOG GF02), % del PIB."
+      - name: intereses_frente_educacion_pct
+        description: "Intereses en % del gasto público en educación del mismo año (elaboración propia)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: deuda_dinamica
+    description: >
+      Elaboración propia: descomposición de la variación anual de la deuda pública
+      en % del PIB (España, países de la UE y UE-27) en saldo primario, intereses,
+      efecto del crecimiento del PIB nominal y ajuste stock-flujo (residuo), con la
+      notificación PDE de Eurostat en moneda nacional. Método en
+      docs/elaboracion-propia/deuda.md.
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || anio"
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: deuda_pib_pct
+        description: "Deuda en % del PIB a fin de año (recalculada con los importes)."
+        tests: [not_null]
+      - name: variacion_pp
+        description: "Variación de la deuda en % del PIB frente al año anterior, puntos."
+        tests: [not_null]
+      - name: efecto_saldo_primario_pp
+        description: "Aportación del déficit primario (positivo) o superávit primario (negativo), puntos del PIB."
+      - name: efecto_intereses_pp
+        description: "Aportación de los intereses pagados, puntos del PIB."
+      - name: efecto_crecimiento_pp
+        description: "Aportación del crecimiento del PIB nominal (negativa cuando el PIB crece), puntos."
+      - name: ajuste_stock_flujo_pp
+        description: "Resto: operaciones financieras y valoraciones que cambian la deuda sin pasar por el déficit, puntos del PIB."
+      - name: crecimiento_nominal_pct
+        description: "Crecimiento del PIB nominal, %."
+      - name: tipo_implicito_pct
+        description: "Intereses del año en % de la deuda a fin del año anterior (coste medio aparente)."
+
+  - name: deuda_tesoro_mensual
+    description: >
+      Coste y plazo de la deuda del Estado mes a mes desde 2001 (Tesoro Público):
+      tipo de interés medio de la deuda viva, tipo efectivo medio de las nuevas
+      emisiones del mes y vida media (mensual en los dos últimos años; antes, dato de
+      fin de año desde 2007 puesto en diciembre).
+    columns:
+      - name: fecha
+        description: "Primer día del mes."
+        tests: [not_null, unique]
+      - name: anio
+        description: "Año."
+      - name: mes
+        description: "Mes (1-12)."
+      - name: tipo_medio_viva_pct
+        description: "Tipo de interés medio de la deuda del Estado en circulación a fin de mes, %."
+      - name: tipo_nuevas_emisiones_pct
+        description: "Tipo efectivo medio de las emisiones del mes, % (NULL si no hubo)."
+      - name: vida_media_anios
+        description: "Vida media de la deuda del Estado, años."
+
+  - name: deuda_tesoro_anual
+    description: >
+      Coste y plazo de la deuda del Estado por año desde 2001 (Tesoro Público): tipo
+      medio de la deuda viva y vida media a fin de año (o del último mes publicado) y
+      tipo efectivo medio de las emisiones del año.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null, unique]
+      - name: tipo_medio_viva_pct
+        description: "Tipo de interés medio de la deuda del Estado en circulación al final del periodo, %."
+      - name: tipo_nuevas_emisiones_pct
+        description: "Tipo efectivo medio de lo emitido en el año (media del Tesoro), %."
+      - name: vida_media_anios
+        description: "Vida media de la deuda del Estado al final del periodo, años (desde 2007)."
+      - name: ultimo_mes
+        description: "Último mes con dato del año."
+      - name: es_parcial
+        description: "TRUE si el año aún no está completo."
+
+  - name: deuda_bono_10
+    description: >
+      Rendimiento mensual de la deuda pública a 10 años por país (Eurostat
+      irt_lt_mcby_m) desde 1980 y diferencial con Alemania en puntos básicos (prima
+      de riesgo).
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || fecha"
+    columns:
+      - name: fecha
+        description: "Primer día del mes."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: mes
+        description: "Mes (1-12)."
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27, EA la zona euro)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: es_ue
+        description: "TRUE si el país es miembro de la UE-27."
+      - name: rendimiento_pct
+        description: "Rendimiento medio del mes del bono a 10 años, % anual."
+        tests: [not_null]
+      - name: diferencial_alemania_pb
+        description: "Diferencia con el bono alemán del mismo mes, puntos básicos (prima de riesgo)."

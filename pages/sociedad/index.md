@@ -222,6 +222,102 @@ ORDER BY fecha
         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Generales desde 1977, europeas y municipales: participación, voto por partido y bloque, fragmentación, votos por escaño y ganador en cada provincia y municipio.</p>
         <span class="sf-card-cta">Explorar datos →</span>
     </a>
+    <a href="/sociedad/justicia-y-prisiones" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 12.5-8 8a2.119 2.119 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Justicia, policía y prisiones</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Asuntos que entran y se quedan pendientes en los juzgados, meses de espera por jurisdicción y comunidad, jueces y policías por habitante, presos por 100.000 habitantes y gasto en orden público, frente a Europa.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/sociedad/proteccion-social" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Protección social: ayudas y prestaciones</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Ingreso Mínimo Vital, rentas mínimas autonómicas, prestaciones por desempleo y pensiones no contributivas por comunidad y provincia, gasto social frente a la UE y cuánta pobreza reducen las transferencias.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/sociedad/dependencia-y-cuidados" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Dependencia y cuidado de los mayores</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Personas atendidas y en lista de espera por cada 1.000 mayores, tiempo de espera real, residencias y quién paga.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/sociedad/igualdad-de-genero" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Mujeres y hombres: empleo, salarios y poder</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Brecha salarial por hora y anual, empleo y cuidados, pensiones, mujeres en parlamentos, consejos y alcaldías, e índice de igualdad del EIGE.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/sociedad/violencia-de-genero" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Violencia de género</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Mujeres asesinadas desde 2003 por comunidad y provincia, denuncias, órdenes de protección denegadas, VioGén, pulseras, 016 y comparación europea.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/sociedad/jovenes" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Jóvenes: la brecha entre generaciones</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Emancipación, paro, salarios por edad, renta, vivienda, gasto público por edad e índice de brecha generacional.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/sociedad/habitos-y-salud-mental" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Hábitos de vida, drogas y salud mental</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Tabaco, obesidad, alcohol, drogas, depresión, suicidio, aborto y vacunación por comunidad, nivel de estudios y frente a Europa.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/sociedad/universidad" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Universidad</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Estudiantes desde 1985, qué se estudia, precio de la matrícula por comunidad, becas, empleo y base de cotización de cada carrera, abandono, financiación y profesorado.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/sociedad/escuela-y-profesorado" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17"/><path d="m4 6 8-4 8 4"/><path d="M6 5v17"/><circle cx="12" cy="9" r="2"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">La escuela por dentro</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">PISA por comunidad, repetición, alumnos por aula y por profesor, salario del profesorado, escuela infantil 0-2 y gasto por alumno.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/sociedad/atencion-primaria" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Atención primaria</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Cita con el médico de familia, médicos y enfermeras, consultas por médico, urgencias, gasto en primaria y relevo de los médicos.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/sociedad/internet-y-banda-ancha" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Internet, banda ancha y brecha digital</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Cobertura de fibra y 5G por municipio, habitantes sin conexión rápida, brecha rural, uso de internet por edad, operadores y uso de la IA en las empresas.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/sociedad/congreso" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">El Congreso en datos</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Quién se sienta en el Congreso, qué vota, con quién gana el Gobierno, cuántas leyes aprueba y si contesta a tiempo las preguntas.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
 </div>
 
 <div class="sf-sources-footer">

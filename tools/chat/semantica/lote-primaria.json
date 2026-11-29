@@ -1,0 +1,600 @@
+[
+  {
+    "tabla": "primaria_ccaa",
+    "usar": true,
+    "tema": "Atención primaria por comunidad: médicos y enfermeras de los centros de salud, consultas, urgencias, cita con el médico de familia y satisfacción",
+    "preguntas": [
+      "¿Cuánto se tarda en conseguir cita con el médico de familia?",
+      "¿Qué comunidad tiene más médicos de primaria por habitante?",
+      "¿Cuántas consultas atiende un médico de familia al día?",
+      "¿Han aumentado las urgencias hospitalarias?"
+    ],
+    "medidas": [
+      {
+        "columna": "cita_24_48h_pct",
+        "nombre": "personas que consiguieron cita con el médico de familia el mismo día o al siguiente",
+        "unidad": "%",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "medicos_ap_por_1000_asig",
+        "nombre": "médicos de familia y pediatras de atención primaria por 1.000 personas asignadas",
+        "unidad": "por cada 1.000 personas asignadas",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "enfermeras_ap_por_1000_asig",
+        "nombre": "enfermeras de atención primaria por 1.000 personas asignadas",
+        "unidad": "por cada 1.000 personas asignadas",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "enfermeras_por_medico_ap",
+        "nombre": "enfermeras de primaria por médico de primaria",
+        "unidad": "enfermeras por médico",
+        "tipo": "ratio"
+      },
+      {
+        "columna": "consultas_medicina_por_hab",
+        "nombre": "consultas al médico de primaria por persona y año",
+        "unidad": "consultas por persona",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "consultas_enfermeria_por_hab",
+        "nombre": "consultas de enfermería de primaria por persona y año",
+        "unidad": "consultas por persona",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "urgencias_ap_por_1000_hab",
+        "nombre": "urgencias de atención primaria por 1.000 personas asignadas",
+        "unidad": "por cada 1.000 personas",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "urgencias_hosp_por_1000_hab",
+        "nombre": "urgencias hospitalarias por 1.000 habitantes",
+        "unidad": "por cada 1.000 habitantes",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "valoracion_ap_pct",
+        "nombre": "personas que valoran bien o muy bien la atención de su médico de familia",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "valoracion_ae_pct",
+        "nombre": "personas que valoran bien o muy bien la atención del especialista",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "satisfaccion_sistema",
+        "nombre": "satisfacción con el funcionamiento de la sanidad pública (1 a 10)",
+        "unidad": "puntos sobre 10",
+        "tipo": "media"
+      },
+      {
+        "columna": "consultas_por_medico_dia",
+        "nombre": "consultas por médico de primaria y día laborable (elaboración propia)",
+        "unidad": "consultas por médico y día",
+        "tipo": "ratio"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa"
+      ],
+      "nivel": null,
+      "codigo": "cod_ccaa",
+      "nombre": "ccaa",
+      "espana": {
+        "columna": "cod_ccaa",
+        "valor": "00"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ministerio de Sanidad, Indicadores Clave del SNS (SIAP y Barómetro Sanitario). El Barómetro no se hizo en 2020 y 2021; Cataluña tiene ruptura de serie de personal desde 2020."
+  },
+  {
+    "tabla": "primaria_gasto_ccaa",
+    "usar": true,
+    "tema": "Gasto público de las comunidades en atención primaria y en farmacia de receta, por habitante y en % del gasto sanitario",
+    "preguntas": [
+      "¿Cuánto se gasta en atención primaria por habitante?",
+      "¿Qué comunidad dedica más parte de su gasto sanitario a la primaria?",
+      "¿Se llega al 25 % del gasto sanitario en primaria?",
+      "¿Cuánto se gasta en recetas por habitante?"
+    ],
+    "medidas": [
+      {
+        "columna": "gasto_ap_eur_hab_real",
+        "nombre": "gasto en atención primaria por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "nivel",
+        "principal": true
+      },
+      {
+        "columna": "ap_pct",
+        "nombre": "peso de la atención primaria en el gasto sanitario público",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "gasto_ap_eur_hab",
+        "nombre": "gasto en atención primaria por habitante en euros corrientes",
+        "unidad": "€ por habitante",
+        "tipo": "nivel",
+        "real": "gasto_ap_eur_hab_real"
+      },
+      {
+        "columna": "gasto_ap_meur",
+        "nombre": "gasto en atención primaria",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "gasto_ap_meur_real"
+      },
+      {
+        "columna": "gasto_ap_meur_real",
+        "nombre": "gasto en atención primaria en euros constantes",
+        "unidad": "millones de €",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "gasto_farmacia_meur",
+        "nombre": "gasto en farmacia de receta",
+        "unidad": "millones de €",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "gasto_farmacia_eur_hab_real",
+        "nombre": "gasto en farmacia de receta por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "farmacia_pct",
+        "nombre": "peso de la farmacia de receta en el gasto sanitario público",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "gasto_hospital_eur_hab_real",
+        "nombre": "gasto en hospitales y especialistas por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "hospital_pct",
+        "nombre": "peso de hospitales y especialistas en el gasto sanitario público",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "gasto_total_meur",
+        "nombre": "gasto sanitario público de la comunidad",
+        "unidad": "millones de €",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "gasto_total_eur_hab_real",
+        "nombre": "gasto sanitario público por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "nivel"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa"
+      ],
+      "nivel": null,
+      "codigo": "cod_ccaa",
+      "nombre": "ccaa",
+      "espana": {
+        "columna": "cod_ccaa",
+        "valor": "00"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Estadística de Gasto Sanitario Público, clasificación funcional; la fila 00 es el total de las 17 comunidades (sin Ceuta y Melilla); los dos últimos años son provisionales."
+  },
+  {
+    "tabla": "primaria_colegiados",
+    "usar": true,
+    "tema": "Médicos colegiados por provincia y comunidad, por edad: envejecimiento, jubilaciones próximas y relevo",
+    "preguntas": [
+      "¿Cuántos médicos hay por habitante en mi provincia?",
+      "¿Qué provincia tiene los médicos más mayores?",
+      "¿Cuántos médicos se jubilarán en los próximos años?",
+      "¿Hay relevo de médicos jóvenes?"
+    ],
+    "medidas": [
+      {
+        "columna": "medicos_por_100k_hab",
+        "nombre": "médicos colegiados por 100.000 habitantes",
+        "unidad": "por cada 100.000 habitantes",
+        "tipo": "tasa",
+        "principal": true
+      },
+      {
+        "columna": "medicos",
+        "nombre": "médicos colegiados",
+        "unidad": "médicos",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "medicas",
+        "nombre": "médicas colegiadas",
+        "unidad": "médicas",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "menores_35",
+        "nombre": "médicos colegiados menores de 35 años",
+        "unidad": "médicos",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "de_35_44",
+        "nombre": "médicos de 35 a 44 años",
+        "unidad": "médicos",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "de_45_54",
+        "nombre": "médicos de 45 a 54 años",
+        "unidad": "médicos",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "de_55_64",
+        "nombre": "médicos de 55 a 64 años",
+        "unidad": "médicos",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "de_65_69",
+        "nombre": "médicos de 65 a 69 años",
+        "unidad": "médicos",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "de_70_mas",
+        "nombre": "médicos de 70 y más años",
+        "unidad": "médicos",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "mujeres_pct",
+        "nombre": "porcentaje de mujeres entre los médicos",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "de_55_64_pct",
+        "nombre": "porcentaje de médicos de 55 a 64 años",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "de_65_mas_pct",
+        "nombre": "porcentaje de médicos de 65 y más años",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "de_55_mas_pct",
+        "nombre": "porcentaje de médicos de 55 y más años",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "relevo_por_100",
+        "nombre": "médicos menores de 35 por cada 100 de 55 a 64 años (elaboración propia)",
+        "unidad": "por cada 100",
+        "tipo": "ratio"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa",
+        "provincia"
+      ],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": {
+        "columna": "cod",
+        "valor": "00"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "INE; colegiados (incluye jubilados colegiados) por provincia del colegio, no del trabajo; solo 2024 y 2025."
+  },
+  {
+    "tabla": "primaria_colegiados_serie",
+    "usar": true,
+    "tema": "Médicos y enfermeros colegiados en España desde 1966",
+    "preguntas": [
+      "¿Cuántos médicos hay en España?",
+      "¿Cuántos enfermeros hay por médico?",
+      "¿Cuántas mujeres médicas hay?"
+    ],
+    "medidas": [
+      {
+        "columna": "medicos_por_100k_hab",
+        "nombre": "médicos colegiados por 100.000 habitantes",
+        "unidad": "por cada 100.000 habitantes",
+        "tipo": "tasa",
+        "principal": true
+      },
+      {
+        "columna": "medicos",
+        "nombre": "médicos colegiados",
+        "unidad": "médicos",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "enfermeros",
+        "nombre": "enfermeros colegiados",
+        "unidad": "enfermeros",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "enfermeros_por_100k_hab",
+        "nombre": "enfermeros colegiados por 100.000 habitantes",
+        "unidad": "por cada 100.000 habitantes",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "enfermeros_por_medico",
+        "nombre": "enfermeros colegiados por médico colegiado",
+        "unidad": "enfermeros por médico",
+        "tipo": "ratio"
+      },
+      {
+        "columna": "medicos_mujeres_pct",
+        "nombre": "porcentaje de mujeres entre los médicos colegiados",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "INE, Estadística de Profesionales Sanitarios Colegiados; tasas por habitante desde 1996."
+  },
+  {
+    "tabla": "primaria_mir",
+    "usar": true,
+    "tema": "Plazas MIR y de medicina de familia por convocatoria y si bastan para relevar a los médicos que se jubilan",
+    "preguntas": [
+      "¿Cuántas plazas MIR hay este año?",
+      "¿Cuántas plazas de medicina de familia salen en el MIR?",
+      "¿Bastan las plazas MIR para sustituir a los médicos que se jubilan?"
+    ],
+    "medidas": [
+      {
+        "columna": "plazas_medicina",
+        "nombre": "plazas MIR de Medicina ofertadas",
+        "unidad": "plazas",
+        "tipo": "flujo",
+        "principal": true
+      },
+      {
+        "columna": "plazas_mfyc",
+        "nombre": "plazas MIR de Medicina Familiar y Comunitaria",
+        "unidad": "plazas",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "mfyc_pct",
+        "nombre": "porcentaje de plazas MIR de medicina de familia",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "medicos_55_64",
+        "nombre": "médicos colegiados de 55 a 64 años",
+        "unidad": "médicos",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "plazas_mir_10_anios",
+        "nombre": "plazas MIR del año por diez",
+        "unidad": "plazas",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "cobertura_relevo_pct",
+        "nombre": "diez promociones MIR frente a los médicos de 55 a 64 años (elaboración propia)",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Notas de prensa del Ministerio de Sanidad; anio es el año del examen. La convocatoria de 2026 no da las plazas de medicina de familia."
+  },
+  {
+    "tabla": "primaria_europa",
+    "usar": true,
+    "tema": "Médicos de familia, enfermeras por médico, consultas y espera médica en los países de la UE",
+    "preguntas": [
+      "¿Cuántos médicos de familia tiene España frente a otros países europeos?",
+      "¿Cuántas enfermeras hay por médico en Europa?",
+      "¿Cuánta gente deja de ir al médico por las listas de espera en la UE?"
+    ],
+    "medidas": [
+      {
+        "columna": "generalistas_por_100k_hab",
+        "nombre": "médicos generalistas por 100.000 habitantes",
+        "unidad": "por cada 100.000 habitantes",
+        "tipo": "tasa",
+        "principal": true
+      },
+      {
+        "columna": "medicos_por_100k_hab",
+        "nombre": "médicos que ejercen por 100.000 habitantes",
+        "unidad": "por cada 100.000 habitantes",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "enfermeras_por_100k_hab",
+        "nombre": "enfermeras que ejercen por 100.000 habitantes",
+        "unidad": "por cada 100.000 habitantes",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "enfermeras_por_medico",
+        "nombre": "enfermeras por médico",
+        "unidad": "enfermeras por médico",
+        "tipo": "ratio"
+      },
+      {
+        "columna": "consultas_medico_por_hab",
+        "nombre": "consultas al médico por habitante y año",
+        "unidad": "consultas por habitante",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "necesidades_no_cubiertas_espera_pct",
+        "nombre": "personas que dejaron de hacerse un examen médico por la lista de espera",
+        "unidad": "% de 16 y más años",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat (hlth_rs_physcat, hlth_rs_prs2, hlth_hc_phys hasta 2021, hlth_silc_08); la media UE-27 solo existe en la espera."
+  },
+  {
+    "tabla": "primaria_centros",
+    "usar": true,
+    "tema": "Centros de salud y consultorios de atención primaria por provincia y comunidad",
+    "preguntas": [
+      "¿Cuántos centros de salud hay en España?",
+      "¿Qué provincia tiene más consultorios por habitante?",
+      "¿Cuántas zonas básicas de salud hay en mi comunidad?"
+    ],
+    "medidas": [
+      {
+        "columna": "centros_salud",
+        "nombre": "centros de salud",
+        "unidad": "centros",
+        "tipo": "nivel",
+        "principal": true
+      },
+      {
+        "columna": "consultorios",
+        "nombre": "consultorios locales",
+        "unidad": "consultorios",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "centros",
+        "nombre": "centros de atención primaria",
+        "unidad": "centros",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "zonas_basicas",
+        "nombre": "zonas básicas de salud",
+        "unidad": "zonas",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "centros_salud_por_100k_hab",
+        "nombre": "centros de salud por 100.000 habitantes",
+        "unidad": "por cada 100.000 habitantes",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "consultorios_por_100k_hab",
+        "nombre": "consultorios locales por 100.000 habitantes",
+        "unidad": "por cada 100.000 habitantes",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "habitantes_por_zona_basica",
+        "nombre": "habitantes por zona básica de salud",
+        "unidad": "habitantes",
+        "tipo": "ratio"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa",
+        "provincia"
+      ],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": {
+        "columna": "cod",
+        "valor": "00"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Catálogo de Centros de Atención Primaria del SNS del último año (una sola foto)."
+  }
+]

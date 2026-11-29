@@ -311,6 +311,62 @@ Salario medio mensual bruto descontada la inflación. [Crecimiento, sectores y d
         <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">La burbuja de 2007, el desplome y la recuperación: empleo, obra pública licitada, viviendas visadas y cemento frente a la UE</div>
         <span class="sf-card-cta">Explorar datos →</span>
     </a>
+    <a href="/economia/afiliacion-y-contratos" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="m9 14 2 2 4-4"/></svg>
+        </div>
+        <div class="font-bold text-slate-900 dark:text-white mt-3">Afiliación, contratos y salario mínimo</div>
+        <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Afiliados a la Seguridad Social por sector, territorio, edad y nacionalidad, contratos indefinidos y temporales antes y después de la reforma laboral, salario mínimo en euros constantes desde 1980, índice de Kaitz y ERTE</div>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/economia/condiciones-de-trabajo" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><path d="M14 6a6 6 0 0 1 6 6v3"/></svg>
+        </div>
+        <div class="font-bold text-slate-900 dark:text-white mt-3">Condiciones de trabajo</div>
+        <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Accidentes de trabajo y muertes por 100.000 trabajadores, enfermedades profesionales, horas, teletrabajo, convenios frente a la inflación, sindicatos y huelgas</div>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/economia/productividad" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+        </div>
+        <div class="font-bold text-slate-900 dark:text-white mt-3">Productividad y convergencia con Europa</div>
+        <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Por qué España no alcanza la media de la UE: productividad por hora, horas, empleo, inversión, salarios, tamaño de empresa y comunidades</div>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/economia/riqueza-de-los-hogares" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg>
+        </div>
+        <div class="font-bold text-slate-900 dark:text-white mt-3">Riqueza, ahorro y deuda de los hogares</div>
+        <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Riqueza neta de los hogares descontada la inflación, brecha entre jóvenes y mayores, qué activos tienen las familias, concentración frente a la zona euro, ahorro, deuda y tipos de las hipotecas</div>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/economia/coste-de-la-vida" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 4-7"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="m9 11 1 9"/><path d="M4.5 15.5h15"/><path d="m15 11-1 9"/></svg>
+        </div>
+        <div class="font-bold text-slate-900 dark:text-white mt-3">Coste de la vida</div>
+        <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Cuánto han subido los productos, cuánto cuestan en euros y en minutos de trabajo, la inflación según los ingresos y si España es cara frente a Europa</div>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/economia/socios-e-inversion-extranjera" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+        </div>
+        <div class="font-bold text-slate-900 dark:text-white mt-3">Socios comerciales e inversión extranjera</div>
+        <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Con quién comercia España, qué vende y compra, de dónde viene la energía, dependencia de China, balanza de pagos e inversión extranjera</div>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
+    <a href="/economia/ciencia-e-innovacion" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+        </div>
+        <div class="font-bold text-slate-900 dark:text-white mt-3">Ciencia e innovación</div>
+        <div class="text-sm text-slate-600 dark:text-slate-400 mt-1">Quién paga la I+D, cuánto del presupuesto de I+D+I se gasta de verdad, años de retraso frente a Europa, investigadores, patentes y empresas innovadoras</div>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
 </Grid>
 
 <div class="sf-sources-footer">

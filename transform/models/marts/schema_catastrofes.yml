@@ -1,0 +1,222 @@
+version: 2
+
+models:
+  - name: catastrofes_danos_asegurados
+    description: >
+      Daños asegurados por riesgos extraordinarios que paga el Consorcio de Compensación de
+      Seguros (inundación, tempestad ciclónica atípica, terremoto, embate de mar, erupción
+      volcánica, terrorismo...), total anual de España desde 2008. Fuente: INE, indicadores de la
+      Agenda 2030 (serie ODS225, dato del Ministerio de Economía). Euros corrientes, euros
+      constantes del último año completo (IPC del INE) y por habitante.
+    columns:
+      - name: anio
+        description: "Año de ocurrencia de los daños"
+        tests: [not_null, unique]
+      - name: danos_meur
+        description: "Daños asegurados, millones de euros corrientes"
+        tests: [not_null]
+      - name: danos_meur_real
+        description: "Daños asegurados, millones de euros constantes del año base (IPC del INE)"
+      - name: poblacion
+        description: "Población de España a 1 de enero (padrón, INE)"
+      - name: danos_eur_hab
+        description: "Daños asegurados por habitante, euros corrientes"
+      - name: danos_eur_hab_real
+        description: "Daños asegurados por habitante, euros constantes del año base"
+      - name: anio_base
+        description: "Año de los euros constantes"
+
+  - name: catastrofes_perdidas_paises
+    description: >
+      Pérdidas económicas totales (aseguradas o no) por fenómenos meteorológicos y climáticos
+      (tormentas, inundaciones, olas de calor y frío, sequías, incendios) por país y año desde
+      1980. Fuente: Eurostat cli_iad_loss (CATDAT/RiskLayer, vía la Agencia Europea de Medio
+      Ambiente). Eurostat las publica a precios constantes de 2022; se pasan a euros del último año
+      completo con el IPCA de cada país. No incluye terremotos ni volcanes.
+    columns:
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE)"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano"
+        tests: [not_null]
+      - name: perdidas_meur_real
+        description: "Pérdidas económicas, millones de euros constantes del año base"
+        tests: [not_null]
+      - name: perdidas_eur_hab_real
+        description: "Pérdidas económicas por habitante, euros constantes del año base"
+      - name: anio_base
+        description: "Año de los euros constantes"
+
+  - name: catastrofes_concentracion_paises
+    description: >
+      Elaboración propia a partir de Eurostat cli_iad_loss: para cada país, pérdidas acumuladas
+      por fenómenos meteorológicos y climáticos desde 1980 en euros constantes, porcentaje que
+      suman los diez peores años de la serie, peor año, y media anual por habitante de toda la
+      serie, de los últimos diez años y de los años anteriores. Método en
+      docs/elaboracion-propia/catastrofes.md.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE)"
+        tests: [not_null, unique]
+      - name: pais
+        description: "Nombre del país en castellano"
+      - name: anio_inicio
+        description: "Primer año de la serie"
+      - name: anio_fin
+        description: "Último año de la serie"
+      - name: perdidas_meur_real
+        description: "Pérdidas acumuladas de toda la serie, millones de euros constantes"
+      - name: pct_10_peores_anios
+        description: "Porcentaje de las pérdidas de toda la serie que suman los diez años con más pérdidas"
+      - name: peor_anio
+        description: "Año con más pérdidas"
+      - name: perdidas_peor_anio_meur_real
+        description: "Pérdidas del peor año, millones de euros constantes"
+      - name: pct_peor_anio
+        description: "Porcentaje de las pérdidas de toda la serie que suma el peor año"
+      - name: perdidas_eur_hab_real_media
+        description: "Media anual de las pérdidas por habitante de toda la serie, euros constantes"
+      - name: perdidas_eur_hab_real_media_10a
+        description: "Media anual de las pérdidas por habitante de los últimos diez años, euros constantes"
+      - name: perdidas_eur_hab_real_media_antes
+        description: "Media anual de las pérdidas por habitante de los años anteriores a los diez últimos, euros constantes"
+      - name: anio_base
+        description: "Año de los euros constantes"
+
+  - name: catastrofes_fallecidos
+    description: >
+      Defunciones por exposición a fuerzas de la naturaleza (CIE-10 X30-X39: calor y frío
+      excesivos, rayo, terremoto, volcán, alud y desprendimiento, tormenta, inundación) por país,
+      año y fenómeno, y tasa por millón de habitantes. Fuente: OMS, WHO Mortality Database (para
+      España, la estadística de defunciones según la causa de muerte del INE). Solo países y años
+      con datos enviados a la OMS; un fenómeno sin defunciones ese año vale 0. Cuenta las muertes
+      que el certificado atribuye directamente a la fuerza de la naturaleza: no el exceso de
+      mortalidad de una ola de calor ni los accidentes de tráfico durante un temporal.
+    columns:
+      - name: anio
+        description: "Año de la defunción"
+        tests: [not_null]
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano"
+      - name: causa_cie
+        description: "Código CIE-10 a 3 caracteres (X30-X39)"
+        tests: [not_null]
+      - name: fenomeno
+        description: "Fenómeno en castellano (seed catastrofes_causas_cie)"
+        tests: [not_null]
+      - name: orden
+        description: "Orden de presentación del fenómeno"
+      - name: defunciones
+        description: "Defunciones, todas las edades y ambos sexos"
+        tests: [not_null]
+      - name: poblacion
+        description: "Población media del país (Eurostat)"
+      - name: defunciones_por_millon_hab
+        description: "Defunciones por millón de habitantes"
+
+  - name: catastrofes_terremotos
+    description: >
+      Terremotos del catálogo del Instituto Geográfico Nacional en el recuadro 26-45 N, 20 O-6 E:
+      los de magnitud 4 o más desde 1900 y los de intensidad VI o más desde el año 1000. Un
+      terremoto por fila, con provincia (si el epicentro está referido a un municipio o isla de
+      España) y ámbito.
+    columns:
+      - name: evento
+        description: "Identificador del terremoto en el catálogo del IGN"
+        tests: [not_null, unique]
+      - name: fecha
+        description: "Fecha (hora UTC)"
+        tests: [not_null]
+      - name: anio
+        description: "Año"
+      - name: latitud
+        description: "Latitud del epicentro (grados)"
+      - name: longitud
+        description: "Longitud del epicentro (grados)"
+      - name: profundidad_km
+        description: "Profundidad del hipocentro, km (0 si se desconoce)"
+      - name: magnitud
+        description: "Magnitud (varios tipos según la época y el tamaño: mbLg, mb, Mw...); vacía en los terremotos históricos"
+      - name: intensidad
+        description: "Intensidad máxima observada en la escala EMS-98 / MSK, en números romanos («VIII-IX»)"
+      - name: intensidad_num
+        description: "Intensidad máxima en número («VIII-IX» = 8,5)"
+      - name: localizacion
+        description: "Localización textual del IGN (dirección y municipio más cercano, o zona marítima)"
+      - name: ambito
+        description: "España / Mar próximo a España / Otros países y mar abierto"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['España', 'Mar próximo a España', 'Otros países y mar abierto']
+      - name: cod_prov
+        description: "Código INE de la provincia del epicentro (solo ámbito España)"
+      - name: provincia
+        description: "Nombre de la provincia"
+
+  - name: catastrofes_terremotos_anual
+    description: >
+      Terremotos de magnitud 4 o más por año desde 1900 con epicentro en España o en el mar
+      próximo, por clase de magnitud, y mayor magnitud del año (catálogo del IGN). El catálogo es
+      más completo cuanto más reciente: la serie no sirve para medir tendencias de la actividad
+      sísmica a lo largo del siglo XX.
+    columns:
+      - name: anio
+        description: "Año"
+        tests: [not_null, unique]
+      - name: terremotos_m4
+        description: "Terremotos de magnitud 4 o más en España y el mar próximo"
+      - name: terremotos_m4_tierra
+        description: "De ellos, con epicentro referido a un municipio o isla de España"
+      - name: terremotos_m4_49
+        description: "Terremotos de magnitud 4 a 4,9"
+      - name: terremotos_m5_59
+        description: "Terremotos de magnitud 5 a 5,9"
+      - name: terremotos_m6
+        description: "Terremotos de magnitud 6 o más"
+      - name: magnitud_max
+        description: "Mayor magnitud del año"
+      - name: es_parcial
+        description: "Año en curso, incompleto"
+
+  - name: catastrofes_terremotos_provincia
+    description: >
+      Elaboración propia a partir del catálogo de terremotos del IGN: por provincia, terremotos de
+      magnitud 4 o más desde 1900 y desde 1975, terremotos de intensidad VI o más desde el año
+      1000 y el mayor terremoto registrado (por magnitud y por intensidad). Método en
+      docs/elaboracion-propia/catastrofes.md.
+    columns:
+      - name: cod_prov
+        description: "Código INE de la provincia"
+        tests: [not_null, unique]
+      - name: provincia
+        description: "Nombre de la provincia"
+        tests: [not_null]
+      - name: terremotos_m4_desde_1900
+        description: "Terremotos de magnitud 4 o más desde 1900"
+      - name: terremotos_m4_desde_1975
+        description: "Terremotos de magnitud 4 o más desde 1975"
+      - name: terremotos_i6_desde_1000
+        description: "Terremotos con intensidad máxima VI o más desde el año 1000"
+      - name: magnitud_max
+        description: "Mayor magnitud registrada"
+      - name: fecha_magnitud_max
+        description: "Fecha del terremoto de mayor magnitud"
+      - name: localizacion_magnitud_max
+        description: "Localización del terremoto de mayor magnitud"
+      - name: intensidad_max
+        description: "Mayor intensidad registrada (números romanos)"
+      - name: intensidad_max_num
+        description: "Mayor intensidad registrada (número)"
+      - name: fecha_intensidad_max
+        description: "Fecha del terremoto de mayor intensidad"
+      - name: localizacion_intensidad_max
+        description: "Localización del terremoto de mayor intensidad"

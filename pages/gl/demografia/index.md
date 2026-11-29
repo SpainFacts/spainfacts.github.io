@@ -153,6 +153,10 @@ En {crecimiento_ultimo[0]?.anio} a poboación medrou {formatNumber(crecimiento_u
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏠</span> Fogares</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Tamaño medio do fogar e fogares dunha soa persoa, por comunidade e provincia.</p>
     </a>
+    <a href="/gl/demografia/familias" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-pink-400 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💍</span> Familias</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Vodas e divorcios por habitante, idade ao casar e ao primeiro fillo, custodia compartida, fillos fóra do matrimonio e escola infantil.</p>
+    </a>
 </div>
 
 ---

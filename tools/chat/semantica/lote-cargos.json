@@ -1,0 +1,44 @@
+[
+  {
+    "tabla": "gobiernos_cargos",
+    "usar": true,
+    "tema": "Quién está hoy al frente del Gobierno, de cada ministerio, de cada gobierno autonómico y sus consejerías, de cada diputación, cabildo y consell insular y de cada defensor del pueblo",
+    "preguntas": [
+      "¿Quién es el ministro de Sanidad?",
+      "¿Quién es el consejero de Educación de Andalucía?",
+      "¿De qué partido es el presidente de la Diputación de Sevilla?",
+      "¿Cuántos ministros son independientes?"
+    ],
+    "medidas": [
+      {
+        "columna": "anios_en_cargo",
+        "nombre": "años en el cargo (desde el nombramiento hasta la última revisión)",
+        "unidad": "años",
+        "tipo": "media",
+        "principal": true
+      }
+    ],
+    "tiempo": null,
+    "territorio": {
+      "niveles": ["pais", "ccaa", "provincia", "isla"],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": { "columna": "cod", "valor": "00" }
+    },
+    "dimensiones": [
+      { "columna": "tipo", "nombre": "tipo de cargo (presidencia, ministerio, consejería o defensor)", "total": null },
+      { "columna": "partido", "nombre": "partido del titular", "total": null },
+      { "columna": "institucion", "nombre": "institución (gobierno, junta, diputación, cabildo...)", "total": null },
+      { "columna": "fuente_tipo", "nombre": "tipo de fuente que acredita el cargo (oficial, biblioteca_senado, wikipedia, prensa u otra)", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Seed revisado a mano cada semana (fecha_revision en cada fila); una fila por órgano. nivel vale estatal, autonomico, provincial o insular (cod 00 para el Estado, INE de comunidad o provincia, nombre de la isla). Los defensores no traen titular. anios_en_cargo solo existe si se conoce el día del nombramiento (casi nunca en ministerios y consejerías)."
+  },
+  {
+    "tabla": "parlamentarios",
+    "usar": false,
+    "tema": "Diputados y senadores de cada provincia en la legislatura en curso (o la última, con las Cortes disueltas)",
+    "notas": "Lista de personas sin cifras que consultar: para contar escaños se cuentan filas con vigente = true en el Congreso (350). El Senado incluye sustitutos (vigente nulo). Diputados por provincia y partido con cifras están en las tablas de elecciones."
+  }
+]

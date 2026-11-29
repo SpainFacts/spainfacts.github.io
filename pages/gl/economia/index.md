@@ -258,6 +258,34 @@ Salario medio mensual bruto descontada a inflación. [Crecemento, sectores e dec
         <div class="font-semibold"><span aria-hidden="true">🏗️</span> Construción</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">A burbulla de 2007, o derrubamento e a recuperación: emprego, obra pública licitada, vivendas visadas e cemento fronte á UE</div>
     </a>
+    <a href="/gl/economia/afiliacion-y-contratos" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">📝</span> Afiliación, contratos e salario mínimo</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Afiliados á Seguridade Social por sector, territorio, idade e nacionalidade, contratos indefinidos e temporais antes e despois da reforma laboral, salario mínimo en euros constantes desde 1980, índice de Kaitz e ERTE</div>
+    </a>
+    <a href="/gl/economia/condiciones-de-trabajo" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🦺</span> Condicións de traballo</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Accidentes de traballo e mortes por 100.000 traballadores, enfermidades profesionais, horas, teletraballo, convenios fronte á inflación, sindicatos e folgas</div>
+    </a>
+    <a href="/gl/economia/productividad" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🧮</span> Produtividade e converxencia con Europa</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Por que España non alcanza a media da UE: produtividade por hora, horas, emprego, investimento, salarios, tamaño de empresa e comunidades</div>
+    </a>
+    <a href="/gl/economia/riqueza-de-los-hogares" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🏦</span> Riqueza, aforro e débeda dos fogares</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Riqueza neta dos fogares descontada a inflación, fenda entre mozos e maiores, que activos teñen as familias, concentración fronte á zona euro, aforro, débeda e tipos das hipotecas</div>
+    </a>
+    <a href="/gl/economia/coste-de-la-vida" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🧺</span> Custo da vida</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Canto subiron os produtos, canto custan en euros e en minutos de traballo, a inflación segundo os ingresos e se España é cara fronte a Europa</div>
+    </a>
+    <a href="/gl/economia/socios-e-inversion-extranjera" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🤝</span> Socios comerciais e investimento estranxeiro</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Con quen comercia España, que vende e compra, de onde vén a enerxía, dependencia da China, balanza de pagamentos e investimento estranxeiro</div>
+    </a>
+    <a href="/gl/economia/ciencia-e-innovacion" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🔬</span> Ciencia e innovación</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Quen paga a I+D, canto do orzamento de I+D+I se gasta de verdade, anos de atraso fronte a Europa, investigadores, patentes e empresas innovadoras</div>
+    </a>
 </Grid>
 
 ---

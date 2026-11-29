@@ -1,0 +1,64 @@
+version: 2
+
+seeds:
+  - name: defensa_otan_paises
+    description: >
+      Aliados de la OTAN con el nombre que usa la OTAN en sus tablas de gasto en defensa
+      («Defence Expenditure of NATO Countries»), su código ISO 3166-1 alfa-2 y el año de
+      ingreso en la Alianza; y los dos agregados de la OTAN (códigos propios NATO y NATO_EUCA).
+      Fuente: nato.int (países miembros). Revisado el 16-11-2026. Hay que añadir una fila
+      si entra un aliado nuevo.
+    config:
+      column_types:
+        anio_ingreso: integer
+        es_agregado: boolean
+    columns:
+      - name: pais_otan
+        description: "Nombre del aliado en las tablas de la OTAN (en inglés, sin asterisco ni moneda)."
+        tests: [not_null, unique]
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (NATO = total de la OTAN; NATO_EUCA = aliados europeos y Canadá)."
+        tests: [not_null, unique]
+      - name: pais_agregado
+        description: "Nombre en castellano de los agregados (los países toman el suyo de paises_iso)."
+      - name: anio_ingreso
+        description: "Año de ingreso en la OTAN."
+      - name: es_agregado
+        description: "Verdadero en los agregados de la OTAN."
+  - name: defensa_objetivos
+    description: >
+      Objetivos de gasto en defensa acordados por los aliados de la OTAN: 2 % del PIB y 20 % del
+      gasto en equipamiento (Cumbre de Gales, 2014) y 3,5 % del PIB de gasto básico en 2035
+      (Cumbre de La Haya, 2025). Mantenido a mano (16-11-2026).
+    config:
+      column_types:
+        valor_pct: double
+        anio_acuerdo: integer
+        anio_plazo: integer
+    columns:
+      - name: objetivo
+        description: "Identificador del objetivo."
+        tests: [not_null, unique]
+      - name: valor_pct
+        description: "Valor del objetivo en % (del PIB o del gasto en defensa)."
+      - name: anio_acuerdo
+        description: "Año de la cumbre en que se acordó."
+      - name: anio_plazo
+        description: "Año en que debe cumplirse."
+      - name: descripcion
+        description: "Texto del objetivo."
+      - name: fuente
+        description: "Enlace a la declaración o la nota oficial de la OTAN."
+  - name: defensa_paises_comercio
+    description: >
+      Nombres de país que usan los informes de exportación de material de defensa de la
+      Secretaría de Estado de Comercio (en mayúsculas y sin acentos, normalizados) que no
+      coinciden con el nombre de paises_iso, con su código ISO 3166-1 alfa-2. Mantenido a mano:
+      si un informe nuevo trae un nombre nuevo, el test de defensa_exportaciones lo detecta.
+    columns:
+      - name: nombre_norm
+        description: "Nombre normalizado (mayúsculas, sin acentos ni signos)."
+        tests: [not_null, unique]
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2."
+        tests: [not_null]

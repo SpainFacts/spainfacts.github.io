@@ -1,0 +1,34 @@
+version: 2
+
+seeds:
+  - name: costevida_productos_ipc
+    description: >
+      Productos destacados del IPC para la página de coste de la vida: nombre exacto de la
+      subclase ECOICOP v2 del INE (tabla 76128, base 2025), nombre corto para la web,
+      categoría y orden. Mantenimiento manual (2026-11-16): revisar si el INE cambia los
+      nombres de las subclases en un cambio de base.
+    columns:
+      - name: subclase
+        tests: [not_null, unique]
+      - name: producto
+        tests: [not_null, unique]
+  - name: costevida_epf_ipc
+    description: >
+      Correspondencia entre los subgrupos de gasto de la Encuesta de Presupuestos
+      Familiares (INE 73823, COICOP 2018) y los subgrupos del IPC base 2025 (INE 76126)
+      para calcular la inflación por nivel de ingresos. El alquiler imputado no tiene
+      subgrupo del IPC (se excluye). Mantenimiento manual (2026-11-16).
+    columns:
+      - name: subgrupo_epf
+        tests: [not_null, unique]
+  - name: costevida_epf_productos
+    description: >
+      Productos con valor unitario de la EPF (INE 73844): nombre del INE, nombre corto,
+      unidad mostrada, factor de conversión (huevos 12 por docena, cigarrillos 20 por
+      cajetilla), si entra en la cesta semanal de alimentos (alimentos y bebidas no
+      alcohólicas) y si es destacado en la web. Mantenimiento manual (2026-11-16).
+    columns:
+      - name: producto_epf
+        tests: [not_null, unique]
+      - name: producto
+        tests: [not_null, unique]

@@ -1,0 +1,183 @@
+[
+  {
+    "tabla": "condiciones_accidentes_territorio",
+    "usar": true,
+    "tema": "Accidentes de trabajo y muertes en el trabajo por comunidad y provincia",
+    "preguntas": ["¿Cuántas personas mueren en accidentes de trabajo en España?", "¿Qué provincia tiene más accidentes laborales por trabajador?", "¿Ha bajado la siniestralidad laboral desde 2006?", "¿En qué comunidad es más peligroso trabajar?"],
+    "medidas": [
+      { "columna": "incidencia_por_100k", "nombre": "accidentes con baja en jornada por 100.000 trabajadores", "unidad": "por cada 100.000 trabajadores", "tipo": "tasa", "principal": true },
+      { "columna": "accidentes_jornada", "nombre": "accidentes con baja en jornada", "unidad": "accidentes", "tipo": "flujo" },
+      { "columna": "graves_jornada", "nombre": "accidentes graves en jornada", "unidad": "accidentes", "tipo": "flujo" },
+      { "columna": "mortales_jornada", "nombre": "muertes en accidente de trabajo en jornada", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "accidentes_itinere", "nombre": "accidentes con baja al ir o volver del trabajo", "unidad": "accidentes", "tipo": "flujo" },
+      { "columna": "mortales_itinere", "nombre": "muertes al ir o volver del trabajo", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "mortales_por_100k", "nombre": "muertes en jornada por 100.000 trabajadores", "unidad": "por cada 100.000 trabajadores", "tipo": "tasa" },
+      { "columna": "graves_por_100k", "nombre": "accidentes graves por 100.000 trabajadores", "unidad": "por cada 100.000 trabajadores", "tipo": "tasa" },
+      { "columna": "mortales_por_100k_3a", "nombre": "muertes por 100.000 trabajadores, media de 3 años", "unidad": "por cada 100.000 trabajadores", "tipo": "tasa" },
+      { "columna": "indice_riesgo_mortal", "nombre": "riesgo de morir en el trabajo frente a la media de España", "unidad": "índice, España = 100", "tipo": "indice" },
+      { "columna": "indice_incidencia", "nombre": "accidentes por trabajador frente a la media de España", "unidad": "índice, España = 100", "tipo": "indice" },
+      { "columna": "trabajadores_cubiertos", "nombre": "trabajadores con la contingencia de accidente cubierta", "unidad": "personas", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ministerio de Trabajo (anuarios). Cifras absolutas desde 2013 e incidencia desde 2006; in itinere desde 2018. El último año es un avance. La mortalidad por 100.000 y el índice de riesgo son elaboración propia desde 2018."
+  },
+  {
+    "tabla": "condiciones_accidentes_sector",
+    "usar": true,
+    "tema": "Accidentes y muertes en el trabajo por sector (agrario, industria, construcción, servicios)",
+    "preguntas": ["¿Qué sector tiene más accidentes laborales?", "¿Cuántos trabajadores de la construcción mueren al año?", "¿Es más peligroso el campo que la industria?"],
+    "medidas": [
+      { "columna": "incidencia_por_100k", "nombre": "accidentes con baja en jornada por 100.000 trabajadores", "unidad": "por cada 100.000 trabajadores", "tipo": "tasa", "principal": true },
+      { "columna": "accidentes_jornada", "nombre": "accidentes con baja en jornada", "unidad": "accidentes", "tipo": "flujo" },
+      { "columna": "graves_jornada", "nombre": "accidentes graves en jornada", "unidad": "accidentes", "tipo": "flujo" },
+      { "columna": "mortales_jornada", "nombre": "muertes en accidente de trabajo en jornada", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "mortales_por_100k", "nombre": "muertes en jornada por 100.000 trabajadores", "unidad": "por cada 100.000 trabajadores", "tipo": "tasa" },
+      { "columna": "indice_riesgo_mortal", "nombre": "riesgo de morir en el trabajo frente al total de sectores", "unidad": "índice, total = 100", "tipo": "indice" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [ { "columna": "sector", "nombre": "sector de actividad", "total": "Total" } ],
+    "filtros": [],
+    "notas": "Ministerio de Trabajo (anuarios). Mortalidad por 100.000 publicada hasta 2017 y elaboración propia después."
+  },
+  {
+    "tabla": "condiciones_accidentes_paises",
+    "usar": true,
+    "tema": "Accidentes de trabajo en los países de Europa",
+    "preguntas": ["¿Hay más muertes en el trabajo en España que en la UE?", "¿Qué país europeo tiene más accidentes laborales?", "¿Cómo ha evolucionado la siniestralidad laboral en Francia y España?"],
+    "medidas": [
+      { "columna": "mortales_por_100k", "nombre": "accidentes mortales por 100.000 trabajadores (tasa estandarizada)", "unidad": "por cada 100.000 trabajadores", "tipo": "tasa", "principal": true },
+      { "columna": "no_mortales_por_100k", "nombre": "accidentes no mortales con más de 3 días de baja por 100.000 trabajadores", "unidad": "por cada 100.000 trabajadores", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat ESAW (hsw_n2_02, hsw_n2_01). Tasas estandarizadas por estructura sectorial. EU27_2020 es la media de la UE."
+  },
+  {
+    "tabla": "condiciones_tiempo_trabajo_paises",
+    "usar": true,
+    "tema": "Horas trabajadas a la semana, teletrabajo y tiempo parcial involuntario por país",
+    "preguntas": ["¿Cuántas horas a la semana se trabaja en España?", "¿Cuánta gente teletrabaja en España frente a Europa?", "¿Cuántos trabajan a tiempo parcial sin quererlo?"],
+    "medidas": [
+      { "columna": "horas_semana", "nombre": "horas efectivas trabajadas a la semana", "unidad": "horas", "tipo": "media", "principal": true },
+      { "columna": "horas_semana_completa", "nombre": "horas efectivas a la semana de quien trabaja a jornada completa", "unidad": "horas", "tipo": "media" },
+      { "columna": "teletrabajo_habitual_pct", "nombre": "ocupados que trabajan habitualmente desde casa", "unidad": "% de los ocupados", "tipo": "porcentaje" },
+      { "columna": "teletrabajo_ocasional_pct", "nombre": "ocupados que trabajan a veces desde casa", "unidad": "% de los ocupados", "tipo": "porcentaje" },
+      { "columna": "teletrabajo_total_pct", "nombre": "ocupados que trabajan desde casa, habitual u ocasionalmente", "unidad": "% de los ocupados", "tipo": "porcentaje" },
+      { "columna": "parcial_involuntaria_pct", "nombre": "tiempo parcial involuntario", "unidad": "% del empleo a tiempo parcial", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat, EPA de la UE (lfsa_ewhan2, lfsa_ehomp, lfsa_eppgai), ocupados de 15 a 64 años."
+  },
+  {
+    "tabla": "condiciones_huelgas",
+    "usar": true,
+    "tema": "Huelgas en España: número, participantes y jornadas perdidas",
+    "preguntas": ["¿Cuántas huelgas hubo en España el año pasado?", "¿Cuántas jornadas se pierden por huelga?", "¿Se hacen hoy más o menos huelgas que hace veinte años?"],
+    "medidas": [
+      { "columna": "jornadas_por_1000_trabajadores", "nombre": "días no trabajados por huelga por 1.000 trabajadores", "unidad": "días por cada 1.000 trabajadores", "tipo": "tasa", "principal": true },
+      { "columna": "huelgas", "nombre": "huelgas desarrolladas", "unidad": "huelgas", "tipo": "flujo" },
+      { "columna": "participantes", "nombre": "trabajadores que participaron en huelgas", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "jornadas_no_trabajadas", "nombre": "jornadas no trabajadas por huelga", "unidad": "jornadas", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ministerio de Trabajo (HUE-1) desde 2001; tasa por 1.000 de la OIT. El último año es un avance; los anuarios recientes no incluyen las huelgas generales."
+  },
+  {
+    "tabla": "condiciones_huelgas_paises",
+    "usar": true,
+    "tema": "Días perdidos por huelga por 1.000 trabajadores en cada país",
+    "preguntas": ["¿Se hace más huelga en España que en Francia?", "¿Qué país tiene más huelgas por trabajador?", "¿Cómo ha cambiado la conflictividad laboral en España desde los noventa?"],
+    "medidas": [
+      { "columna": "jornadas_por_1000_trabajadores", "nombre": "días no trabajados por huelga por 1.000 trabajadores", "unidad": "días por cada 1.000 trabajadores", "tipo": "tasa", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "OIT, ILOSTAT (STR_DAYS_ECO_RT). Cada país mide con su propia estadística nacional; las comparaciones son orientativas."
+  },
+  {
+    "tabla": "condiciones_sindicatos_paises",
+    "usar": true,
+    "tema": "Afiliación sindical y cobertura de los convenios colectivos por país",
+    "preguntas": ["¿Qué porcentaje de trabajadores está afiliado a un sindicato en España?", "¿A cuántos trabajadores cubre un convenio colectivo?", "¿Hay más afiliación sindical en Italia que en España?"],
+    "medidas": [
+      { "columna": "afiliacion_sindical_pct", "nombre": "afiliación sindical", "unidad": "% de los asalariados", "tipo": "porcentaje", "principal": true },
+      { "columna": "cobertura_convenios_pct", "nombre": "asalariados cubiertos por convenio colectivo", "unidad": "% de los asalariados", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "OCDE/AIAS ICTWSS. Para España la cobertura solo está desde 2021."
+  },
+  {
+    "tabla": "condiciones_convenios",
+    "usar": true,
+    "tema": "Subida salarial pactada en los convenios colectivos frente a la inflación",
+    "preguntas": ["¿Cuánto suben los salarios de convenio este año?", "¿Han subido los convenios más que el IPC desde 2008?", "¿Cuántos trabajadores tienen convenio?", "¿Cuántas horas al año fija la jornada de convenio?"],
+    "medidas": [
+      { "columna": "variacion_salarial_pct", "nombre": "subida salarial media de los convenios", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "variacion_pactada_pct", "nombre": "subida salarial pactada inicialmente", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "variacion_revisada_pct", "nombre": "subida salarial revisada con la cláusula de garantía", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "ipc_variacion_pct", "nombre": "inflación media anual", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "ganancia_real_pct", "nombre": "subida de convenio descontada la inflación", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "indice_poder_compra", "nombre": "poder de compra acumulado de los convenios", "unidad": "índice, 2008 = 100", "tipo": "indice" },
+      { "columna": "trabajadores", "nombre": "trabajadores cubiertos por convenios con efectos económicos", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "convenios", "nombre": "convenios con efectos económicos", "unidad": "convenios", "tipo": "nivel" },
+      { "columna": "empresas", "nombre": "empresas afectadas", "unidad": "empresas", "tipo": "nivel" },
+      { "columna": "jornada_media_horas", "nombre": "jornada media pactada", "unidad": "horas al año", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ministerio de Trabajo (anuarios CCT) desde 2001. El último año es provisional. Ganancia real e índice de poder de compra son elaboración propia con el IPC del INE."
+  },
+  {
+    "tabla": "condiciones_enfermedades",
+    "usar": true,
+    "tema": "Enfermedades profesionales comunicadas por comunidad autónoma",
+    "preguntas": ["¿Cuántas enfermedades profesionales se declaran al año?", "¿Qué comunidad tiene más enfermedades profesionales por trabajador?", "¿Aumentan las enfermedades laborales?"],
+    "medidas": [
+      { "columna": "incidencia_por_100k", "nombre": "partes de enfermedad profesional por 100.000 trabajadores", "unidad": "por cada 100.000 trabajadores", "tipo": "tasa", "principal": true },
+      { "columna": "partes", "nombre": "partes de enfermedad profesional", "unidad": "partes", "tipo": "flujo" },
+      { "columna": "partes_con_baja", "nombre": "partes con baja", "unidad": "partes", "tipo": "flujo" },
+      { "columna": "partes_sin_baja", "nombre": "partes sin baja", "unidad": "partes", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ministerio de Trabajo (anuarios EPR, datos de CEPROSS). Los partes solo para España."
+  },
+  {
+    "tabla": "condiciones_horas_ccaa",
+    "usar": true,
+    "tema": "Horas pactadas, efectivas y extraordinarias por trabajador y mes en cada comunidad",
+    "preguntas": ["¿Cuántas horas al mes se trabaja de verdad en España?", "¿En qué comunidad se hacen más horas extra?", "¿Cuántas horas pagadas no se trabajan?"],
+    "medidas": [
+      { "columna": "horas_efectivas_mes", "nombre": "horas efectivas por trabajador y mes", "unidad": "horas", "tipo": "media", "principal": true },
+      { "columna": "horas_pactadas_mes", "nombre": "horas pactadas por trabajador y mes", "unidad": "horas", "tipo": "media" },
+      { "columna": "horas_no_trabajadas_mes", "nombre": "horas pagadas y no trabajadas por trabajador y mes", "unidad": "horas", "tipo": "media" },
+      { "columna": "horas_extra_mes", "nombre": "horas extraordinarias por trabajador y mes", "unidad": "horas", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "INE, ETCL tabla 6063 (ambas jornadas; industria, construcción y servicios). Media de los trimestres; el año en curso es parcial."
+  }
+]

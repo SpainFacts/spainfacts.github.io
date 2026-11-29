@@ -1,0 +1,35 @@
+pais_otan,cod_pais,pais_agregado,anio_ingreso,es_agregado
+Albania,AL,,2009,false
+Belgium,BE,,1949,false
+Bulgaria,BG,,2004,false
+Canada,CA,,1949,false
+Croatia,HR,,2009,false
+Czechia,CZ,,1999,false
+Denmark,DK,,1949,false
+Estonia,EE,,2004,false
+Finland,FI,,2023,false
+France,FR,,1949,false
+Germany,DE,,1955,false
+Greece,GR,,1952,false
+Hungary,HU,,1999,false
+Iceland,IS,,1949,false
+Italy,IT,,1949,false
+Latvia,LV,,2004,false
+Lithuania,LT,,2004,false
+Luxembourg,LU,,1949,false
+Montenegro,ME,,2017,false
+Netherlands,NL,,1949,false
+North Macedonia,MK,,2020,false
+Norway,NO,,1949,false
+Poland,PL,,1999,false
+Portugal,PT,,1949,false
+Romania,RO,,2004,false
+Slovak Republic,SK,,2004,false
+Slovenia,SI,,2004,false
+Spain,ES,,1982,false
+Sweden,SE,,2024,false
+Türkiye,TR,,1952,false
+United Kingdom,GB,,1949,false
+United States,US,,1949,false
+NATO Europe and Canada,NATO_EUCA,OTAN: Europa y Canadá,,true
+NATO Total,NATO,OTAN (total),,true

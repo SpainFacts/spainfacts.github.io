@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw_balance
+    description: "Balance del sector público (administraciones públicas, S13) de España y los países europeos, todo de Eurostat (CC BY 4.0), cargado por ingestion/balance.py (pipeline dlt `balance`)."
+    schema: raw
+    tables:
+      - name: balance_eurostat_financiero
+        description: "Eurostat nasa_10_f_bs: balance financiero anual de las AAPP (S13), consolidado (CO), activos (lado=ASS) y pasivos (LIAB) por instrumento (na_item: F total, F2...F8, BF90 patrimonio financiero neto), millones de euros, todos los países, desde 1990."
+      - name: balance_eurostat_capital
+        description: "Eurostat nama_10_nfa_bs: stock de capital neto de las AAPP (S13) por tipo de activo (asset10), precios corrientes, millones de euros, todos los países que lo publican."
+      - name: balance_eurostat_cuenta
+        description: "Eurostat gov_10a_main: partidas de la cuenta de las AAPP (S13): TR, TE, B9, B8G, P51G, P51C, D1PAY, P2, D62PAY, D632PAY, D41PAY, D9PAY, D3PAY, D7PAY, en MIO_EUR y PC_GDP, todos los países."
+      - name: balance_eurostat_contingentes
+        description: "Eurostat gov_cl_guar, gov_cl_liab, gov_cl_ppp y gov_cl_npl (suplemento de pasivos contingentes): garantías, pasivos de empresas públicas, colaboraciones público-privadas fuera de balance y préstamos dudosos, por subsector, en moneda nacional (MIO_NAC) y % del PIB, desde 2010."
+      - name: balance_eurostat_pensiones
+        description: "Eurostat nasa_10_pens1 (tabla complementaria 29): derechos de pensión devengados al cierre (F63_LE) por esquema (penscheme), MIO_EUR y PC_GDP, años 2012, 2015, 2018 y 2021."
+      - name: balance_eurostat_pib
+        description: "Eurostat nama_10_gdp: PIB a precios corrientes (B1GQ, CP_MEUR) de todos los países y agregados."

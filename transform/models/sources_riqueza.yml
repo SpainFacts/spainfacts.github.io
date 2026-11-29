@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw_riqueza
+    description: "Riqueza, ahorro y deuda de los hogares: Encuesta Financiera de las Familias (Banco de España), cuentas distributivas de la riqueza y tipos de interés (BCE) e indicadores de las cuentas de sectores (Eurostat), cargados por ingestion/riqueza.py"
+    schema: raw
+    tables:
+      - name: riqueza_eff_cuadro1
+        description: "Banco de España, EFF: cuadros 1.A (renta) y 1.B (riqueza neta) de los artículos de resultados de cada oleada, en formato largo (oleada, dimensión, categoría, medida pct_hogares/mediana/media, valor en miles de euros del año anio_euros del artículo). Una oleada aparece en varios artículos."
+      - name: riqueza_eff_tenencia
+        description: "Banco de España, EFF: porcentaje de todos los hogares que poseen cada activo real o financiero o que tienen cada tipo de deuda (cuadros 3, 5 y 7 de los artículos de resultados), por oleada y artículo."
+      - name: riqueza_dwa
+        description: "BCE, Distributional Wealth Accounts (DWA): series trimestrales por país de la zona euro (reparto de la riqueza neta, Gini, media y mediana por hogar, riqueza por habitante por instrumento). Valor ya multiplicado por UNIT_MULT (euros, no miles)."
+      - name: riqueza_eurostat_anual
+        description: "Eurostat nasa_10_ki: tasa de ahorro bruto (SRG_S14_S15), deuda bruta sobre renta disponible (DIR_S14_S15) y activos financieros netos sobre renta (NFW_S14_S15) de hogares e ISFLSH, % , año y país."
+      - name: riqueza_eurostat_trim
+        description: "Eurostat nasq_10_ki: tasa de ahorro bruto de hogares e ISFLSH, trimestral, desestacionalizada y corregida de calendario, por país."
+      - name: riqueza_tipos_interes
+        description: "BCE: tipos de interés de los préstamos nuevos a hogares para vivienda (MIR: coste de financiación A2C.AM por país; en España también variable/fijado hasta un año y fijado a más de diez años) y euríbor a 12 meses (FM), mensual, en %."

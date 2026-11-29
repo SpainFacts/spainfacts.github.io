@@ -87,6 +87,25 @@ SpainFactsen atal nagusiek herrialdearen egiturazko serieak beti ikusgai mantent
 ## Fokuan · Analisi berriak
 
 <div class="not-prose grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+    <a href="/eu/analisis/espana-en-cifras" class="group flex flex-col justify-between rounded-2xl border border-rose-200 dark:border-rose-800/80 bg-gradient-to-br from-rose-50/70 via-white to-white dark:from-rose-950/30 dark:via-gray-900 dark:to-gray-900 p-6 hover:border-rose-400 hover:shadow-lg transition no-underline">
+        <div>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">
+                <span>🇪🇸 Urteko laburpena</span>
+                <span>·</span>
+                <span>Datu-berezia</span>
+            </div>
+            <h3 class="mt-3 text-xl font-extrabold text-gray-900 dark:text-white group-hover:text-rose-700 dark:group-hover:text-rose-400">
+                Espainia zifretan
+            </h3>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Herrialdearen egoera 50 datutan: zer egin duen hobera eta zer okerrera hamar urtean, eta Espainiaren postua EBn.
+            </p>
+        </div>
+        <span class="mt-5 inline-flex items-center text-sm font-bold text-rose-700 dark:text-rose-400">
+            Irakurri analisi osoa →
+        </span>
+    </a>
+
     <a href="/eu/analisis/brecha-vivienda-salarios" class="group flex flex-col justify-between rounded-2xl border border-amber-200 dark:border-amber-800/80 bg-gradient-to-br from-amber-50/70 via-white to-white dark:from-amber-950/30 dark:via-gray-900 dark:to-gray-900 p-6 hover:border-amber-400 hover:shadow-lg transition no-underline">
         <div>
             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">

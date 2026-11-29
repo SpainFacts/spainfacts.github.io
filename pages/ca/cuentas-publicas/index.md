@@ -240,6 +240,62 @@ Aquest diagrama de flux mostra d'on provenen els ingressos de les administracion
             Mostra l'informe de pensions →
         </a>
     </div>
+
+    <div class="p-4 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+        <h3 class="font-bold text-rose-900 dark:text-rose-300 mb-1"><span aria-hidden="true">💳</span> Deute públic</h3>
+        <p class="text-xs text-rose-700 dark:text-rose-400 mb-2">Quant deu cada habitant, qui té el deute, quant costen els interessos i prima de risc.</p>
+        <a href="/ca/cuentas-publicas/deuda" class="text-xs font-bold text-rose-700 dark:text-rose-300 hover:underline">
+            Mostra l'informe →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800">
+        <h3 class="font-bold text-indigo-900 dark:text-indigo-300 mb-1"><span aria-hidden="true">🧾</span> Impostos: qui paga i quant</h3>
+        <p class="text-xs text-indigo-700 dark:text-indigo-400 mb-2">Qui paga l'IRPF per decils, declaracions sense quota, tipus mitjà per renda, recaptació per impost, pressió fiscal i falca fiscal davant la UE i l'OCDE.</p>
+        <a href="/ca/cuentas-publicas/impuestos" class="text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:underline">
+            Mostra l'informe →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+        <h3 class="font-bold text-emerald-900 dark:text-emerald-300 mb-1"><span aria-hidden="true">💶</span> La teva nòmina i els teus impostos</h3>
+        <p class="text-xs text-emerald-700 dark:text-emerald-400 mb-2">Calculadora: quant costa el teu sou a l'empresa, quant pagues de cotitzacions, IRPF i IVA, quant et queda i a què es destina.</p>
+        <a href="/ca/cuentas-publicas/tu-nomina" class="text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:underline">
+            Mostra l'informe →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+        <h3 class="font-bold text-sky-900 dark:text-sky-300 mb-1"><span aria-hidden="true">🧩</span> Finançament autonòmic</h3>
+        <p class="text-xs text-sky-700 dark:text-sky-400 mb-2">Quant rep cada comunitat del sistema de finançament per habitant ajustat i en euros reals, què hi posa cada fons, lliuraments a compte, balances fiscals i el cas del País Basc i Navarra.</p>
+        <a href="/ca/cuentas-publicas/financiacion-autonomica" class="text-xs font-bold text-sky-700 dark:text-sky-300 hover:underline">
+            Mostra l'informe →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800">
+        <h3 class="font-bold text-orange-900 dark:text-orange-300 mb-1"><span aria-hidden="true">🛡️</span> Defensa</h3>
+        <p class="text-xs text-orange-700 dark:text-orange-400 mb-2">Despesa en defensa, objectiu del 2 % de l'OTAN, pressupost davant de despesa real i exportacions d'armes.</p>
+        <a href="/ca/cuentas-publicas/defensa" class="text-xs font-bold text-orange-700 dark:text-orange-300 hover:underline">
+            Mostra l'informe →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800">
+        <h3 class="font-bold text-cyan-900 dark:text-cyan-300 mb-1"><span aria-hidden="true">🇪🇺</span> Espanya i els diners de la UE</h3>
+        <p class="text-xs text-cyan-700 dark:text-cyan-400 mb-2">El que Espanya aporta i rep del pressupost europeu, els fons Next Generation i l'absorció dels fons de cohesió.</p>
+        <a href="/ca/cuentas-publicas/fondos-europeos" class="text-xs font-bold text-cyan-700 dark:text-cyan-300 hover:underline">
+            Mostra l'informe →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-lime-50 dark:bg-lime-950/40 border border-lime-200 dark:border-lime-800">
+        <h3 class="font-bold text-lime-900 dark:text-lime-300 mb-1"><span aria-hidden="true">🧾</span> El balanç d'Espanya</h3>
+        <p class="text-xs text-lime-700 dark:text-lime-400 mb-2">El que el sector públic té i el que deu: patrimoni net, infraestructures, inversió neta, avals, pensions meritades i Fons de Reserva, per resident.</p>
+        <a href="/ca/cuentas-publicas/balance-del-estado" class="text-xs font-bold text-lime-700 dark:text-lime-300 hover:underline">
+            Mostra l'informe →
+        </a>
+    </div>
 </Grid>
 
 ---

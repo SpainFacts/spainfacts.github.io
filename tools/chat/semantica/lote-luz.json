@@ -1,0 +1,217 @@
+[
+  {
+    "tabla": "luz_mayorista_anual",
+    "usar": true,
+    "tema": "Precio anual del mercado mayorista de electricidad en España, horas a precio cero y precio que cobran la solar y la eólica",
+    "preguntas": ["¿Cuánto costó la electricidad en el mercado mayorista en 2022?", "¿Cuántas horas hubo con la luz a precio cero o negativo?", "¿Cuánto cobra la solar frente al precio medio del mercado?", "¿Cuánto más barata es la luz al mediodía que por la tarde?"],
+    "medidas": [
+      { "columna": "precio_medio_eur_mwh", "nombre": "precio medio del mercado diario", "unidad": "€/MWh", "tipo": "precio", "principal": true, "real": "precio_medio_eur_mwh_real" },
+      { "columna": "precio_max_eur_mwh", "nombre": "precio horario máximo", "unidad": "€/MWh", "tipo": "precio" },
+      { "columna": "precio_min_eur_mwh", "nombre": "precio horario mínimo", "unidad": "€/MWh", "tipo": "precio" },
+      { "columna": "horas_cero_o_negativo", "nombre": "horas con precio cero o negativo", "unidad": "horas", "tipo": "flujo" },
+      { "columna": "horas_bajo_10", "nombre": "horas con precio por debajo de 10 €/MWh", "unidad": "horas", "tipo": "flujo" },
+      { "columna": "horas_bajo_10_pct", "nombre": "horas por debajo de 10 €/MWh en % del año", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "diferencia_diaria_media_eur_mwh", "nombre": "diferencia media diaria entre la hora más cara y la más barata", "unidad": "€/MWh", "tipo": "media" },
+      { "columna": "descuento_solar_pct", "nombre": "descuento del mediodía frente a la punta de la tarde", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "capturado_solar_eur_mwh", "nombre": "precio capturado por la solar", "unidad": "€/MWh", "tipo": "precio", "real": "capturado_solar_eur_mwh_real" },
+      { "columna": "capturado_eolica_eur_mwh", "nombre": "precio capturado por la eólica", "unidad": "€/MWh", "tipo": "precio", "real": "capturado_eolica_eur_mwh_real" },
+      { "columna": "apuntamiento_solar_pct", "nombre": "apuntamiento de la solar", "unidad": "% del precio medio", "tipo": "porcentaje" },
+      { "columna": "apuntamiento_eolica_pct", "nombre": "apuntamiento de la eólica", "unidad": "% del precio medio", "tipo": "porcentaje" },
+      { "columna": "cuota_solar_pct", "nombre": "cuota de la solar en la generación peninsular", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cuota_eolica_pct", "nombre": "cuota de la eólica en la generación peninsular", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "pvpc_eur_mwh", "nombre": "término de energía del PVPC", "unidad": "€/MWh", "tipo": "precio", "real": "pvpc_eur_mwh_real" },
+      { "columna": "gas_mibgas_eur_mwh", "nombre": "precio del gas en MIBGAS", "unidad": "€/MWh", "tipo": "precio", "real": "gas_mibgas_eur_mwh_real" },
+      { "columna": "co2_eur_t", "nombre": "precio del CO2", "unidad": "€/t", "tipo": "precio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "OMIE desde julio de 2007 (2007 solo julio-diciembre); estadísticas horarias desde abril de 2014 y precio capturado desde 2015. El año en curso va marcado con es_parcial."
+  },
+  {
+    "tabla": "luz_mayorista_mensual",
+    "usar": true,
+    "tema": "Precio mensual de la electricidad en el mercado mayorista, la tarifa regulada PVPC, el gas y el CO2",
+    "preguntas": ["¿Cuánto costó la luz en el mercado mayorista el mes pasado?", "¿Cómo ha evolucionado el PVPC mes a mes?", "¿Cuánto costaba el gas en 2022?"],
+    "medidas": [
+      { "columna": "precio_medio_eur_mwh", "nombre": "precio medio del mercado diario en España", "unidad": "€/MWh", "tipo": "precio", "principal": true, "real": "precio_medio_eur_mwh_real" },
+      { "columna": "precio_pt_eur_mwh", "nombre": "precio medio del mercado diario en Portugal", "unidad": "€/MWh", "tipo": "precio" },
+      { "columna": "pvpc_eur_mwh", "nombre": "término de energía del PVPC", "unidad": "€/MWh", "tipo": "precio", "real": "pvpc_eur_mwh_real" },
+      { "columna": "ajuste_rdl_eur_mwh", "nombre": "coste del mecanismo de ajuste de la excepción ibérica", "unidad": "€/MWh", "tipo": "precio" },
+      { "columna": "gas_mibgas_eur_mwh", "nombre": "precio del gas en MIBGAS", "unidad": "€/MWh", "tipo": "precio", "real": "gas_mibgas_eur_mwh_real" },
+      { "columna": "co2_eur_t", "nombre": "precio de los derechos de emisión de CO2", "unidad": "€/t", "tipo": "precio" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "OMIE desde julio de 2007; PVPC desde abril de 2014 (2.0A hasta mayo de 2021, 2.0TD después); gas desde 2016."
+  },
+  {
+    "tabla": "luz_mayorista_diario",
+    "usar": true,
+    "tema": "Precio diario de la electricidad en el mercado mayorista, PVPC y gas",
+    "preguntas": ["¿Cuánto cuesta hoy la luz en el mercado mayorista?", "¿Qué día fue la electricidad más cara?", "¿Cuántas horas a precio cero hubo ayer?"],
+    "medidas": [
+      { "columna": "precio_medio_eur_mwh", "nombre": "precio medio del día", "unidad": "€/MWh", "tipo": "precio", "principal": true },
+      { "columna": "precio_max_eur_mwh", "nombre": "precio de la hora más cara", "unidad": "€/MWh", "tipo": "precio" },
+      { "columna": "precio_min_eur_mwh", "nombre": "precio de la hora más barata", "unidad": "€/MWh", "tipo": "precio" },
+      { "columna": "diferencia_max_min_eur_mwh", "nombre": "diferencia entre la hora más cara y la más barata", "unidad": "€/MWh", "tipo": "precio" },
+      { "columna": "horas_cero_o_negativo", "nombre": "horas con precio cero o negativo", "unidad": "horas", "tipo": "flujo" },
+      { "columna": "pvpc_eur_mwh", "nombre": "término de energía del PVPC", "unidad": "€/MWh", "tipo": "precio" },
+      { "columna": "ajuste_rdl_eur_mwh", "nombre": "coste del mecanismo de ajuste de la excepción ibérica", "unidad": "€/MWh", "tipo": "precio" },
+      { "columna": "gas_mibgas_eur_mwh", "nombre": "precio del gas en MIBGAS", "unidad": "€/MWh", "tipo": "precio" },
+      { "columna": "gas_tope_iberico_eur_mwh", "nombre": "precio del gas de referencia del tope ibérico", "unidad": "€/MWh", "tipo": "precio" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "diario", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Desde abril de 2014, euros corrientes. Desde octubre de 2025 el mercado es cuartohorario y el precio horario es la media de los cuatro cuartos."
+  },
+  {
+    "tabla": "luz_perfil_horario",
+    "usar": true,
+    "tema": "Precio medio de la electricidad a cada hora del día, por año",
+    "preguntas": ["¿A qué hora es más barata la luz?", "¿Cuánto cuesta la electricidad a mediodía frente a la noche?", "¿Cómo ha cambiado la curva de precios del día con la solar?"],
+    "medidas": [
+      { "columna": "precio_medio_eur_mwh", "nombre": "precio medio de esa hora", "unidad": "€/MWh", "tipo": "precio", "principal": true, "real": "precio_medio_eur_mwh_real" },
+      { "columna": "pvpc_eur_mwh", "nombre": "término de energía del PVPC de esa hora", "unidad": "€/MWh", "tipo": "precio" },
+      { "columna": "solar_mw", "nombre": "generación solar media de esa hora", "unidad": "MW", "tipo": "media" },
+      { "columna": "eolica_mw", "nombre": "generación eólica media de esa hora", "unidad": "MW", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Una fila por año y hora peninsular (0 a 23). Desde 2014 (abril-diciembre)."
+  },
+  {
+    "tabla": "luz_hogar_tipo",
+    "usar": true,
+    "tema": "Lo que paga al año un hogar tipo por la energía eléctrica con la tarifa regulada PVPC",
+    "preguntas": ["¿Cuánto paga de luz al año un hogar con PVPC?", "¿Cuánto subió la factura de la luz en 2022?", "¿Cuánto se paga de impuestos en la luz?"],
+    "medidas": [
+      { "columna": "coste_total_eur", "nombre": "coste anual de la energía con impuestos", "unidad": "€", "tipo": "media", "principal": true, "real": "coste_total_eur_real" },
+      { "columna": "energia_eur", "nombre": "coste de la energía sin impuestos", "unidad": "€", "tipo": "media", "real": "energia_eur_real" },
+      { "columna": "iee_eur", "nombre": "impuesto especial sobre la electricidad", "unidad": "€", "tipo": "media" },
+      { "columna": "iva_eur", "nombre": "IVA", "unidad": "€", "tipo": "media" },
+      { "columna": "coste_mes_eur_real", "nombre": "coste mensual en euros constantes", "unidad": "€", "tipo": "media" },
+      { "columna": "pvpc_eur_mwh", "nombre": "término de energía del PVPC", "unidad": "€/MWh", "tipo": "precio" },
+      { "columna": "iva_medio_pct", "nombre": "tipo medio de IVA", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "iee_medio_pct", "nombre": "tipo medio del impuesto eléctrico", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia: 3.500 kWh al año al término de energía del PVPC con IVA e impuesto eléctrico; sin término de potencia ni alquiler del contador."
+  },
+  {
+    "tabla": "luz_impuestos",
+    "usar": true,
+    "tema": "Tipos del IVA y del impuesto especial sobre la electricidad de la factura de la luz",
+    "preguntas": ["¿Qué IVA tiene la luz?", "¿Cuándo bajó el IVA de la electricidad?", "¿Cuánto es el impuesto eléctrico?"],
+    "medidas": [
+      { "columna": "tipo_pct", "nombre": "tipo del impuesto", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "tipo_si_precio_bajo_pct", "nombre": "IVA si el mercado mayorista del mes anterior no pasa de 45 €/MWh", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "desde", "grano": "diario", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "impuesto", "nombre": "impuesto", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Tramos de fechas a partir del BOE; hasta = 2099-12-31 si sigue vigente."
+  },
+  {
+    "tabla": "luz_europa_precios",
+    "usar": true,
+    "tema": "Precio de la electricidad para hogares e industria en los países europeos",
+    "preguntas": ["¿Es la luz más cara en España que en la UE?", "¿Qué país europeo tiene la electricidad más cara para los hogares?", "¿Cuánto paga la industria española por la electricidad frente a Alemania?"],
+    "medidas": [
+      { "columna": "eur_kwh", "nombre": "precio por kWh", "unidad": "€/kWh", "tipo": "precio", "principal": true, "real": "eur_kwh_real" },
+      { "columna": "pps_kwh", "nombre": "precio por kWh en paridad de poder de compra", "unidad": "PPS/kWh", "tipo": "precio" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "semestral", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "consumidor", "nombre": "tipo de consumidor", "total": null, "defecto": "Hogares" },
+      { "columna": "impuestos", "nombre": "impuestos incluidos", "total": null, "defecto": "Con todos los impuestos" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat nrg_pc_204 (hogares, banda DC) y nrg_pc_205 (industria, banda ID). Para la industria lo relevante es el precio sin IVA."
+  },
+  {
+    "tabla": "luz_europa_componentes",
+    "usar": true,
+    "tema": "De qué se compone el precio de la luz de los hogares en Europa: energía, redes, impuestos e IVA",
+    "preguntas": ["¿Cuánto de la factura de la luz son impuestos?", "¿Cuánto pagan los hogares españoles por las redes eléctricas frente a otros países?"],
+    "medidas": [
+      { "columna": "eur_kwh", "nombre": "importe del componente por kWh", "unidad": "€/kWh", "tipo": "precio", "principal": true, "real": "eur_kwh_real" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "componente", "nombre": "componente del precio", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Eurostat nrg_pc_204_c. Los cuatro componentes con es_principal suman el precio final; el resto son desgloses y ayudas."
+  },
+  {
+    "tabla": "luz_europa_mayorista",
+    "usar": true,
+    "tema": "Precio del mercado mayorista de electricidad en los países europeos",
+    "preguntas": ["¿Es más barata la electricidad mayorista en España que en Alemania?", "¿Qué país europeo tuvo el mercado eléctrico más caro el año pasado?"],
+    "medidas": [
+      { "columna": "eur_mwh", "nombre": "precio medio del mercado diario", "unidad": "€/MWh", "tipo": "precio", "principal": true, "real": "eur_mwh_real" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": true },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ember a partir de ENTSO-E (CC BY 4.0), desde 2015."
+  },
+  {
+    "tabla": "luz_pobreza_energetica",
+    "usar": true,
+    "tema": "Pobreza energética: personas que no pueden mantener la casa caliente o se retrasan en las facturas",
+    "preguntas": ["¿Cuánta gente no puede calentar su casa en España?", "¿Hay más pobreza energética en España que en la UE?", "¿Cuántos hogares se retrasan en pagar la luz?"],
+    "medidas": [
+      { "columna": "no_calienta_pct", "nombre": "población que no puede mantener la vivienda a una temperatura adecuada", "unidad": "% de la población", "tipo": "porcentaje", "principal": true },
+      { "columna": "retrasos_facturas_pct", "nombre": "población con retrasos en las facturas de suministros", "unidad": "% de la población", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "poblacion", "nombre": "grupo de población", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat EU-SILC (ilc_mdes01, ilc_mdes07)."
+  }
+]

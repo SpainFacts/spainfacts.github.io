@@ -1,0 +1,239 @@
+[
+ {
+  "tabla": "ciencia_financiacion_paises",
+  "usar": true,
+  "tema": "Quién paga la investigación y el desarrollo (I+D) en España y en Europa: empresas, administraciones, universidades y fondos del extranjero",
+  "preguntas": [
+   "¿Quién paga la I+D en España?",
+   "¿Cuánto invierten las empresas españolas en I+D comparado con Europa?",
+   "¿Cuánto dinero europeo recibe la investigación española?",
+   "¿Cuánto gasta España en I+D por habitante?"
+  ],
+  "medidas": [
+   { "columna": "gasto_pct_pib", "nombre": "gasto en I+D financiado por ese origen", "unidad": "% del PIB", "tipo": "porcentaje", "principal": true },
+   { "columna": "gasto_eur_hab_real", "nombre": "gasto en I+D por habitante descontada la inflación", "unidad": "€ por habitante", "tipo": "ratio" },
+   { "columna": "gasto_eur_hab", "nombre": "gasto en I+D por habitante en euros corrientes", "unidad": "€ por habitante", "tipo": "ratio", "real": "gasto_eur_hab_real" },
+   { "columna": "gasto_meur", "nombre": "gasto en I+D en euros corrientes", "unidad": "millones de €", "tipo": "flujo" }
+  ],
+  "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+  "territorio": {
+   "niveles": ["pais_extranjero"],
+   "nivel": null,
+   "codigo": "cod_pais",
+   "nombre": "pais",
+   "espana": { "columna": "cod_pais", "valor": "ES" }
+  },
+  "dimensiones": [
+   { "columna": "origen", "nombre": "quién paga", "total": "Total" }
+  ],
+  "filtros": [],
+  "notas": "Eurostat rd_e_gerdfund. «Extranjero: Comisión Europea» es una parte de «Extranjero»: no se suma aparte. La UE-27 es cod_pais = EU27_2020."
+ },
+ {
+  "tabla": "ciencia_gbard_paises",
+  "usar": true,
+  "tema": "Cuánto dinero reservan los presupuestos públicos para investigación (créditos para I+D) en España y en Europa, civil y de defensa",
+  "preguntas": [
+   "¿Cuánto presupuesta España para investigación comparado con Europa?",
+   "¿Cuánto dinero público se destina a I+D militar en España?",
+   "¿Ha subido el presupuesto público de I+D por habitante?"
+  ],
+  "medidas": [
+   { "columna": "gbard_pct_pib", "nombre": "créditos presupuestarios públicos para I+D", "unidad": "% del PIB", "tipo": "porcentaje", "principal": true },
+   { "columna": "gbard_eur_hab_real", "nombre": "créditos públicos para I+D por habitante descontada la inflación", "unidad": "€ por habitante", "tipo": "ratio" },
+   { "columna": "gbard_eur_hab", "nombre": "créditos públicos para I+D por habitante en euros corrientes", "unidad": "€ por habitante", "tipo": "ratio", "real": "gbard_eur_hab_real" },
+   { "columna": "gbard_meur", "nombre": "créditos públicos para I+D en euros corrientes", "unidad": "millones de €", "tipo": "flujo" }
+  ],
+  "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+  "territorio": {
+   "niveles": ["pais_extranjero"],
+   "nivel": null,
+   "codigo": "cod_pais",
+   "nombre": "pais",
+   "espana": { "columna": "cod_pais", "valor": "ES" }
+  },
+  "dimensiones": [
+   { "columna": "objetivo", "nombre": "objetivo (civil o defensa)", "total": "Total" }
+  ],
+  "filtros": [],
+  "notas": "Eurostat gba_nabsfin07 (GBARD): créditos aprobados por todas las administraciones, no gasto ejecutado. Civil + Defensa = Total."
+ },
+ {
+  "tabla": "ciencia_presupuesto_estado",
+  "usar": true,
+  "tema": "Cuánto del presupuesto del Estado para investigación, desarrollo e innovación (I+D+I, Política de gasto 46) se aprueba y cuánto se gasta de verdad, separando préstamos y subvenciones",
+  "preguntas": [
+   "¿Cuánto del presupuesto de I+D+I se gasta realmente?",
+   "¿Cuánto dinero de investigación se quedó sin gastar en 2024?",
+   "¿Qué parte de los préstamos para I+D se ejecuta?",
+   "¿Cuánto presupuesto tiene la Política de gasto 46?"
+  ],
+  "medidas": [
+   { "columna": "ejecucion_inicial_pct", "nombre": "gastado en % de lo aprobado (créditos iniciales)", "unidad": "%", "tipo": "porcentaje", "principal": true },
+   { "columna": "ejecucion_pct", "nombre": "gastado en % de los créditos definitivos", "unidad": "%", "tipo": "porcentaje" },
+   { "columna": "obligaciones_meur_real", "nombre": "gasto ejecutado (obligaciones reconocidas) descontada la inflación", "unidad": "millones de €", "tipo": "flujo" },
+   { "columna": "creditos_iniciales_meur_real", "nombre": "presupuesto aprobado descontada la inflación", "unidad": "millones de €", "tipo": "flujo" },
+   { "columna": "creditos_definitivos_meur_real", "nombre": "presupuesto definitivo descontada la inflación", "unidad": "millones de €", "tipo": "flujo" },
+   { "columna": "sin_ejecutar_meur_real", "nombre": "presupuesto aprobado que no se gastó, descontada la inflación", "unidad": "millones de €", "tipo": "flujo" },
+   { "columna": "obligaciones_meur", "nombre": "gasto ejecutado en euros corrientes", "unidad": "millones de €", "tipo": "flujo", "real": "obligaciones_meur_real" },
+   { "columna": "creditos_iniciales_meur", "nombre": "presupuesto aprobado en euros corrientes", "unidad": "millones de €", "tipo": "flujo", "real": "creditos_iniciales_meur_real" },
+   { "columna": "creditos_definitivos_meur", "nombre": "presupuesto definitivo en euros corrientes", "unidad": "millones de €", "tipo": "flujo", "real": "creditos_definitivos_meur_real" },
+   { "columna": "obligaciones_eur_hab_real", "nombre": "gasto ejecutado por habitante descontada la inflación", "unidad": "€ por habitante", "tipo": "ratio" },
+   { "columna": "creditos_iniciales_eur_hab_real", "nombre": "presupuesto aprobado por habitante descontada la inflación", "unidad": "€ por habitante", "tipo": "ratio" }
+  ],
+  "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+  "territorio": null,
+  "dimensiones": [
+   { "columna": "grupo", "nombre": "grupo de gasto", "total": "Total I+D+I" },
+   { "columna": "partida", "nombre": "partida (capítulo u operaciones)", "total": "Total" }
+  ],
+  "filtros": [],
+  "notas": "Elaboración propia con la estadística de créditos presupuestarios de I+D+I del Ministerio de Ciencia (datos IGAE), Estado con organismos autónomos, 2017 en adelante; el último año es provisional (es_provisional). Las partidas se solapan: Total = operaciones no financieras + financieras = suma de capítulos; no sumar filas de distinto tipo_partida."
+ },
+ {
+  "tabla": "ciencia_presupuesto_ccaa",
+  "usar": true,
+  "tema": "Presupuesto de investigación, desarrollo e innovación (I+D+I) de cada comunidad autónoma: cuánto aprueba y cuánto gasta, por habitante",
+  "preguntas": [
+   "¿Qué comunidad gasta más en I+D+I por habitante con su presupuesto?",
+   "¿Cuánto de su presupuesto de investigación ejecuta Andalucía?",
+   "¿Cuánto destina el País Vasco a I+D+I?"
+  ],
+  "medidas": [
+   { "columna": "obligaciones_eur_hab_real", "nombre": "gasto ejecutado en I+D+I por habitante descontada la inflación", "unidad": "€ por habitante", "tipo": "ratio", "principal": true },
+   { "columna": "creditos_iniciales_eur_hab_real", "nombre": "presupuesto aprobado de I+D+I por habitante descontada la inflación", "unidad": "€ por habitante", "tipo": "ratio" },
+   { "columna": "ejecucion_inicial_pct", "nombre": "gastado en % de lo aprobado", "unidad": "%", "tipo": "porcentaje" },
+   { "columna": "ejecucion_pct", "nombre": "gastado en % de los créditos definitivos", "unidad": "%", "tipo": "porcentaje" },
+   { "columna": "obligaciones_meur_real", "nombre": "gasto ejecutado descontada la inflación", "unidad": "millones de €", "tipo": "flujo" },
+   { "columna": "creditos_iniciales_meur_real", "nombre": "presupuesto aprobado descontada la inflación", "unidad": "millones de €", "tipo": "flujo" },
+   { "columna": "sin_ejecutar_meur_real", "nombre": "presupuesto aprobado que no se gastó, descontada la inflación", "unidad": "millones de €", "tipo": "flujo" },
+   { "columna": "obligaciones_meur", "nombre": "gasto ejecutado en euros corrientes", "unidad": "millones de €", "tipo": "flujo", "real": "obligaciones_meur_real" },
+   { "columna": "creditos_iniciales_meur", "nombre": "presupuesto aprobado en euros corrientes", "unidad": "millones de €", "tipo": "flujo", "real": "creditos_iniciales_meur_real" },
+   { "columna": "creditos_definitivos_meur", "nombre": "presupuesto definitivo en euros corrientes", "unidad": "millones de €", "tipo": "flujo" }
+  ],
+  "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+  "territorio": {
+   "niveles": ["ccaa"],
+   "nivel": null,
+   "codigo": "cod_ccaa",
+   "nombre": "ccaa",
+   "espana": null
+  },
+  "dimensiones": [
+   { "columna": "grupo", "nombre": "grupo de gasto", "total": "Total I+D+I" },
+   { "columna": "partida", "nombre": "partida (capítulo u operaciones)", "total": "Total" }
+  ],
+  "filtros": [],
+  "notas": "Ministerio de Ciencia (SICTI), presupuestos de las comunidades sin fondos MRR, 2017 en adelante; incluye los fondos generales universitarios; sin Ceuta ni Melilla. Las partidas se solapan: no sumar filas de distinto tipo_partida."
+ },
+ {
+  "tabla": "ciencia_personal_paises",
+  "usar": true,
+  "tema": "Cuántos investigadores hay en España y en Europa, dónde trabajan (empresas, universidades, administración) y cuántas son mujeres",
+  "preguntas": [
+   "¿Cuántos investigadores hay en España por cada 1.000 trabajadores?",
+   "¿Qué porcentaje de los investigadores son mujeres?",
+   "¿Cuántos investigadores trabajan en empresas en España comparado con Europa?"
+  ],
+  "medidas": [
+   { "columna": "investigadores_por_1000_ocupados", "nombre": "investigadores a jornada completa por cada 1.000 ocupados", "unidad": "por cada 1.000 ocupados", "tipo": "tasa", "principal": true },
+   { "columna": "investigadores_ejc", "nombre": "investigadores en equivalencia a jornada completa", "unidad": "personas (jornada completa)", "tipo": "nivel" },
+   { "columna": "investigadores_personas", "nombre": "investigadores", "unidad": "personas", "tipo": "nivel" },
+   { "columna": "investigadoras_personas", "nombre": "investigadoras", "unidad": "personas", "tipo": "nivel" },
+   { "columna": "mujeres_pct", "nombre": "mujeres entre los investigadores", "unidad": "%", "tipo": "porcentaje" }
+  ],
+  "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+  "territorio": {
+   "niveles": ["pais_extranjero"],
+   "nivel": null,
+   "codigo": "cod_pais",
+   "nombre": "pais",
+   "espana": { "columna": "cod_pais", "valor": "ES" }
+  },
+  "dimensiones": [
+   { "columna": "sector", "nombre": "sector donde trabajan", "total": "Total" }
+  ],
+  "filtros": [],
+  "notas": "Eurostat rd_p_persocc y rd_p_perslf (Estadística sobre Actividades de I+D del INE en España)."
+ },
+ {
+  "tabla": "ciencia_resultados_paises",
+  "usar": true,
+  "tema": "Resultados de la ciencia y la innovación por país: patentes europeas, artículos científicos, doctorados, exportaciones de alta tecnología y empresas innovadoras",
+  "preguntas": [
+   "¿Cuántas patentes europeas pide España por habitante?",
+   "¿Cuántos artículos científicos publica España?",
+   "¿Cuántos doctores salen cada año en España?",
+   "¿Qué porcentaje de empresas españolas innova?"
+  ],
+  "medidas": [
+   { "columna": "valor", "nombre": "valor del indicador (ver unidad)", "unidad": "según la columna unidad", "tipo": "ratio", "principal": true },
+   { "columna": "valor_total", "nombre": "número absoluto (patentes, artículos o doctores)", "unidad": "número", "tipo": "flujo" }
+  ],
+  "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+  "territorio": {
+   "niveles": ["pais_extranjero"],
+   "nivel": null,
+   "codigo": "cod_pais",
+   "nombre": "pais",
+   "espana": { "columna": "cod_pais", "valor": "ES" }
+  },
+  "dimensiones": [
+   { "columna": "indicador", "nombre": "indicador", "total": null }
+  ],
+  "filtros": [],
+  "notas": "Formato largo: filtrar siempre por indicador (patentes_epo, articulos, doctorados, doctoras_pct, alta_tecnologia_pct, innovadoras_pct...) y leer la unidad. Las empresas innovadoras solo tienen 2018, 2020 y 2022 (olas de la encuesta)."
+ },
+ {
+  "tabla": "ciencia_retraso_ue",
+  "usar": true,
+  "tema": "Cuántos años de retraso lleva España frente a la media europea en gasto en I+D y cuánto tardaría en alcanzarla o en llegar al 3 % del PIB",
+  "preguntas": [
+   "¿Cuántos años tardaría España en llegar al 3 % del PIB en I+D?",
+   "¿Cuánto le falta a España para alcanzar a Europa en investigación?",
+   "¿Cuánto gasta España en I+D comparado con la UE?"
+  ],
+  "medidas": [
+   { "columna": "anios_hasta_ue_actual", "nombre": "años para llegar al nivel actual de la UE al ritmo de los últimos 10 años", "unidad": "años", "tipo": "ratio", "principal": true },
+   { "columna": "anios_hasta_3pct", "nombre": "años para llegar al 3 % del PIB al ritmo de los últimos 10 años", "unidad": "años", "tipo": "ratio" },
+   { "columna": "anios_hasta_alcanzar_ue", "nombre": "años para alcanzar a la UE si ambas siguen a su ritmo", "unidad": "años", "tipo": "ratio" },
+   { "columna": "es_pct_pib", "nombre": "gasto en I+D de España", "unidad": "% del PIB", "tipo": "porcentaje" },
+   { "columna": "ue_pct_pib", "nombre": "gasto en I+D de la UE-27", "unidad": "% del PIB", "tipo": "porcentaje" },
+   { "columna": "diferencia_pp", "nombre": "diferencia con la UE-27", "unidad": "puntos del PIB", "tipo": "ratio" },
+   { "columna": "es_sobre_ue_pct", "nombre": "España en % del nivel de la UE-27", "unidad": "%", "tipo": "porcentaje" },
+   { "columna": "ritmo_es_pp_anual", "nombre": "avance anual de España en los 10 años anteriores", "unidad": "puntos del PIB al año", "tipo": "ratio" },
+   { "columna": "ritmo_ue_pp_anual", "nombre": "avance anual de la UE-27 en los 10 años anteriores", "unidad": "puntos del PIB al año", "tipo": "ratio" },
+   { "columna": "anios_retraso_minimo", "nombre": "años de retraso mínimos (la UE ya superaba ese nivel en 1995)", "unidad": "años", "tipo": "ratio" }
+  ],
+  "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+  "territorio": null,
+  "dimensiones": [],
+  "filtros": [],
+  "notas": "Elaboración propia con Eurostat rd_e_gerdfund. Proyecciones lineales con el ritmo medio de los 10 años anteriores, no previsiones."
+ },
+ {
+  "tabla": "ciencia_retraso_paises",
+  "usar": true,
+  "tema": "Hace cuántos años cada país europeo gastaba en I+D lo que España gasta hoy",
+  "preguntas": [
+   "¿Desde cuándo gasta Portugal en I+D más que España?",
+   "¿Qué países gastaban hace décadas en investigación lo que España gasta ahora?"
+  ],
+  "medidas": [
+   { "columna": "anios_ventaja", "nombre": "años de ventaja sobre España", "unidad": "años", "tipo": "ratio", "principal": true },
+   { "columna": "pct_pib", "nombre": "gasto en I+D del país", "unidad": "% del PIB", "tipo": "porcentaje" },
+   { "columna": "espana_pct_pib", "nombre": "gasto en I+D de España", "unidad": "% del PIB", "tipo": "porcentaje" }
+  ],
+  "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+  "territorio": {
+   "niveles": ["pais_extranjero"],
+   "nivel": null,
+   "codigo": "cod_pais",
+   "nombre": "pais",
+   "espana": { "columna": "cod_pais", "valor": "ES" }
+  },
+  "dimensiones": [],
+  "filtros": [],
+  "notas": "Elaboración propia con Eurostat. Un solo año (el último con dato de España). Si ventaja_minima es verdadero, el país ya superaba ese nivel en su primer dato y la ventaja real es mayor."
+ }
+]

@@ -258,6 +258,34 @@ Average gross monthly wage adjusted for inflation. [Growth, sectors and deciles 
         <div class="font-semibold"><span aria-hidden="true">🏗️</span> Construction</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">The 2007 bubble, the collapse and the recovery: employment, public works tendered, housing permits and cement compared with the EU</div>
     </a>
+    <a href="/en/economia/afiliacion-y-contratos" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">📝</span> Social Security enrolment, contracts and minimum wage</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Social Security enrolment by sector, territory, age and nationality, permanent and temporary contracts before and after the labour reform, minimum wage in constant euros since 1980, Kaitz index and furlough schemes</div>
+    </a>
+    <a href="/en/economia/condiciones-de-trabajo" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🦺</span> Working conditions</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Workplace accidents and deaths per 100,000 workers, occupational diseases, hours, working from home, collective agreements vs inflation, trade unions and strikes</div>
+    </a>
+    <a href="/en/economia/productividad" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🧮</span> Productivity and convergence with Europe</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Why Spain does not reach the EU average: productivity per hour, hours, employment, investment, wages, firm size and regions</div>
+    </a>
+    <a href="/en/economia/riqueza-de-los-hogares" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🏦</span> Household wealth, saving and debt</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Household net wealth adjusted for inflation, the gap between young and old, what assets families own, concentration compared with the euro area, saving, debt and mortgage rates</div>
+    </a>
+    <a href="/en/economia/coste-de-la-vida" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🧺</span> Cost of living</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">How much products have risen, what they cost in euros and in minutes of work, inflation by income and whether Spain is expensive compared with Europe</div>
+    </a>
+    <a href="/en/economia/socios-e-inversion-extranjera" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🤝</span> Trading partners and foreign investment</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Who Spain trades with, what it sells and buys, where its energy comes from, dependence on China, balance of payments and foreign investment</div>
+    </a>
+    <a href="/en/economia/ciencia-e-innovacion" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🔬</span> Science and innovation</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Who pays for R&D, how much of the R&D&I budget is actually spent, years of lag behind Europe, researchers, patents and innovative companies</div>
+    </a>
 </Grid>
 
 ---

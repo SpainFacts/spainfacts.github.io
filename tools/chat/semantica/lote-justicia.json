@@ -1,0 +1,146 @@
+[
+  {
+    "tabla": "justicia_asuntos",
+    "usar": true,
+    "tema": "Asuntos que entran, se resuelven y quedan pendientes en los juzgados, y cuánto se tarda en cada comunidad",
+    "preguntas": ["¿Cuántos asuntos pendientes tienen los juzgados?", "¿En qué comunidad tardan más los juzgados de lo social?", "¿Cuál es la tasa de litigiosidad de Las Palmas?", "¿Cómo ha evolucionado la espera en los juzgados desde 2001?"],
+    "medidas": [
+      { "columna": "meses_espera", "nombre": "espera estimada para resolver lo pendiente", "unidad": "meses", "tipo": "media", "principal": true },
+      { "columna": "ingresados_por_1000_hab", "nombre": "asuntos ingresados por 1.000 habitantes (litigiosidad)", "unidad": "por cada 1.000 habitantes", "tipo": "tasa" },
+      { "columna": "en_tramite_por_1000_hab", "nombre": "asuntos pendientes por 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "tasa" },
+      { "columna": "ingresados", "nombre": "asuntos ingresados", "unidad": "asuntos", "tipo": "flujo" },
+      { "columna": "resueltos", "nombre": "asuntos resueltos", "unidad": "asuntos", "tipo": "flujo" },
+      { "columna": "en_tramite", "nombre": "asuntos pendientes al final del año", "unidad": "asuntos", "tipo": "nivel" },
+      { "columna": "tasa_resolucion", "nombre": "tasa de resolución (resueltos entre ingresados)", "unidad": "cociente", "tipo": "ratio" },
+      { "columna": "tasa_pendencia", "nombre": "tasa de pendencia", "unidad": "cociente", "tipo": "ratio" },
+      { "columna": "tasa_congestion", "nombre": "tasa de congestión", "unidad": "cociente", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [ { "columna": "jurisdiccion", "nombre": "jurisdicción", "total": "Total" } ],
+    "filtros": [],
+    "notas": "CGPJ. España sin órganos centrales; el TSJ de Andalucía incluye Ceuta y Melilla. La espera estimada es elaboración propia (pendientes entre resueltos por 12)."
+  },
+  {
+    "tabla": "justicia_duraciones",
+    "usar": true,
+    "tema": "Duración media oficial de los asuntos terminados por tipo de juzgado y comunidad",
+    "preguntas": ["¿Cuánto dura un juicio por despido en Andalucía?", "¿Qué juzgados tardan más en España?", "¿Cómo ha cambiado la duración de los pleitos civiles desde 2002?"],
+    "medidas": [
+      { "columna": "meses", "nombre": "duración media estimada de los asuntos terminados", "unidad": "meses", "tipo": "media", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [ { "columna": "organo", "nombre": "tipo de órgano judicial", "total": null } ],
+    "filtros": [],
+    "notas": "Estimación del CGPJ de los tiempos medios de los asuntos terminados cada año; no hay total de todos los órganos."
+  },
+  {
+    "tabla": "justicia_presos_ccaa",
+    "usar": true,
+    "tema": "Presos en las cárceles de cada comunidad autónoma",
+    "preguntas": ["¿Cuántos presos hay en las cárceles de Andalucía?", "¿Qué comunidad tiene más presos por habitante?", "¿Cuántas mujeres hay en prisión en España?"],
+    "medidas": [
+      { "columna": "presos_por_100k_hab", "nombre": "presos por 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "presos", "nombre": "presos", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "hombres", "nombre": "hombres presos", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "mujeres", "nombre": "mujeres presas", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "mujeres_pct", "nombre": "mujeres en % de los presos", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Instituciones Penitenciarias, a 31 de diciembre, 2006-2023. Cuenta los presos según dónde está la cárcel, no de dónde son."
+  },
+  {
+    "tabla": "justicia_presos_situacion",
+    "usar": true,
+    "tema": "Presos preventivos y penados en España",
+    "preguntas": ["¿Cuántos presos preventivos hay en España?", "¿Qué porcentaje de presos espera juicio?", "¿Ha bajado la prisión preventiva?"],
+    "medidas": [
+      { "columna": "pct_del_total", "nombre": "porcentaje del total de presos", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "presos", "nombre": "presos", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "hombres", "nombre": "hombres", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "mujeres", "nombre": "mujeres", "unidad": "personas", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [ { "columna": "situacion", "nombre": "situación procesal", "total": "Total" } ],
+    "filtros": [],
+    "notas": "A 31 de diciembre; falta 2011 porque la tabla publicada repite la de 2012."
+  },
+  {
+    "tabla": "justicia_presos_delito",
+    "usar": true,
+    "tema": "Presos penados según el delito por el que cumplen condena",
+    "preguntas": ["¿Por qué delitos están en prisión los presos?", "¿Cuántos presos hay por violencia de género?", "¿Cuántas mujeres están presas por tráfico de drogas?"],
+    "medidas": [
+      { "columna": "penados", "nombre": "penados en prisión", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "pct_del_total", "nombre": "porcentaje de los penados", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "hombres", "nombre": "hombres", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "mujeres", "nombre": "mujeres", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "mujeres_pct", "nombre": "mujeres en % de los penados por ese delito", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [ { "columna": "delito", "nombre": "grupo de delito", "total": "Total" } ],
+    "filtros": [],
+    "notas": "Delito principal según el Código Penal de 1995; violencia de género separada desde 2012."
+  },
+  {
+    "tabla": "justicia_europa",
+    "usar": true,
+    "tema": "Presos, jueces, policías y delitos registrados por habitante en los países de Europa",
+    "preguntas": ["¿Cuántos presos por habitante tiene España comparada con Europa?", "¿Hay pocos jueces en España?", "¿Qué país europeo tiene más policías por habitante?", "¿Están llenas las cárceles francesas?"],
+    "medidas": [
+      { "columna": "presos_por_100k_hab", "nombre": "presos por 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "presos", "nombre": "presos", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "ocupacion_pct", "nombre": "ocupación de las prisiones (presos en % de las plazas)", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "presos_extranjeros_pct", "nombre": "extranjeros en % de los presos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "presos_mujeres_pct", "nombre": "mujeres en % de los presos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "jueces_por_100k_hab", "nombre": "jueces profesionales por 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "policias_por_100k_hab", "nombre": "policías por 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "homicidios_por_100k_hab", "nombre": "homicidios registrados por 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "presos_por_100_delitos", "nombre": "presos por cada 100 homicidios, robos y hurtos registrados", "unidad": "presos por 100 delitos", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat. La cifra de jueces de España cae a la mitad en 2017 por un cambio de criterio. Presos por 100 delitos es elaboración propia."
+  },
+  {
+    "tabla": "justicia_gasto_europa",
+    "usar": true,
+    "tema": "Gasto público en policía, tribunales y prisiones por habitante en Europa",
+    "preguntas": ["¿Cuánto gasta España en justicia por habitante?", "¿Cuánto cuestan las prisiones en España comparado con la UE?", "¿Qué país gasta más en orden público sobre su PIB?"],
+    "medidas": [
+      { "columna": "gasto_eur_hab_real", "nombre": "gasto por habitante descontada la inflación", "unidad": "€ por habitante", "tipo": "media", "principal": true },
+      { "columna": "gasto_pib_pct", "nombre": "gasto en % del PIB", "unidad": "% del PIB", "tipo": "porcentaje" },
+      { "columna": "gasto_meur", "nombre": "gasto en millones de euros", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "gasto_eur_hab", "nombre": "gasto por habitante en euros corrientes", "unidad": "€ por habitante", "tipo": "media", "real": "gasto_eur_hab_real" },
+      { "columna": "gasto_pct_total", "nombre": "gasto en % del gasto público total", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [ { "columna": "funcion", "nombre": "función de gasto", "total": "Orden público y seguridad (total)" } ],
+    "filtros": [],
+    "notas": "Eurostat COFOG GF03; euros reales con el IPCA de cada país."
+  },
+  {
+    "tabla": "justicia_policias_ccaa",
+    "usar": true,
+    "tema": "Policías nacionales, guardias civiles y policías autonómicos por comunidad",
+    "preguntas": ["¿Cuántos policías hay por habitante en Cataluña?", "¿Qué comunidad tiene más agentes por habitante?", "¿Cuántos guardias civiles y policías nacionales hay en España?"],
+    "medidas": [
+      { "columna": "efectivos_por_100k_hab", "nombre": "agentes por 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "efectivos", "nombre": "agentes", "unidad": "personas", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "semestral", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [ { "columna": "cuerpo", "nombre": "cuerpo policial", "total": "Total" } ],
+    "filtros": [],
+    "notas": "Boletín estadístico del personal de las AAPP; sin policías locales; servicios centrales en Madrid."
+  }
+]

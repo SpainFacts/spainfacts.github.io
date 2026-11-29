@@ -1,0 +1,334 @@
+[
+  {
+    "tabla": "afiliacion_mensual",
+    "usar": true,
+    "tema": "Afiliados a la Seguridad Social cada mes, en total y por gran sector, con la serie desestacionalizada",
+    "preguntas": ["¿Cuántos afiliados a la Seguridad Social hay?", "¿Cuánto ha crecido la afiliación en el último año?", "¿Cuántos afiliados hay en la construcción?", "¿Cuántos afiliados hay por cada 100 personas en edad de trabajar?"],
+    "medidas": [
+      { "columna": "afiliados", "nombre": "afiliados medios del mes", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "afiliados_desest", "nombre": "afiliados desestacionalizados", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "variacion_mensual_desest", "nombre": "variación mensual desestacionalizada", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "variacion_interanual", "nombre": "variación frente al mismo mes del año anterior", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "variacion_interanual_pct", "nombre": "variación interanual", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "afiliados_por_100_16_64", "nombre": "afiliados por cada 100 habitantes de 16 a 64 años", "unidad": "por cada 100 habitantes", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais"], "nivel": null, "codigo": null, "nombre": null, "espana": null },
+    "dimensiones": [
+      { "columna": "sector", "nombre": "gran sector", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Total desde 2001; los cuatro sectores y la serie desestacionalizada desde 2022. Por 100 de 16 a 64 solo en la fila Total."
+  },
+  {
+    "tabla": "afiliacion_territorio",
+    "usar": true,
+    "tema": "Afiliados a la Seguridad Social por comunidad y provincia cada mes, por habitante y con autónomos y extranjeros",
+    "preguntas": ["¿Qué comunidad tiene más afiliados por habitante?", "¿Cuántos afiliados hay en Sevilla?", "¿Qué porcentaje de los afiliados de Murcia son extranjeros?", "¿Dónde ha crecido más la afiliación en un año?"],
+    "medidas": [
+      { "columna": "afiliados_por_100_16_64", "nombre": "afiliados por cada 100 habitantes de 16 a 64 años", "unidad": "por cada 100 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "afiliados", "nombre": "afiliados medios del mes", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "autonomos_pct", "nombre": "porcentaje de autónomos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "extranjeros", "nombre": "afiliados extranjeros", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "extranjeros_ue", "nombre": "afiliados de otros países de la UE", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "extranjeros_pct", "nombre": "porcentaje de extranjeros", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "poblacion_16_64", "nombre": "población de 16 a 64 años", "unidad": "habitantes", "tipo": "nivel" },
+      { "columna": "variacion_interanual_pct", "nombre": "variación interanual de los afiliados", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "nivel", "valor": "pais" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Desde 2021. Se cuenta donde está la cuenta de cotización, no donde vive el trabajador (Madrid y Baleares salen altas)."
+  },
+  {
+    "tabla": "afiliacion_sector",
+    "usar": true,
+    "tema": "Afiliados a la Seguridad Social por actividad económica (división CNAE) cada mes",
+    "preguntas": ["¿Cuántos afiliados hay en la hostelería?", "¿Cuántas mujeres trabajan en la educación?", "¿Qué actividad tiene más autónomos?"],
+    "medidas": [
+      { "columna": "afiliados", "nombre": "afiliados medios del mes", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "mujeres_pct", "nombre": "porcentaje de mujeres", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "autonomos_pct", "nombre": "porcentaje de autónomos", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais"], "nivel": null, "codigo": null, "nombre": null, "espana": null },
+    "dimensiones": [
+      { "columna": "cnae", "nombre": "clasificación de actividades", "total": null, "defecto": "CNAE-2009" },
+      { "columna": "division_nombre", "nombre": "actividad (división)", "total": null },
+      { "columna": "seccion_nombre", "nombre": "sección de actividad", "total": null },
+      { "columna": "sector", "nombre": "gran sector", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Desde 2021. CNAE-2009 hasta diciembre de 2025 y CNAE-2025 desde enero de 2026: no se mezclan."
+  },
+  {
+    "tabla": "afiliacion_sector_cambio",
+    "usar": true,
+    "tema": "Empleo creado o destruido por actividad económica entre el primer y el último año completo (elaboración propia)",
+    "preguntas": ["¿En qué sectores se ha creado más empleo?", "¿Qué actividades han perdido afiliados?", "¿Cuánto empleo ha creado la hostelería desde 2021?"],
+    "medidas": [
+      { "columna": "cambio", "nombre": "cambio en el número de afiliados", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "cambio_pct", "nombre": "cambio porcentual", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "contribucion_pct", "nombre": "parte del cambio total", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "afiliados_inicio", "nombre": "afiliados el año inicial", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "afiliados_fin", "nombre": "afiliados el año final", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "mujeres_pct_fin", "nombre": "porcentaje de mujeres al final", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": null,
+    "territorio": { "niveles": ["pais"], "nivel": null, "codigo": null, "nombre": null, "espana": null },
+    "dimensiones": [
+      { "columna": "nivel", "nombre": "nivel de detalle", "total": null, "defecto": "seccion" },
+      { "columna": "nombre", "nombre": "actividad", "total": null },
+      { "columna": "sector", "nombre": "gran sector", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Medias anuales 2021 y 2025 (CNAE-2009). 2021 aún arrastra la pandemia en hostelería y ocio."
+  },
+  {
+    "tabla": "afiliacion_perfil",
+    "usar": true,
+    "tema": "Afiliados a la Seguridad Social por sexo y edad cada mes",
+    "preguntas": ["¿Cuántas mujeres están afiliadas a la Seguridad Social?", "¿Cuántos afiliados tienen más de 65 años?", "¿Cuántos jóvenes de 20 a 24 años cotizan?"],
+    "medidas": [
+      { "columna": "afiliados", "nombre": "afiliados medios del mes", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "afiliados_pct", "nombre": "porcentaje del total de afiliados", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "variacion_interanual_pct", "nombre": "variación interanual", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais"], "nivel": null, "codigo": null, "nombre": null, "espana": null },
+    "dimensiones": [
+      { "columna": "sexo", "nombre": "sexo", "total": "Total" },
+      { "columna": "tramo_edad", "nombre": "edad", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Desde 2021, todos los regímenes."
+  },
+  {
+    "tabla": "afiliacion_erte",
+    "usar": true,
+    "tema": "Trabajadores en ERTE cada mes desde la pandemia",
+    "preguntas": ["¿Cuántos trabajadores hay en ERTE?", "¿Cuántos ERTE hubo en la pandemia?", "¿Cuándo hubo más trabajadores en ERTE?"],
+    "medidas": [
+      { "columna": "trabajadores_erte", "nombre": "trabajadores en ERTE", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "suspension_total", "nombre": "con el contrato suspendido", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "suspension_parcial", "nombre": "con reducción de jornada", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "erte_por_100_afiliados", "nombre": "trabajadores en ERTE por cada 100 afiliados", "unidad": "por cada 100 afiliados", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais"], "nivel": null, "codigo": null, "nombre": null, "espana": null },
+    "dimensiones": [
+      { "columna": "etapa", "nombre": "tipo de ERTE", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Último día del mes. Hasta marzo de 2022 ERTE COVID-19; después, los del Estatuto de los Trabajadores (incluye mecanismo RED). Para el total de un mes, sumar las etapas."
+  },
+  {
+    "tabla": "afiliacion_smi",
+    "usar": true,
+    "tema": "Salario mínimo interprofesional desde 1980, en euros corrientes y constantes, con la norma que lo fija",
+    "preguntas": ["¿Cuánto es el salario mínimo?", "¿Cuánto ha subido el salario mínimo en términos reales?", "¿Cuál era el salario mínimo en 1990?", "¿Qué real decreto fija el salario mínimo de este año?"],
+    "medidas": [
+      { "columna": "smi_mes", "nombre": "salario mínimo mensual (14 pagas)", "unidad": "€", "tipo": "precio", "principal": true, "real": "smi_mes_real" },
+      { "columna": "smi_mes_medio", "nombre": "salario mínimo mensual medio del año", "unidad": "€", "tipo": "precio", "real": "smi_mes_medio_real" },
+      { "columna": "smi_anual", "nombre": "salario mínimo anual", "unidad": "€", "tipo": "precio", "real": "smi_anual_real" },
+      { "columna": "smi_mes_real", "nombre": "salario mínimo mensual en euros constantes", "unidad": "€ constantes", "tipo": "precio" },
+      { "columna": "incremento_pct", "nombre": "subida nominal", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "incremento_real_pct", "nombre": "subida real", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ministerio de Trabajo (BEL). Euros constantes con el IPC del INE enlazado antes de 2001 con el IPC del Banco Mundial (origen_deflactor). smi_mes es el último importe del año."
+  },
+  {
+    "tabla": "afiliacion_smi_ccaa",
+    "usar": true,
+    "tema": "Salario mínimo frente al salario mediano de cada comunidad (índice de Kaitz regional, elaboración propia)",
+    "preguntas": ["¿En qué comunidad pesa más el salario mínimo?", "¿Qué porcentaje del salario mediano es el salario mínimo en Canarias?", "¿Cuál es el salario mediano en el País Vasco?"],
+    "medidas": [
+      { "columna": "smi_sobre_mediana_pct", "nombre": "salario mínimo sobre la ganancia anual mediana", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "smi_sobre_media_pct", "nombre": "salario mínimo sobre la ganancia anual media", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "ganancia_mediana", "nombre": "ganancia anual mediana", "unidad": "€", "tipo": "media", "real": "ganancia_mediana_real" },
+      { "columna": "ganancia_media", "nombre": "ganancia anual media", "unidad": "€", "tipo": "media" },
+      { "columna": "ganancia_p10", "nombre": "ganancia anual del percentil 10", "unidad": "€", "tipo": "media" },
+      { "columna": "smi_anual", "nombre": "salario mínimo anual", "unidad": "€", "tipo": "precio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "nivel", "valor": "pais" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Encuesta Anual de Estructura Salarial del INE, todos los asalariados (también a tiempo parcial): no comparable con el índice de la OCDE."
+  },
+  {
+    "tabla": "afiliacion_smi_ue",
+    "usar": true,
+    "tema": "Salario mínimo mensual en los países europeos, en euros y en paridad de poder de compra",
+    "preguntas": ["¿Cuánto es el salario mínimo en Alemania?", "¿Cómo está el salario mínimo de España frente a Europa?", "¿Qué país europeo tiene el salario mínimo más alto en poder de compra?"],
+    "medidas": [
+      { "columna": "smi_pps", "nombre": "salario mínimo mensual en paridad de poder de compra", "unidad": "PPS", "tipo": "precio", "principal": true },
+      { "columna": "smi_eur", "nombre": "salario mínimo mensual en euros", "unidad": "€", "tipo": "precio", "real": "smi_eur_real" },
+      { "columna": "smi_eur_real", "nombre": "salario mínimo mensual en euros constantes", "unidad": "€ constantes", "tipo": "precio" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "semestral", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat earn_mw_cur, enero y julio, pagas extra prorrateadas a 12 meses. Italia, Austria y los nórdicos no tienen salario mínimo legal."
+  },
+  {
+    "tabla": "afiliacion_smi_kaitz",
+    "usar": true,
+    "tema": "Salario mínimo sobre el salario mediano en los países de la OCDE (índice de Kaitz)",
+    "preguntas": ["¿Qué porcentaje del salario mediano es el salario mínimo en España?", "¿En qué país pesa más el salario mínimo?", "¿Cómo ha evolucionado el índice de Kaitz en Francia?"],
+    "medidas": [
+      { "columna": "kaitz_mediana_pct", "nombre": "salario mínimo sobre el salario mediano a tiempo completo", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "kaitz_media_pct", "nombre": "salario mínimo sobre el salario medio a tiempo completo", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "OCDE, trabajadores a tiempo completo."
+  },
+  {
+    "tabla": "afiliacion_smi_alcance",
+    "usar": true,
+    "tema": "Porcentaje de asalariados que ganan al año hasta un salario mínimo, dos, tres... (Encuesta de Estructura Salarial)",
+    "preguntas": ["¿Cuántos trabajadores cobran el salario mínimo?", "¿Qué porcentaje de asalariados gana menos de dos salarios mínimos?", "¿Cuántas mujeres ganan menos de un salario mínimo al año?"],
+    "medidas": [
+      { "columna": "trabajadores_pct", "nombre": "porcentaje de asalariados", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais"], "nivel": null, "codigo": null, "nombre": null, "espana": null },
+    "dimensiones": [
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" },
+      { "columna": "jornada", "nombre": "jornada", "total": "Total" },
+      { "columna": "tramo", "nombre": "ganancia en múltiplos del salario mínimo", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Ganancia anual: quien trabajó parte del año o a tiempo parcial puede quedar por debajo de un salario mínimo anual sin cobrar por debajo del mínimo por hora."
+  },
+  {
+    "tabla": "afiliacion_temporalidad",
+    "usar": true,
+    "tema": "Tasa de temporalidad de los asalariados en el sector público y en el privado (EPA, trimestral)",
+    "preguntas": ["¿Qué porcentaje de los empleados públicos son temporales?", "¿Hay más temporalidad en el sector público o en el privado?", "¿Cuántos fijos discontinuos hay?"],
+    "medidas": [
+      { "columna": "tasa_temporalidad_pct", "nombre": "tasa de temporalidad", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "asalariados", "nombre": "asalariados", "unidad": "miles de personas", "tipo": "nivel" },
+      { "columna": "temporales", "nombre": "asalariados con contrato temporal", "unidad": "miles de personas", "tipo": "nivel" },
+      { "columna": "indefinidos", "nombre": "asalariados con contrato indefinido", "unidad": "miles de personas", "tipo": "nivel" },
+      { "columna": "fijos_discontinuos", "nombre": "fijos discontinuos", "unidad": "miles de personas", "tipo": "nivel" },
+      { "columna": "fijos_discontinuos_pct", "nombre": "porcentaje de fijos discontinuos", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "trimestral", "parcial": false },
+    "territorio": { "niveles": ["pais"], "nivel": null, "codigo": null, "nombre": null, "espana": null },
+    "dimensiones": [
+      { "columna": "sector", "nombre": "sector público o privado", "total": "Total" },
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" }
+    ],
+    "filtros": [],
+    "notas": "INE, EPA (tablas 65195 y 65196), desde 2002. Los fijos discontinuos cuentan como indefinidos."
+  },
+  {
+    "tabla": "afiliacion_temporalidad_ue",
+    "usar": true,
+    "tema": "Temporalidad de los asalariados en los países europeos, por nacionalidad",
+    "preguntas": ["¿Tiene España más temporalidad que la media europea?", "¿Qué país europeo tiene más contratos temporales?", "¿Cuánta temporalidad tienen los extranjeros en España?"],
+    "medidas": [
+      { "columna": "temporales_pct", "nombre": "porcentaje de asalariados con contrato temporal", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "nacionalidad", "nombre": "nacionalidad", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat lfsa_etpgan, asalariados de 15 a 64 años. Incluye la media de la UE-27 (cod_pais EU27_2020)."
+  },
+  {
+    "tabla": "afiliacion_contratos",
+    "usar": true,
+    "tema": "Afiliados al Régimen General por tipo de contrato (indefinido, temporal, fijo discontinuo, parcial) por comunidad y provincia",
+    "preguntas": ["¿Qué porcentaje de los trabajadores tiene contrato temporal?", "¿Cuántos fijos discontinuos hay en Baleares?", "¿Ha bajado la temporalidad con la reforma laboral?"],
+    "medidas": [
+      { "columna": "temporales_pct", "nombre": "porcentaje con contrato temporal", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "indefinidos_pct", "nombre": "porcentaje con contrato indefinido (sin fijos discontinuos)", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "fijos_discontinuos_pct", "nombre": "porcentaje de fijos discontinuos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "parcial_pct", "nombre": "porcentaje a tiempo parcial", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "afiliados_rg", "nombre": "afiliados al Régimen General", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "fijos_discontinuos", "nombre": "fijos discontinuos", "unidad": "personas", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "nivel", "valor": "pais" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Seguridad Social, desde 2021. Es el stock de afiliados, no los contratos firmados en el mes."
+  },
+  {
+    "tabla": "afiliacion_contratos_edad",
+    "usar": true,
+    "tema": "Afiliados al Régimen General por tipo de contrato según sexo y edad",
+    "preguntas": ["¿Cuántos jóvenes tienen contrato temporal?", "¿Tienen las mujeres más contratos a tiempo parcial?", "¿A qué edad hay más fijos discontinuos?"],
+    "medidas": [
+      { "columna": "temporales_pct", "nombre": "porcentaje con contrato temporal", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "indefinidos_pct", "nombre": "porcentaje con contrato indefinido (sin fijos discontinuos)", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "fijos_discontinuos_pct", "nombre": "porcentaje de fijos discontinuos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "parcial_pct", "nombre": "porcentaje a tiempo parcial", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "afiliados_rg", "nombre": "afiliados al Régimen General", "unidad": "personas", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais"], "nivel": null, "codigo": null, "nombre": null, "espana": null },
+    "dimensiones": [
+      { "columna": "sexo", "nombre": "sexo", "total": "Total" },
+      { "columna": "tramo_edad", "nombre": "edad", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Seguridad Social, desde 2021."
+  },
+  {
+    "tabla": "afiliacion_contratos_registrados",
+    "usar": true,
+    "tema": "Contratos de trabajo firmados cada mes, indefinidos y temporales, por comunidad y provincia (SEPE)",
+    "preguntas": ["¿Cuántos contratos indefinidos se firmaron el mes pasado?", "¿Qué porcentaje de los contratos son indefinidos desde la reforma laboral?", "¿Cuántos contratos se firman en Andalucía?", "¿Cuántos contratos se firmaron en 2019?"],
+    "medidas": [
+      { "columna": "contratos", "nombre": "contratos registrados", "unidad": "contratos", "tipo": "flujo", "principal": true },
+      { "columna": "indefinidos", "nombre": "contratos indefinidos (iniciales y conversiones)", "unidad": "contratos", "tipo": "flujo" },
+      { "columna": "indefinidos_iniciales", "nombre": "contratos indefinidos iniciales", "unidad": "contratos", "tipo": "flujo" },
+      { "columna": "convertidos", "nombre": "conversiones de temporal a indefinido", "unidad": "contratos", "tipo": "flujo" },
+      { "columna": "temporales", "nombre": "contratos temporales", "unidad": "contratos", "tipo": "flujo" },
+      { "columna": "indefinidos_pct", "nombre": "porcentaje de contratos indefinidos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "mujeres", "nombre": "contratos a mujeres", "unidad": "contratos", "tipo": "flujo" },
+      { "columna": "hombres", "nombre": "contratos a hombres", "unidad": "contratos", "tipo": "flujo" },
+      { "columna": "agricultura", "nombre": "contratos en agricultura", "unidad": "contratos", "tipo": "flujo" },
+      { "columna": "industria", "nombre": "contratos en industria", "unidad": "contratos", "tipo": "flujo" },
+      { "columna": "construccion", "nombre": "contratos en construcción", "unidad": "contratos", "tipo": "flujo" },
+      { "columna": "servicios", "nombre": "contratos en servicios", "unidad": "contratos", "tipo": "flujo" },
+      { "columna": "contratos_por_100_16_64", "nombre": "contratos por cada 100 habitantes de 16 a 64 años", "unidad": "por cada 100 habitantes", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "nivel", "valor": "pais" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "SEPE desde 2006. Faltan mayo-diciembre de 2013 y diciembre de 2020 en los ficheros de origen. Desde 2022 las celdas municipales con menos de 5 contratos se cuentan como 2."
+  },
+  {
+    "tabla": "afiliacion_extranjeros",
+    "usar": true,
+    "tema": "Afiliados a la Seguridad Social por nacionalidad cada mes",
+    "preguntas": ["¿Cuántos marroquíes cotizan a la Seguridad Social?", "¿De qué países son los afiliados extranjeros?", "¿Qué nacionalidad ha crecido más en afiliados?"],
+    "medidas": [
+      { "columna": "afiliados", "nombre": "afiliados medios del mes", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "pct_extranjeros", "nombre": "porcentaje del total de afiliados extranjeros", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "variacion_interanual_pct", "nombre": "variación interanual", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "mujeres_pct", "nombre": "porcentaje de mujeres", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Desde 2022. El país es la nacionalidad del afiliado, no el lugar de trabajo; la fila de España son los afiliados españoles."
+  }
+]

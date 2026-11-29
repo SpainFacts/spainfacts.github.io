@@ -240,6 +240,62 @@ Este diagrama de fluxo amosa de onde proveñen os ingresos das administracións 
             Ver o informe de pensións →
         </a>
     </div>
+
+    <div class="p-4 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+        <h3 class="font-bold text-rose-900 dark:text-rose-300 mb-1"><span aria-hidden="true">💳</span> Débeda pública</h3>
+        <p class="text-xs text-rose-700 dark:text-rose-400 mb-2">Canto debe cada habitante, quen ten a débeda, canto custan os xuros e prima de risco.</p>
+        <a href="/gl/cuentas-publicas/deuda" class="text-xs font-bold text-rose-700 dark:text-rose-300 hover:underline">
+            Ver o informe →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800">
+        <h3 class="font-bold text-indigo-900 dark:text-indigo-300 mb-1"><span aria-hidden="true">🧾</span> Impostos: quen paga e canto</h3>
+        <p class="text-xs text-indigo-700 dark:text-indigo-400 mb-2">Quen paga o IRPF por decís, declaracións sen cota, tipo medio por renda, recadación por imposto, presión fiscal e cuña fiscal fronte á UE e a OCDE.</p>
+        <a href="/gl/cuentas-publicas/impuestos" class="text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:underline">
+            Ver o informe →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+        <h3 class="font-bold text-emerald-900 dark:text-emerald-300 mb-1"><span aria-hidden="true">💶</span> A túa nómina e os teus impostos</h3>
+        <p class="text-xs text-emerald-700 dark:text-emerald-400 mb-2">Calculadora: canto lle custa o teu soldo á empresa, canto pagas de cotizacións, IRPF e IVE, canto che queda e a que se destina.</p>
+        <a href="/gl/cuentas-publicas/tu-nomina" class="text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:underline">
+            Ver o informe →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+        <h3 class="font-bold text-sky-900 dark:text-sky-300 mb-1"><span aria-hidden="true">🧩</span> Financiamento autonómico</h3>
+        <p class="text-xs text-sky-700 dark:text-sky-400 mb-2">Canto recibe cada comunidade do sistema de financiamento por habitante axustado e en euros reais, que achega cada fondo, entregas a conta, balanzas fiscais e o caso do País Vasco e Navarra.</p>
+        <a href="/gl/cuentas-publicas/financiacion-autonomica" class="text-xs font-bold text-sky-700 dark:text-sky-300 hover:underline">
+            Ver o informe →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800">
+        <h3 class="font-bold text-orange-900 dark:text-orange-300 mb-1"><span aria-hidden="true">🛡️</span> Defensa</h3>
+        <p class="text-xs text-orange-700 dark:text-orange-400 mb-2">Gasto en defensa, obxectivo do 2 % da OTAN, orzamento fronte a gasto real e exportacións de armas.</p>
+        <a href="/gl/cuentas-publicas/defensa" class="text-xs font-bold text-orange-700 dark:text-orange-300 hover:underline">
+            Ver o informe →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800">
+        <h3 class="font-bold text-cyan-900 dark:text-cyan-300 mb-1"><span aria-hidden="true">🇪🇺</span> España e o diñeiro da UE</h3>
+        <p class="text-xs text-cyan-700 dark:text-cyan-400 mb-2">O que España achega e recibe do orzamento europeo, os fondos Next Generation e a absorción dos fondos de cohesión.</p>
+        <a href="/gl/cuentas-publicas/fondos-europeos" class="text-xs font-bold text-cyan-700 dark:text-cyan-300 hover:underline">
+            Ver o informe →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-lime-50 dark:bg-lime-950/40 border border-lime-200 dark:border-lime-800">
+        <h3 class="font-bold text-lime-900 dark:text-lime-300 mb-1"><span aria-hidden="true">🧾</span> O balance de España</h3>
+        <p class="text-xs text-lime-700 dark:text-lime-400 mb-2">O que o sector público ten e o que debe: patrimonio neto, infraestruturas, investimento neto, avais, pensións devengadas e Fondo de Reserva, por residente.</p>
+        <a href="/gl/cuentas-publicas/balance-del-estado" class="text-xs font-bold text-lime-700 dark:text-lime-300 hover:underline">
+            Ver o informe →
+        </a>
+    </div>
 </Grid>
 
 ---

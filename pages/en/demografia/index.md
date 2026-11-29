@@ -153,6 +153,10 @@ In {crecimiento_ultimo[0]?.anio} the population grew by {formatNumber(crecimient
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏠</span> Households</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Average household size and one-person households, by region and province.</p>
     </a>
+    <a href="/en/demografia/familias" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-pink-400 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💍</span> Families</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Marriages and divorces per inhabitant, age at marriage and first child, joint custody, births outside marriage and early childcare.</p>
+    </a>
 </div>
 
 ---

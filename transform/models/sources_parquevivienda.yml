@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: raw_parquevivienda
+    description: "Parque de viviendas, viviendas vacías, tenencia y condiciones de la vivienda (MIVAU, INE, Eurostat), cargados por ingestion/parquevivienda.py"
+    schema: raw
+    tables:
+      - name: parquevivienda_parque_mivau
+        description: "Ministerio de Vivienda y Agenda Urbana, boletín estadístico 33102000: estimación del parque de viviendas (total, principales, no principales) por año desde 2001, España, comunidades y provincias. El año t es el parque a 31 de diciembre (el de 2020 coincide con el Censo a 1 de enero de 2021). Ceuta y Melilla vienen juntas y no se cargan."
+      - name: parquevivienda_protegidas_mivau
+        description: "Ministerio de Vivienda y Agenda Urbana, boletín 31205000: calificaciones definitivas de vivienda protegida (planes estatales y autonómicos) por mes desde 2008, España, comunidades y provincias."
+      - name: parquevivienda_censo2021_consumo
+        description: "INE, Censo de Población y Viviendas 2021, tabla 59531: viviendas según consumo eléctrico (totales, vacías, de bajo consumo, de uso esporádico, tramos de kWh y mediana de consumo) por España, comunidad, provincia y municipio (solo los municipios que publica el INE)."
+      - name: parquevivienda_censo2021_antiguedad
+        description: "INE, Censo 2021, tabla 59521: viviendas por tipo (principal o no) y año de construcción del edificio, España, comunidades y provincias."
+      - name: parquevivienda_censo2021_tenencia
+        description: "INE, Censo 2021, tabla 59523: viviendas principales por régimen de tenencia y tamaño del municipio, España, comunidades y provincias."
+      - name: parquevivienda_censo2011
+        description: "INE, Censo 2011, tabla 3457: viviendas por tipo (principal, secundaria, vacía...) por España, comunidades y provincias. Las comunidades uniprovinciales solo vienen como comunidad."
+      - name: parquevivienda_ecv_tenencia
+        description: "INE, Encuesta de Condiciones de Vida, tablas 9994 (edad y sexo de la persona de referencia), 9995 (nacionalidad) y 76845 (comunidad autónoma): % de hogares por régimen de tenencia de la vivienda, anual desde 2004. Formato Tempus (serie, anyo, valor)."
+      - name: parquevivienda_ech_hogares
+        description: "INE, Encuesta Continua de Hogares (2014-2020, PC-Axis 03007): número de hogares por provincia en miles (muestra acumulada de dos años). cod_prov '00' es el total de España."
+      - name: parquevivienda_eurostat
+        description: "Eurostat (EU-SILC): ilc_lvho02 (población por régimen de tenencia), ilc_lvho05a (hacinamiento), ilc_lvho07a (sobrecarga del coste de la vivienda) e ilc_mdes01 (no puede mantener la vivienda a temperatura adecuada), % de la población, total (TOTAL) y bajo el umbral de pobreza (B_60), todos los países."

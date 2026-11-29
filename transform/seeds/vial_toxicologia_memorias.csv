@@ -1,0 +1,11 @@
+anio,conductores_analizados,conductores_positivos,positivos_pct,alcohol_pct,drogas_pct,psicofarmacos_pct,umbral_alcohol_g_l,calculo,memoria_url
+2016,589,253,43.0,29.5,15.3,9.2,0.3,calculado,https://www.mjusticia.gob.es/es/ElMinisterio/OrganismosMinisterio/Documents/1292430763983-Memoria_Trafico_INTCF_2016.PDF
+2017,651,274,42.1,28.0,15.8,11.2,0.3,calculado,https://www.mjusticia.gob.es/es/ElMinisterio/OrganismosMinisterio/Documents/1292430763388-Memoria_Trafico_INTCF_2017.PDF
+2018,535,232,43.4,26.5,19.1,10.8,0.3,calculado,https://www.mjusticia.gob.es/es/ElMinisterio/OrganismosMinisterio/Documents/1292430762793-Memoria_Trafico_INTCF_2018.PDF
+2019,558,254,45.5,28.1,20.1,12.4,0.3,calculado,https://www.mjusticia.gob.es/es/ElMinisterio/OrganismosMinisterio/Documents/1292430960214-Memoria_Trafico_INTCF_2019.PDF
+2020,597,291,48.7,31.2,20.1,13.4,0.3,publicado,https://www.mjusticia.gob.es/es/ElMinisterio/OrganismosMinisterio/Documents/Hallazgos%20Toxicol%c3%b3gicos%20en%20Victimas%20Mortales%20de%20Accidente%20de%20Trafico.%20Memoria%20%202020.pdf
+2021,812,401,49.4,34.5,21.3,11.7,0.3,publicado,https://www.mjusticia.gob.es/es/ElMinisterio/OrganismosMinisterio/Documents/Hallazgos%20toxicologicos%20en%20Victimas%20Mortales%20de%20Accidentes%20de%20Tr%c3%a1fico%202021.pdf
+2022,854,451,52.8,35.5,20.4,14.6,0.1,publicado,https://www.mjusticia.gob.es/es/ElMinisterio/OrganismosMinisterio/Documents/HallazgosToxicologicosVictimasMortales2022%20%281%29.pdf
+2023,862,462,53.6,32.7,22.7,15.7,0.1,publicado,https://www.mjusticia.gob.es/es/ElMinisterio/OrganismosMinisterio/Documents/Hallazgos%20Toxicol%c3%b3gicos%20en%20V%c3%adctimas%20Mortales%20de%20Accidente%20de%20Trafico%202023-2.pdf
+2024,937,452,48.2,34.4,16.4,11.4,0.1,publicado,https://www.mjusticia.gob.es/es/ElMinisterio/OrganismosMinisterio/Documents/Hallazgos%20Toxicol%c3%b3gicos%20en%20V%c3%adctimas%20Mortales%20de%20Accidente%20de%20Trafico%202024DEF.pdf
+2025,894,446,49.9,32.4,20.9,17.0,0.1,publicado,https://www.mjusticia.gob.es/es/ElMinisterio/OrganismosMinisterio/Documents/6%20TRAFICO%20INTCF%202025%20ESPANOL%20accesible.pdf

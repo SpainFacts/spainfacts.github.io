@@ -1,0 +1,302 @@
+version: 2
+
+models:
+  - name: justicia_asuntos
+    description: >
+      Actividad de los juzgados y tribunales por año (2001-), territorio (España, comunidad según el
+      Tribunal Superior de Justicia y provincia) y jurisdicción (Total, Civil, Penal,
+      Contencioso-administrativa, Social), según el CGPJ: asuntos ingresados, resueltos y en trámite,
+      por 1.000 habitantes, tasas de resolución, pendencia y congestión del CGPJ y meses de espera
+      estimados (elaboración propia: en trámite / resueltos × 12). España no incluye los órganos
+      centrales; el TSJ de Andalucía incluye Ceuta y Melilla.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: nivel
+        description: "pais, ccaa o provincia."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa', 'provincia']
+      - name: cod
+        description: "Código INE del territorio (00 España)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio (mother.territorios)."
+        tests: [not_null]
+      - name: jurisdiccion
+        description: "Total, Civil, Penal, Contencioso-administrativa o Social."
+        tests: [not_null]
+      - name: ingresados
+        description: "Asuntos que entraron en el año."
+      - name: resueltos
+        description: "Asuntos resueltos en el año."
+      - name: en_tramite
+        description: "Asuntos pendientes al final del año."
+      - name: en_tramite_inicio
+        description: "Asuntos pendientes al final del año anterior (inicio del año)."
+      - name: poblacion
+        description: "Población a 1 de enero (padrón; en Andalucía, con Ceuta y Melilla)."
+      - name: ingresados_por_1000_hab
+        description: "Tasa de litigiosidad: asuntos ingresados por 1.000 habitantes."
+      - name: en_tramite_por_1000_hab
+        description: "Asuntos pendientes al final del año por 1.000 habitantes."
+      - name: tasa_resolucion
+        description: "Resueltos / ingresados (cociente; más de 1 = se resuelve más de lo que entra)."
+      - name: tasa_pendencia
+        description: "En trámite al final / resueltos (cociente)."
+      - name: tasa_congestion
+        description: "(En trámite al inicio + ingresados) / resueltos (cociente)."
+      - name: meses_espera
+        description: "Elaboración propia: meses que se tardaría en resolver lo pendiente al ritmo de resolución del año (en_tramite / resueltos × 12)."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(anio as varchar) || '|' || cast(nivel as varchar) || '|' || cast(cod as varchar) || '|' || cast(jurisdiccion as varchar)"
+
+  - name: justicia_duraciones
+    description: >
+      Duración media estimada de los asuntos terminados cada año, en meses, por tipo de órgano
+      judicial y Tribunal Superior de Justicia, desde 2002 (CGPJ, estimación de los tiempos medios).
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: nivel
+        description: "pais o ccaa."
+        tests: [not_null]
+      - name: cod
+        description: "Código INE del territorio."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: organo
+        description: "Tipo de órgano judicial (Primera instancia civil, Instrucción, Juzgados de lo social...)."
+        tests: [not_null]
+      - name: meses
+        description: "Duración media estimada en meses."
+        tests: [not_null]
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(anio as varchar) || '|' || cast(cod as varchar) || '|' || cast(organo as varchar)"
+
+  - name: justicia_presos_ccaa
+    description: >
+      Población reclusa a 31 de diciembre por comunidad autónoma (donde está la cárcel) y España,
+      2006-2023, por sexo y por 100.000 habitantes (Secretaría General de Instituciones
+      Penitenciarias; incluye Cataluña).
+    columns:
+      - name: anio
+        description: "Año (31 de diciembre)."
+        tests: [not_null]
+      - name: nivel
+        description: "pais o ccaa."
+        tests: [not_null]
+      - name: cod
+        description: "Código INE."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: presos
+        description: "Personas presas (preventivos, penados y medidas de seguridad)."
+        tests: [not_null]
+      - name: hombres
+        description: "Hombres presos."
+      - name: mujeres
+        description: "Mujeres presas."
+      - name: mujeres_pct
+        description: "Mujeres en % de los presos."
+      - name: poblacion
+        description: "Población a 1 de enero del año siguiente (o la última disponible)."
+      - name: presos_por_100k_hab
+        description: "Presos por 100.000 habitantes."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(anio as varchar) || '|' || cast(nivel as varchar) || '|' || cast(cod as varchar)"
+
+  - name: justicia_presos_situacion
+    description: >
+      Población reclusa en España a 31 de diciembre por situación procesal-penal (preventivos,
+      penados, penados con preventivas, medidas de seguridad, otras y Total) y sexo, con su peso en el
+      total. Solo años cuyo total cuadra con la distribución por comunidades (falta 2011).
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: situacion
+        description: "Situación procesal-penal; Total es la suma de las demás."
+        tests: [not_null]
+      - name: orden
+        description: "Orden para las gráficas."
+      - name: presos
+        description: "Personas presas."
+      - name: hombres
+        description: "Hombres."
+      - name: mujeres
+        description: "Mujeres."
+      - name: pct_del_total
+        description: "% del total de presos del año."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(anio as varchar) || '|' || cast(situacion as varchar)"
+
+  - name: justicia_presos_delito
+    description: >
+      Penados en prisión en España a 31 de diciembre por grupo de delito principal (Código Penal de
+      1995) y sexo, 2006-2023, con su peso en el total y el % de mujeres.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: delito
+        description: "Grupo de delito; Total es el total de penados."
+        tests: [not_null]
+      - name: penados
+        description: "Penados."
+      - name: hombres
+        description: "Hombres."
+      - name: mujeres
+        description: "Mujeres."
+      - name: pct_del_total
+        description: "% del total de penados."
+      - name: mujeres_pct
+        description: "% de mujeres entre los penados por ese delito."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(anio as varchar) || '|' || cast(delito as varchar)"
+
+  - name: justicia_europa
+    description: >
+      Justicia penal en Europa por país y año (Eurostat): presos (desde 1993) y por 100.000
+      habitantes, plazas y ocupación de las prisiones, % de extranjeros, mujeres y menores entre los
+      presos, jueces profesionales, policías y personal de prisiones por 100.000 habitantes,
+      homicidios y delitos de una cesta común (homicidio, robo con violencia, robo con fuerza y hurto)
+      registrados por la policía por 100.000 habitantes, y presos por cada 100 delitos de la cesta
+      (elaboración propia).
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (paises_iso)."
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: es_ue
+        description: "País miembro de la UE-27."
+      - name: presos
+        description: "Personas en prisión (crim_pris_cap; antes de 2008, crim_pris_pop)."
+      - name: presos_por_100k_hab
+        description: "Presos por 100.000 habitantes."
+      - name: plazas
+        description: "Capacidad oficial de las prisiones."
+      - name: plazas_por_100k_hab
+        description: "Plazas por 100.000 habitantes."
+      - name: ocupacion_pct
+        description: "Presos en % de las plazas oficiales (más de 100 = hacinamiento)."
+      - name: presos_extranjeros_pct
+        description: "% de presos extranjeros."
+      - name: presos_mujeres_pct
+        description: "% de mujeres entre los presos."
+      - name: presos_menores_pct
+        description: "% de menores de edad entre los presos."
+      - name: jueces
+        description: "Jueces profesionales."
+      - name: jueces_por_100k_hab
+        description: "Jueces profesionales por 100.000 habitantes."
+      - name: policias
+        description: "Policías."
+      - name: policias_por_100k_hab
+        description: "Policías por 100.000 habitantes."
+      - name: personal_prisiones_por_100k_hab
+        description: "Personal de prisiones de adultos por 100.000 habitantes."
+      - name: homicidios_por_100k_hab
+        description: "Homicidios intencionados registrados por 100.000 habitantes."
+      - name: delitos_cesta_por_100k_hab
+        description: "Homicidios, robos con violencia, robos con fuerza en inmuebles y hurtos registrados por 100.000 habitantes (solo si hay los cuatro)."
+      - name: presos_por_100_delitos
+        description: "Elaboración propia: presos por cada 100 delitos de la cesta registrados ese año."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(cod_pais as varchar) || '|' || cast(anio as varchar)"
+
+  - name: justicia_gasto_europa
+    description: >
+      Gasto de las administraciones públicas en orden público y seguridad por país, año y función
+      (COFOG GF03 y subfunciones: policía, bomberos, tribunales, prisiones...), en millones de euros,
+      % del PIB, % del gasto público, euros por habitante y euros por habitante descontada la
+      inflación (Eurostat gov_10a_exp).
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2; EU27_2020 la UE."
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano."
+      - name: es_ue
+        description: "País miembro de la UE-27."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cofog
+        description: "Código COFOG (GF03, GF0301...)."
+        tests: [not_null]
+      - name: funcion
+        description: "Nombre de la función."
+      - name: orden
+        description: "Orden para las gráficas."
+      - name: gasto_meur
+        description: "Millones de euros corrientes."
+      - name: gasto_pib_pct
+        description: "% del PIB."
+      - name: gasto_pct_total
+        description: "% del gasto público total."
+      - name: gasto_eur_hab
+        description: "Euros corrientes por habitante."
+      - name: gasto_eur_hab_real
+        description: "Euros por habitante de anio_base (IPCA del país)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(cod_pais as varchar) || '|' || cast(anio as varchar) || '|' || cast(cofog as varchar)"
+
+  - name: justicia_policias_ccaa
+    description: >
+      Efectivos de la Policía Nacional y la Guardia Civil y de las policías autonómicas por
+      comunidad y España, cada semestre desde julio de 2019, y por 100.000 habitantes (Boletín
+      estadístico del personal al servicio de las administraciones públicas). Sin policías locales.
+    columns:
+      - name: fecha
+        description: "Fecha del boletín (1 de enero o 1 de julio)."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: nivel
+        description: "pais o ccaa."
+        tests: [not_null]
+      - name: cod
+        description: "Código INE."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: cuerpo
+        description: "Policía Nacional y Guardia Civil, Policías autonómicas o Total."
+        tests: [not_null]
+      - name: efectivos
+        description: "Efectivos."
+      - name: poblacion
+        description: "Población a 1 de enero."
+      - name: efectivos_por_100k_hab
+        description: "Efectivos por 100.000 habitantes."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(fecha as varchar) || '|' || cast(nivel as varchar) || '|' || cast(cod as varchar) || '|' || cast(cuerpo as varchar)"

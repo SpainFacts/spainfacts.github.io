@@ -1,0 +1,284 @@
+version: 2
+
+models:
+  - name: primaria_ccaa
+    description: >
+      Atención primaria por comunidad autónoma y año (y España, cod_ccaa 00): médicos y
+      enfermeras por 1.000 personas asignadas, consultas por persona, urgencias de primaria y
+      hospitalarias, acceso a cita en 24-48 horas, valoración de la atención y satisfacción con
+      la sanidad pública (Ministerio de Sanidad, Indicadores Clave del SNS: SIAP y Barómetro
+      Sanitario), y la presión asistencial de elaboración propia (consultas por médico y día).
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_ccaa || '|' || anio"
+    columns:
+      - name: cod_ccaa
+        description: Código INE de la comunidad (00 España).
+        tests: [not_null]
+      - name: ccaa
+        description: Nombre de la comunidad (España para el total).
+        tests: [not_null]
+      - name: anio
+        description: Año de referencia.
+        tests: [not_null]
+      - name: medicos_ap_por_1000_asig
+        description: Médicos de familia y pediatras de atención primaria por 1.000 personas con tarjeta sanitaria asignada (31 de diciembre).
+      - name: enfermeras_ap_por_1000_asig
+        description: Enfermeras de atención primaria por 1.000 personas asignadas.
+      - name: enfermeras_por_medico_ap
+        description: Enfermeras de AP por cada médico de AP (cociente de las dos tasas).
+      - name: consultas_medicina_por_hab
+        description: Consultas de medicina de AP (centro y domicilio, horario ordinario) por persona asignada y año.
+      - name: consultas_enfermeria_por_hab
+        description: Consultas de enfermería de AP por persona asignada y año.
+      - name: urgencias_ap_por_1000_hab
+        description: Urgencias atendidas por la atención primaria (turnos de urgencia y atención continuada) por 1.000 personas asignadas.
+      - name: urgencias_hosp_por_1000_hab
+        description: Urgencias hospitalarias por 1.000 habitantes.
+      - name: cita_24_48h_pct
+        description: Porcentaje de quienes pidieron cita con el médico de familia de la sanidad pública que la consiguió el mismo día o al día siguiente (Barómetro Sanitario, 18 y más años).
+      - name: valoracion_ap_pct
+        description: Porcentaje que valora como buena o muy buena la atención del médico de familia de la sanidad pública (Barómetro Sanitario).
+      - name: valoracion_ae_pct
+        description: Porcentaje que valora como buena o muy buena la atención del médico especialista de la sanidad pública (Barómetro Sanitario).
+      - name: satisfaccion_sistema
+        description: Satisfacción con el funcionamiento del sistema sanitario público, media en una escala de 1 a 10 (Barómetro Sanitario).
+      - name: dias_laborables
+        description: Días de lunes a viernes del año menos 14 festivos (supuesto de la elaboración propia).
+      - name: consultas_por_medico_dia
+        description: "Elaboración propia: presión asistencial, consultas de medicina de AP por médico (familia y pediatría) y día laborable."
+
+  - name: primaria_gasto_ccaa
+    description: >
+      Gasto sanitario público de cada comunidad autónoma en atención primaria («servicios
+      primarios de salud») y farmacia (recetas), en millones, por habitante en euros constantes
+      y en porcentaje del gasto sanitario de la comunidad, desde 2002 (Ministerio de Sanidad,
+      Estadística de Gasto Sanitario Público, clasificación funcional). cod_ccaa 00 = total de
+      las 17 comunidades (sin Ceuta ni Melilla, gestionadas por el INGESA).
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_ccaa || '|' || anio"
+    columns:
+      - name: cod_ccaa
+        description: Código INE de la comunidad (00 total de las comunidades autónomas).
+        tests: [not_null]
+      - name: ccaa
+        description: Nombre de la comunidad.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: provisional
+        description: Cifra provisional (los dos últimos años de la EGSP).
+      - name: gasto_ap_meur
+        description: Gasto en servicios primarios de salud, millones de euros corrientes.
+        tests: [not_null]
+      - name: gasto_farmacia_meur
+        description: Gasto en farmacia (recetas), millones de euros corrientes.
+      - name: gasto_total_meur
+        description: Gasto sanitario público consolidado de la comunidad, millones de euros corrientes.
+      - name: gasto_ap_meur_real
+        description: Gasto en atención primaria, millones de euros constantes del año base.
+      - name: gasto_ap_eur_hab
+        description: Gasto en atención primaria por habitante, euros corrientes.
+      - name: gasto_ap_eur_hab_real
+        description: Gasto en atención primaria por habitante, euros constantes del año base.
+      - name: gasto_farmacia_eur_hab_real
+        description: Gasto en farmacia (recetas) por habitante, euros constantes.
+      - name: gasto_hospital_eur_hab_real
+        description: Gasto en servicios hospitalarios y especializados por habitante, euros constantes.
+      - name: gasto_total_eur_hab_real
+        description: Gasto sanitario público total por habitante, euros constantes.
+      - name: ap_pct
+        description: Peso de la atención primaria en el gasto sanitario público de la comunidad (%).
+      - name: farmacia_pct
+        description: Peso de la farmacia (recetas) en el gasto sanitario público (%).
+      - name: hospital_pct
+        description: Peso de los servicios hospitalarios y especializados en el gasto sanitario público (%).
+      - name: poblacion
+        description: Población del padrón (INE) usada para las cifras por habitante.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: primaria_colegiados
+    description: >
+      Médicos colegiados por territorio de colegiación (España, comunidad y provincia, códigos
+      INE), edad y sexo en 2024 y 2025 (INE, Estadística de Profesionales Sanitarios Colegiados),
+      por 100.000 habitantes, con el peso de los mayores de 55 años y el índice de relevo de
+      elaboración propia (menores de 35 por cada 100 de 55 a 64).
+    tests:
+      - unique:
+          arguments:
+            column_name: "nivel || '|' || cod || '|' || anio"
+    columns:
+      - name: anio
+        description: Año (31 de diciembre).
+        tests: [not_null]
+      - name: nivel
+        description: pais, ccaa o provincia.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa', 'provincia']
+      - name: cod
+        description: Código INE del territorio (00 España).
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio (mother.territorios).
+        tests: [not_null]
+      - name: medicos
+        description: Médicos colegiados.
+        tests: [not_null]
+      - name: medicas
+        description: Mujeres médicas colegiadas.
+      - name: menores_35
+        description: Médicos colegiados menores de 35 años.
+      - name: de_35_44
+        description: De 35 a 44 años.
+      - name: de_45_54
+        description: De 45 a 54 años.
+      - name: de_55_64
+        description: De 55 a 64 años.
+      - name: de_65_69
+        description: De 65 a 69 años.
+      - name: de_70_mas
+        description: De 70 y más años.
+      - name: mujeres_pct
+        description: Porcentaje de mujeres.
+      - name: de_55_64_pct
+        description: Porcentaje de colegiados de 55 a 64 años.
+      - name: de_65_mas_pct
+        description: Porcentaje de colegiados de 65 y más años.
+      - name: de_55_mas_pct
+        description: Porcentaje de colegiados de 55 y más años.
+      - name: relevo_por_100
+        description: "Elaboración propia: médicos menores de 35 por cada 100 de 55 a 64 años."
+      - name: medicos_por_100k_hab
+        description: Médicos colegiados por 100.000 habitantes (padrón del INE).
+
+  - name: primaria_colegiados_serie
+    description: >
+      Médicos y enfermeros colegiados en España por año desde 1966 (INE), por 100.000
+      habitantes (desde 1996), porcentaje de mujeres entre los médicos y enfermeros por médico.
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null, unique]
+      - name: medicos
+        description: Médicos colegiados.
+        tests: [not_null]
+      - name: enfermeros
+        description: Enfermeros colegiados (todas las especialidades).
+      - name: medicos_mujeres_pct
+        description: Porcentaje de mujeres entre los médicos colegiados.
+      - name: enfermeros_por_medico
+        description: Enfermeros colegiados por médico colegiado.
+      - name: medicos_por_100k_hab
+        description: Médicos colegiados por 100.000 habitantes.
+      - name: enfermeros_por_100k_hab
+        description: Enfermeros colegiados por 100.000 habitantes.
+
+  - name: primaria_mir
+    description: >
+      Plazas MIR de Medicina y de Medicina Familiar y Comunitaria por convocatoria (Ministerio
+      de Sanidad) y cobertura del relevo de elaboración propia: diez promociones como la del año
+      frente a los médicos colegiados de 55 a 64 años (INE).
+    columns:
+      - name: anio
+        description: Año del examen MIR (y de incorporación de los residentes).
+        tests: [not_null, unique]
+      - name: convocatoria
+        description: Convocatoria (p. ej. 2024-2025).
+      - name: plazas_medicina
+        description: Plazas MIR ofertadas (todas las especialidades médicas).
+        tests: [not_null]
+      - name: plazas_mfyc
+        description: Plazas de Medicina Familiar y Comunitaria (vacío si la nota no las da).
+      - name: mfyc_pct
+        description: Porcentaje de las plazas MIR que son de Medicina Familiar y Comunitaria.
+      - name: anio_colegiados
+        description: Año de la estadística de colegiados usada para el relevo.
+      - name: medicos_55_64
+        description: Médicos colegiados de 55 a 64 años en España.
+      - name: plazas_mir_10_anios
+        description: Plazas MIR del año multiplicadas por diez.
+      - name: cobertura_relevo_pct
+        description: "Elaboración propia: plazas MIR × 10 / médicos de 55 a 64 años × 100."
+      - name: fuente_url
+        description: Nota de prensa del Ministerio de Sanidad de la que sale la cifra.
+
+  - name: primaria_europa
+    description: >
+      Atención primaria en los países de la UE-27 (Eurostat): médicos generalistas, médicos y
+      enfermeras que ejercen por 100.000 habitantes, enfermeras por médico, consultas al médico
+      por habitante y necesidades médicas no cubiertas por la lista de espera.
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || anio"
+    columns:
+      - name: cod_pais
+        description: Código ISO2 del país (EU27_2020 la UE-27).
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país en castellano.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: generalistas_por_100k_hab
+        description: Médicos generalistas (general practitioners) por 100.000 habitantes (hlth_rs_physcat).
+      - name: medicos_por_100k_hab
+        description: Médicos que ejercen por 100.000 habitantes (hlth_rs_prs2).
+      - name: enfermeras_por_100k_hab
+        description: Enfermeras que ejercen por 100.000 habitantes (hlth_rs_prs2).
+      - name: enfermeras_por_medico
+        description: Enfermeras por médico (ambos ejerciendo).
+      - name: consultas_medico_por_hab
+        description: Consultas al médico (generalista o especialista) por habitante y año (hlth_hc_phys).
+      - name: necesidades_no_cubiertas_espera_pct
+        description: Porcentaje de personas de 16 y más años con necesidades de examen médico no cubiertas por la lista de espera (hlth_silc_08).
+
+  - name: primaria_centros
+    description: >
+      Centros de atención primaria por territorio (España, comunidad y provincia): centros de
+      salud, consultorios locales y zonas básicas de salud, en total y por 100.000 habitantes
+      (Ministerio de Sanidad, Catálogo de Centros de Atención Primaria del SNS, último año).
+    tests:
+      - unique:
+          arguments:
+            column_name: "nivel || '|' || cod"
+    columns:
+      - name: anio
+        description: Año del catálogo.
+        tests: [not_null]
+      - name: nivel
+        description: pais, ccaa o provincia.
+        tests: [not_null]
+      - name: cod
+        description: Código INE del territorio.
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio.
+        tests: [not_null]
+      - name: centros_salud
+        description: Centros de salud.
+      - name: consultorios
+        description: Consultorios locales.
+      - name: centros
+        description: Total de centros de atención primaria.
+      - name: zonas_basicas
+        description: Zonas básicas de salud.
+      - name: poblacion
+        description: Población del padrón (último año disponible).
+      - name: anio_poblacion
+        description: Año del padrón usado.
+      - name: centros_salud_por_100k_hab
+        description: Centros de salud por 100.000 habitantes.
+      - name: consultorios_por_100k_hab
+        description: Consultorios locales por 100.000 habitantes.
+      - name: habitantes_por_zona_basica
+        description: Habitantes por zona básica de salud.

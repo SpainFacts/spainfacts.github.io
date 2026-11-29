@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: raw_corporaciones
+    description: "Corporaciones municipales y contacto de los ayuntamientos, cargados por dlt (ingestion/corporaciones.py)"
+    schema: raw
+    tables:
+      - name: corporaciones_concejales
+        description: >
+          Miembros de las corporaciones del mandato 2023-2027. `origen` dice de dónde sale
+          cada carga: 'registro_cargos_electos' (registro del Ministerio de Política
+          Territorial, corporación completa con cargo y fecha de posesión) o, si el portal
+          no la sirve, 'interior_electos_2023' (candidatos electos de las municipales del
+          28-5-2023, Ministerio del Interior, ficheros 04 y 12: sin cargo ni fecha de
+          posesión, con sexo y código de candidatura).
+      - name: corporaciones_bdgel
+        description: >
+          Ayuntamientos de la Base de Datos General de Entidades Locales (Ministerio de
+          Hacienda, SGFAL): dirección, código postal, localidad, teléfono y web. El correo
+          de la BDGEL no se carga (suele ser un buzón nominativo o de un servicio).
+      - name: corporaciones_dir3
+        description: >
+          Unidad raíz de cada ayuntamiento en DIR3 (L01 + código INE + dígito de control),
+          con su NIF y su correo de contacto (Centro de Transferencia de Tecnología).
+      - name: corporaciones_wikidata
+        description: "Web oficial (P856) de cada municipio en Wikidata, por código INE (P772)."
+      - name: corporaciones_webs
+        description: >
+          Comprobación propia de la web de cada ayuntamiento (BDGEL o, si no tiene,
+          Wikidata): robots.txt y, solo si lo permite, la portada. URL final, estado HTTP,
+          si responde por https y los enlaces de la portada a la sede electrónica y al
+          portal de transparencia. `error` = 'reto_o_comodin' cuando la portada es un reto
+          anti-robots (no se rodea) o la página comodín de una plataforma de sedes.

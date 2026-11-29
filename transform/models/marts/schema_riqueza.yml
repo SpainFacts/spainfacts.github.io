@@ -1,0 +1,310 @@
+version: 2
+
+models:
+  - name: stg_riqueza_eff
+    description: >
+      Intermedio: cuadros 1.A (renta) y 1.B (riqueza neta) de la Encuesta Financiera de las
+      Familias por oleada, dimensión y categoría, tomados del artículo de resultados más
+      reciente que publica cada oleada y pasados a euros constantes con ref('deflactor').
+    tests:
+      - unique:
+          arguments:
+            column_name: "anio || '|' || dimension || '|' || categoria"
+
+  - name: stg_riqueza_dwa
+    description: >
+      Intermedio: series de las cuentas distributivas de la riqueza del BCE (DWA) con fecha
+      del trimestre, país ISO2 (EA la zona euro) y factor del deflactor del país.
+
+  - name: riqueza_eff_hogares
+    description: >
+      Renta y riqueza neta de los hogares por características del hogar (percentil de renta
+      y de riqueza neta, edad, situación laboral y educación del cabeza de familia, régimen
+      de tenencia de la vivienda, miembros del hogar y miembros que trabajan) en cada
+      oleada de la Encuesta Financiera de las Familias del Banco de España (2002, 2005,
+      2008, 2011, 2014, 2017, 2020, 2022 y 2024), en euros constantes. Cada oleada sale del
+      artículo de resultados más reciente que la publica.
+    tests:
+      - unique:
+          arguments:
+            column_name: "anio || '|' || dimension || '|' || categoria"
+    columns:
+      - name: anio
+        description: "Año de la oleada de la EFF (la riqueza es la del momento de la entrevista, entre finales de ese año y el siguiente; la renta, la del año anterior)."
+        tests: [not_null]
+      - name: dimension
+        description: "Característica por la que se clasifica el hogar: Total, Percentil de renta, Percentil de riqueza neta, Edad del cabeza de familia, Situación laboral del cabeza de familia, Educación del cabeza de familia, Régimen de tenencia de la vivienda principal, Miembros del hogar, Miembros del hogar que trabajan."
+        tests: [not_null]
+      - name: categoria
+        description: "Grupo dentro de la dimensión (p. ej. «Menor de 35 años», «Entre 90 y 100», «Propiedad»); «Todos los hogares» en la dimensión Total."
+        tests: [not_null]
+      - name: orden
+        description: "Orden de la fila en el cuadro del Banco de España."
+      - name: hogares_pct
+        description: "Porcentaje de hogares de cada grupo sobre el total (cuadro 1.A)."
+      - name: renta_mediana_eur_real
+        description: "Renta bruta anual mediana del hogar, en euros constantes del año anio_base."
+      - name: renta_media_eur_real
+        description: "Renta bruta anual media del hogar, en euros constantes del año anio_base."
+      - name: riqueza_mediana_eur_real
+        description: "Riqueza neta mediana del hogar (activos reales y financieros menos deudas; sin vehículos), en euros constantes del año anio_base."
+        tests: [not_null]
+      - name: riqueza_media_eur_real
+        description: "Riqueza neta media del hogar, en euros constantes del año anio_base."
+      - name: anio_euros_fuente
+        description: "Año de los euros en que publica la oleada el artículo del Banco de España del que sale la fila."
+      - name: anio_base
+        description: "Año de los euros constantes (deflactor IPC del INE)."
+
+  - name: riqueza_brecha_edad
+    description: >
+      Elaboración propia a partir de la EFF (docs/elaboracion-propia/riqueza.md): riqueza
+      neta y renta medianas por edad del cabeza de familia en cada oleada, años de renta
+      mediana que equivale la riqueza mediana de cada grupo y cuántas veces la riqueza
+      mediana de cada grupo multiplica la de los hogares con cabeza de familia menor de 35
+      años (brecha generacional).
+    tests:
+      - unique:
+          arguments:
+            column_name: "anio || '|' || grupo_edad"
+    columns:
+      - name: anio
+        description: "Año de la oleada de la EFF."
+        tests: [not_null]
+      - name: grupo_edad
+        description: "Edad del cabeza de familia («Menor de 35 años» ... «Mayor de 74 años») o «Todos los hogares»."
+        tests: [not_null]
+      - name: edad_orden
+        description: "Orden del grupo de edad (0 todos los hogares, 1 menores de 35 ... 6 mayores de 74)."
+        tests: [not_null]
+      - name: hogares_pct
+        description: "Porcentaje de hogares con cabeza de familia de esa edad."
+      - name: riqueza_mediana_eur_real
+        description: "Riqueza neta mediana del hogar, euros constantes del año anio_base."
+        tests: [not_null]
+      - name: riqueza_media_eur_real
+        description: "Riqueza neta media del hogar, euros constantes del año anio_base."
+      - name: renta_mediana_eur_real
+        description: "Renta bruta anual mediana del hogar, euros constantes del año anio_base."
+      - name: anios_de_renta
+        description: "Riqueza neta mediana / renta mediana del mismo grupo: años de renta mediana que equivale la riqueza mediana (cociente de medianas)."
+      - name: veces_menor_35
+        description: "Riqueza neta mediana del grupo / riqueza neta mediana de los hogares con cabeza de familia menor de 35 años."
+      - name: veces_menor_35_media
+        description: "Riqueza neta media del grupo / riqueza neta media de los hogares con cabeza de familia menor de 35 años."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: riqueza_eff_tenencia
+    description: >
+      Porcentaje de hogares que poseen cada activo real (vivienda principal, otras
+      propiedades, negocios...) o financiero (cuentas, acciones, fondos, planes de pensiones
+      y seguros...) o que tienen cada tipo de deuda, por oleada de la Encuesta Financiera de
+      las Familias (Banco de España). Fila «Todos los hogares» de los cuadros 3, 5 y 7. Sin
+      la oleada de 2008.
+    tests:
+      - unique:
+          arguments:
+            column_name: "anio || '|' || activo_id"
+    columns:
+      - name: anio
+        description: "Año de la oleada de la EFF."
+        tests: [not_null]
+      - name: tipo
+        description: "Activo real, Activo financiero o Deuda."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Activo real', 'Activo financiero', 'Deuda']
+      - name: activo_id
+        description: "Identificador del activo o la deuda."
+        tests: [not_null]
+      - name: activo
+        description: "Nombre del activo o la deuda en castellano."
+        tests: [not_null]
+      - name: orden
+        description: "Orden de presentación."
+      - name: hogares_pct
+        description: "Porcentaje de todos los hogares que lo poseen o la tienen."
+        tests: [not_null]
+
+  - name: riqueza_concentracion
+    description: >
+      Concentración de la riqueza neta de los hogares por país de la zona euro y trimestre
+      (BCE, cuentas distributivas de la riqueza, DWA; España desde finales de 2011): parte
+      de la riqueza del 5 % y el 10 % más ricos y de la mitad menos rica, coeficiente de
+      Gini y riqueza neta media y mediana por hogar en euros corrientes y constantes.
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || cast(fecha as varchar)"
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 del país; EA la zona euro (composición actual)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano (seed paises_iso)."
+        tests: [not_null]
+      - name: es_agregado
+        description: "Verdadero en la zona euro."
+      - name: fecha
+        description: "Primer día del trimestre."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: trimestre
+        description: "Trimestre (1-4)."
+      - name: riqueza_top10_pct
+        description: "Porcentaje de la riqueza neta total de los hogares que tiene el 10 % de hogares más ricos."
+      - name: riqueza_top5_pct
+        description: "Porcentaje de la riqueza neta total que tiene el 5 % de hogares más ricos."
+      - name: riqueza_mitad_inferior_pct
+        description: "Porcentaje de la riqueza neta total que tiene la mitad de hogares menos rica."
+      - name: gini_riqueza
+        description: "Coeficiente de Gini de la riqueza neta de los hogares (0 igualdad total, 100 desigualdad máxima)."
+      - name: riqueza_media_hogar_eur
+        description: "Riqueza neta media por hogar, euros corrientes."
+      - name: riqueza_mediana_hogar_eur
+        description: "Riqueza neta mediana por hogar, euros corrientes."
+      - name: riqueza_media_hogar_eur_real
+        description: "Riqueza neta media por hogar, euros constantes del año anio_base (IPCA del país); NULL en años sin deflactor."
+      - name: riqueza_mediana_hogar_eur_real
+        description: "Riqueza neta mediana por hogar, euros constantes del año anio_base (IPCA del país); NULL en años sin deflactor."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: riqueza_balance_habitante
+    description: >
+      Balance de los hogares por habitante (BCE, DWA): vivienda, activos de negocios propios,
+      depósitos, renta fija, acciones cotizadas y no cotizadas, fondos, resto de activos
+      financieros, préstamos para vivienda y otros préstamos, totales y riqueza neta, por
+      país de la zona euro y trimestre, en euros corrientes y constantes por habitante.
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || cast(fecha as varchar) || '|' || partida_id"
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 del país; EA la zona euro."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+        tests: [not_null]
+      - name: fecha
+        description: "Primer día del trimestre."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: trimestre
+        description: "Trimestre (1-4)."
+      - name: partida_id
+        description: "Identificador de la partida: vivienda, negocio_no_financiero, depositos, renta_fija, acciones_cotizadas, acciones_no_cotizadas, fondos, otros_financieros, activos_totales, prestamos_vivienda, otros_prestamos, pasivos_totales, riqueza_neta."
+        tests: [not_null]
+      - name: partida
+        description: "Nombre de la partida en castellano."
+        tests: [not_null]
+      - name: orden
+        description: "Orden de presentación."
+      - name: lado
+        description: "Activo, Pasivo o Neto. No se suman los totales con sus componentes."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Activo', 'Pasivo', 'Neto']
+      - name: eur_hab
+        description: "Euros corrientes por habitante (pasivos en positivo)."
+      - name: eur_hab_real
+        description: "Euros constantes del año anio_base por habitante (IPCA del país); NULL en años sin deflactor."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: riqueza_ahorro_deuda_paises
+    description: >
+      Tasa de ahorro bruto, deuda bruta y activos financieros netos de los hogares (con las
+      instituciones sin fines de lucro a su servicio) en % de su renta disponible bruta, por
+      país europeo y año desde 1995 (Eurostat nasa_10_ki).
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || cast(anio as varchar)"
+    columns:
+      - name: cod_pais
+        description: "Código ISO2 del país; EU27_2020 la UE-27, EA la zona euro."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+        tests: [not_null]
+      - name: es_miembro_ue
+        description: "Verdadero si el país es de la UE-27."
+      - name: es_agregado
+        description: "Verdadero en la UE-27 y la zona euro."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: tasa_ahorro_pct
+        description: "Ahorro bruto en % de la renta disponible bruta (más el ajuste por derechos de pensión)."
+      - name: deuda_renta_pct
+        description: "Préstamos pendientes de los hogares en % de su renta disponible bruta."
+      - name: activos_financieros_netos_renta_pct
+        description: "Activos financieros menos pasivos de los hogares en % de su renta disponible bruta."
+
+  - name: riqueza_ahorro_trimestral
+    description: >
+      Tasa de ahorro bruto de los hogares y las ISFLSH por trimestre, desestacionalizada y
+      corregida de calendario, en % de la renta disponible bruta (Eurostat nasq_10_ki).
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || cast(fecha as varchar)"
+    columns:
+      - name: cod_pais
+        description: "Código ISO2 del país; EU27_2020 la UE-27, EA la zona euro."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: es_agregado
+        description: "Verdadero en la UE-27 y la zona euro."
+      - name: fecha
+        description: "Primer día del trimestre."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: trimestre
+        description: "Trimestre (1-4)."
+      - name: tasa_ahorro_pct
+        description: "Ahorro bruto en % de la renta disponible bruta (serie desestacionalizada)."
+        tests: [not_null]
+
+  - name: riqueza_tipos_interes
+    description: >
+      Tipos de interés de las hipotecas nuevas (BCE, estadística MIR: tipo medio en España,
+      Alemania, Francia, Italia, Portugal y la zona euro desde 2003; en España también a tipo
+      variable y a tipo fijo a más de diez años) y euríbor a 12 meses desde 1999, mensual,
+      en %.
+    tests:
+      - unique:
+          arguments:
+            column_name: "serie_id || '|' || cod_pais || '|' || cast(fecha as varchar)"
+    columns:
+      - name: serie_id
+        description: "hipotecas_coste, hipotecas_variable, hipotecas_fijo_10 o euribor_12m."
+        tests: [not_null]
+      - name: serie
+        description: "Nombre de la serie en castellano."
+        tests: [not_null]
+      - name: cod_pais
+        description: "Código ISO2 del país; EA la zona euro (el euríbor es de la zona euro)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: fecha
+        description: "Primer día del mes."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: mes
+        description: "Mes (1-12)."
+      - name: tipo_pct
+        description: "Tipo de interés anual en %."
+        tests: [not_null]

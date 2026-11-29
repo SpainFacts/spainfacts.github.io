@@ -1,0 +1,89 @@
+producto_epf,producto,unidad,factor,en_cesta,destacado,orden
+Pan,Pan,kilo,1,true,true,1
+Pastas alimenticias y cuscús,Pasta,kilo,1,true,true,2
+Cereales,Arroz y otros cereales,kilo,1,true,false,3
+Harinas de cereales,Harina,kilo,1,true,false,4
+Otros productos de panadería,Bollería y otros productos de panadería,kilo,1,true,false,5
+Cereales de desayuno,Cereales de desayuno,kilo,1,true,false,6
+"Otros productos elaborados con cereales, no recogidos anteriormente",Otros productos con cereales,kilo,1,true,false,7
+Carne de ave,Pollo y otras aves,kilo,1,true,true,10
+Carne de porcino,Carne de cerdo,kilo,1,true,true,11
+Carne de bovino,Carne de vacuno,kilo,1,true,true,12
+Carne de ovino y caprino,Cordero y cabrito,kilo,1,true,false,13
+Otras carnes,Otras carnes,kilo,1,true,false,14
+"Charcutería y carne seca, salada o ahumada",Embutidos y jamón,kilo,1,true,true,15
+Despojos y menudillos,Despojos,kilo,1,true,false,16
+"Preparados de carne, de despojos, etc.",Preparados de carne,kilo,1,true,false,17
+Pescados frescos o refrigerados,Pescado fresco,kilo,1,true,true,20
+Pescados congelados,Pescado congelado,kilo,1,true,false,21
+Preparados de pescado,Conservas y preparados de pescado,kilo,1,true,false,22
+Mariscos frescos o refrigerados,Marisco fresco,kilo,1,true,false,23
+Mariscos congelados,Marisco congelado,kilo,1,true,false,24
+Preparados de marisco,Preparados de marisco,kilo,1,true,false,25
+"Pescados y mariscos secos, salados, en salmuera o ahumados",Pescado seco o ahumado,kilo,1,true,false,26
+Leche entera de origen animal,Leche entera,litro,1,true,false,30
+Leche desnatada y semidesnatada de origen animal,Leche semidesnatada y desnatada,litro,1,true,true,31
+Leche conservada de origen animal y nata,Leche condensada y nata,kilo,1,true,false,32
+Bebidas y leches vegetales,Bebidas vegetales,litro,1,true,false,33
+Queso y requesón de origen animal y no animal,Queso,kilo,1,true,true,34
+Yogures y leches fermentadas de origen animal y no animal,Yogures,kilo,1,true,true,35
+Postres y bebidas a base de leche de origen animal y no animal,Postres lácteos,kilo,1,true,false,36
+Huevos,Huevos,docena,12,true,true,37
+Aceite de oliva,Aceite de oliva,litro,1,true,true,40
+Otros aceites comestibles,Aceite de girasol y otros,litro,1,true,true,41
+Margarinas,Margarina,kilo,1,true,false,42
+Mantequilla de origen animal y otras grasas animales comestibles,Mantequilla,kilo,1,true,false,43
+Cítricos (frescos o refrigerados),Naranjas y otros cítricos,kilo,1,true,true,50
+Plátanos (frescos o refrigerados),Plátanos,kilo,1,true,true,51
+Manzanas (frescas o refrigeradas),Manzanas,kilo,1,true,true,52
+Peras (frescas o refrigeradas),Peras,kilo,1,true,false,53
+Otras frutas con hueso (frescas o refrigeradas),"Melocotones, cerezas y otras frutas de hueso",kilo,1,true,false,54
+"Aguacate, mango y otras frutas tropicales (frescas o refrigeradas)",Aguacate y fruta tropical,kilo,1,true,false,55
+Fresas y otros frutos rojos (frescas o refrigerados),Fresas y frutos rojos,kilo,1,true,false,56
+Otras frutas (frescas o refrigeradas),Otras frutas,kilo,1,true,false,57
+Frutas congeladas,Fruta congelada,kilo,1,true,false,58
+Frutas secas y deshidratadas,Fruta deshidratada,kilo,1,true,false,59
+Frutos secos naturales,Frutos secos,kilo,1,true,false,60
+Otras preparaciones de frutas y frutos secos,Otras preparaciones de fruta,kilo,1,true,false,61
+Hortalizas de hoja o de tallo (frescas o refrigeradas),Lechuga y otras hortalizas de hoja,kilo,1,true,false,70
+Bolsas de mezcla de lechugas (frescas o refrigeradas),Ensalada en bolsa,kilo,1,true,false,71
+Coles (frescas o refrigeradas),Coles,kilo,1,true,false,72
+Hortalizas cultivadas por su fruto (frescas o refrigeradas),"Tomates, pimientos y calabacines",kilo,1,true,true,73
+Leguminosas verdes (frescas o refrigeradas),Judías verdes y guisantes,kilo,1,true,false,74
+Hortalizas con raíz o bulbo y setas (frescas o refrigeradas),"Cebollas, zanahorias y setas",kilo,1,true,false,75
+Patatas y otros tubérculos,Patatas,kilo,1,true,true,76
+Legumbres,Legumbres secas,kilo,1,true,true,77
+Otras hortalizas y tubérculos secos o deshidratados,Hortalizas deshidratadas,kilo,1,true,false,78
+Hortalizas y tubérculos congelados,Verdura congelada,kilo,1,true,false,79
+Aceitunas,Aceitunas,kilo,1,true,false,80
+Legumbres y hortalizas procesadas y otras preparaciones a base de legumbres y hortalizas,Conservas de verdura y legumbre,kilo,1,true,false,81
+Azúcar (de caña y remolacha),Azúcar,kilo,1,true,true,90
+Edulcorantes y otros sustitutivos del azúcar,Edulcorantes,unidad,1,true,false,91
+"Confitura, mermelada y miel","Mermelada y miel",kilo,1,true,false,92
+Cremas y mantequillas de frutos secos,Cremas de frutos secos,kilo,1,true,false,93
+"Chocolate, cacao y productos a base de cacao",Chocolate y cacao,kilo,1,true,true,94
+Helados y hielo,Helados,kilo,1,true,false,95
+"Café, no en cápsulas y sustitutivos del café",Café,kilo,1,true,true,100
+Café en cápsulas,Café en cápsulas,kilo,1,true,false,101
+Te e infusiones,Té e infusiones,unidad,1,true,false,102
+Zumos de frutas y/o vegetales sin leche añadida,Zumos,litro,1,true,false,103
+Agua mineral,Agua embotellada,litro,1,true,true,104
+Bebidas refrescantes con o sin gas,Refrescos,litro,1,true,true,105
+Bebidas de cacao y chocolate a la taza,Cacao soluble,kilo,1,true,false,106
+Otras bebidas no alcohólicas,Otras bebidas sin alcohol,litro,1,true,false,107
+Vinos de uva,Vino,litro,1,false,true,110
+Vinos de otras frutas,Sidra y otros vinos de fruta,litro,1,false,false,111
+Cerveza con alcohol,Cerveza,litro,1,false,true,112
+Cerveza baja en alcohol o sin alcohol,Cerveza sin alcohol,litro,1,false,false,113
+Espirituosos y licores,Bebidas espirituosas,litro,1,false,false,114
+Otras bebidas alcohólicas,Otras bebidas alcohólicas,litro,1,false,false,115
+Cigarrillos,Tabaco (cajetilla de 20),cajetilla,20,false,true,120
+Suministro de agua,Agua del grifo,m³,1,false,false,130
+Electricidad,Electricidad,kWh,1,false,true,131
+Gas ciudad y natural,Gas natural,m³,1,false,false,132
+Gas licuado,Bombona de butano y propano,kilo,1,false,false,133
+Combustibles líquidos,Gasóleo de calefacción,litro,1,false,false,134
+"Combustibles sólidos a base de madera (leña, pellets...)",Leña y pellets,kilo,1,false,false,135
+Otros combustibles sólidos,Otros combustibles sólidos,kilo,1,false,false,136
+Gasolina,Gasolina,litro,1,false,true,140
+Gasóleo,Gasóleo,litro,1,false,true,141

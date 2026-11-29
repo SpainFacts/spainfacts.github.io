@@ -1,0 +1,176 @@
+[
+  {
+    "tabla": "fondosue_saldo_paises",
+    "usar": true,
+    "tema": "Lo que cada país aporta al presupuesto de la Unión Europea y lo que recibe: saldo neto con la UE",
+    "preguntas": ["¿España recibe de la UE más de lo que aporta?", "¿Cuánto ha recibido España de la UE desde 2000?", "¿Qué países son contribuyentes netos de la UE?", "¿Cuándo pasa España a ser contribuyente neto?"],
+    "medidas": [
+      { "columna": "saldo_operativo_eur_hab_real", "nombre": "saldo operativo con el presupuesto de la UE por habitante, en euros constantes", "unidad": "€ por habitante", "tipo": "flujo", "principal": true },
+      { "columna": "saldo_operativo_meur", "nombre": "saldo operativo con el presupuesto de la UE", "unidad": "millones de €", "tipo": "flujo", "real": "saldo_operativo_meur_real" },
+      { "columna": "saldo_operativo_pct_rnb", "nombre": "saldo operativo en porcentaje de la renta nacional bruta", "unidad": "% de la RNB", "tipo": "porcentaje" },
+      { "columna": "gasto_ue_meur", "nombre": "gasto de la UE en el país, incluido Next Generation", "unidad": "millones de €", "tipo": "flujo", "real": "gasto_ue_meur_real" },
+      { "columna": "gasto_ue_eur_hab_real", "nombre": "gasto de la UE en el país por habitante, en euros constantes", "unidad": "€ por habitante", "tipo": "flujo" },
+      { "columna": "aportacion_nacional_meur", "nombre": "contribución nacional al presupuesto de la UE (sin aranceles)", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "recursos_propios_meur", "nombre": "aportación total al presupuesto de la UE (contribución nacional y aranceles)", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "recursos_propios_eur_hab_real", "nombre": "aportación al presupuesto de la UE por habitante, en euros constantes", "unidad": "€ por habitante", "tipo": "flujo" },
+      { "columna": "saldo_ngeu_estimado_meur", "nombre": "saldo estimado de los fondos Next Generation", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "saldo_operativo_acum_eur_hab_real", "nombre": "saldo operativo acumulado desde 2000 por habitante, en euros constantes", "unidad": "€ por habitante", "tipo": "nivel" },
+      { "columna": "saldo_operativo_acum_meur_real", "nombre": "saldo operativo acumulado desde 2000, en euros constantes", "unidad": "millones de €", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia con el método de saldo operativo de la Comisión Europea (sin administración ni aranceles; la suma de todos los países es cero); el saldo operativo no incluye Next Generation, que va en saldo_ngeu_estimado_meur. Desde 2000; Reino Unido hasta 2020."
+  },
+  {
+    "tabla": "fondosue_gasto_politicas",
+    "usar": true,
+    "tema": "En qué gasta la Unión Europea en cada país: agricultura (PAC), cohesión, investigación, Next Generation",
+    "preguntas": ["¿Cuánto dinero de la PAC recibe España?", "¿Cuánto gasta la UE en España en fondos de cohesión?", "¿En qué se gasta la UE el dinero en España?"],
+    "medidas": [
+      { "columna": "gasto_eur_hab_real", "nombre": "gasto de la UE por habitante, en euros constantes", "unidad": "€ por habitante", "tipo": "flujo", "principal": true },
+      { "columna": "gasto_meur", "nombre": "gasto de la UE", "unidad": "millones de €", "tipo": "flujo", "real": "gasto_meur_real" },
+      { "columna": "gasto_pct_rnb", "nombre": "gasto de la UE en porcentaje de la renta nacional bruta", "unidad": "% de la RNB", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [ { "columna": "politica", "nombre": "política de gasto", "total": null } ],
+    "filtros": [],
+    "notas": "Políticas agrupadas entre marcos financieros (Comisión Europea, gasto asignado por Estado miembro). La PAC es la suma de «Agricultura: pagos directos y mercados» y «Desarrollo rural y medio ambiente»."
+  },
+  {
+    "tabla": "fondosue_rrf_paises",
+    "usar": true,
+    "tema": "Fondos Next Generation del Mecanismo de Recuperación (MRR): lo recibido de la Comisión y lo gastado por cada país",
+    "preguntas": ["¿Cuánto dinero de los Next Generation ha recibido España?", "¿Qué parte de los fondos europeos de recuperación ha gastado España?", "¿Qué país ha gastado más fondos Next Generation?"],
+    "medidas": [
+      { "columna": "gastado_acum_pct_asignacion", "nombre": "fondos del MRR gastados acumulados en porcentaje de la asignación", "unidad": "% de la asignación", "tipo": "porcentaje", "principal": true },
+      { "columna": "recibido_acum_pct_asignacion", "nombre": "fondos del MRR recibidos acumulados en porcentaje de la asignación", "unidad": "% de la asignación", "tipo": "porcentaje" },
+      { "columna": "recibido_meur", "nombre": "fondos del MRR recibidos en el año", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "gastado_meur", "nombre": "gasto público financiado con el MRR en el año", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "recibido_acum_meur", "nombre": "fondos del MRR recibidos acumulados desde 2021", "unidad": "millones de €", "tipo": "nivel" },
+      { "columna": "gastado_acum_meur", "nombre": "gasto financiado con el MRR acumulado desde 2021", "unidad": "millones de €", "tipo": "nivel" },
+      { "columna": "recibido_eur_hab_real", "nombre": "fondos del MRR recibidos por habitante, en euros constantes", "unidad": "€ por habitante", "tipo": "flujo" },
+      { "columna": "asignacion_estimada_meur", "nombre": "asignación estimada del MRR", "unidad": "millones de €", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [ { "columna": "instrumento", "nombre": "subvenciones o préstamos", "total": "Total" } ],
+    "filtros": [],
+    "notas": "Eurostat (gov_rrf_fa y gov_rrf_use), cuentas nacionales. La fila de la UE-27 tiene cod_pais EU27_2020. La asignación se estima a partir del porcentaje que publica Eurostat."
+  },
+  {
+    "tabla": "fondosue_mrr_ejecucion",
+    "usar": true,
+    "tema": "Fondos Next Generation (MRR) en el presupuesto del Estado: lo presupuestado frente a lo gastado y pagado cada año",
+    "preguntas": ["¿Cuánto de los fondos Next Generation presupuestados ha gastado el Estado?", "¿Qué porcentaje del MRR se ejecuta cada año?", "¿Cuánto dinero del MRR se quedó sin gastar en 2024?"],
+    "medidas": [
+      { "columna": "ejecucion_pct", "nombre": "ejecución: obligaciones reconocidas en porcentaje del crédito definitivo", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "credito_definitivo_meur", "nombre": "crédito definitivo (presupuestado)", "unidad": "millones de €", "tipo": "flujo", "real": "credito_definitivo_meur_real" },
+      { "columna": "obligaciones_meur", "nombre": "obligaciones reconocidas (gastado)", "unidad": "millones de €", "tipo": "flujo", "real": "obligaciones_meur_real" },
+      { "columna": "pagos_meur", "nombre": "pagos realizados", "unidad": "millones de €", "tipo": "flujo", "real": "pagos_meur_real" },
+      { "columna": "credito_sin_ejecutar_meur", "nombre": "crédito sin ejecutar", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "pagado_sobre_obligaciones_pct", "nombre": "pagos en porcentaje de las obligaciones reconocidas", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "obligaciones_eur_hab_real", "nombre": "obligaciones reconocidas por habitante, en euros constantes", "unidad": "€ por habitante", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "IGAE, ejecución mensual del presupuesto del Estado (servicio 50, Mecanismo de Recuperación y Resiliencia). El año en curso llega hasta el último mes publicado (columna mes, es_parcial). Parte del crédito no gastado se incorpora al año siguiente."
+  },
+  {
+    "tabla": "fondosue_mrr_ministerios",
+    "usar": true,
+    "tema": "Ejecución de los fondos Next Generation (MRR) en cada ministerio",
+    "preguntas": ["¿Qué ministerio gasta más fondos Next Generation?", "¿Qué ministerio ejecuta menos fondos europeos del MRR?"],
+    "medidas": [
+      { "columna": "obligaciones_meur", "nombre": "obligaciones reconocidas (gastado)", "unidad": "millones de €", "tipo": "flujo", "principal": true, "real": "obligaciones_meur_real" },
+      { "columna": "credito_definitivo_meur", "nombre": "crédito definitivo (presupuestado)", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "pagos_meur", "nombre": "pagos realizados", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "credito_sin_ejecutar_meur", "nombre": "crédito sin ejecutar", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "ejecucion_pct", "nombre": "ejecución en porcentaje del crédito definitivo", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [ { "columna": "ministerio", "nombre": "ministerio", "total": null } ],
+    "filtros": [],
+    "notas": "IGAE. Los ministerios cambian de nombre con cada Gobierno; en 2021 faltan algunos cuadros por ministerio."
+  },
+  {
+    "tabla": "fondosue_mrr_componentes",
+    "usar": true,
+    "tema": "Gasto de los fondos Next Generation del presupuesto del Estado por componente del Plan de Recuperación",
+    "preguntas": ["¿En qué componentes del Plan de Recuperación se ha gastado más?", "¿Cuánto se ha gastado del MRR en vivienda o en industria?"],
+    "medidas": [
+      { "columna": "obligaciones_meur", "nombre": "obligaciones reconocidas (gastado)", "unidad": "millones de €", "tipo": "flujo", "principal": true, "real": "obligaciones_meur_real" },
+      { "columna": "credito_definitivo_meur", "nombre": "crédito definitivo (presupuestado)", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "pagos_meur", "nombre": "pagos realizados", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "ejecucion_pct", "nombre": "ejecución en porcentaje del crédito definitivo", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [ { "columna": "componente", "nombre": "componente del Plan de Recuperación", "total": null }, { "columna": "politica_palanca", "nombre": "política palanca", "total": null } ],
+    "filtros": [],
+    "notas": "Suma de los programas de gasto del servicio 50 (IGAE) por el componente que figura en su nombre; componente_cod SC agrupa los programas sin componente identificado."
+  },
+  {
+    "tabla": "fondosue_mrr_capitulos",
+    "usar": true,
+    "tema": "Fondos Next Generation del presupuesto del Estado por tipo de gasto (capítulo económico)",
+    "preguntas": ["¿Los fondos del MRR se van en transferencias o en inversiones del Estado?", "¿Cuánto del dinero Next Generation del Estado son transferencias a comunidades y empresas?"],
+    "medidas": [
+      { "columna": "obligaciones_meur", "nombre": "obligaciones reconocidas (gastado)", "unidad": "millones de €", "tipo": "flujo", "principal": true, "real": "obligaciones_meur_real" },
+      { "columna": "credito_definitivo_meur", "nombre": "crédito definitivo (presupuestado)", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "pagos_meur", "nombre": "pagos realizados", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "ejecucion_pct", "nombre": "ejecución en porcentaje del crédito definitivo", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [ { "columna": "capitulo", "nombre": "capítulo económico", "total": null } ],
+    "filtros": [],
+    "notas": "IGAE, servicio 50 del presupuesto del Estado por capítulo (gastos de personal, transferencias corrientes y de capital, inversiones...)."
+  },
+  {
+    "tabla": "fondosue_cohesion_paises",
+    "usar": true,
+    "tema": "Absorción de los fondos europeos de cohesión, desarrollo rural y pesca por país: lo cobrado frente a lo programado",
+    "preguntas": ["¿Qué parte de los fondos de cohesión ha cobrado España?", "¿España gasta los fondos FEDER más lento que otros países?", "¿Cuántos fondos europeos 2021-2027 tiene programados España?"],
+    "medidas": [
+      { "columna": "absorcion_pct", "nombre": "absorción: pagos de la UE en porcentaje de lo programado", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "planificado_meur", "nombre": "importe UE programado del periodo", "unidad": "millones de €", "tipo": "nivel" },
+      { "columna": "pagado_meur", "nombre": "pagos acumulados de la UE", "unidad": "millones de €", "tipo": "nivel" },
+      { "columna": "planificado_eur_hab", "nombre": "importe UE programado por habitante", "unidad": "€ por habitante", "tipo": "nivel" },
+      { "columna": "pagado_eur_hab", "nombre": "pagos acumulados de la UE por habitante", "unidad": "€ por habitante", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "periodo", "nombre": "periodo de programación", "total": null, "defecto": "2021-2027" },
+      { "columna": "fondo", "nombre": "fondo", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Cohesion Open Data Platform (Comisión Europea). Las cifras son acumuladas a final de cada año; no se suman entre años. La fila «Política de cohesión» es un subtotal de FEDER, FSE, FC, FTJ, FEAD e IEJ: no sumarla con los fondos."
+  },
+  {
+    "tabla": "fondosue_cohesion_ccaa",
+    "usar": true,
+    "tema": "Absorción de los fondos europeos de los programas regionales de cada comunidad autónoma",
+    "preguntas": ["¿Qué comunidad ha cobrado más fondos FEDER de lo programado?", "¿Cuántos fondos europeos tiene programados Extremadura por habitante?", "¿Qué comunidad va más retrasada en los fondos europeos?"],
+    "medidas": [
+      { "columna": "absorcion_pct", "nombre": "absorción: pagos de la UE en porcentaje de lo programado", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "planificado_meur", "nombre": "importe UE programado del periodo", "unidad": "millones de €", "tipo": "nivel" },
+      { "columna": "pagado_meur", "nombre": "pagos acumulados de la UE", "unidad": "millones de €", "tipo": "nivel" },
+      { "columna": "planificado_eur_hab", "nombre": "importe UE programado por habitante", "unidad": "€ por habitante", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": { "niveles": ["ccaa"], "nivel": null, "codigo": "cod_ccaa", "nombre": "ccaa", "espana": null },
+    "dimensiones": [
+      { "columna": "periodo", "nombre": "periodo de programación", "total": null, "defecto": "2021-2027" },
+      { "columna": "fondo", "nombre": "fondo", "total": "Total de programas regionales" }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia: solo programas regionales de cada comunidad (FEDER, FSE y, en 2014-2020, FEADER); los programas estatales y plurirregionales no se reparten. Cifras acumuladas a final de cada año."
+  }
+]

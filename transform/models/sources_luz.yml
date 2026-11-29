@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: raw_luz
+    schema: raw
+    description: Tablas crudas de ingestion/luz.py (precio de la electricidad).
+    tables:
+      - name: luz_omie_anual
+        description: >
+          OMIE, mercado diario: precio medio aritmético, máximo y mínimo de España y
+          Portugal por año (€/MWh), desde 2007 (fichero interanual).
+      - name: luz_omie_mensual
+        description: >
+          OMIE, mercado diario: precio medio aritmético de España y Portugal por mes
+          (€/MWh) y energía casada (GWh), desde enero de 2007 (ficheros anuales).
+      - name: luz_esios_horario
+        description: >
+          REE ESIOS, medias horarias (€/MWh) de los indicadores 600 (precio del mercado
+          diario en España), 1013 (PVPC 2.0A, 2014-2021), 1001 (PVPC 2.0TD, península,
+          desde junio de 2021) y 10403 (componente del mecanismo de ajuste del RDL
+          10/2022). `fecha` y `hora` en hora peninsular; `n_periodos`, cuartos de hora
+          promediados (1 en las series horarias).
+      - name: luz_esios_co2
+        description: REE ESIOS indicador 1391, precio mensual de los derechos de emisión de CO2 (€/t).
+      - name: luz_mibgas_diario
+        description: MIBGAS, índice diario del gas en España (€/MWh) y volumen, desde 2016.
+      - name: luz_mibgas_pgn
+        description: >
+          MIBGAS, precio del gas natural (PGN) para el mecanismo de ajuste del RDL
+          10/2022 (€/MWh), 2022-2023.
+      - name: luz_ember_mensual
+        description: >
+          Ember (CC BY 4.0) a partir de ENTSO-E: precio medio mensual del mercado diario
+          por país europeo (€/MWh), desde 2015. País con código ISO3.
+      - name: luz_eurostat_precios
+        description: >
+          Eurostat nrg_pc_204 (hogares, banda DC) y nrg_pc_205 (no hogares, banda ID):
+          precio de la electricidad por kWh, semestral, por país, nivel de impuestos
+          (X_TAX, X_VAT, I_TAX) y moneda (EUR, PPS).
+      - name: luz_eurostat_componentes
+        description: >
+          Eurostat nrg_pc_204_c: componentes del precio de la electricidad de los
+          hogares (banda DC), € por kWh, anual desde 2017.
+      - name: luz_eurostat_pobreza
+        description: >
+          Eurostat ilc_mdes01 (no puede mantener la vivienda a una temperatura adecuada)
+          e ilc_mdes07 (retrasos en el pago de facturas de suministros), % de la
+          población, total y bajo el umbral de riesgo de pobreza (B_60).

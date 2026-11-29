@@ -1,0 +1,415 @@
+version: 2
+
+models:
+  - name: stg_universidad_poblacion_18_24
+    description: "Población de 18 a 24 años a 1 de enero por España y comunidad (Eurostat demo_r_d2jan, NUTS 2 traducidas a código INE). Intermedio para estudiantes por 1.000 jóvenes."
+    columns:
+      - name: anio
+        description: "Año (población a 1 de enero)."
+        tests: [not_null]
+      - name: nivel
+        description: "pais o ccaa."
+      - name: cod
+        description: "Código INE (00 España, 01-17 comunidades)."
+        tests: [not_null]
+      - name: poblacion_18_24
+        description: "Personas de 18 a 24 años."
+
+  - name: universidad_estudiantes
+    description: >
+      Estudiantes universitarios matriculados y egresados por curso (desde 1985-86), territorio
+      (España y comunidad de la universidad), nivel académico, tipo de universidad, sexo y rama
+      (SIIU, Ministerio de Ciencia, Innovación y Universidades, series del Sistema Universitario
+      Español), con la población de 18 a 24 años (Eurostat) y los matriculados por 1.000 jóvenes.
+      Las universidades del Estado (UNED, UIMP) cuentan en España pero no en ninguna comunidad.
+    columns:
+      - name: curso
+        description: "Curso académico (2024-2025)."
+        tests: [not_null]
+      - name: anio
+        description: "Año del final del curso (2025 para 2024-2025)."
+        tests: [not_null]
+      - name: nivel
+        description: "pais o ccaa."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa']
+      - name: cod
+        description: "Código INE (00 España, 01-17 comunidades; no hay Ceuta ni Melilla)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio (mother.territorios)."
+        tests: [not_null]
+      - name: nivel_academico
+        description: "Total, Grado, Máster, Doctorado o Licenciaturas y diplomaturas (1.º y 2.º ciclo, planes anteriores a Bolonia). El Total no incluye el doctorado hasta 2015-16, primer curso con doctorado en la serie."
+        tests: [not_null]
+      - name: tipo_universidad
+        description: "Total, Pública o Privada."
+        tests: [not_null]
+      - name: sexo
+        description: "Ambos sexos, Mujeres u Hombres."
+        tests: [not_null]
+      - name: rama
+        description: "Rama de enseñanza: Total, Ciencias Sociales y Jurídicas, Ingeniería y Arquitectura, Artes y Humanidades, Ciencias de la Salud, Ciencias."
+        tests: [not_null]
+      - name: matriculados
+        description: "Estudiantes matriculados en el curso."
+      - name: egresados
+        description: "Estudiantes que terminaron los estudios en el curso."
+      - name: poblacion_18_24
+        description: "Población de 18 a 24 años a 1 de enero del anio (Eurostat demo_r_d2jan)."
+      - name: matriculados_por_1000_jovenes
+        description: "Matriculados por 1.000 personas de 18 a 24 años. Ratio, no tasa de escolarización: hay estudiantes de todas las edades y de otras comunidades."
+
+  - name: universidad_campos
+    description: >
+      Matriculados y egresados de grado (y licenciaturas, diplomaturas e ingenierías anteriores)
+      por campo de estudio CINE-F 2013 de 6 cifras y sexo, España, desde 1985-86 (SIIU), con su
+      ámbito de 2 cifras y si es STEM (ciencias, informática e ingeniería).
+    columns:
+      - name: curso
+        description: "Curso académico."
+        tests: [not_null]
+      - name: anio
+        description: "Año del final del curso."
+        tests: [not_null]
+      - name: cod_campo
+        description: "Código CINE-F 2013 del campo (6 cifras)."
+        tests: [not_null]
+      - name: campo
+        description: "Nombre del campo de estudio (SIIU)."
+        tests: [not_null]
+      - name: cod_ambito
+        description: "Código del ámbito (2 primeras cifras del campo)."
+        tests: [not_null]
+      - name: ambito
+        description: "Nombre del ámbito (01 Educación ... 10 Servicios)."
+      - name: es_stem
+        description: "Verdadero en los ámbitos 05 Ciencias, 06 Informática y 07 Ingeniería, industria y construcción."
+      - name: sexo
+        description: "Ambos sexos, Mujeres u Hombres."
+        tests: [not_null]
+      - name: matriculados
+        description: "Matriculados en el curso."
+      - name: egresados
+        description: "Egresados en el curso."
+
+  - name: universidad_precios
+    description: >
+      Precio público del crédito universitario en primera matrícula por curso (2014-15 a
+      2024-25), territorio (España y comunidad), nivel (grado, máster habilitante y resto de
+      máster) y rama (SIIU, Estadística de Precios Públicos Universitarios), en euros corrientes
+      y constantes, con el coste de 60 créditos y, para el grado de cada comunidad, los meses
+      de base media de cotización de sus egresados que cuesta un grado de 240 créditos
+      (elaboración propia, docs/elaboracion-propia/universidad.md).
+    columns:
+      - name: curso
+        description: "Curso académico."
+        tests: [not_null]
+      - name: anio
+        description: "Año del final del curso."
+        tests: [not_null]
+      - name: nivel
+        description: "pais o ccaa."
+        tests: [not_null]
+      - name: cod
+        description: "Código INE (00 España, 01-17 comunidades)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+        tests: [not_null]
+      - name: nivel_academico
+        description: "Grado, Máster habilitante (o vinculado a profesión regulada) o Máster no habilitante."
+        tests: [not_null]
+      - name: rama
+        description: "Rama de enseñanza (Total y las cinco ramas)."
+        tests: [not_null]
+      - name: precio_credito_eur
+        description: "Precio medio del crédito en primera matrícula, euros corrientes (media simple de las titulaciones)."
+        tests: [not_null]
+      - name: precio_credito_ponderado_eur
+        description: "Precio medio ponderado (por matrícula) del crédito, euros corrientes. Sin dato en el último curso."
+      - name: precio_credito_eur_real
+        description: "Precio medio del crédito en euros constantes del anio_base."
+      - name: curso_60_eur
+        description: "Precio de 60 créditos (un curso completo) con el precio medio, euros corrientes."
+      - name: curso_60_eur_real
+        description: "Precio de 60 créditos en euros constantes del anio_base."
+      - name: bcm_4_anios_eur
+        description: "Solo grado y rama Total: base media de cotización anual de los egresados de grado de la comunidad cuatro años después de egresar, medida en el anio (SIIU, euros corrientes)."
+      - name: meses_bcm_grado
+        description: "Elaboración propia, solo grado y rama Total: meses de esa base media de cotización que cuesta un grado de 240 créditos (240 * precio medio / (bcm / 12))."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: universidad_becas
+    description: >
+      Becas generales del Estado (AGE) y del País Vasco para estudios universitarios por curso
+      (2015-16 a 2023-24), territorio (España y comunidad de la universidad) y nivel (SIIU,
+      Estadística de Becas): beneficiarios, importe en euros corrientes y constantes, importe
+      medio, becarios por 100 matriculados y porcentaje de becados que publica el SIIU para el grado.
+    columns:
+      - name: curso
+        description: "Curso académico."
+        tests: [not_null]
+      - name: anio
+        description: "Año del final del curso."
+        tests: [not_null]
+      - name: nivel
+        description: "pais o ccaa."
+        tests: [not_null]
+      - name: cod
+        description: "Código INE (00 España, 01-17 comunidades)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+        tests: [not_null]
+      - name: nivel_academico
+        description: "Total, Grado, Máster o Licenciaturas y diplomaturas."
+        tests: [not_null]
+      - name: beneficiarios
+        description: "Estudiantes con beca general concedida."
+      - name: importe_meur
+        description: "Importe concedido, millones de euros corrientes."
+      - name: importe_meur_real
+        description: "Importe concedido, millones de euros constantes del anio_base."
+      - name: importe_medio_eur_real
+        description: "Importe medio por becario, euros constantes."
+      - name: importe_medio_eur
+        description: "Importe medio por becario, euros corrientes."
+      - name: matriculados
+        description: "Matriculados del mismo nivel, curso y territorio (Total: grado + máster + licenciaturas y diplomaturas)."
+      - name: becarios_por_100_matriculados
+        description: "Beneficiarios por cada 100 matriculados del mismo nivel."
+      - name: becados_pct
+        description: "Solo Grado: % de becarios sobre matriculados que publica el SIIU (universidades presenciales)."
+      - name: becados_nuevo_ingreso_pct
+        description: "Solo Grado: % de becarios sobre estudiantes de nuevo ingreso (SIIU, universidades presenciales)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: universidad_insercion
+    description: >
+      Inserción laboral de los egresados de grado 1 y 4 años después de egresar por cohorte
+      (2009-10 y 2012-13 a 2019-20), campo de estudio (total, ámbito y campo CINE-F 2013), tipo
+      de universidad y sexo (SIIU, afiliación a la Seguridad Social de los egresados): tasa de
+      afiliación, base media de cotización (corriente y real), % de indefinidos, a tiempo completo
+      y en el grupo de cotización de titulados, más el rendimiento (base real × tasa de
+      afiliación) y su puesto en el ranking (elaboración propia).
+    columns:
+      - name: curso
+        description: "Curso de egreso de la cohorte."
+        tests: [not_null]
+      - name: anio_egreso
+        description: "Año del final del curso de egreso."
+        tests: [not_null]
+      - name: anios_despues
+        description: "Años después de egresar (1 o 4)."
+        tests: [not_null]
+      - name: anio_medicion
+        description: "Año natural de la medición (anio_egreso + anios_despues)."
+      - name: tipo_universidad
+        description: "Total, Pública o Privada."
+        tests: [not_null]
+      - name: sexo
+        description: "Ambos sexos, Mujeres u Hombres."
+        tests: [not_null]
+      - name: nivel_campo
+        description: "total, ambito (2 cifras) o campo (6 cifras)."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['total', 'ambito', 'campo']
+      - name: cod_campo
+        description: "Código CINE-F 2013 (00 total, 2 cifras ámbito, 6 cifras campo)."
+        tests: [not_null]
+      - name: campo
+        description: "Nombre del campo o ámbito."
+        tests: [not_null]
+      - name: cod_ambito
+        description: "Ámbito de 2 cifras al que pertenece (vacío en el total)."
+      - name: ambito
+        description: "Nombre del ámbito."
+      - name: es_stem
+        description: "Verdadero en los ámbitos 05, 06 y 07."
+      - name: tasa_afiliacion_pct
+        description: "% de egresados afiliados a la Seguridad Social (cuenta ajena, propia u otros regímenes) en la fecha de referencia."
+      - name: bcm_eur
+        description: "Base media de cotización anual de los afiliados por cuenta ajena, euros corrientes."
+      - name: bcm_eur_real
+        description: "Base media de cotización en euros constantes del anio_base (deflactor del anio_medicion)."
+      - name: indefinidos_pct
+        description: "% de afiliados por cuenta ajena con contrato indefinido."
+      - name: tiempo_completo_pct
+        description: "% de afiliados por cuenta ajena a tiempo completo."
+      - name: grupo_titulados_pct
+        description: "% de afiliados por cuenta ajena en grupos de cotización de titulados universitarios (1 y 2)."
+      - name: rendimiento_eur_real
+        description: "Elaboración propia: bcm_eur_real × tasa_afiliacion_pct / 100 (cotización media por egresado, contando cero a los no afiliados)."
+      - name: puesto
+        description: "Elaboración propia: puesto por rendimiento (1 = mayor) entre los campos o ámbitos de la misma cohorte, tipo, sexo y años después."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: universidad_rendimiento
+    description: >
+      Rendimiento académico en los grados (SIIU): tasas de abandono (1.º, 2.º, 3.er año y global)
+      y de graduación de las cohortes de nuevo ingreso, y duración media de los estudios de los
+      egresados, por curso, ámbito de estudio, tipo de universidad y sexo. Formato largo.
+    columns:
+      - name: curso
+        description: "Curso de ingreso de la cohorte (abandono, graduación) o de egreso (duración)."
+        tests: [not_null]
+      - name: anio
+        description: "Año del final del curso."
+        tests: [not_null]
+      - name: tipo_universidad
+        description: "Total, Pública o Privada."
+        tests: [not_null]
+      - name: sexo
+        description: "Ambos sexos, Mujeres u Hombres."
+        tests: [not_null]
+      - name: nivel_ambito
+        description: "total, ambito o subambito."
+        tests: [not_null]
+      - name: ambito
+        description: "Nombre del ámbito o subámbito de estudio."
+        tests: [not_null]
+      - name: cod_ambito
+        description: "Código de 2 cifras del ámbito (00 total; vacío en los subámbitos)."
+      - name: indicador
+        description: "abandono_1, abandono_2, abandono_3, abandono_global, graduacion_4/5/6, duracion_4/5/6."
+        tests: [not_null]
+      - name: indicador_nombre
+        description: "Nombre del indicador en el SIIU."
+      - name: unidad
+        description: "pct (porcentaje) o anios (años)."
+        tests: [not_null]
+      - name: valor
+        description: "Valor del indicador en su unidad."
+        tests: [not_null]
+
+  - name: universidad_profesorado
+    description: >
+      Personal docente e investigador (PDI) de los centros propios de las universidades públicas
+      por curso (2015-16 a 2024-25), categoría, sexo y grupo de edad (SIIU, Estadística de
+      Personal de las Universidades), con el peso de cada edad en su categoría.
+    columns:
+      - name: curso
+        description: "Curso académico."
+        tests: [not_null]
+      - name: anio
+        description: "Año del final del curso."
+        tests: [not_null]
+      - name: categoria
+        description: "Categoría (Catedrático de Universidad, Titular, Profesor Asociado...) o total."
+        tests: [not_null]
+      - name: grupo
+        description: "Total, Funcionarios, Contratados o Eméritos."
+        tests: [not_null]
+      - name: es_total_grupo
+        description: "Verdadero en las filas de total (no se suman con sus categorías)."
+      - name: sexo
+        description: "Ambos sexos, Mujeres u Hombres."
+        tests: [not_null]
+      - name: grupo_edad
+        description: "Total o grupo de edad (menor de 30 ... 65 y más años)."
+        tests: [not_null]
+      - name: personas
+        description: "Número de personas (no equivalentes a tiempo completo)."
+      - name: pct_categoria
+        description: "% sobre el total de la misma categoría, sexo y curso."
+
+  - name: universidad_ingresos
+    description: >
+      Ingresos de las universidades públicas (derechos reconocidos netos) por año (2012-2023),
+      territorio (España y comunidad) y capítulo o artículo (SIIU, Estadística de Financiación y
+      Gasto de las Universidades Públicas), en millones de euros corrientes y constantes y por
+      estudiante matriculado en universidades públicas.
+    columns:
+      - name: anio
+        description: "Año del ejercicio presupuestario."
+        tests: [not_null]
+      - name: nivel
+        description: "pais o ccaa."
+        tests: [not_null]
+      - name: cod
+        description: "Código INE (00 España, 01-17 comunidades)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+        tests: [not_null]
+      - name: capitulo
+        description: "Capítulo, artículo o total del presupuesto de ingresos (Cap.3 Tasas, precios públicos y otros; Cap.4 Transferencias corrientes; Art.45 De Comunidades Autónomas...)."
+        tests: [not_null]
+      - name: es_capitulo
+        description: "Falso en los artículos (desglose de un capítulo)."
+      - name: ingresos_meur
+        description: "Derechos reconocidos netos, millones de euros corrientes."
+      - name: ingresos_meur_real
+        description: "Derechos reconocidos netos, millones de euros constantes del anio_base."
+      - name: matriculados_publicas
+        description: "Matriculados (todos los niveles) en universidades públicas del territorio en el curso que acaba ese año."
+      - name: eur_por_estudiante_real
+        description: "Ingresos reales por estudiante matriculado en universidades públicas, euros constantes."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: universidad_internacional
+    description: >
+      Internacionalización de la universidad española por curso (SIIU): estudiantes extranjeros
+      matriculados por zona de nacionalidad y nivel, y estudiantes de programas de movilidad
+      (Erasmus y otros) entrantes y salientes por zona, con su porcentaje sobre los matriculados.
+    columns:
+      - name: curso
+        description: "Curso académico."
+        tests: [not_null]
+      - name: anio
+        description: "Año del final del curso."
+        tests: [not_null]
+      - name: indicador
+        description: "Extranjeros matriculados, Entrantes por programa de movilidad o Salientes por programa de movilidad."
+        tests: [not_null]
+      - name: zona
+        description: "Total o zona de nacionalidad / procedencia / destino."
+        tests: [not_null]
+      - name: nivel_academico
+        description: "Total, Grado (con licenciaturas y diplomaturas), Máster o Doctorado."
+        tests: [not_null]
+      - name: estudiantes
+        description: "Número de estudiantes."
+      - name: pct_matriculados
+        description: "% sobre los matriculados del mismo curso y nivel en todo el sistema."
+
+  - name: universidad_europa
+    description: >
+      Universidad en Europa por país y año (Eurostat): población de 25-34 con estudios
+      superiores, tasa de empleo de los titulados superiores recientes, sobrecualificación de los
+      titulados de 25-34 y gasto por estudiante de educación terciaria (PPS y euros, estos también
+      en euros constantes con el IPCA de cada país). Formato largo con unidad.
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano (paises_iso)."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: indicador
+        description: "titulados_25_34, empleo_recientes, sobrecualificacion_25_34, gasto_estudiante_pps o gasto_estudiante_eur."
+        tests: [not_null]
+      - name: unidad
+        description: "pct, pps (estándar de poder de compra) o eur."
+        tests: [not_null]
+      - name: valor
+        description: "Valor en su unidad (euros corrientes en eur)."
+        tests: [not_null]
+      - name: valor_real
+        description: "Solo unidad eur: euros constantes del anio_base (IPCA del país)."
+      - name: anio_base
+        description: "Año de los euros constantes (solo eur)."

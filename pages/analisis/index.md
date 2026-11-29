@@ -106,6 +106,25 @@ ORDER BY anio
 ## En foco · Nuevos análisis
 
 <div class="not-prose grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+    <a href="/analisis/espana-en-cifras" data-tema="analisis" class="sf-subtopic-card no-underline">
+        <div>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style="color: var(--sf-topic-color)">
+                <span>Resumen anual</span>
+                <span>·</span>
+                <span>Especial en datos</span>
+            </div>
+            <h3 class="font-editorial mt-3 text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                España en cifras
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                El estado del país en 50 datos: qué ha mejorado y qué ha empeorado en diez años, y el puesto de España en la UE.
+            </p>
+        </div>
+        <span class="sf-card-cta">
+            Leer el análisis completo →
+        </span>
+    </a>
+
     <a href="/analisis/brecha-vivienda-salarios" data-tema="vivienda" class="sf-subtopic-card no-underline">
         <div>
             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style="color: var(--sf-topic-color)">

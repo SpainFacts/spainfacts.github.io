@@ -238,6 +238,14 @@ Prezo real do metro cadrado no último trimestre. Preme nunha comunidade para ve
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏘️</span> Vivenda pública en aluguer</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Vivendas públicas en aluguer por 1.000 habitantes por comunidade, provincia e municipio, fronte aos Países Baixos, Austria, Francia e a media europea, e por partido.</p>
     </a>
+    <a href="/gl/vivienda/parque-y-tenencia" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏘️</span> Parque e tenza</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Vivendas por 1.000 habitantes e por fogar, cantas están baleiras, de que ano son, quen vive en propiedade ou de aluguer e fogares novos fronte a vivendas rematadas.</p>
+    </a>
+    <a href="/gl/vivienda/desahucios-y-sin-hogar" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏚️</span> Desafiuzamentos, ocupacións e persoas sen fogar</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Desafiuzamentos por aluguer e hipoteca por comunidade e provincia, risco por fogar de aluguer, execucións hipotecarias, ocupación ilegal, persoas sen fogar e prazas de albergue.</p>
+    </a>
 </div>
 
 ---

@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw_nomina
+    description: "Datos de apoyo de la calculadora «Tu nómina y tus impuestos», cargados por ingestion/nomina.py. Los parámetros legales (escalas del IRPF, mínimos, cotizaciones) son seeds (transform/seeds/nomina_*.csv)."
+    schema: raw
+    tables:
+      - name: nomina_ine_eaes
+        description: "INE, Encuesta Anual de Estructura Salarial, tabla 28191: ganancia media anual por trabajador y percentiles 10, 25, 50, 75 y 90 por sexo y comunidad, desde 2008. Columnas serie (texto INE), anyo, valor (euros)."
+      - name: nomina_ine_epf
+        description: "INE, Encuesta de Presupuestos Familiares (base 2016), tabla 73795: gasto medio por hogar, por persona y por unidad de consumo según el nivel de ingresos mensuales netos regulares del hogar, desde 2016. Solo series «Dato base»."
+      - name: nomina_eurostat_consumo
+        description: "Eurostat gov_10a_taxag (D211 IVA y D214A impuestos especiales y sobre consumos, S13, MIO_EUR) y nama_10_fcs (P31_S14 gasto en consumo final de los hogares, CP_MEUR). España, Alemania, Francia, Italia, Portugal y UE-27."
+      - name: nomina_ocde_cuna
+        description: "OCDE Taxing Wages (DSD_TAX_WAGES_COMP@DF_TW_COMP 2.1): soltero sin hijos (S_C0) con el 67, 100 y 167 % del salario medio; cuña fiscal (AV_TW, % del coste laboral), tipos medios de IRPF y cotizaciones (% del salario bruto) y salario bruto y neto en moneda nacional (GEBT, NIAT). Países en ISO3, más OECD_REP y EU22OECD."

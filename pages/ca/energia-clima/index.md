@@ -378,6 +378,66 @@ ORDER BY anio ASC, sector ASC
     </a>
 </div>
 
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-rose-300 dark:hover:border-rose-700 transition-all">
+    <div>
+        <div class="w-10 h-10 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
+            🌫️
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Qualitat de l'aire</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            NO₂, partícules i ozó per estació, població per sobre dels límits del 2030 i de l'OMS, morts atribuïbles i emissions.
+        </p>
+    </div>
+    <a href="/ca/energia-clima/calidad-del-aire" class="text-sm font-semibold text-rose-700 dark:text-rose-400 hover:underline inline-flex items-center">
+        Veure l'informe →
+    </a>
+</div>
+
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
+    <div>
+        <div class="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
+            ♻️
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Residus, reciclatge i aigua</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            Escombraries per habitant i on van, objectius de reciclatge de la UE i anys de retard, recollida selectiva per comunitat, envasos i plàstic, consum i fuites d'aigua, cost de l'aigua i depuració.
+        </p>
+    </div>
+    <a href="/ca/energia-clima/residuos-y-agua" class="text-sm font-semibold text-indigo-700 dark:text-indigo-400 hover:underline inline-flex items-center">
+        Veure l'informe →
+    </a>
+</div>
+
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-emerald-300 dark:hover:border-emerald-700 transition-all">
+    <div>
+        <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
+            🌊
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Catàstrofes naturals</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            Inundacions, temporals i terratrèmols: danys pagats pel Consorci, pèrdues davant d'Europa i víctimes.
+        </p>
+    </div>
+    <a href="/ca/energia-clima/catastrofes-naturales" class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center">
+        Veure l'informe →
+    </a>
+</div>
+
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-sky-300 dark:hover:border-sky-700 transition-all">
+    <div>
+        <div class="w-10 h-10 rounded-lg bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
+            ⚡
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">El preu de l'electricitat</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            Mercat majorista, hores a preu zero, la solar i el migdia, PVPC, impostos, Europa i pobresa energètica.
+        </p>
+    </div>
+    <a href="/ca/energia-clima/precio-de-la-luz" class="text-sm font-semibold text-sky-700 dark:text-sky-400 hover:underline inline-flex items-center">
+        Veure l'informe →
+    </a>
+</div>
+
 </Grid>
 
 ---

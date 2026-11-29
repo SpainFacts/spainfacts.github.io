@@ -1,0 +1,71 @@
+version: 2
+
+seeds:
+  - name: congreso_legislaturas_fechas
+    description: "Fechas de constitución y de fin de cada legislatura del Congreso (I-XV). Fuente: Congreso de los Diputados, datos abiertos «Todos los diputados y diputadas de todas las legislaturas» (FECHAINICIOLEGISLATURA / FECHAFINLEGISLATURA); la XV termina con la disolución del 6/10/2026 (fecha de baja de los diputados que no siguen en la Diputación Permanente). Revisado el 16/11/2026: añadir la XVI cuando se constituya."
+    config:
+      column_types:
+        legislatura: integer
+        inicio: date
+        fin: date
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura (1 = I)."
+        tests: [unique, not_null]
+      - name: legislatura_romano
+        description: "Número en romanos (I-XV)."
+      - name: inicio
+        description: "Fecha de constitución del Congreso."
+      - name: fin
+        description: "Fecha de fin (disolución o fin del mandato)."
+
+  - name: congreso_gobiernos
+    description: "Gobierno en ejercicio durante cada legislatura (X-XV): presidente, partido, siglas del grupo parlamentario del presidente y del socio de coalición con ministros, y si estaba en funciones. Fuente: BOE (reales decretos de nombramiento y cese del presidente) y composición de los grupos del Congreso. Mantenido a mano (16/11/2026): añadir una fila con cada cambio de Gobierno."
+    config:
+      column_types:
+        legislatura: integer
+        desde: date
+        hasta: date
+        en_funciones: boolean
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura."
+      - name: desde
+        description: "Primer día del periodo."
+      - name: hasta
+        description: "Último día del periodo."
+      - name: presidente
+        description: "Presidente del Gobierno."
+      - name: partido
+        description: "Partido del presidente."
+      - name: grupo_presidente
+        description: "Siglas (como en los datos abiertos de votaciones) del grupo parlamentario del presidente."
+      - name: grupo_socio
+        description: "Siglas del grupo del socio de coalición con ministros, si lo hay."
+      - name: en_funciones
+        description: "Gobierno en funciones (tras unas elecciones o sin investidura)."
+
+  - name: congreso_grupos
+    description: "Grupos parlamentarios del Congreso por legislatura (X-XV): siglas tal como vienen en los datos abiertos de votaciones, nombre oficial (como en el buscador de diputados), nombre corto, familia política (para el seed elecciones_bloques; vacía en los grupos Mixto y Plural, que reúnen partidos distintos), color y orden. Elaborado a mano el 16/11/2026 a partir de los datos del Congreso."
+    config:
+      column_types:
+        legislatura: integer
+        es_mixto: boolean
+        orden: integer
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura."
+      - name: grupo_siglas
+        description: "Siglas del grupo en los JSON de votaciones (GP, GS, GVOX...)."
+      - name: grupo
+        description: "Nombre oficial del grupo parlamentario."
+      - name: grupo_corto
+        description: "Nombre corto para gráficas."
+      - name: siglas_familia
+        description: "Familia política (clave de elecciones_bloques); vacía en Mixto y Plural."
+      - name: color
+        description: "Color del grupo en las gráficas."
+      - name: es_mixto
+        description: "Grupo que reúne partidos distintos (Mixto y, en la XIV, Plural): su voto mayoritario no representa a todos."
+      - name: orden
+        description: "Orden de presentación."

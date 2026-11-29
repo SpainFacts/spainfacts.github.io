@@ -160,6 +160,10 @@ Biztanleria {formatNumber(crecimiento_ultimo[0]?.crecimiento_1000, 1)} pertsona 
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏠</span> Etxeak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Etxeen batez besteko tamaina eta pertsona bakarreko etxeak, erkidego eta probintziaka.</p>
     </a>
+    <a href="/eu/demografia/familias" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-pink-400 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💍</span> Familiak</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Ezkontzak eta dibortzioak biztanleko, ezkontzeko eta lehen umea izateko adina, zaintza partekatua, ezkontzatik kanpoko seme-alabak eta haur eskola.</p>
+    </a>
 </div>
 
 ---

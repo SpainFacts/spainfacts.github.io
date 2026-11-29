@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: raw_universidad
+    description: "Universidad: estudiantes, precios públicos, becas, afiliación de los egresados, rendimiento, profesorado, ingresos e internacionalización (Ministerio de Ciencia, Innovación y Universidades, SIIU) y comparación europea (Eurostat), cargados por ingestion/universidad.py"
+    schema: raw
+    tables:
+      - name: universidad_siiu_estudiantes
+        description: "SIIU, Estadística de Estudiantes Universitarios, series del SUE (HIST_SUE *_sexo_rama_ca): matriculados y egresados (medida) por comunidad de la universidad (cod_ccaa: 00 total, EST universidades del Estado, ND no desglosado), nivel académico, tipo de universidad, sexo y rama, curso 1985-86 en adelante. Solo modalidad Total."
+      - name: universidad_siiu_campos
+        description: "SIIU, Estadística de Estudiantes Universitarios (HIST_GRADO *_sexo_campo_tot): matriculados y egresados de grado y titulaciones anteriores por campo de estudio CINE-F 2013 (6 cifras) y sexo, total nacional, todas las universidades."
+      - name: universidad_siiu_precios
+        description: "SIIU, Estadística de Precios Públicos Universitarios (PreciosPublicos/2024, PM_Grado_Rama_CA y PM_Master_Rama_CA): precio medio y precio medio ponderado del crédito en primera matrícula por comunidad (00 total, EST UNED), rama y, en máster, tipo (habilitante o no), cursos 2014-15 a 2024-25, euros corrientes."
+      - name: universidad_siiu_becas
+        description: "SIIU, Estadística de Becas (BECAS/CONV): beneficiarios e importe concedido (miles de euros) de las becas generales de la AGE y del País Vasco por comunidad de la universidad y nivel académico, todas las universidades y ámbitos, cursos 2015-16 a 2023-24."
+      - name: universidad_siiu_becados_pct
+        description: "SIIU, Estadística de Becas (BECAS/BECGRAD relacion_becados_ca): porcentaje de becarios sobre matriculados y sobre nuevo ingreso en grado, por comunidad (universidades presenciales)."
+      - name: universidad_siiu_insercion
+        description: "SIIU, Estadística de afiliación a la Seguridad Social de los egresados universitarios (AFIL/GRADO_*, *_campo_sexo_tot): tasa de afiliación, base media de cotización anual (euros), % de indefinidos, % a tiempo completo y % en el grupo de cotización de titulados, 1 y 4 años después de egresar, por campo de estudio, tipo de universidad y sexo; cohortes de egresados de grado 2009-10 y 2012-13 a 2019-20."
+      - name: universidad_siiu_bcm_ccaa
+        description: "SIIU, afiliación de los egresados (AFIL/GRADO_BCM px_afil_grado_bcm_rama_sexo_ca): base media de cotización anual de los egresados de grado de 1 a 4 años después de egresar, por comunidad de la universidad (todas las ramas, ambos sexos)."
+      - name: universidad_siiu_rendimiento
+        description: "SIIU, indicadores de rendimiento de grado (REND/GRADO): tasas de abandono (1.º, 2.º, 3.er año y global) y de graduación de las cohortes de nuevo ingreso, y duración media de los estudios de los egresados, por ámbito de estudio, tipo de universidad y sexo."
+      - name: universidad_siiu_pdi
+        description: "SIIU, Estadística de Personal de las Universidades (RRHH/PDI px_rrhh_pdi_pupr_sexo_edad_categoria_tot): PDI en centros propios de universidades públicas por categoría, sexo y grupo de edad, cursos 2015-16 a 2024-25 (personas)."
+      - name: universidad_siiu_ingresos
+        description: "SIIU, Estadística de Financiación y Gasto de las Universidades Públicas (ECONOMICA/PRES_INGRESO drn_ca): derechos reconocidos netos por capítulo y artículo del presupuesto de ingresos y comunidad, 2012-2023, euros corrientes."
+      - name: universidad_siiu_internacional
+        description: "SIIU, internacionalización (INTERN/EXTR px_intern_extr_mat_tot e INTERN/MOVIL entrantes y salientes): estudiantes extranjeros matriculados por zona de nacionalidad y nivel, y estudiantes de programas de movilidad entrantes y salientes por zona, todas las universidades, ambos sexos."
+      - name: universidad_eurostat
+        description: "Eurostat: edat_lfse_03 (25-34 años con estudios superiores, %), edat_lfse_24 (tasa de empleo de titulados superiores de 20-34 años que acabaron hace 1-3 años, %), lfsa_eoqgan (sobrecualificación de titulados superiores de 25-34, %) y educ_uoe_fine09 (gasto anual por estudiante a tiempo completo en educación terciaria, euros y PPS), todos los países (código geo de Eurostat)."
+      - name: universidad_eurostat_poblacion
+        description: "Eurostat demo_r_d2jan: población a 1 de enero por edad simple de 18 a 24 años, España y regiones NUTS 2 (comunidades autónomas), 1990 en adelante."

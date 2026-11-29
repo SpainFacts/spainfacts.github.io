@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: raw_exterior
+    description: "Sector exterior: comercio de bienes por socio y producto (Eurostat Comext), balanza de pagos, servicios, remesas y empresas exportadoras (Eurostat), inversión extranjera directa (DataInvex y Banco Mundial). Cargado por ingestion/exterior.py."
+    schema: raw
+    tables:
+      - name: exterior_comext_socios
+        description: "Eurostat Comext DS-045409: exportaciones e importaciones de bienes de España por país socio (ISO2 de Eurostat) y año, en euros, desde 2000. Solo países (sin agregados)."
+      - name: exterior_comext_capitulos
+        description: "Eurostat Comext DS-045409: comercio de bienes de España por capítulo del Sistema Armonizado (2 cifras), dentro (INT_EU) y fuera (EXT_EU) de la UE, flujo y año, en euros."
+      - name: exterior_comext_energia
+        description: "Eurostat Comext DS-045409: importaciones de España del capítulo 27 (combustibles) y de las partidas 2709 (crudo), 2710 (derivados del petróleo) y 2711 (gas) por país de origen y año, en euros."
+      - name: exterior_comext_hs6_origen
+        description: "Eurostat Comext DS-045409: importaciones de España por subpartida HS6 y país de origen de los dos últimos años completos, en euros, con la descripción en inglés de Eurostat."
+      - name: exterior_comext_conc_socios
+        description: "Eurostat Comext DS-045409: exportaciones totales de bienes de ocho países de la UE (ES, DE, FR, IT, PT, NL, PL, BE) por país de destino y año, en euros."
+      - name: exterior_comext_conc_productos
+        description: "Eurostat Comext DS-045409: exportaciones al mundo (intra más extra UE) de ocho países de la UE por partida HS4 y año, en euros."
+      - name: exterior_eurostat_balanza
+        description: "Eurostat bop_gdp6_q (anual): saldos de la balanza de pagos (CA cuenta corriente, KA capital, CKA ambas, G bienes, S servicios, IN1 renta primaria, IN2 renta secundaria) en % del PIB, frente al resto del mundo, por país."
+      - name: exterior_eurostat_piin
+        description: "Eurostat tipsii10: posición de inversión internacional neta en % del PIB, frente al resto del mundo, todos los países."
+      - name: exterior_eurostat_servicios
+        description: "Eurostat bop_its6_det: ingresos (CRE, exportaciones) y pagos (DEB, importaciones) por servicios por tipo (BPM6), millones de euros, por país, desde 2010."
+      - name: exterior_eurostat_remesas
+        description: "Eurostat bop_rem6: transferencias personales (D752) recibidas (CRE) y enviadas (DEB) frente al resto del mundo por país, millones de euros."
+      - name: exterior_eurostat_exportadoras
+        description: "Eurostat ext_tec01: número de empresas exportadoras de bienes (NR_ENT) y valor exportado (THS_EUR, miles de euros) por tamaño de empresa, todas las actividades, por país, desde 2012."
+      - name: exterior_bm_ied
+        description: "Banco Mundial BX.KLT.DINV.WD.GD.ZS: entrada neta de inversión extranjera directa en % del PIB, por país (ISO3) y año, desde 1970."
+      - name: exterior_datainvex
+        description: "DataInvex (Secretaría de Estado de Comercio, Registro de Inversiones Exteriores): flujos de inversión directa bruta y neta recibida (cubo Inversión Extranjera) y emitida (cubo Inversión Española), operaciones no ETVE, en miles de euros, por año y por elemento (total, comunidad autónoma, país último inversor o inmediato de destino, sector)."

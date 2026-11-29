@@ -1,0 +1,217 @@
+[
+  {
+    "tabla": "vial_espana",
+    "usar": true,
+    "tema": "Muertos y heridos en accidentes de tráfico en España cada año, por habitante, por vehículo y por kilómetro",
+    "preguntas": ["¿Cuántas personas mueren al año en accidentes de tráfico en España?", "¿Cómo ha evolucionado la mortalidad en carretera desde los años 70?", "¿Cuántos heridos graves hay en accidentes de tráfico?", "¿Cuántas vidas se han salvado en la carretera desde 2003?"],
+    "medidas": [
+      { "columna": "fallecidos_por_millon_hab", "nombre": "fallecidos en accidentes de tráfico por millón de habitantes", "unidad": "por millón de habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "fallecidos", "nombre": "fallecidos en accidentes de tráfico", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "heridos_hospitalizados", "nombre": "heridos hospitalizados", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "heridos_no_hospitalizados", "nombre": "heridos no hospitalizados", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "accidentes", "nombre": "accidentes con víctimas", "unidad": "accidentes", "tipo": "flujo" },
+      { "columna": "fallecidos_interurbanas", "nombre": "fallecidos en vías interurbanas", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "fallecidos_urbanas", "nombre": "fallecidos en vías urbanas", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "heridos_hospitalizados_por_100k_hab", "nombre": "heridos hospitalizados por 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "fallecidos_por_100k_vehiculos", "nombre": "fallecidos por 100.000 vehículos del parque", "unidad": "por cada 100.000 vehículos", "tipo": "tasa" },
+      { "columna": "fallecidos_por_1000m_vehkm", "nombre": "fallecidos por 1.000 millones de vehículos-km", "unidad": "por 1.000 millones de vehículos-km", "tipo": "tasa" },
+      { "columna": "fallecidos_por_100_accidentes", "nombre": "fallecidos por cada 100 accidentes con víctimas", "unidad": "por cada 100 accidentes", "tipo": "ratio" },
+      { "columna": "parque_vehiculos", "nombre": "parque de vehículos", "unidad": "vehículos", "tipo": "nivel" },
+      { "columna": "vidas_ahorradas_2003", "nombre": "vidas ahorradas frente a la tasa por habitante de 2003 (elaboración propia)", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "fallecidos_esperados_tasa_2003", "nombre": "fallecidos esperados con la tasa por habitante de 2003", "unidad": "personas", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Fallecidos a 30 días desde 1993 (DGT); de 1970 a 1992 a 24 horas (OCDE/ITF), columna computo. Vidas ahorradas: elaboración propia, no es un efecto causal."
+  },
+  {
+    "tabla": "vial_provincias",
+    "usar": true,
+    "tema": "Muertos y heridos en accidentes de tráfico por comunidad autónoma y provincia",
+    "preguntas": ["¿Qué provincia tiene más muertos en carretera por habitante?", "¿Cuántos murieron en accidentes de tráfico en Galicia?", "¿Cómo ha cambiado la mortalidad vial en Castilla y León?"],
+    "medidas": [
+      { "columna": "fallecidos_por_millon_hab_3_anios", "nombre": "fallecidos por millón de habitantes (media de tres años)", "unidad": "por millón de habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "fallecidos_por_millon_hab", "nombre": "fallecidos por millón de habitantes", "unidad": "por millón de habitantes", "tipo": "tasa" },
+      { "columna": "fallecidos", "nombre": "fallecidos en accidentes de tráfico", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "fallecidos_interurbanas", "nombre": "fallecidos en vías interurbanas", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "fallecidos_urbanas", "nombre": "fallecidos en vías urbanas", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "heridos_hospitalizados", "nombre": "heridos hospitalizados", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "heridos_hospitalizados_por_100k_hab", "nombre": "heridos hospitalizados por 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa" },
+      { "columna": "accidentes", "nombre": "accidentes con víctimas", "unidad": "accidentes", "tipo": "flujo" },
+      { "columna": "poblacion", "nombre": "población", "unidad": "habitantes", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": null },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Según el lugar del accidente, no la residencia. Población (y tasas) desde 1996. Para España, usar vial_espana."
+  },
+  {
+    "tabla": "vial_usuarios",
+    "usar": true,
+    "tema": "Muertos y heridos graves en accidentes de tráfico según si iban a pie, en bici, patinete, moto, coche, furgoneta, camión o autobús",
+    "preguntas": ["¿Cuántos motoristas mueren al año?", "¿Cuántos peatones murieron atropellados?", "¿Cuántos ciclistas mueren en la carretera?", "¿Cuántos muertos hay en patinete eléctrico?"],
+    "medidas": [
+      { "columna": "fallecidos", "nombre": "fallecidos", "unidad": "personas", "tipo": "flujo", "principal": true },
+      { "columna": "heridos_hospitalizados", "nombre": "heridos hospitalizados", "unidad": "personas", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "zona", "nombre": "zona", "total": "todas" },
+      { "columna": "usuario_nombre", "nombre": "tipo de usuario", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Conductores y pasajeros de cada vehículo y peatones (DGT). Patinetes y otros VMP aparte desde 2020."
+  },
+  {
+    "tabla": "vial_edad_sexo",
+    "usar": true,
+    "tema": "Muertos y heridos graves en accidentes de tráfico por edad y por sexo",
+    "preguntas": ["¿Cuántos jóvenes mueren en accidentes de tráfico?", "¿Mueren más hombres que mujeres en la carretera?", "¿Cuántos mayores de 65 murieron en accidentes?"],
+    "medidas": [
+      { "columna": "fallecidos", "nombre": "fallecidos", "unidad": "personas", "tipo": "flujo", "principal": true },
+      { "columna": "heridos_hospitalizados", "nombre": "heridos hospitalizados", "unidad": "personas", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "dimension", "nombre": "desagregación (edad o sexo)", "total": null, "defecto": "sexo" },
+      { "columna": "grupo", "nombre": "grupo de edad o sexo", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Dos desagregaciones que no se cruzan: filtrar dimension = 'edad' o 'sexo' antes de sumar."
+  },
+  {
+    "tabla": "vial_horario",
+    "usar": true,
+    "tema": "A qué hora y qué día de la semana hay más accidentes de tráfico y más muertos",
+    "preguntas": ["¿A qué hora hay más muertos en accidentes de tráfico?", "¿Qué día de la semana hay más accidentes?", "¿Hay más muertos en la carretera el fin de semana?"],
+    "medidas": [
+      { "columna": "fallecidos", "nombre": "fallecidos", "unidad": "personas", "tipo": "flujo", "principal": true },
+      { "columna": "accidentes", "nombre": "accidentes con víctimas", "unidad": "accidentes", "tipo": "flujo" },
+      { "columna": "heridos_hospitalizados", "nombre": "heridos hospitalizados", "unidad": "personas", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "dia", "nombre": "día de la semana", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Microdatos de la DGT desde 2016; hora en columna numérica (0-23)."
+  },
+  {
+    "tabla": "vial_tipo_via",
+    "usar": true,
+    "tema": "Accidentes de tráfico y muertos según el tipo de vía: autovías, carreteras convencionales, calles",
+    "preguntas": ["¿Dónde mueren más personas, en autovías o en carreteras convencionales?", "¿Cuántos muertos hay en las calles de las ciudades?", "¿En qué carreteras son más graves los accidentes?"],
+    "medidas": [
+      { "columna": "fallecidos", "nombre": "fallecidos", "unidad": "personas", "tipo": "flujo", "principal": true },
+      { "columna": "accidentes", "nombre": "accidentes con víctimas", "unidad": "accidentes", "tipo": "flujo" },
+      { "columna": "heridos_hospitalizados", "nombre": "heridos hospitalizados", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "fallecidos_por_100_accidentes", "nombre": "fallecidos por cada 100 accidentes", "unidad": "por cada 100 accidentes", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "zona", "nombre": "zona (interurbanas o urbanas)", "total": null },
+      { "columna": "tipo_via_nombre", "nombre": "tipo de vía", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Microdatos de la DGT desde 2016. Sumar zonas para el total."
+  },
+  {
+    "tabla": "vial_toxicologia",
+    "usar": true,
+    "tema": "Alcohol, drogas y psicofármacos en los conductores muertos en accidentes de tráfico",
+    "preguntas": ["¿Cuántos conductores muertos en accidente habían bebido alcohol?", "¿Qué porcentaje de conductores fallecidos había consumido drogas?", "¿Ha aumentado la cocaína entre los conductores fallecidos?"],
+    "medidas": [
+      { "columna": "positivos_pct", "nombre": "conductores fallecidos positivos a alcohol, drogas o psicofármacos", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "alcohol_pct", "nombre": "conductores fallecidos positivos a alcohol", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "drogas_pct", "nombre": "conductores fallecidos positivos a drogas", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "psicofarmacos_pct", "nombre": "conductores fallecidos positivos a psicofármacos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "conductores_analizados", "nombre": "conductores fallecidos analizados", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "conductores_positivos", "nombre": "conductores fallecidos con resultado positivo", "unidad": "personas", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Instituto Nacional de Toxicología; umbral de alcohol 0,3 g/l hasta 2021 y 0,1 g/l desde 2022. No incluye todas las comunidades."
+  },
+  {
+    "tabla": "vial_europa",
+    "usar": true,
+    "tema": "Muertos en accidentes de tráfico en cada país europeo y objetivo de la UE para 2030",
+    "preguntas": ["¿Qué país de Europa tiene menos muertos en carretera por habitante?", "¿Cómo está España frente a la UE en muertos de tráfico?", "¿Va España camino del objetivo de reducir a la mitad los muertos en carretera para 2030?"],
+    "medidas": [
+      { "columna": "fallecidos_por_millon_hab", "nombre": "fallecidos en carretera por millón de habitantes", "unidad": "por millón de habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "fallecidos", "nombre": "fallecidos en carretera", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "fallecidos_autopistas", "nombre": "fallecidos en autopistas", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "fallecidos_interurbanas", "nombre": "fallecidos en carreteras interurbanas", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "fallecidos_urbanas", "nombre": "fallecidos en vías urbanas", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "objetivo_2030", "nombre": "objetivo de fallecidos para 2030", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "variacion_desde_2019_pct", "nombre": "variación de los fallecidos desde 2019", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat sdg_11_40 (CARE). EU27_2020 es la UE."
+  },
+  {
+    "tabla": "vial_europa_edad",
+    "usar": true,
+    "tema": "Muertos en accidentes de tráfico por edad y sexo en cada país europeo, por habitante",
+    "preguntas": ["¿Mueren más jóvenes en la carretera en España que en Europa?", "¿Qué país europeo tiene más muertos de tráfico entre los mayores?"],
+    "medidas": [
+      { "columna": "fallecidos_por_millon_hab", "nombre": "fallecidos por millón de habitantes de esa edad y sexo", "unidad": "por millón de habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "fallecidos", "nombre": "fallecidos", "unidad": "personas", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "sexo", "nombre": "sexo", "total": "Total" },
+      { "columna": "edad", "nombre": "grupo de edad", "total": "Todas las edades" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat tran_sf_roadus, todas las categorías de usuario."
+  },
+  {
+    "tabla": "vial_riesgo_distancia",
+    "usar": true,
+    "tema": "Muertos en carretera por kilómetro recorrido en cada país",
+    "preguntas": ["¿Es más peligroso conducir en España o en Estados Unidos por kilómetro?", "¿Cuántos muertos hay por cada mil millones de km recorridos en España?"],
+    "medidas": [
+      { "columna": "fallecidos_por_1000m_vehkm", "nombre": "fallecidos por 1.000 millones de vehículos-km", "unidad": "por 1.000 millones de vehículos-km", "tipo": "tasa", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "OCDE / Foro Internacional del Transporte; cada país estima los vehículos-km a su manera."
+  },
+  {
+    "tabla": "vial_riesgo_vehiculo",
+    "usar": true,
+    "tema": "Riesgo de morir por kilómetro recorrido en moto frente a en coche en España",
+    "preguntas": ["¿Cuánto más peligroso es ir en moto que en coche?", "¿Cuántos motoristas mueren por kilómetro recorrido?"],
+    "medidas": [
+      { "columna": "fallecidos_por_1000m_vehkm", "nombre": "fallecidos por 1.000 millones de vehículos-km", "unidad": "por 1.000 millones de vehículos-km", "tipo": "tasa", "principal": true },
+      { "columna": "riesgo_relativo_turismo", "nombre": "riesgo por km frente al turismo (turismo = 1)", "unidad": "veces", "tipo": "ratio" },
+      { "columna": "heridos_hospitalizados_por_1000m_vehkm", "nombre": "heridos hospitalizados por 1.000 millones de vehículos-km", "unidad": "por 1.000 millones de vehículos-km", "tipo": "tasa" },
+      { "columna": "fallecidos", "nombre": "conductores y pasajeros fallecidos", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "heridos_hospitalizados", "nombre": "conductores y pasajeros heridos hospitalizados", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "mio_vehkm", "nombre": "vehículos-km recorridos", "unidad": "millones de vehículos-km", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "vehiculo_nombre", "nombre": "tipo de vehículo", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia: fallecidos DGT entre vehículos-km de Eurostat, desde 2016."
+  }
+]

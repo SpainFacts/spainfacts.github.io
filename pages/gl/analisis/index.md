@@ -87,6 +87,25 @@ Mentres que as seccións principais de SpainFacts manteñen sempre visibles as s
 ## En foco · Novas análises
 
 <div class="not-prose grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+    <a href="/gl/analisis/espana-en-cifras" class="group flex flex-col justify-between rounded-2xl border border-rose-200 dark:border-rose-800/80 bg-gradient-to-br from-rose-50/70 via-white to-white dark:from-rose-950/30 dark:via-gray-900 dark:to-gray-900 p-6 hover:border-rose-400 hover:shadow-lg transition no-underline">
+        <div>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">
+                <span>🇪🇸 Resumo anual</span>
+                <span>·</span>
+                <span>Especial en datos</span>
+            </div>
+            <h3 class="mt-3 text-xl font-extrabold text-gray-900 dark:text-white group-hover:text-rose-700 dark:group-hover:text-rose-400">
+                España en cifras
+            </h3>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                O estado do país en 50 datos: que mellorou e que empeorou en dez anos, e o posto de España na UE.
+            </p>
+        </div>
+        <span class="mt-5 inline-flex items-center text-sm font-bold text-rose-700 dark:text-rose-400">
+            Ler a análise completa →
+        </span>
+    </a>
+
     <a href="/gl/analisis/brecha-vivienda-salarios" class="group flex flex-col justify-between rounded-2xl border border-amber-200 dark:border-amber-800/80 bg-gradient-to-br from-amber-50/70 via-white to-white dark:from-amber-950/30 dark:via-gray-900 dark:to-gray-900 p-6 hover:border-amber-400 hover:shadow-lg transition no-underline">
         <div>
             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">

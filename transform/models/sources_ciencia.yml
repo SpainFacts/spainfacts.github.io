@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: raw_ciencia
+    description: "Ciencia e innovación: créditos presupuestarios de I+D+I (Ministerio de Ciencia, SICTI), indicadores de I+D, patentes, doctorados, alta tecnología e innovación (Eurostat) y artículos científicos (Banco Mundial), cargados por ingestion/ciencia.py"
+    schema: raw
+    tables:
+      - name: ciencia_presupuesto_age
+        description: "Ministerio de Ciencia (SICTI, con datos de la IGAE), estadística de créditos presupuestarios de I+D+I, tabla 1.1: ejecución del presupuesto de gastos en I+D+I del Estado (con organismos autónomos y agencias) por grupo (total, Política de Gasto 46, otras políticas, Fondos Generales Universitarios) y capítulo; créditos iniciales, definitivos y obligaciones reconocidas netas en millones de euros corrientes, 2017 en adelante (el último año, provisional)."
+      - name: ciencia_presupuesto_ccaa
+        description: "Ministerio de Ciencia (SICTI, con datos de los presupuestos de las comunidades), tabla 1.1: ejecución del presupuesto de gastos en I+D+I de cada comunidad autónoma (sin fondos MRR) por grupo y capítulo, millones de euros, 2017 en adelante. Sin Ceuta ni Melilla."
+      - name: ciencia_gerd_fondos
+        description: "Eurostat rd_e_gerdfund: gasto interno en I+D de todos los sectores por origen de los fondos (empresas, administraciones, educación superior, IPSFL, extranjero y Comisión Europea), en % del PIB, euros por habitante y millones de euros, todos los países."
+      - name: ciencia_gbard
+        description: "Eurostat gba_nabsfin07: créditos presupuestarios públicos para I+D (GBARD), total, civil (TOTALXNABS14) y defensa (NABS14), en % del PIB, euros por habitante y millones de euros."
+      - name: ciencia_personal
+        description: "Eurostat rd_p_persocc (investigadores por sector y sexo, en equivalencia a jornada completa y en personas) y rd_p_perslf (investigadores en % del empleo total, EJC)."
+      - name: ciencia_patentes
+        description: "Eurostat pat_ep_tot: solicitudes de patentes a la Oficina Europea de Patentes por país del solicitante, número y por millón de habitantes, 2004 en adelante."
+      - name: ciencia_alta_tecnologia
+        description: "Eurostat htec_si_exp4: exportaciones de productos de alta tecnología en % de las exportaciones totales (CUCI rev. 4), 2007 en adelante."
+      - name: ciencia_doctorados
+        description: "Eurostat educ_uoe_grad02: titulados de doctorado (CINE 8), todos los campos, total y mujeres, número, 2013 en adelante."
+      - name: ciencia_innovacion
+        description: "Eurostat inn_cis11_bas, inn_cis12_bas e inn_cis13_bas (encuesta comunitaria de innovación 2018, 2020 y 2022): empresas con actividad innovadora (INN) y con innovación de producto (PRD) en % de las empresas de 10 o más asalariados de las actividades del reglamento, por tamaño."
+      - name: ciencia_publicaciones
+        description: "Banco Mundial IP.JRN.ARTC.SC: artículos científicos y técnicos publicados por país (National Science Foundation con datos de Scopus), número."

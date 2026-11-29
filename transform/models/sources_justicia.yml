@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: raw_justicia
+    description: "Juzgados (CGPJ), población reclusa (Secretaría General de Instituciones Penitenciarias, vía CGPJ) y comparación europea de jueces, policías, presos, delitos registrados y gasto en orden público (Eurostat), cargados por ingestion/justicia.py"
+    schema: raw
+    tables:
+      - name: justicia_cgpj_asuntos
+        description: "CGPJ, series estadísticas de actividad de los órganos judiciales (Series Asuntos.xlsx y Series Asuntos por Provincias.xlsx): asuntos ingresados, resueltos y en trámite al final del año por Tribunal Superior de Justicia (ámbito tsj, 17 comunidades más España sin órganos centrales) o por provincia (50 provincias, sin Ceuta ni Melilla), jurisdicción y año desde 2001."
+      - name: justicia_cgpj_duraciones
+        description: "CGPJ, estimación de los tiempos medios de los asuntos terminados cada año, en meses, por tipo de órgano y Tribunal Superior de Justicia, desde 2002 (primera hoja de datos de cada libro: total del órgano)."
+      - name: justicia_sgip_ccaa
+        description: "Secretaría General de Instituciones Penitenciarias (Estadística penitenciaria publicada por el CGPJ): población reclusa a 31 de diciembre por comunidad autónoma (incluida Cataluña) y sexo, 2006-2023."
+      - name: justicia_sgip_situacion
+        description: "Misma fuente: población reclusa a 31 de diciembre por situación procesal-penal (preventivos, penados, medidas de seguridad, penados con preventivas u otras) y sexo, 2006-2023."
+      - name: justicia_sgip_delito
+        description: "Misma fuente: penados (Código Penal de 1995) por grupo de delito y sexo a 31 de diciembre, 2006-2023."
+      - name: justicia_eurostat
+        description: "Eurostat, crimen y justicia penal: crim_just_job (jueces profesionales OC2612A, policías OC5412, personal de prisiones PRISA/PRISJ, por sexo), crim_pris_cap (plazas oficiales y presos), crim_pris_ctz (presos por nacionalidad), crim_pris_age (presos por sexo y edad), crim_pris_pop (presos 1993-2007) y crim_off_cat (delitos registrados por la policía, ICCS). indicador = códigos de las dimensiones unidos con _; unidad NR (número) o P_HTHAB (por 100.000 habitantes)."
+      - name: justicia_eurostat_cofog
+        description: "Eurostat gov_10a_exp: gasto total (TE) de las administraciones públicas (S13) en orden público y seguridad (GF03) y sus subfunciones (GF0301 policía, GF0302 bomberos y protección civil, GF0303 tribunales, GF0304 prisiones, GF0305 I+D, GF0306 otros) y el gasto total (TOTAL), en millones de euros (MIO_EUR) y % del PIB (PC_GDP)."

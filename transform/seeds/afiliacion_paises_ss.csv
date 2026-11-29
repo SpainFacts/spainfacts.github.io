@@ -1,0 +1,215 @@
+cod_pais_num,cod_pais,pais_ss
+4,AF,Afganistán
+8,AL,Albania
+12,DZ,Argelia
+16,AS,Samoa Americana
+20,AD,Andorra
+24,AO,Angola
+28,AG,Antigua y Barbuda
+31,AZ,Azerbaiyán
+32,AR,Argentina
+36,AU,Australia
+40,AT,Austria
+44,BS,Bahamas (las)
+48,BH,Baréin
+50,BD,Bangladés
+51,AM,Armenia
+52,BB,Barbados
+56,BE,Bélgica
+60,BM,Bermudas
+64,BT,Bhután
+68,BO,Bolivia (Estado Plurinacional de)
+70,BA,Bosnia y Herzegovina
+72,BW,Botsuana
+76,BR,Brasil
+84,BZ,Belice
+90,SB,"Salomón, Islas"
+92,VG,"Vírgenes británicas, Islas"
+96,BN,Brunéi Darussalam
+100,BG,Bulgaria
+104,MM,Myanmar
+108,BI,Burundi
+112,BY,Bielorrusia
+116,KH,Camboya
+120,CM,Camerún
+124,CA,Canadá
+132,CV,Cabo Verde
+136,KY,"Caimán, (las) Islas"
+140,CF,República Centroafricana (la)
+144,LK,Sri Lanka
+148,TD,Chad
+152,CL,Chile
+156,CN,China
+170,CO,Colombia
+174,KM,Comoras (las)
+178,CG,Congo (el)
+180,CD,Congo (la República Democrática del)
+188,CR,Costa Rica
+191,HR,Croacia
+192,CU,Cuba
+196,CY,Chipre
+203,CZ,República Checa
+204,BJ,Benín
+208,DK,Dinamarca
+212,DM,Dominica
+214,DO,"Dominicana, (la) República"
+218,EC,Ecuador
+222,SV,El Salvador
+226,GQ,Guinea Ecuatorial
+231,ET,Etiopía
+232,ER,Eritrea
+233,EE,Estonia
+234,FO,"Feroe, (las) Islas"
+242,FJ,Fiyi
+246,FI,Finlandia
+250,FR,Francia
+258,PF,Polinesia Francesa
+262,DJ,Yibuti
+266,GA,Gabón
+268,GE,Georgia
+270,GM,Gambia (la)
+275,PS,"Palestina, Estado de"
+276,DE,Alemania
+288,GH,Ghana
+292,GI,Gibraltar
+296,KI,Kiribati
+300,GR,Grecia
+304,GL,Groenlandia
+308,GD,Granada
+316,GU,Guam
+320,GT,Guatemala
+324,GN,Guinea
+328,GY,Guyana
+332,HT,Haití
+340,HN,Honduras
+344,HK,Hong Kong
+348,HU,Hungría
+352,IS,Islandia
+356,IN,India
+360,ID,Indonesia
+364,IR,Irán (República Islámica de)
+368,IQ,Irak
+372,IE,Irlanda
+376,IL,Israel
+380,IT,Italia
+384,CI,Costa de Marfil
+388,JM,Jamaica
+392,JP,Japón
+398,KZ,Kazajistán
+400,JO,Jordania
+404,KE,Kenia
+408,KP,Corea (la República Popular Democrática de)
+410,KR,Corea (la República de)
+414,KW,Kuwait
+417,KG,Kirguistán
+418,LA,"Laos, (la) República Democrática Popular"
+422,LB,Líbano
+426,LS,Lesoto
+428,LV,Letonia
+430,LR,Liberia
+434,LY,Libia
+438,LI,Liechtenstein
+440,LT,Lituania
+442,LU,Luxemburgo
+446,MO,Macao
+450,MG,Madagascar
+454,MW,Malawi
+458,MY,Malasia
+462,MV,Maldivas
+466,ML,Malí
+470,MT,Malta
+478,MR,Mauritania
+480,MU,Mauricio
+484,MX,México
+492,MC,Mónaco
+496,MN,Mongolia
+498,MD,Moldavia (la República de)
+499,ME,Montenegro
+504,MA,Marruecos
+508,MZ,Mozambique
+512,OM,Omán
+516,NA,Namibia
+520,NR,Nauru
+524,NP,Nepal
+528,NL,Países Bajos (los)
+531,CW,Curazao
+533,AW,Aruba
+534,SX,Sint Maarten (parte neerlandesa)
+540,NC,Nueva Caledonia
+548,VU,Vanuatu
+554,NZ,Nueva Zelandia
+558,NI,Nicaragua
+562,NE,Níger (el)
+566,NG,Nigeria
+578,NO,Noruega
+580,MP,"Marianas del Norte, (las) Islas"
+583,FM,Micronesia (Estados Federados de)
+584,MH,"Marshall, (las) Islas"
+585,PW,Palaos
+586,PK,Pakistán
+591,PA,Panamá
+598,PG,Papúa Nueva Guinea
+600,PY,Paraguay
+604,PE,Perú
+608,PH,Filipinas (las)
+616,PL,Polonia
+620,PT,Portugal
+624,GW,Guinea Bissau
+626,TL,Timor Oriental
+630,PR,Puerto Rico
+634,QA,Catar
+642,RO,Rumania
+643,RU,"Rusia, (la) Federación de"
+646,RW,Ruanda
+659,KN,San Cristóbal y Nieves
+662,LC,Santa Lucía
+670,VC,San Vicente y las Granadinas
+674,SM,San Marino
+678,ST,Santo Tomé y Príncipe
+682,SA,Arabia Saudita
+686,SN,Senegal
+688,RS,Serbia
+690,SC,Seychelles
+694,SL,Sierra leona
+702,SG,Singapur
+703,SK,Eslovaquia
+704,VN,Viet Nam
+705,SI,Eslovenia
+706,SO,Somalia
+710,ZA,Sudáfrica
+716,ZW,Zimbabue
+724,ES,España
+728,SS,Sudán del Sur
+729,SD,Sudán (el)
+740,SR,Surinam
+748,SZ,Suazilandia
+752,SE,Suecia
+756,CH,Suiza
+760,SY,República Árabe Siria
+762,TJ,Tayikistán
+764,TH,Tailandia
+768,TG,Togo
+776,TO,Tonga
+780,TT,Trinidad y Tobago
+784,AE,Emiratos Árabes Unidos (los)
+788,TN,Túnez
+792,TR,Turquía
+795,TM,Turkmenistán
+796,TC,"Turcas y Caicos, (las) Islas"
+800,UG,Uganda
+804,UA,Ucrania
+807,MK,Macedonia del Norte
+818,EG,Egipto
+826,GB,Reino Unido
+830,JG,ISLAS DEL CANAL
+833,IM,Isla de Man
+834,TZ,"Tanzania, República Unida de"
+840,US,Estados Unidos de América (los)
+850,VI,"Vírgenes de los Estados Unidos, Islas"
+854,BF,Burkina Faso
+858,UY,Uruguay
+860,UZ,Uzbekistán
+862,VE,Venezuela
+882,WS,Samoa
+887,YE,Yemen
+894,ZM,Zambia

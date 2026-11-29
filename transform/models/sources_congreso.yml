@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: raw_congreso
+    description: "Actividad del Congreso de los Diputados (composición, votaciones del Pleno, preguntas escritas, iniciativas legislativas) y presupuesto de la sección Cortes Generales, cargados por ingestion/congreso.py"
+    schema: raw
+    tables:
+      - name: congreso_diputados
+        description: "Congreso, buscador de diputados (searchDiputados): un registro por diputado y legislatura (I-XV) con codParlamentario, género (1 hombre, 2 mujer), grupo parlamentario (el último si cambió), formación electoral, circunscripción y fechas de alta y baja."
+      - name: congreso_nacimientos
+        description: "Congreso, ficha de cada diputado: fecha de nacimiento («Nacido/a el ...») por legislatura y codParlamentario, legislaturas X-XV. Nula si la ficha no la trae."
+      - name: congreso_votaciones
+        description: "Congreso, datos abiertos de votaciones del Pleno (JSON de cada votación), legislaturas X-XV: una fila por votación con título, texto del expediente, asentimiento y totales (presentes, a favor, en contra, abstenciones, no votan)."
+      - name: congreso_votaciones_grupos
+        description: "Congreso, datos abiertos de votaciones del Pleno agregados al bajar: por votación y siglas de grupo parlamentario, número de síes, noes, abstenciones y 'no vota' de sus diputados. No se guarda el voto individual."
+      - name: congreso_preguntas
+        description: "Congreso, buscador de iniciativas (export JSON): preguntas al Gobierno con respuesta escrita (expediente 184) de las legislaturas XII-XV con fechas de registro, calificación y cierre (consultadas día a día por fecha de cierre), resultado de la tramitación y siglas de los grupos de sus autores."
+      - name: congreso_preguntas_muestra
+        description: "Congreso, ficha de cada iniciativa (mostrarDetalle) para una muestra aleatoria de preguntas escritas por legislatura (semilla fija): fechas de cada trámite, en especial fin de la publicación en el BOCG (fecha_publicacion), llegada de la contestación del Gobierno (fecha_contestacion) y cierre (publicación de la respuesta)."
+      - name: congreso_iniciativas
+        description: "Congreso, buscador de iniciativas: iniciativas de la función legislativa (proyectos y proposiciones de ley, iniciativa popular, convalidación de decretos-ley...) de las legislaturas X-XV con fechas de registro y calificación, mes de cierre y resultado de la tramitación."
+      - name: congreso_leyes_aprobadas
+        description: "Congreso, datos abiertos «Iniciativas legislativas aprobadas» de la legislatura en curso: tipo (leyes, leyes orgánicas...), número, título, fecha de la ley y del BOE."
+      - name: congreso_presupuesto_cortes
+        description: "IGAE en el BOE (ejecución del Presupuesto del Estado de diciembre): créditos iniciales, definitivos y obligaciones reconocidas de la sección 02 Cortes Generales, en miles de euros corrientes."

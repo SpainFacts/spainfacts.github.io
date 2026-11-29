@@ -1,0 +1,877 @@
+[
+  {
+    "tabla": "exterior_bienes_anual",
+    "usar": true,
+    "tema": "Comercio de bienes de España cada año: exportaciones, importaciones, saldo, peso de la UE, China, Estados Unidos, Reino Unido y Marruecos y factura energética",
+    "preguntas": [
+      "¿Cuánto exporta España en bienes por habitante?",
+      "¿Qué parte de las exportaciones españolas va a la Unión Europea?",
+      "¿Cuánto pesa China en las importaciones de España?",
+      "¿Cuánto le cuesta a España importar energía?"
+    ],
+    "medidas": [
+      {
+        "columna": "exportaciones_eur_hab_real",
+        "nombre": "exportaciones de bienes por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "flujo",
+        "principal": true
+      },
+      {
+        "columna": "exportaciones_meur",
+        "nombre": "exportaciones de bienes",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "exportaciones_meur_real"
+      },
+      {
+        "columna": "importaciones_meur",
+        "nombre": "importaciones de bienes",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "importaciones_meur_real"
+      },
+      {
+        "columna": "saldo_meur",
+        "nombre": "saldo comercial de bienes",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "saldo_meur_real"
+      },
+      {
+        "columna": "importaciones_eur_hab_real",
+        "nombre": "importaciones de bienes por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "tasa_cobertura_pct",
+        "nombre": "tasa de cobertura (exportaciones entre importaciones)",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "export_ue_pct",
+        "nombre": "peso de la UE en las exportaciones",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "import_ue_pct",
+        "nombre": "peso de la UE en las importaciones",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "export_china_pct",
+        "nombre": "peso de China en las exportaciones",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "import_china_pct",
+        "nombre": "peso de China en las importaciones",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "export_eeuu_pct",
+        "nombre": "peso de Estados Unidos en las exportaciones",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "import_eeuu_pct",
+        "nombre": "peso de Estados Unidos en las importaciones",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "export_reino_unido_pct",
+        "nombre": "peso del Reino Unido en las exportaciones",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "export_marruecos_pct",
+        "nombre": "peso de Marruecos en las exportaciones",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "saldo_energetico_meur",
+        "nombre": "saldo comercial de la energía",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "saldo_energetico_meur_real"
+      },
+      {
+        "columna": "saldo_no_energetico_meur",
+        "nombre": "saldo comercial sin la energía",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "saldo_no_energetico_meur_real"
+      },
+      {
+        "columna": "import_energia_pct",
+        "nombre": "peso de la energía en las importaciones",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat Comext, concepto comunitario (difiere algo de DataComex). Solo bienes; los servicios están en exterior_servicios."
+  },
+  {
+    "tabla": "exterior_socios",
+    "usar": true,
+    "tema": "Comercio de bienes de España con cada país: exportaciones, importaciones, saldo bilateral y cuota",
+    "preguntas": [
+      "¿Cuál es el primer cliente de España?",
+      "¿Cuánto importa España de China?",
+      "¿Con qué país tiene España más déficit comercial?",
+      "¿Cómo han evolucionado las exportaciones a Marruecos?"
+    ],
+    "medidas": [
+      {
+        "columna": "cuota_export_pct",
+        "nombre": "peso del país en las exportaciones de España",
+        "unidad": "%",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "cuota_import_pct",
+        "nombre": "peso del país en las importaciones de España",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "exportaciones_meur",
+        "nombre": "exportaciones de España al país",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "exportaciones_meur_real"
+      },
+      {
+        "columna": "importaciones_meur",
+        "nombre": "importaciones de España desde el país",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "importaciones_meur_real"
+      },
+      {
+        "columna": "saldo_meur",
+        "nombre": "saldo comercial bilateral",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "saldo_meur_real"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": null
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "cod_pais ZZ agrupa territorios pequeños y destinos no especificados. Socio de las importaciones de dentro de la UE = país de procedencia, no de origen."
+  },
+  {
+    "tabla": "exterior_capitulos",
+    "usar": true,
+    "tema": "Qué bienes exporta e importa España por capítulo del arancel (coches, energía, medicamentos, alimentos...)",
+    "preguntas": [
+      "¿Qué es lo que más exporta España?",
+      "¿Cuánto vende España en coches?",
+      "¿En qué productos tiene España más déficit?",
+      "¿Cuánto aceite exporta España?"
+    ],
+    "medidas": [
+      {
+        "columna": "cuota_export_pct",
+        "nombre": "peso del capítulo en las exportaciones",
+        "unidad": "%",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "cuota_import_pct",
+        "nombre": "peso del capítulo en las importaciones",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "exportaciones_meur",
+        "nombre": "exportaciones",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "exportaciones_meur_real"
+      },
+      {
+        "columna": "importaciones_meur",
+        "nombre": "importaciones",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "importaciones_meur_real"
+      },
+      {
+        "columna": "saldo_meur",
+        "nombre": "saldo comercial",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "saldo_meur_real"
+      },
+      {
+        "columna": "export_fuera_ue_pct",
+        "nombre": "parte de las exportaciones que va fuera de la UE",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": null,
+    "dimensiones": [
+      {
+        "columna": "capitulo_nombre",
+        "nombre": "capítulo del arancel",
+        "total": null
+      },
+      {
+        "columna": "seccion",
+        "nombre": "gran sector",
+        "total": null
+      }
+    ],
+    "filtros": [],
+    "notas": "Capítulos del Sistema Armonizado a 2 cifras; el 27 es la energía."
+  },
+  {
+    "tabla": "exterior_energia_origen",
+    "usar": true,
+    "tema": "De qué países importa España el petróleo, el gas y el resto de la energía",
+    "preguntas": [
+      "¿De dónde viene el gas que importa España?",
+      "¿Cuánto petróleo compra España a Nigeria?",
+      "¿Cuánta energía importa España de Rusia?"
+    ],
+    "medidas": [
+      {
+        "columna": "cuota_pct",
+        "nombre": "peso del país en las importaciones de ese producto",
+        "unidad": "%",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "importaciones_meur",
+        "nombre": "importaciones",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "importaciones_meur_real"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": null
+    },
+    "dimensiones": [
+      {
+        "columna": "producto_nombre",
+        "nombre": "producto energético",
+        "total": "Toda la energía (capítulo 27)"
+      }
+    ],
+    "filtros": [],
+    "notas": "Valor en euros, no en toneladas ni en energía. El total es el capítulo 27 entero (incluye carbón y electricidad)."
+  },
+  {
+    "tabla": "exterior_concentracion",
+    "usar": true,
+    "tema": "Elaboración propia: si las exportaciones de España y otros países europeos se concentran en pocos clientes o pocos productos (índice de Herfindahl)",
+    "preguntas": [
+      "¿Están diversificadas las exportaciones españolas?",
+      "¿España depende más de pocos clientes que Portugal?",
+      "¿Cuántos productos equivalentes exporta España?"
+    ],
+    "medidas": [
+      {
+        "columna": "numero_equivalente",
+        "nombre": "número equivalente de destinos o productos",
+        "unidad": "destinos o productos",
+        "tipo": "indice",
+        "principal": true
+      },
+      {
+        "columna": "ihh",
+        "nombre": "índice de Herfindahl-Hirschman",
+        "unidad": "puntos (0-10.000)",
+        "tipo": "indice"
+      },
+      {
+        "columna": "cuota_principal_pct",
+        "nombre": "peso del primer destino o producto",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "dimension_nombre",
+        "nombre": "concentración por",
+        "total": null,
+        "defecto": "Países de destino"
+      }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia con Eurostat Comext; productos a nivel de partida HS4. Método en docs/elaboracion-propia/exterior.md."
+  },
+  {
+    "tabla": "exterior_dependencias",
+    "usar": true,
+    "tema": "Elaboración propia: productos en los que más de la mitad de lo que importa España viene de un solo país de fuera de la UE",
+    "preguntas": [
+      "¿De qué productos depende España de China?",
+      "¿Cuántos productos compra España casi solo a un país?",
+      "¿Qué importa España sobre todo de Estados Unidos?"
+    ],
+    "medidas": [
+      {
+        "columna": "cuota_pct",
+        "nombre": "peso del proveedor en la importación del producto",
+        "unidad": "%",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "importaciones_pais_meur",
+        "nombre": "importaciones desde ese proveedor",
+        "unidad": "millones de €",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "importaciones_meur",
+        "nombre": "importaciones totales del producto",
+        "unidad": "millones de €",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "cuota_ue_pct",
+        "nombre": "peso de la UE en la importación del producto",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": null
+    },
+    "dimensiones": [
+      {
+        "columna": "capitulo_nombre",
+        "nombre": "capítulo del arancel",
+        "total": null
+      }
+    ],
+    "filtros": [],
+    "notas": "Solo el último año completo. Descripción del producto en inglés (producto_en). Infravalora la dependencia porque el comercio de dentro de la UE se asigna al país de procedencia."
+  },
+  {
+    "tabla": "exterior_servicios",
+    "usar": true,
+    "tema": "Exportaciones e importaciones de servicios por tipo (turismo, transporte, informática, consultoría...) de España y otros países europeos",
+    "preguntas": [
+      "¿Cuánto exporta España en servicios no turísticos?",
+      "¿Qué peso tiene el turismo en las exportaciones de servicios?",
+      "¿Exporta España más servicios por habitante que Italia?"
+    ],
+    "medidas": [
+      {
+        "columna": "exportaciones_meur",
+        "nombre": "exportaciones de servicios",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "exportaciones_meur_real",
+        "principal": true
+      },
+      {
+        "columna": "importaciones_meur",
+        "nombre": "importaciones de servicios",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "importaciones_meur_real"
+      },
+      {
+        "columna": "saldo_meur",
+        "nombre": "saldo de servicios",
+        "unidad": "millones de €",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "exportaciones_eur_hab_real",
+        "nombre": "exportaciones de servicios por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "peso_export_pct",
+        "nombre": "peso del tipo en las exportaciones de servicios",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "partida_nombre",
+        "nombre": "tipo de servicio",
+        "total": "Todos los servicios"
+      }
+    ],
+    "filtros": [],
+    "notas": "Viajes (turismo) y Servicios no turísticos suman el total; no sumar todas las filas de partida_nombre."
+  },
+  {
+    "tabla": "exterior_balanza",
+    "usar": true,
+    "tema": "Balanza de pagos en % del PIB: cuenta corriente, capacidad de financiación, posición de inversión internacional neta e inversión extranjera directa de España y otros países",
+    "preguntas": [
+      "¿Tiene España superávit por cuenta corriente?",
+      "¿Cuánto debe España al exterior en % del PIB?",
+      "¿Cuál fue el peor déficit exterior de España?",
+      "¿Qué país europeo tiene más deuda exterior neta?"
+    ],
+    "medidas": [
+      {
+        "columna": "cuenta_corriente_pct_pib",
+        "nombre": "saldo de la cuenta corriente",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "cuenta_capital_pct_pib",
+        "nombre": "saldo de la cuenta de capital",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "capacidad_financiacion_pct_pib",
+        "nombre": "capacidad o necesidad de financiación",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "bienes_pct_pib",
+        "nombre": "saldo de bienes",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "servicios_pct_pib",
+        "nombre": "saldo de servicios",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "renta_primaria_pct_pib",
+        "nombre": "saldo de la renta primaria",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "renta_secundaria_pct_pib",
+        "nombre": "saldo de la renta secundaria",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "posicion_inversion_neta_pct_pib",
+        "nombre": "posición de inversión internacional neta",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "ied_entrada_pct_pib",
+        "nombre": "entrada neta de inversión extranjera directa",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat (bop_gdp6_q, tipsii10) salvo ied_entrada_pct_pib, del Banco Mundial, que incluye las ETVE."
+  },
+  {
+    "tabla": "exterior_ied",
+    "usar": true,
+    "tema": "Inversión extranjera directa que recibe España y la que hacen las empresas españolas fuera, cada año",
+    "preguntas": [
+      "¿Cuánta inversión extranjera recibe España?",
+      "¿Cuánto invierten las empresas españolas en el extranjero?",
+      "¿Cómo ha evolucionado la inversión extranjera por habitante?"
+    ],
+    "medidas": [
+      {
+        "columna": "bruta_eur_hab_real",
+        "nombre": "inversión directa bruta por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "flujo",
+        "principal": true
+      },
+      {
+        "columna": "bruta_meur",
+        "nombre": "inversión directa bruta",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "bruta_meur_real"
+      },
+      {
+        "columna": "neta_meur",
+        "nombre": "inversión directa neta (menos desinversiones)",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "neta_meur_real"
+      },
+      {
+        "columna": "neta_eur_hab_real",
+        "nombre": "inversión directa neta por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "flujo"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": null,
+    "dimensiones": [
+      {
+        "columna": "sentido_nombre",
+        "nombre": "sentido de la inversión",
+        "total": null,
+        "defecto": "Inversión extranjera en España"
+      }
+    ],
+    "filtros": [],
+    "notas": "DataInvex, operaciones no ETVE. No coincide con la balanza de pagos del Banco de España."
+  },
+  {
+    "tabla": "exterior_ied_ccaa",
+    "usar": true,
+    "tema": "Inversión extranjera directa recibida por comunidad autónoma (sede social de la empresa)",
+    "preguntas": [
+      "¿Qué comunidad recibe más inversión extranjera?",
+      "¿Cuánta inversión extranjera llega a Andalucía por habitante?",
+      "¿Cómo ha evolucionado la inversión extranjera en Cataluña?"
+    ],
+    "medidas": [
+      {
+        "columna": "bruta_eur_hab_real",
+        "nombre": "inversión extranjera bruta por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "flujo",
+        "principal": true
+      },
+      {
+        "columna": "bruta_meur",
+        "nombre": "inversión extranjera bruta",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "bruta_meur_real"
+      },
+      {
+        "columna": "cuota_pct",
+        "nombre": "peso de la comunidad en el total",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "ccaa"
+      ],
+      "nivel": null,
+      "codigo": "cod_ccaa",
+      "nombre": "ccaa",
+      "espana": null
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Comunidad de la sede social: Madrid recoge la inversión en empresas que operan en toda España. Sin Ceuta y Melilla (DataInvex las da juntas)."
+  },
+  {
+    "tabla": "exterior_ied_paises",
+    "usar": true,
+    "tema": "Inversión directa por país: quién invierte en España y en qué países invierten las empresas españolas",
+    "preguntas": [
+      "¿Qué país invierte más en España?",
+      "¿Dónde invierten las empresas españolas?",
+      "¿Cuánto invierte Estados Unidos en España?"
+    ],
+    "medidas": [
+      {
+        "columna": "bruta_meur",
+        "nombre": "inversión directa bruta",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "bruta_meur_real",
+        "principal": true
+      },
+      {
+        "columna": "cuota_pct",
+        "nombre": "peso del país en el total",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": null
+    },
+    "dimensiones": [
+      {
+        "columna": "sentido",
+        "nombre": "sentido de la inversión",
+        "total": null,
+        "defecto": "recibida"
+      }
+    ],
+    "filtros": [],
+    "notas": "Recibida por país del inversor último; emitida por país inmediato de destino. ZZ agrupa lo no asignado."
+  },
+  {
+    "tabla": "exterior_remesas",
+    "usar": true,
+    "tema": "Remesas que envían y reciben los hogares de España y de otros países europeos",
+    "preguntas": [
+      "¿Cuánto dinero envían los inmigrantes desde España a sus países?",
+      "¿Cuántas remesas recibe Portugal por habitante?",
+      "¿Cómo han evolucionado las remesas que salen de España?"
+    ],
+    "medidas": [
+      {
+        "columna": "enviadas_eur_hab_real",
+        "nombre": "remesas enviadas por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "flujo",
+        "principal": true
+      },
+      {
+        "columna": "enviadas_meur",
+        "nombre": "remesas enviadas",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "enviadas_meur_real"
+      },
+      {
+        "columna": "recibidas_meur",
+        "nombre": "remesas recibidas",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "recibidas_meur_real"
+      },
+      {
+        "columna": "recibidas_eur_hab_real",
+        "nombre": "remesas recibidas por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "saldo_meur",
+        "nombre": "remesas recibidas menos enviadas",
+        "unidad": "millones de €",
+        "tipo": "flujo"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat bop_rem6, transferencias personales entre hogares (D752)."
+  },
+  {
+    "tabla": "exterior_exportadoras",
+    "usar": true,
+    "tema": "Cuántas empresas exportan bienes en España y en otros países europeos, por tamaño",
+    "preguntas": [
+      "¿Cuántas empresas exportan en España?",
+      "¿Qué parte de las exportaciones hacen las grandes empresas?",
+      "¿Hay más empresas exportadoras por habitante en España o en Italia?"
+    ],
+    "medidas": [
+      {
+        "columna": "empresas",
+        "nombre": "empresas exportadoras",
+        "unidad": "empresas",
+        "tipo": "nivel",
+        "principal": true
+      },
+      {
+        "columna": "empresas_por_100k_hab",
+        "nombre": "empresas exportadoras por 100.000 habitantes",
+        "unidad": "por cada 100.000 habitantes",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "exportaciones_meur",
+        "nombre": "valor exportado",
+        "unidad": "millones de €",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "peso_export_pct",
+        "nombre": "peso del tamaño en el valor exportado",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "tamano",
+        "nombre": "tamaño de la empresa",
+        "total": "Total"
+      }
+    ],
+    "filtros": [],
+    "notas": "Eurostat ext_tec01, todas las actividades, exportaciones al mundo."
+  }
+]

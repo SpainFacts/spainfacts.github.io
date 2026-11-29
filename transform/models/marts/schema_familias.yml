@@ -1,0 +1,332 @@
+version: 2
+
+models:
+  - name: stg_familias_ine
+    description: >
+      Series del INE del tema familias (Tempus) con el territorio traducido a código INE
+      (nivel pais/ccaa/provincia) y el nombre de la serie partido en piezas p1..p7.
+    columns:
+      - name: tabla
+        description: "Identificador de la tabla del INE (jaxiT3)."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: nivel
+        description: "pais, ccaa o provincia."
+        tests: [not_null]
+      - name: cod
+        description: "Código INE del territorio (00 España)."
+        tests: [not_null]
+      - name: valor
+        description: "Valor de la serie."
+      - name: serie
+        description: "Nombre completo de la serie en Tempus."
+      - name: p1
+        description: "Primera pieza del nombre de la serie (p2..p7 las siguientes)."
+
+  - name: stg_familias_eurostat
+    description: >
+      Datos de Eurostat del tema familias con el país en ISO2 y nombre en castellano
+      (paises_iso) y las dimensiones en columnas (indic_de, sex, hhcomp, age, duration).
+    columns:
+      - name: dataset
+        description: "Código del dataset de Eurostat."
+        tests: [not_null]
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 la UE)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: indic_de
+        description: "Indicador demográfico (demo_nind, demo_ndivind, demo_find)."
+      - name: sex
+        description: "Sexo (T, M, F) en yth_demo_030."
+      - name: hhcomp
+        description: "Tipo de hogar en ilc_lvph02."
+      - name: age
+        description: "Grupo de edad en ilc_caindformal."
+      - name: duration
+        description: "Horas semanales de cuidado formal en ilc_caindformal."
+      - name: valor
+        description: "Valor."
+
+  - name: familias_matrimonios
+    description: >
+      Matrimonios por territorio y año (INE, Indicadores Demográficos Básicos y Movimiento
+      Natural de la Población; por residencia de los cónyuges). España y comunidades desde
+      1975: número de matrimonios, tasa bruta de nupcialidad, edad media al primer matrimonio
+      por sexo, % de matrimonios civiles (2010-), entre personas del mismo sexo (2005-) y con
+      al menos un cónyuge extranjero (2010-). Provincias: solo la tasa bruta de nupcialidad.
+    tests:
+      - unique:
+          column_name: "cast(nivel as varchar) || '-' || cast(cod as varchar) || '-' || cast(anio as varchar)"
+    columns:
+      - name: nivel
+        description: "pais, ccaa o provincia."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa', 'provincia']
+      - name: cod
+        description: "Código INE del territorio (00 España)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio (mother.territorios)."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: matrimonios
+        description: "Matrimonios celebrados (distinto sexo, tabla 6529, más mismo sexo desde 2005, tablas 9109 y 9110)."
+      - name: matrimonios_mismo_sexo
+        description: "Matrimonios entre dos hombres o dos mujeres (2005-)."
+      - name: matrimonios_mismo_sexo_pct
+        description: "% de matrimonios entre personas del mismo sexo."
+      - name: tasa_nupcialidad_por_1000_hab
+        description: "Tasa bruta de nupcialidad: matrimonios por 1.000 habitantes (INE, tablas 1456 y 1493)."
+      - name: edad_primer_matrimonio_hombres
+        description: "Edad media de los hombres al primer matrimonio, en años (tabla 1430)."
+      - name: edad_primer_matrimonio_mujeres
+        description: "Edad media de las mujeres al primer matrimonio, en años (tabla 1430)."
+      - name: matrimonios_civiles_pct
+        description: "% de matrimonios celebrados solo en forma civil (tabla 37643, 2010-)."
+      - name: matrimonios_extranjero
+        description: "Matrimonios con al menos un cónyuge de nacionalidad extranjera (tabla 53667, 2010-)."
+      - name: matrimonios_extranjero_pct
+        description: "% de matrimonios con al menos un cónyuge extranjero (2010-)."
+
+  - name: familias_rupturas
+    description: >
+      Divorcios, separaciones y nulidades por territorio y año desde 2005 (INE, Estadística de
+      Nulidades, Separaciones y Divorcios e Indicadores Demográficos Básicos), con dos
+      indicadores de elaboración propia: divorcios por cada 100 matrimonios del mismo año y
+      la probabilidad aproximada de que un matrimonio acabe en divorcio (indicador coyuntural
+      de divorcialidad entre indicador coyuntural de nupcialidad). Provincias: tasas brutas y
+      divorcios por 100 matrimonios.
+    tests:
+      - unique:
+          column_name: "cast(nivel as varchar) || '-' || cast(cod as varchar) || '-' || cast(anio as varchar)"
+    columns:
+      - name: nivel
+        description: "pais, ccaa o provincia."
+        tests: [not_null]
+      - name: cod
+        description: "Código INE del territorio (00 España)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: divorcios
+        description: "Divorcios (sentencias y decretos/escrituras de divorcio, tabla 20171)."
+      - name: separaciones
+        description: "Separaciones."
+      - name: nulidades
+        description: "Nulidades."
+      - name: tasa_divorcios_por_1000_hab
+        description: "Tasa bruta de divorcios: divorcios por 1.000 habitantes (tablas 25204 y 25212)."
+      - name: indicador_coyuntural_divorcialidad
+        description: "Número medio de divorcios por persona a lo largo de la vida si se mantuvieran las tasas por edad del año (tabla 25210)."
+      - name: indicador_coyuntural_nupcialidad
+        description: "Número medio de matrimonios (primeros y siguientes) por persona si se mantuvieran las tasas por edad del año (tabla 1457)."
+      - name: edad_media_divorcio_hombres
+        description: "Edad media de los hombres al divorciarse, en años (tabla 25211)."
+      - name: edad_media_divorcio_mujeres
+        description: "Edad media de las mujeres al divorciarse, en años (tabla 25211)."
+      - name: divorcios_contenciosos_pct
+        description: "% de divorcios contenciosos (sin acuerdo entre los cónyuges), tabla 21475, 2013-."
+      - name: divorcios_por_100_matrimonios
+        description: "Elaboración propia: divorcios del año por cada 100 matrimonios del mismo año (no es la proporción de matrimonios que se rompen)."
+      - name: divorcio_probabilidad_pct
+        description: "Elaboración propia: indicador coyuntural de divorcialidad / indicador coyuntural de nupcialidad x 100. Aproximación a la parte de los matrimonios que acabarían en divorcio con el comportamiento del año."
+
+  - name: familias_divorcios_perfil
+    description: >
+      Perfil de los divorcios en España y por comunidad desde 2013 (INE, ENSD): duración del
+      matrimonio, hijos dependientes y custodia de los hijos menores (solo divorcios entre
+      personas de distinto sexo), en número y % sobre la base de cada dimensión.
+    tests:
+      - unique:
+          column_name: "cast(nivel as varchar) || '-' || cast(cod as varchar) || '-' || cast(anio as varchar) || '-' || cast(dimension as varchar) || '-' || cast(categoria as varchar)"
+    columns:
+      - name: nivel
+        description: "pais o ccaa."
+        tests: [not_null]
+      - name: cod
+        description: "Código INE del territorio."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: dimension
+        description: "duracion, hijos o custodia."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['duracion', 'hijos', 'custodia']
+      - name: categoria
+        description: "Categoría dentro de la dimensión (p. ej. «De 5 a 9 años», «Con hijos menores», «Custodia compartida»)."
+        tests: [not_null]
+      - name: orden
+        description: "Orden de la categoría para las gráficas."
+      - name: divorcios
+        description: "Divorcios de esa categoría."
+      - name: divorcios_pct
+        description: "% sobre el total de divorcios (duracion, hijos) o sobre los divorcios en los que se decide la custodia de hijos menores (custodia)."
+
+  - name: familias_nacimientos
+    description: >
+      Nacimientos según el estado civil y la edad de la madre, en España y por comunidad
+      desde 1975 (INE: Indicadores Demográficos Básicos, tabla 1444; MNP, tabla 6511).
+    tests:
+      - unique:
+          column_name: "cast(nivel as varchar) || '-' || cast(cod as varchar) || '-' || cast(anio as varchar)"
+    columns:
+      - name: nivel
+        description: "pais o ccaa."
+        tests: [not_null]
+      - name: cod
+        description: "Código INE del territorio."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: nacimientos
+        description: "Nacimientos de madres residentes (suma de los grupos de edad de la madre)."
+      - name: nacidos_madre_no_casada_pct
+        description: "% de nacidos de madre no casada."
+      - name: nacimientos_madre_40_mas
+        description: "Nacimientos de madres de 40 años o más."
+      - name: nacimientos_madre_40_mas_pct
+        description: "% de nacimientos de madres de 40 años o más."
+      - name: nacimientos_madre_menor_20_pct
+        description: "% de nacimientos de madres de menos de 20 años."
+
+  - name: familias_ue
+    description: >
+      Indicadores de familia por país de la UE-27 y año (Eurostat): tasa de nupcialidad y de
+      divorcios, divorcios por 100 matrimonios, edad media al primer matrimonio por sexo,
+      edad media de la madre al primer hijo, % de nacidos fuera del matrimonio y edad media
+      de emancipación.
+    tests:
+      - unique:
+          column_name: "cast(cod_pais as varchar) || '-' || cast(anio as varchar)"
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: tasa_nupcialidad_por_1000_hab
+        description: "Matrimonios por 1.000 habitantes (demo_nind GNUPRT)."
+      - name: edad_primer_matrimonio_mujeres
+        description: "Edad media de las mujeres al primer matrimonio (FAGEMAR1)."
+      - name: edad_primer_matrimonio_hombres
+        description: "Edad media de los hombres al primer matrimonio (MAGEMAR1)."
+      - name: tasa_divorcios_por_1000_hab
+        description: "Divorcios por 1.000 habitantes (demo_ndivind GDIVRT)."
+      - name: divorcios_por_100_matrimonios
+        description: "Divorcios por cada 100 matrimonios del mismo año (DIVMARPCT)."
+      - name: edad_primer_hijo
+        description: "Edad media de la madre al primer hijo (demo_find AGEMOTH1)."
+      - name: nacidos_fuera_matrimonio_pct
+        description: "% de nacidos vivos fuera del matrimonio (NMARPCT)."
+      - name: edad_emancipacion
+        description: "Edad media estimada de salida del hogar de los padres, ambos sexos (yth_demo_030, 2000-)."
+
+  - name: familias_hogares_ue
+    description: >
+      % de hogares de cada tipo por país de la UE-27 y año (Eurostat ilc_lvph02, EU-SILC,
+      2003-). Los tipos se solapan (totales y desgloses); no se suman.
+    tests:
+      - unique:
+          column_name: "cast(cod_pais as varchar) || '-' || cast(anio as varchar) || '-' || cast(tipo_hogar_cod as varchar)"
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano."
+      - name: anio
+        description: "Año de la encuesta."
+        tests: [not_null]
+      - name: tipo_hogar_cod
+        description: "Código del tipo de hogar en Eurostat (hhcomp)."
+        tests: [not_null]
+      - name: tipo_hogar
+        description: "Tipo de hogar en castellano."
+      - name: orden
+        description: "Orden para las tablas."
+      - name: hogares_pct
+        description: "% de hogares de ese tipo sobre el total de hogares."
+
+  - name: familias_cuidado_infantil_ue
+    description: >
+      Niños en educación o cuidado formal por país de la UE-27, año y grupo de edad
+      (Eurostat ilc_caindformal, EU-SILC, 2005-), en % de los niños de esa edad según las
+      horas semanales.
+    tests:
+      - unique:
+          column_name: "cast(cod_pais as varchar) || '-' || cast(anio as varchar) || '-' || cast(edad_cod as varchar)"
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano."
+      - name: anio
+        description: "Año de la encuesta."
+        tests: [not_null]
+      - name: edad_cod
+        description: "Grupo de edad en Eurostat (Y_LT3, Y3-CSA, CSA1-Y12)."
+        tests: [not_null]
+      - name: edad
+        description: "Grupo de edad en castellano."
+      - name: sin_cuidado_formal_pct
+        description: "% de niños sin ninguna hora de cuidado formal."
+      - name: cuidado_1_29h_pct
+        description: "% de niños con 1 a 29 horas semanales de cuidado formal."
+      - name: cuidado_30h_mas_pct
+        description: "% de niños con 30 horas semanales o más."
+      - name: cuidado_formal_pct
+        description: "% de niños con alguna hora de cuidado formal (suma de las dos anteriores)."
+
+  - name: familias_calendario
+    description: >
+      Elaboración propia: edades medias de tres hitos del calendario familiar en España en
+      una sola tabla por año: salida del hogar de los padres (Eurostat yth_demo_030, 2000-),
+      primer matrimonio por sexo (INE, 1976-) y primer hijo de la madre (INE, 1975-).
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null, unique]
+      - name: edad_emancipacion
+        description: "Edad media estimada de salida del hogar de los padres, ambos sexos (Eurostat)."
+      - name: edad_emancipacion_mujeres
+        description: "Ídem, mujeres."
+      - name: edad_emancipacion_hombres
+        description: "Ídem, hombres."
+      - name: edad_primer_matrimonio_mujeres
+        description: "Edad media de las mujeres al primer matrimonio (INE)."
+      - name: edad_primer_matrimonio_hombres
+        description: "Edad media de los hombres al primer matrimonio (INE)."
+      - name: edad_primer_hijo
+        description: "Edad media de la madre al nacimiento del primer hijo (INE)."

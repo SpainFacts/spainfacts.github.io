@@ -1,0 +1,296 @@
+version: 2
+
+models:
+  - name: financiacion_ccaa
+    description: >
+      Financiación definitiva de las 15 comunidades autónomas de régimen común por
+      año desde 2009, según la liquidación del sistema de financiación (Ley 22/2009)
+      del Ministerio de Hacienda. Recursos en millones de euros corrientes por pieza
+      (tributos cedidos en términos normativos, Fondo de Garantía, Fondo de
+      Suficiencia, fondos de convergencia), financiación homogénea (sin las
+      competencias que no tienen todas), capacidad fiscal, y su versión en euros
+      reales por habitante y por habitante ajustado (población ajustada oficial
+      del sistema), con índices sobre la media de las 15 = 100. Sin País Vasco ni
+      Navarra (régimen foral) ni Ceuta y Melilla.
+    columns:
+      - name: anio
+        description: Ejercicio liquidado (la liquidación se publica unos dos años y medio después).
+        tests: [not_null]
+      - name: cod_ccaa
+        description: Código INE de la comunidad.
+        tests: [not_null]
+      - name: ccaa
+        description: Nombre de la comunidad (mother.territorios).
+        tests: [not_null]
+      - name: poblacion
+        description: Población del padrón a 1 de enero que usa la liquidación.
+      - name: poblacion_ajustada
+        description: Población ajustada (unidades de necesidad) del cuadro 1.9.1, ponderando población, superficie, dispersión, insularidad, población protegida por grupos de edad, mayores de 65 y menores de 16.
+      - name: poblacion_ajustada_pct
+        description: Población ajustada en % de la población del padrón.
+      - name: tributos_sujetos_meur
+        description: Recursos tributarios sujetos a liquidación (tarifa autonómica del IRPF, 50 % del IVA, 58 % de los IIEE de fabricación y 100 % del de electricidad), en términos normativos, millones de euros corrientes.
+      - name: tributos_no_sujetos_meur
+        description: Tributos cedidos tradicionales en términos normativos (Patrimonio, Sucesiones y Donaciones, ITP-AJD, juego, Determinados Medios de Transporte, tasas afectas), millones de euros corrientes.
+      - name: capacidad_tributaria_meur
+        description: Capacidad tributaria = tributos sujetos + no sujetos (millones de euros corrientes).
+      - name: fondo_garantia_meur
+        description: Transferencia del Fondo de Garantía de Servicios Públicos Fundamentales; negativa si la comunidad aporta más al fondo de lo que recibe (millones de euros corrientes).
+      - name: fondo_suficiencia_meur
+        description: Fondo de Suficiencia Global; negativo si la comunidad lo paga al Estado. En 2009 se calcula por diferencia e incluye los recursos adicionales del año de transición (millones de euros corrientes).
+      - name: recursos_sistema_meur
+        description: Recursos del sistema = capacidad tributaria + Fondo de Garantía + Fondo de Suficiencia (cuadro 2.2.1), millones de euros corrientes.
+      - name: fondo_competitividad_meur
+        description: Participación en el Fondo de Competitividad (millones de euros corrientes). Hasta 2013 = fondos de convergencia menos Fondo de Cooperación.
+      - name: fondo_cooperacion_meur
+        description: Participación en el Fondo de Cooperación (millones de euros corrientes).
+      - name: fondos_convergencia_meur
+        description: Fondos de convergencia autonómica = Competitividad + Cooperación (millones de euros corrientes).
+      - name: financiacion_total_meur
+        description: Financiación total = recursos del sistema + fondos de convergencia (millones de euros corrientes).
+      - name: competencias_no_homogeneas_meur
+        description: Valoración de las competencias que no tienen todas las comunidades (policía, prisiones, tráfico...), cuadro 2.2.3 (millones de euros corrientes).
+      - name: financiacion_homogenea_meur
+        description: Financiación a competencias homogéneas = financiación total - competencias no homogéneas (millones de euros corrientes).
+      - name: capacidad_fiscal_meur
+        description: Capacidad fiscal del cuadro 2.2.2/2.2.3 (recaudación normativa de los tributos cedidos que usa el Fondo de Competitividad), millones de euros corrientes.
+      - name: financiacion_total_meur_real
+        description: Financiación total en millones de euros de anio_base.
+      - name: financiacion_total_eur_hab_real
+        description: Financiación total por habitante del padrón, euros de anio_base.
+      - name: financiacion_homogenea_eur_hab_real
+        description: Financiación homogénea por habitante del padrón, euros de anio_base.
+      - name: financiacion_homogenea_eur_hab_aj_real
+        description: Financiación homogénea por habitante ajustado, euros de anio_base. Cifra principal para comparar comunidades.
+      - name: financiacion_homogenea_eur_hab_aj
+        description: Financiación homogénea por habitante ajustado, euros corrientes.
+      - name: capacidad_tributaria_eur_hab_aj_real
+        description: Capacidad tributaria por habitante ajustado, euros de anio_base.
+      - name: fondo_garantia_eur_hab_aj_real
+        description: Fondo de Garantía por habitante ajustado, euros de anio_base.
+      - name: fondo_suficiencia_eur_hab_aj_real
+        description: Fondo de Suficiencia por habitante ajustado, euros de anio_base.
+      - name: fondos_convergencia_eur_hab_aj_real
+        description: Fondos de convergencia por habitante ajustado, euros de anio_base.
+      - name: competencias_no_homogeneas_eur_hab_aj_real
+        description: Competencias no homogéneas por habitante ajustado, euros de anio_base.
+      - name: capacidad_fiscal_eur_hab_aj_real
+        description: Capacidad fiscal por habitante ajustado, euros de anio_base.
+      - name: diferencia_financiacion_capacidad_eur_hab_aj_real
+        description: Financiación homogénea menos capacidad fiscal, por habitante ajustado y en euros de anio_base. Positivo = recibe más de lo que recaudan sus tributos cedidos. La suma no es cero porque el Estado aporta recursos propios al sistema.
+      - name: indice_hab_ajustado
+        description: Financiación homogénea por habitante ajustado, media de las 15 comunidades = 100.
+      - name: indice_hab
+        description: Financiación homogénea por habitante (padrón), media de las 15 comunidades = 100.
+      - name: indice_capacidad_fiscal
+        description: Capacidad fiscal por habitante ajustado, media de las 15 = 100.
+      - name: anio_base
+        description: Año de los euros constantes.
+      - name: clave
+        description: cod_ccaa-anio.
+        tests: [not_null, unique]
+
+  - name: financiacion_etapas
+    description: >
+      Elaboración propia (docs/elaboracion-propia/financiacion.md): financiación por
+      habitante ajustado de cada comunidad de régimen común, índice sobre la media y
+      puesto, en cuatro etapas acumulativas del sistema: capacidad tributaria, + Fondo
+      de Garantía, + Fondo de Suficiencia (menos competencias no homogéneas) y + fondos
+      de convergencia. Euros reales.
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_ccaa
+        description: Código INE de la comunidad.
+        tests: [not_null]
+      - name: ccaa
+        description: Nombre de la comunidad.
+      - name: etapa_orden
+        description: 1 a 4, orden de la etapa.
+        tests: [not_null]
+      - name: etapa
+        description: Capacidad tributaria / + Fondo de Garantía / + Fondo de Suficiencia / + Fondos de convergencia.
+      - name: eur_hab_aj_real
+        description: Recursos acumulados hasta esa etapa por habitante ajustado, euros de anio_base.
+      - name: indice
+        description: Media de las 15 comunidades en esa etapa = 100.
+      - name: puesto
+        description: Puesto de la comunidad en esa etapa (1 = la mejor financiada).
+      - name: anio_base
+        description: Año de los euros constantes.
+      - name: clave
+        tests: [not_null, unique]
+
+  - name: financiacion_brecha
+    description: >
+      Elaboración propia: distancia anual entre la comunidad de régimen común mejor y
+      peor financiada por habitante ajustado, al final del sistema (financiación
+      homogénea con fondos de convergencia) y antes de cualquier transferencia
+      (capacidad tributaria). Euros reales.
+    columns:
+      - name: anio
+        tests: [not_null, unique]
+      - name: ccaa_max
+        description: Comunidad mejor financiada (varias separadas por comas si empatan a 1 euro).
+      - name: max_eur_hab_aj_real
+        description: Su financiación homogénea por habitante ajustado, euros de anio_base.
+      - name: ccaa_min
+        description: Comunidad peor financiada (varias separadas por comas si empatan a 1 euro; el Fondo de Competitividad deja a varias en el mismo nivel).
+      - name: min_eur_hab_aj_real
+        description: Su financiación homogénea por habitante ajustado, euros de anio_base.
+      - name: diferencia_eur_hab_aj_real
+        description: Diferencia entre la mejor y la peor, euros de anio_base por habitante ajustado.
+      - name: diferencia_pct
+        description: Cuánto más recibe la mejor que la peor, en %.
+      - name: dispersion_indice
+        description: Desviación típica de los índices (media = 100) de las 15 comunidades.
+      - name: capacidad_ccaa_max
+        description: Comunidad con más capacidad tributaria por habitante ajustado.
+      - name: capacidad_ccaa_min
+        description: Comunidad con menos capacidad tributaria por habitante ajustado.
+      - name: capacidad_diferencia_eur_hab_aj_real
+        description: Diferencia de capacidad tributaria entre la primera y la última, euros de anio_base por habitante ajustado.
+      - name: capacidad_diferencia_pct
+        description: Diferencia de capacidad tributaria en %.
+      - name: capacidad_dispersion_indice
+        description: Desviación típica de los índices de capacidad tributaria.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: financiacion_entregas_cuenta
+    description: >
+      Entregas a cuenta del sistema de financiación por comunidad de régimen común y
+      año desde 2020 (Ministerio de Hacienda): IRPF, IVA, impuestos especiales,
+      total de impuestos cedidos, Fondo de Suficiencia, Fondo de Garantía y total, en
+      millones de euros corrientes, y el total por habitante en euros corrientes y
+      reales. El año en curso, con la última actualización publicada.
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_ccaa
+        description: Código INE de la comunidad.
+        tests: [not_null]
+      - name: ccaa
+        description: Nombre de la comunidad.
+      - name: irpf_meur
+        description: Entregas a cuenta por la tarifa autonómica del IRPF, millones de euros.
+      - name: iva_meur
+        description: Entregas a cuenta por el IVA cedido, millones de euros.
+      - name: impuestos_especiales_meur
+        description: Entregas a cuenta por los impuestos especiales cedidos, millones de euros.
+      - name: impuestos_cedidos_meur
+        description: Total de impuestos cedidos, millones de euros.
+      - name: fondo_suficiencia_meur
+        description: Entregas a cuenta del Fondo de Suficiencia Global, millones de euros.
+      - name: fondo_garantia_meur
+        description: Entregas a cuenta del Fondo de Garantía, millones de euros.
+      - name: total_meur
+        description: Total de entregas a cuenta, millones de euros corrientes.
+      - name: poblacion
+        description: Padrón del año (o el último publicado).
+      - name: anio_poblacion
+        description: Año del padrón usado.
+      - name: total_eur_hab
+        description: Total por habitante, euros corrientes.
+      - name: total_eur_hab_real
+        description: Total por habitante, euros de anio_base.
+      - name: impuestos_cedidos_eur_hab_real
+        description: Impuestos cedidos por habitante, euros de anio_base.
+      - name: fondo_garantia_eur_hab_real
+        description: Fondo de Garantía por habitante, euros de anio_base.
+      - name: fondo_suficiencia_eur_hab_real
+        description: Fondo de Suficiencia por habitante, euros de anio_base.
+      - name: total_meur_real
+        description: Total en millones de euros de anio_base.
+      - name: anio_base
+        description: Año de los euros constantes.
+      - name: clave
+        tests: [not_null, unique]
+
+  - name: financiacion_balanzas
+    description: >
+      Balanzas fiscales oficiales del Sistema de Cuentas Públicas Territorializadas
+      (Ministerio de Hacienda), 2011-2014: saldo fiscal relativo de cada comunidad
+      (lo que recibe del conjunto de las administraciones menos lo que aporta, frente
+      a la media española), en millones, % del PIB regional y euros per cápita,
+      separado en componente de ingresos y de gasto. Enfoque carga-beneficio. Sin
+      Ceuta y Melilla (vienen juntas).
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_ccaa
+        description: Código INE de la comunidad.
+        tests: [not_null]
+      - name: ccaa
+        description: Nombre de la comunidad.
+      - name: saldo_meur
+        description: Saldo fiscal relativo, millones de euros corrientes (positivo = receptora neta).
+      - name: saldo_ingresos_meur
+        description: Parte del saldo debida a los ingresos públicos (positivo = paga menos que la media).
+      - name: saldo_gasto_meur
+        description: Parte del saldo debida al gasto público (positivo = recibe más que la media).
+      - name: saldo_pct_pib
+        description: Saldo en % del PIB regional.
+      - name: saldo_eur_hab
+        description: Saldo por habitante, euros corrientes.
+      - name: saldo_ingresos_eur_hab
+        description: Componente de ingresos por habitante, euros corrientes.
+      - name: saldo_gasto_eur_hab
+        description: Componente de gasto por habitante, euros corrientes.
+      - name: saldo_eur_hab_real
+        description: Saldo por habitante, euros de anio_base.
+      - name: saldo_ingresos_eur_hab_real
+        description: Componente de ingresos por habitante, euros de anio_base.
+      - name: saldo_gasto_eur_hab_real
+        description: Componente de gasto por habitante, euros de anio_base.
+      - name: anio_base
+        description: Año de los euros constantes.
+      - name: clave
+        tests: [not_null, unique]
+
+  - name: financiacion_homogenea_scpt
+    description: >
+      Financiación regional a competencias homogéneas de las 17 comunidades, incluidas
+      País Vasco y Navarra con su cupo o aportación al Estado restado, según el SCPT
+      (Ministerio de Hacienda), 2011, 2012 y 2014: euros per cápita e índices sobre la
+      media de régimen común = 100, a igual esfuerzo fiscal y observada.
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_ccaa
+        description: Código INE de la comunidad.
+        tests: [not_null]
+      - name: ccaa
+        description: Nombre de la comunidad.
+      - name: es_foral
+        description: País Vasco o Navarra.
+      - name: ingresos_homogeneizados_eur_hab
+        description: Ingresos por tributos cedidos o concertados con una escala tributaria única, euros per cápita corrientes.
+      - name: cupo_aportacion_eur_hab
+        description: Cupo (País Vasco) o aportación (Navarra) y otras transferencias al Estado, euros per cápita corrientes (negativo = pago).
+      - name: ajuste_competencias_eur_hab
+        description: Ajuste por competencias no homogéneas, euros per cápita corrientes.
+      - name: financiacion_igual_esfuerzo_eur_hab
+        description: Financiación a competencias homogéneas e igual esfuerzo fiscal, euros per cápita corrientes.
+      - name: sobreesfuerzo_fiscal_eur_hab
+        description: Efecto de las subidas (+) o rebajas (-) de impuestos de la propia comunidad, euros per cápita.
+      - name: financiacion_observada_eur_hab
+        description: Financiación observada a competencias homogéneas, euros per cápita corrientes.
+      - name: cupo_aportacion_eur_hab_real
+        description: Cupo o aportación per cápita, euros de anio_base.
+      - name: financiacion_igual_esfuerzo_eur_hab_real
+        description: Financiación a igual esfuerzo fiscal per cápita, euros de anio_base.
+      - name: financiacion_observada_eur_hab_real
+        description: Financiación observada per cápita, euros de anio_base.
+      - name: indice_hab_igual_esfuerzo
+        description: Índice per cápita a igual esfuerzo fiscal (régimen común sin Ceuta y Melilla = 100).
+      - name: indice_hab_ajustado_igual_esfuerzo
+        description: Índice por habitante ajustado a igual esfuerzo fiscal.
+      - name: indice_hab_observada
+        description: Índice per cápita de la financiación observada.
+      - name: indice_hab_ajustado_observada
+        description: Índice por habitante ajustado de la financiación observada.
+      - name: anio_base
+        description: Año de los euros constantes.
+      - name: clave
+        tests: [not_null, unique]

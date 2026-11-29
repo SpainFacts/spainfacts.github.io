@@ -1,0 +1,45 @@
+version: 2
+
+sources:
+  - name: raw_afiliacion
+    description: "Afiliación a la Seguridad Social (libros anuales de afiliados medios y de extranjeros, ERTE), contratos registrados (SEPE), salario mínimo (Ministerio de Trabajo, BEL), temporalidad y salarios (INE), salario mínimo y temporalidad en Europa (Eurostat, OCDE), cargados por ingestion/afiliacion.py"
+    schema: raw
+    tables:
+      - name: afiliacion_sexo_edad
+        description: "Seguridad Social, libros «Afiliación AAAA.xlsx» (hoja Tabla_1_5 / DATOS PEST4): afiliados medios del mes por sexo, tramo de edad y tipo (sistema o cuidadores no profesionales), sumados todos los regímenes. Desde enero de 2021."
+      - name: afiliacion_cnae
+        description: "Seguridad Social (Tabla_2 / DATOS PEST2): afiliados medios del mes por división CNAE a dos dígitos, régimen (General y Autónomos) y sexo. CNAE-2009 hasta 2025, CNAE-2025 desde enero de 2026."
+      - name: afiliacion_cnae_nombres
+        description: "Nombres de las divisiones CNAE a dos dígitos y su sección, leídos de la hoja «2. CNAE A DOS DIGITOS» de cada libro de afiliación."
+      - name: afiliacion_contrato_edad
+        description: "Seguridad Social (Tabla_7 / DATOS PEST8): afiliados medios del Régimen General por tipo de contrato, tramo de edad y sexo."
+      - name: afiliacion_contrato_prov
+        description: "Seguridad Social (Tabla_9 / DATOS PEST9): afiliados medios del Régimen General por provincia (código INE) y tipo de contrato."
+      - name: afiliacion_desest
+        description: "Seguridad Social (Medias_afi_desest): afiliados medios y desestacionalizados por gran sector y asalariados / no asalariados, desde enero de 2022."
+      - name: afiliacion_ext_pais
+        description: "Seguridad Social, libros «Afiliación Medios Extranjeros AAAA.xlsx» (Tabla 3 / DATOS PEST15): afiliados medios por nacionalidad (código numérico ISO 3166 y nombre de la Seguridad Social) y sexo, todos los regímenes. Desde enero de 2022."
+      - name: afiliacion_ext_prov
+        description: "Seguridad Social (Tabla 1 / DATOS PEST9 de extranjeros): afiliados extranjeros medios por provincia, sexo y origen (Unión Europea / resto del mundo)."
+      - name: afiliacion_erte
+        description: "Seguridad Social, estadística de afiliados en ERTE (hoja DATOS_SR): trabajadores en ERTE el último día del mes por tipo de ERTE y suspensión total o parcial, desde marzo de 2020."
+      - name: afiliacion_sepe_contratos
+        description: "SEPE, datos abiertos «Contratos por municipios»: contratos registrados en el mes por provincia (suma de municipios; «<5» cuenta como 2), iniciales indefinidos, temporales y convertidos en indefinidos por sexo y por sector. Desde enero de 2006."
+      - name: afiliacion_smi
+        description: "Ministerio de Trabajo, Boletín de Estadísticas Laborales, cuadro SMI-1: salario mínimo interprofesional desde 1980 (fecha de efectos, norma, euros por día, mes y año)."
+      - name: afiliacion_ipc_historico
+        description: "Banco Mundial, FP.CPI.TOTL: IPC de España (2010 = 100), 1979-2000, para enlazar el deflactor hacia atrás."
+      - name: afiliacion_ine_temp_privado
+        description: "INE, EPA, tabla 65195: asalariados del sector privado por sexo y tipo de contrato (miles y %), trimestral."
+      - name: afiliacion_ine_temp_publico
+        description: "INE, EPA, tabla 65196: asalariados del sector público por sexo y tipo de contrato (miles y %), trimestral."
+      - name: afiliacion_ine_smi_tramos
+        description: "INE, Encuesta Anual de Estructura Salarial, tabla 28182: % de trabajadores según su ganancia en múltiplos del SMI, por sexo y jornada."
+      - name: afiliacion_ine_ees_ccaa
+        description: "INE, Encuesta Anual de Estructura Salarial, tabla 28191: ganancia bruta anual por trabajador, media y percentiles, por sexo y comunidad autónoma."
+      - name: afiliacion_eu_smi
+        description: "Eurostat earn_mw_cur: salario mínimo mensual (12 mensualidades) en euros, PPS y moneda nacional, semestral, todos los países."
+      - name: afiliacion_eu_temporalidad
+        description: "Eurostat lfsa_etpgan: asalariados temporales de 15 a 64 años en % del total de asalariados, por nacionalidad (TOTAL, NAT, FOR)."
+      - name: afiliacion_ocde_kaitz
+        description: "OCDE, DSD_EARNINGS@MIN2AVE: salario mínimo en % del salario medio (MEAN) y mediano (MEDIAN) de los trabajadores a tiempo completo."

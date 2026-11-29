@@ -173,6 +173,54 @@ Como vivimos en España: a seguridade, a saúde, a poboación que chega de fóra
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🗳️</span> Eleccións</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Xerais desde 1977, europeas e municipais: participación, voto por partido e bloque, fragmentación, votos por escano e gañador en cada provincia e municipio.</p>
     </a>
+    <a href="/gl/sociedad/justicia-y-prisiones" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Xustiza, policía e prisións</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Asuntos que entran e quedan pendentes nos xulgados, meses de espera por xurisdición e comunidade, xuíces e policías por habitante, presos por 100.000 habitantes e gasto en orde pública, fronte a Europa.</p>
+    </a>
+    <a href="/gl/sociedad/proteccion-social" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🤝</span> Protección social: axudas e prestacións</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Ingreso Mínimo Vital, rendas mínimas autonómicas, prestacións por desemprego e pensións non contributivas por comunidade e provincia, gasto social fronte á UE e canta pobreza reducen as transferencias.</p>
+    </a>
+    <a href="/gl/sociedad/dependencia-y-cuidados" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🧓</span> Dependencia e coidado dos maiores</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Persoas atendidas e en lista de espera por cada 1.000 maiores, tempo de espera real, residencias e quen o paga.</p>
+    </a>
+    <a href="/gl/sociedad/igualdad-de-genero" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Mulleres e homes: emprego, salarios e poder</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Fenda salarial por hora e anual, emprego e coidados, pensións, mulleres en parlamentos, consellos e alcaldías, e índice de igualdade do EIGE.</p>
+    </a>
+    <a href="/gl/sociedad/violencia-de-genero" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🟣</span> Violencia de xénero</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Mulleres asasinadas desde 2003 por comunidade e provincia, denuncias, ordes de protección denegadas, VioGén, pulseiras, 016 e comparación europea.</p>
+    </a>
+    <a href="/gl/sociedad/jovenes" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🧑‍🎓</span> Mozos: a fenda entre xeracións</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Emancipación, paro, salarios por idade, renda, vivenda e índice de fenda xeracional.</p>
+    </a>
+    <a href="/gl/sociedad/habitos-y-salud-mental" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚭</span> Hábitos de vida, drogas e saúde mental</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Tabaco, obesidade, alcohol, drogas, depresión, suicidio, aborto e vacinación por comunidade, nivel de estudos e fronte a Europa.</p>
+    </a>
+    <a href="/gl/sociedad/universidad" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🎓</span> Universidade</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Estudantes desde 1985, que se estuda, prezo da matrícula por comunidade, bolsas, emprego e base de cotización de cada carreira, abandono, financiamento e profesorado.</p>
+    </a>
+    <a href="/gl/sociedad/escuela-y-profesorado" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏫</span> A escola por dentro</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">PISA por comunidade, repetición, alumnado por aula e por profesor, salario do profesorado, escola infantil 0-2 e gasto por alumno.</p>
+    </a>
+    <a href="/gl/sociedad/atencion-primaria" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏥</span> Atención primaria</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Cita co médico de familia, médicos e enfermeiras, consultas por médico, urxencias, gasto en primaria e relevo dos médicos.</p>
+    </a>
+    <a href="/gl/sociedad/internet-y-banda-ancha" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🌐</span> Internet, banda larga e fenda dixital</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Cobertura de fibra e 5G por municipio, habitantes sen conexión rápida, fenda rural, uso de internet por idade, operadores e IA nas empresas.</p>
+    </a>
+    <a href="/gl/sociedad/congreso" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏛️</span> O Congreso en datos</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Quen se senta no Congreso, que vota, con quen gaña o Goberno, cantas leis aproba e se contesta a tempo as preguntas.</p>
+    </a>
 </div>
 
 <LastRefreshed prefix="Datos actualizados" />

@@ -1,0 +1,13 @@
+contaminante,metrica,umbral,orden,valor,unidad,norma
+NO2,media,Límite vigente,1,40,µg/m³ (media anual),"Directiva 2008/50/CE y Real Decreto 102/2011, anexo I"
+NO2,media,Límite UE 2030,2,20,µg/m³ (media anual),"Directiva (UE) 2024/2881, anexo I, aplicable desde el 1 de enero de 2030"
+NO2,media,Guía OMS 2021,3,10,µg/m³ (media anual),"Directrices mundiales de la OMS sobre la calidad del aire, 2021"
+PM10,media,Límite vigente,1,40,µg/m³ (media anual),"Directiva 2008/50/CE y Real Decreto 102/2011, anexo I"
+PM10,media,Límite UE 2030,2,20,µg/m³ (media anual),"Directiva (UE) 2024/2881, anexo I, aplicable desde el 1 de enero de 2030"
+PM10,media,Guía OMS 2021,3,15,µg/m³ (media anual),"Directrices mundiales de la OMS sobre la calidad del aire, 2021"
+PM2.5,media,Límite vigente,1,25,µg/m³ (media anual),"Directiva 2008/50/CE y Real Decreto 102/2011, anexo I"
+PM2.5,media,Límite UE 2030,2,10,µg/m³ (media anual),"Directiva (UE) 2024/2881, anexo I, aplicable desde el 1 de enero de 2030"
+PM2.5,media,Guía OMS 2021,3,5,µg/m³ (media anual),"Directrices mundiales de la OMS sobre la calidad del aire, 2021"
+PM10,dias_superacion,Límite vigente,1,35,días con media diaria > 50 µg/m³,"Directiva 2008/50/CE y Real Decreto 102/2011, anexo I"
+O3,dias_superacion_3a,Límite vigente,1,25,días con máximo octohorario > 120 µg/m³ (media de 3 años),"Valor objetivo: Directiva 2008/50/CE y Real Decreto 102/2011, anexo I"
+O3,dias_superacion_3a,Límite UE 2030,2,18,días con máximo octohorario > 120 µg/m³ (media de 3 años),"Valor objetivo: Directiva (UE) 2024/2881, anexo I, desde el 1 de enero de 2030"

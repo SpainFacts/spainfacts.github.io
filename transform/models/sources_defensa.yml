@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw_defensa
+    description: "Gasto en defensa (OTAN, Eurostat, Banco Mundial/SIPRI), presupuesto de la Sección 14 Defensa (IGAE en el BOE) y exportaciones de material de defensa (Secretaría de Estado de Comercio), cargados por ingestion/defensa.py"
+    schema: raw
+    tables:
+      - name: defensa_otan
+        description: "OTAN, Defence Expenditure of NATO Countries (última edición, Excel): una fila por hoja, bloque (unidad o categoría), aliado o agregado y año desde 2014; los dos últimos años son estimaciones (es_estimacion). Valores tal cual los publica la OTAN."
+      - name: defensa_cofog
+        description: "Eurostat gov_10a_exp: gasto de las administraciones públicas (S13, total gastos TE) en la función COFOG 02 Defensa y sus grupos (GF0201-GF0205) y en el total de funciones, en % del PIB (PC_GDP) y millones de euros corrientes (MIO_EUR), desde 1995, todos los países y agregados."
+      - name: defensa_bancomundial
+        description: "Banco Mundial (WDI, API v2): gasto militar en % del PIB y en % del gasto público (fuente SIPRI), exportaciones e importaciones de armas en valores indicadores de tendencia del SIPRI (TIV) y población, desde 1960, por país (ISO3) y agregados del Banco Mundial."
+      - name: defensa_presupuesto_estado
+        description: "IGAE, resolución de diciembre publicada en el BOE (Operaciones de ejecución del Presupuesto del Estado): una fila por año, sección y estado (ejecucion: créditos iniciales, modificaciones, créditos definitivos, comprometido, obligaciones reconocidas netas, pagos, pendiente de pago y remanentes; modificaciones: créditos extraordinarios, suplementos, ampliaciones, transferencias, incorporaciones, generados por ingresos, bajas, otras y total). Miles de euros. Desde 2008; falta 2017 (el PDF del BOE de ese año es una imagen)."
+      - name: defensa_exportaciones
+        description: "Secretaría de Estado de Comercio, Estadísticas españolas de exportación de material de defensa (informe anual): exportaciones realizadas de material de defensa por país de destino (nombre en mayúsculas tal como lo publica el informe) y fila TOTAL, en euros corrientes."

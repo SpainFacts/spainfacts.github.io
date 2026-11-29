@@ -1,0 +1,67 @@
+[
+  {
+    "tabla": "cifras_ultimo",
+    "usar": true,
+    "tema": "España en cifras: el último dato de 50 indicadores clave del país, si han mejorado o empeorado en diez años y el puesto de España en la UE",
+    "preguntas": [
+      "¿Qué ha mejorado y qué ha empeorado en España en los últimos diez años?",
+      "¿En qué indicadores está España entre los peores de la Unión Europea?",
+      "¿Cómo está España en cifras este año?",
+      "¿Cuánto ha cambiado la esperanza de vida en diez años?"
+    ],
+    "medidas": [
+      { "columna": "valor", "nombre": "último dato del indicador (cada fila en su unidad)", "unidad": "la de la columna unidad", "tipo": "ratio", "principal": true },
+      { "columna": "dif_10", "nombre": "cambio frente a hace diez años, en la unidad del indicador", "unidad": "la de la columna unidad", "tipo": "ratio" },
+      { "columna": "var_10_pct", "nombre": "variación frente a hace diez años", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "dif_1", "nombre": "cambio frente al año anterior, en la unidad del indicador", "unidad": "la de la columna unidad", "tipo": "ratio" },
+      { "columna": "puesto_ue", "nombre": "puesto de España entre los países de la UE (1 = el mejor)", "unidad": "puesto", "tipo": "indice" },
+      { "columna": "valor_ue27", "nombre": "media de la UE-27", "unidad": "la de la columna unidad_europa", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "nombre", "nombre": "indicador", "total": null },
+      { "columna": "tema", "nombre": "tema", "total": null },
+      { "columna": "evolucion_10", "nombre": "evolución en diez años", "total": null },
+      { "columna": "sentido", "nombre": "si subir es bueno, malo o neutro", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia de SpainFacts sobre tablas oficiales ya publicadas: una fila por indicador con unidades distintas (ver columna unidad); nunca sumar valor entre filas. Cada indicador tiene su último año completo (columna anio). La cifra europea (valor_espana_ue) puede diferir de la nacional."
+  },
+  {
+    "tabla": "cifras_indicadores",
+    "usar": false,
+    "tema": "España en cifras: serie anual de los 50 indicadores del informe con sus variaciones a 1, 5 y 10 años",
+    "preguntas": [],
+    "medidas": [],
+    "tiempo": null,
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Auxiliar de la página España en cifras: mezcla 50 indicadores con unidades distintas en una columna valor; cada uno tiene su tabla temática de origen (columna tabla_origen), que es mejor para responder."
+  },
+  {
+    "tabla": "cifras_europa",
+    "usar": false,
+    "tema": "España en cifras: puesto de España en la UE en los indicadores del informe con comparación europea",
+    "preguntas": [],
+    "medidas": [],
+    "tiempo": null,
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Auxiliar: sale de internacional_europa y transparencia_internacional, que responden mejor a las comparaciones entre países; el resumen está también en cifras_ultimo."
+  },
+  {
+    "tabla": "cifras_textos",
+    "usar": false,
+    "tema": "Nombres y unidades de los indicadores de España en cifras en cinco idiomas",
+    "preguntas": [],
+    "medidas": [],
+    "tiempo": null,
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Auxiliar de las traducciones de la página; no contiene datos."
+  }
+]

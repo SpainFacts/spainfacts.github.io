@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: raw_cargos
+    description: "Diputados y senadores de las Cortes Generales (datos abiertos del Congreso y del Senado), cargados por ingestion/cargos.py"
+    schema: raw
+    tables:
+      - name: cargos_parlamentarios_congreso
+        description: >
+          Congreso de los Diputados, datos abiertos (https://www.congreso.es/es/opendata/diputados):
+          ficheros DiputadosActivos y DiputadosDeBaja de la legislatura vigente, una fila por
+          diputado y alta. Con las Cortes disueltas, los activos son la Diputación Permanente y la
+          composición al disolverse se completa con las bajas en la fecha de disolución
+          (vigente = true). Las bajas anteriores (sustituidos) van con vigente = false.
+          Circunscripción traducida a código INE de provincia en la ingesta.
+      - name: cargos_parlamentarios_senado
+        description: >
+          Senado, datos abiertos: «Senadores desde 1977» (ficopendataservlet tipoFich=10) filtrado
+          por la legislatura vigente y grupos parlamentarios (tipoFich=4). Incluye a quienes
+          sustituyeron a otro senador (el fichero no trae bajas). Procedencia electo o designado,
+          provincia o isla de los electos y comunidad (INE) de los designados. Solo se descarga
+          entre las 02:00 y las 06:00 (Visit-time del robots.txt del Senado); puede no existir en
+          una carga local (CARGOS_SIN_SENADO=1): stg_cargos_senado lo tolera.

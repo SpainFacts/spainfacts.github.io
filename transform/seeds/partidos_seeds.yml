@@ -1,0 +1,63 @@
+version: 2
+
+seeds:
+  - name: partidos_formaciones
+    description: >
+      Equivalencia entre el nombre de cada formación tal como lo escriben el BOE (resoluciones de
+      subvenciones del Ministerio del Interior) y el Tribunal de Cuentas y un nombre corto de
+      partido y su familia política (las familias del seed elecciones_bloques: Derecha y Centro
+      separados). Clave: nombre en mayúsculas, sin tildes, signos -> espacio y sin la llamada de
+      nota final (« (1)»). Hecho a mano el 2026-11-16 con reglas sobre los nombres de las cargas
+      1995-2026 (BOE) y 2007-2020 (Tribunal de Cuentas); las formaciones que no aparecen (grupos
+      parlamentarios, fundaciones, «otras formaciones») no se asignan a ningún partido. Revisar al
+      cargar resoluciones o informes con formaciones nuevas (la prueba de cobertura de
+      partidos_subvenciones_estado avisa).
+    config:
+      column_types:
+        clave: varchar
+        partido: varchar
+        familia: varchar
+    columns:
+      - name: clave
+        description: "Nombre normalizado de la formación (mayúsculas, sin tildes, signos -> espacio)"
+        tests: [unique, not_null]
+      - name: partido
+        description: "Nombre corto del partido (PSC aparte del PSOE; las coaliciones con nombre propio, como UPN-PP, aparte)"
+        tests: [not_null]
+      - name: familia
+        description: "Familia política (seed elecciones_bloques)"
+        tests: [not_null]
+  - name: partidos_tcu_columnas
+    description: >
+      Concepto y ejercicio de cada columna de los cuadros resumen de los informes del Tribunal de
+      Cuentas sobre los partidos (2007-2020), revisados a mano el 2026-11-16 a partir de las
+      cabeceras extraídas del PDF. `pagina` es la del PDF (empezando en 1), `columna` el orden de
+      la columna con importes (0 = la primera) y `cabecera_inicio`, cuando no está vacía, el
+      principio de la cabecera leída (sirve para distinguir dos cuadros apilados en la misma
+      página). Conceptos: subv_estatal, subv_autonomica, cortes_generales, asambleas_autonomicas,
+      entidades_locales, otras_subvenciones, total_publica (recursos públicos ordinarios),
+      subv_electoral, cuotas_afiliados, aportaciones_cargos, donaciones, otros_privados,
+      ingresos_electorales_privados, total_privada, deuda_credito (se suman sus columnas:
+      electoral y ordinaria, hipotecaria y no hipotecaria), deuda_terceros, deuda_total.
+      Hay que añadir filas con cada informe nuevo.
+    config:
+      column_types:
+        informe: varchar
+        pagina: integer
+        columna: integer
+        cabecera_inicio: varchar
+        ejercicio: integer
+        concepto: varchar
+    columns:
+      - name: informe
+        tests: [not_null]
+      - name: concepto
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['subv_estatal', 'subv_autonomica', 'cortes_generales', 'asambleas_autonomicas',
+                         'entidades_locales', 'otras_subvenciones', 'total_publica', 'subv_electoral',
+                         'cuotas_afiliados', 'aportaciones_cargos', 'donaciones', 'otros_privados',
+                         'ingresos_electorales_privados', 'total_privada', 'deuda_credito',
+                         'deuda_terceros', 'deuda_total']

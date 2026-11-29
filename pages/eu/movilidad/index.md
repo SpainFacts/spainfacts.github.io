@@ -174,6 +174,10 @@ Nola mugitzen garen Espainian: erosten diren autoak eta zirkulatzen dutenak, aut
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🛢️</span> Oliobideak eta gasbideak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Exolumen oliobide-sarea, zenbat erregai doan hodiz, itsasontziz edo kamioiz, gasbideak eta birgasifikazio-plantak, eta gasa nondik datorren.</p>
     </a>
+    <a href="/eu/movilidad/seguridad-vial" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚦</span> Bide-segurtasuna</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Trafiko-istripuetako hildakoak eta zaurituak 1970etik: biztanleko eta km-ko, nor hiltzen den, zer bidetan eta zer ordutan, alkohola eta drogak, probintziak eta Europa.</p>
+    </a>
 </div>
 
 <LastRefreshed prefix="Datuak eguneratuta" />

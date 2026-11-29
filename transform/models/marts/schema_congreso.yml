@@ -1,0 +1,439 @@
+version: 2
+
+models:
+  - name: stg_congreso_votaciones
+    description: "Votaciones del Pleno del Congreso (X-XV) con tipo, resultado (mayoría simple o absoluta según la votación) y Gobierno en ejercicio."
+    columns:
+      - name: id_votacion
+        description: "Legislatura-sesión-número."
+        tests: [unique, not_null]
+
+  - name: stg_congreso_votos_grupo
+    description: "Voto de cada grupo parlamentario en cada votación del Pleno (X-XV): síes, noes, abstenciones, no vota y posición mayoritaria."
+
+  - name: stg_congreso_diputados
+    description: "Diputados por legislatura (I-XV) con sexo, edad al tomar posesión (X-XV), si son iniciales o sustitutos y si es su primera legislatura."
+
+  - name: stg_congreso_preguntas
+    description: "Preguntas escritas al Gobierno (XII-XV) con Gobierno destinatario, días hasta la respuesta y si se contestó fuera de plazo."
+    columns:
+      - name: id_iniciativa
+        description: "Número de expediente (184/nnnnnn)."
+        tests: [not_null]
+
+  - name: congreso_legislaturas
+    description: "Una fila por legislatura del Congreso (I-XV): duración, diputados iniciales y sustitutos, mujeres, diputados nuevos, edad media y actividad (votaciones del Pleno X-XV, preguntas escritas XII-XV, leyes aprobadas X-XV), en total y por año de legislatura. Fuente: Congreso de los Diputados (datos abiertos y buscadores de diputados e iniciativas)."
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura (1 = I)."
+        tests: [unique, not_null]
+      - name: legislatura_romano
+        description: "Número en romanos."
+      - name: inicio
+        description: "Fecha de constitución."
+      - name: fin
+        description: "Fecha de fin (disolución)."
+      - name: anio_inicio
+        description: "Año de constitución."
+      - name: anio_fin
+        description: "Año de fin."
+      - name: duracion_anios
+        description: "Duración en años."
+      - name: diputados_iniciales
+        description: "Diputados que tomaron posesión al constituirse la cámara (alta hasta 7 días después)."
+      - name: sustitutos
+        description: "Diputados que entraron después para cubrir vacantes."
+      - name: mujeres_pct
+        description: "Mujeres entre los diputados iniciales, en %."
+      - name: nuevos_pct
+        description: "Diputados iniciales que no habían sido diputados en ninguna legislatura anterior desde la I (por nombre), en %. NULL en la I."
+      - name: edad_media
+        description: "Edad media de los diputados iniciales al tomar posesión, en años (solo X-XV)."
+      - name: votaciones
+        description: "Votaciones del Pleno con datos abiertos (X-XV)."
+      - name: dias_con_votaciones
+        description: "Días con votaciones en el Pleno."
+      - name: votaciones_por_anio
+        description: "Votaciones por año de legislatura."
+      - name: preguntas_escritas
+        description: "Preguntas al Gobierno con respuesta escrita registradas (XII-XV)."
+      - name: preguntas_por_anio
+        description: "Preguntas escritas por año de legislatura."
+      - name: leyes_aprobadas
+        description: "Proyectos y proposiciones de ley aprobados (X-XV)."
+      - name: leyes_por_anio
+        description: "Leyes aprobadas por año de legislatura."
+
+  - name: congreso_grupos_composicion
+    description: "Composición de cada grupo parlamentario por legislatura (I-XV): diputados iniciales, sustitutos, % de mujeres, % de nuevos y edad media. Cada diputado cuenta en su último grupo. Fuente: Congreso, buscador de diputados y fichas."
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura."
+        tests: [not_null]
+      - name: legislatura_romano
+        description: "Número en romanos."
+      - name: grupo
+        description: "Nombre oficial del grupo parlamentario."
+        tests: [not_null]
+      - name: grupo_corto
+        description: "Nombre corto."
+      - name: grupo_siglas
+        description: "Siglas del grupo (X-XV)."
+      - name: siglas_familia
+        description: "Familia política (X-XV; vacía en Mixto y Plural)."
+      - name: bloque
+        description: "Bloque ideológico de la familia (seed elecciones_bloques: Izquierda, Centro, Derecha, Nacionalistas y regionalistas)."
+      - name: color
+        description: "Color del grupo."
+      - name: diputados
+        description: "Diputados iniciales del grupo."
+      - name: sustitutos
+        description: "Diputados que entraron en el grupo después de la constitución."
+      - name: mujeres_pct
+        description: "Mujeres entre los diputados iniciales, en %."
+      - name: nuevos_pct
+        description: "Diputados iniciales en su primera legislatura, en %."
+      - name: edad_media
+        description: "Edad media al tomar posesión (X-XV)."
+
+  - name: congreso_circunscripciones
+    description: "Escaños, mujeres y habitantes por escaño de cada circunscripción (provincia, Ceuta, Melilla) por legislatura (I-XV). Elaboración propia con la población del INE (desde 1996)."
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura."
+        tests: [not_null]
+      - name: legislatura_romano
+        description: "Número en romanos."
+      - name: anio_inicio
+        description: "Año de constitución (año de la población)."
+      - name: cod_prov
+        description: "Código INE de la provincia."
+        tests: [not_null]
+      - name: provincia
+        description: "Nombre de la provincia (mother.territorios)."
+      - name: escanos
+        description: "Diputados iniciales elegidos en la circunscripción."
+      - name: mujeres_pct
+        description: "Mujeres entre ellos, en %."
+      - name: poblacion
+        description: "Población a 1 de enero del año de constitución (INE; desde 1996)."
+      - name: habitantes_por_escano
+        description: "Población / escaños."
+      - name: indice_representacion
+        description: "Parte de los escaños / parte de la población de España (1 = proporcional)."
+
+  - name: congreso_votaciones
+    description: "Votaciones del Pleno del Congreso (X-XV), una fila por votación: tipo, totales, resultado, Gobierno en ejercicio, posición del grupo del presidente y si el Gobierno pierde. Fuente: datos abiertos de votaciones del Congreso."
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura."
+        tests: [not_null]
+      - name: fecha
+        description: "Fecha de la votación."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: id_votacion
+        description: "Legislatura-sesión-número de votación."
+        tests: [unique, not_null]
+      - name: sesion
+        description: "Número de sesión plenaria."
+      - name: numero
+        description: "Número de la votación en la sesión."
+      - name: tipo
+        description: "Tipo de votación según el título (Proposiciones no de ley, Mociones, Convalidación de decretos-ley, Leyes..., Investidura...)."
+      - name: titulo
+        description: "Título del punto del orden del día."
+      - name: texto
+        description: "Texto del expediente votado (recortado a 400 caracteres)."
+      - name: asentimiento
+        description: "Aprobada por asentimiento, sin voto individual."
+      - name: requiere_mayoria_absoluta
+        description: "Votación de conjunto de ley orgánica o investidura en primera votación (176 síes)."
+      - name: a_favor
+        description: "Votos a favor."
+      - name: en_contra
+        description: "Votos en contra."
+      - name: abstenciones
+        description: "Abstenciones."
+      - name: no_votan
+        description: "Diputados que no votan."
+      - name: resultado
+        description: "Aprobada o Rechazada (calculado con los totales)."
+      - name: aprobada
+        description: "Resultado = Aprobada."
+      - name: presidente
+        description: "Presidente del Gobierno ese día."
+      - name: partido_presidente
+        description: "Partido del presidente."
+      - name: en_funciones
+        description: "Gobierno en funciones."
+      - name: posicion_gobierno
+        description: "Posición mayoritaria del grupo del presidente (Sí, No, Abstención, Dividido, No vota)."
+      - name: gobierno_pierde
+        description: "El grupo del presidente votó Sí y se rechazó, o No y se aprobó."
+
+  - name: congreso_grupos_voto
+    description: "Cómo vota cada grupo parlamentario por legislatura (X-XV): % de votaciones en Sí, No y Abstención, participación, disciplina, % en el lado ganador y % de coincidencia con el grupo del Gobierno. Elaboración propia con los datos abiertos de votaciones."
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura."
+        tests: [not_null]
+      - name: legislatura_romano
+        description: "Número en romanos."
+      - name: grupo_siglas
+        description: "Siglas del grupo."
+        tests: [not_null]
+      - name: grupo
+        description: "Nombre oficial."
+      - name: grupo_corto
+        description: "Nombre corto."
+      - name: siglas_familia
+        description: "Familia política."
+      - name: bloque
+        description: "Bloque (elecciones_bloques)."
+      - name: color
+        description: "Color del grupo."
+      - name: es_mixto
+        description: "Grupo que reúne partidos distintos."
+      - name: diputados_mediana
+        description: "Mediana de diputados del grupo llamados a votar."
+      - name: votaciones
+        description: "Votaciones con voto individual."
+      - name: si_pct
+        description: "% de votaciones en que la mayoría del grupo votó Sí."
+      - name: no_pct
+        description: "% en que votó No."
+      - name: abstencion_pct
+        description: "% en que se abstuvo."
+      - name: dividido_pct
+        description: "% en que el grupo se dividió a partes iguales."
+      - name: participacion_pct
+        description: "Votos emitidos sobre diputados del grupo llamados a votar, en %."
+      - name: disciplina_pct
+        description: "Media de la parte de los diputados del grupo que votaron como su mayoría, en %."
+      - name: lado_ganador_pct
+        description: "% de votaciones (en que votó Sí o No) en que el grupo votó como el resultado final."
+      - name: coincide_gobierno_pct
+        description: "% de votaciones en que el grupo votó como el grupo del presidente del Gobierno (NULL para el propio grupo)."
+
+  - name: congreso_coincidencia
+    description: "Matriz de coincidencia de voto entre pares de grupos parlamentarios por legislatura (X-XV), observada y esperada si cada grupo votara al azar con sus frecuencias. Sin los grupos Mixto y Plural. Elaboración propia."
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura."
+        tests: [not_null]
+      - name: legislatura_romano
+        description: "Número en romanos."
+      - name: grupo_a
+        description: "Siglas del primer grupo."
+      - name: grupo_a_nombre
+        description: "Nombre corto del primer grupo."
+      - name: grupo_b
+        description: "Siglas del segundo grupo."
+      - name: grupo_b_nombre
+        description: "Nombre corto del segundo grupo."
+      - name: orden_a
+        description: "Orden del primer grupo."
+      - name: orden_b
+        description: "Orden del segundo grupo."
+      - name: votaciones_comunes
+        description: "Votaciones en que los dos grupos tuvieron posición (Sí, No o Abstención)."
+      - name: coincidencia_pct
+        description: "% de esas votaciones en que votaron lo mismo."
+      - name: coincidencia_esperada_pct
+        description: "% esperado si votaran al azar con sus propias frecuencias."
+
+  - name: congreso_apoyos_gobierno
+    description: "Con quién saca adelante el Gobierno las votaciones que apoya (X-XV): para cada legislatura, presidente y grupo, % de las votaciones aprobadas con el Sí del grupo del presidente en que el grupo votó también Sí y % en que sus síes fueron decisivos. Elaboración propia."
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura."
+        tests: [not_null]
+      - name: legislatura_romano
+        description: "Número en romanos."
+      - name: presidente
+        description: "Presidente del Gobierno."
+      - name: partido_presidente
+        description: "Partido del presidente."
+      - name: grupo_siglas
+        description: "Siglas del grupo."
+        tests: [not_null]
+      - name: grupo_corto
+        description: "Nombre corto del grupo."
+      - name: siglas_familia
+        description: "Familia política."
+      - name: bloque
+        description: "Bloque."
+      - name: color
+        description: "Color."
+      - name: es_mixto
+        description: "Grupo que reúne partidos distintos."
+      - name: votaciones
+        description: "Votaciones aprobadas con el Sí del grupo del presidente en las que el grupo estuvo llamado a votar."
+      - name: apoyo_pct
+        description: "% en que la mayoría del grupo votó Sí."
+      - name: decisivo_pct
+        description: "% en que sin los síes del grupo la votación no habría salido."
+
+  - name: congreso_iniciativas_legislativas
+    description: "Proyectos y proposiciones de ley e iniciativas legislativas populares del Congreso (X-XV), una fila por iniciativa: origen, si es orgánica, fechas, resultado agrupado y días de tramitación de las aprobadas. Fuente: buscador de iniciativas del Congreso."
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura."
+        tests: [not_null]
+      - name: legislatura_romano
+        description: "Número en romanos."
+      - name: id_iniciativa
+        description: "Número de expediente."
+        tests: [not_null]
+      - name: origen
+        description: "Proyecto de ley del Gobierno, proposición de grupos, de diputados, del Senado, de comunidades autónomas o iniciativa legislativa popular."
+      - name: titulo
+        description: "Título de la iniciativa."
+      - name: autor
+        description: "Autor."
+      - name: es_organica
+        description: "Ley orgánica según el título."
+      - name: fecha_presentada
+        description: "Fecha de registro."
+      - name: mes_cierre
+        description: "Primer día del mes de cierre de la tramitación."
+      - name: anio_cierre
+        description: "Año de cierre."
+      - name: resultado
+        description: "Resultado de la tramitación tal como lo da el Congreso."
+      - name: estado
+        description: "Resultado agrupado: Aprobada, Caducada, Rechazada, Retirada, No admitida, Unida a otra, Sin cerrar, Otro."
+      - name: aprobada
+        description: "Aprobada (con o sin modificaciones)."
+      - name: dias_tramitacion
+        description: "Días del registro al cierre (día 15 del mes de cierre; ±15 días), solo aprobadas."
+
+  - name: congreso_preguntas_resumen
+    description: "Preguntas escritas al Gobierno por legislatura, Gobierno y grupo que pregunta (XII-XV), con fila 'Total': registradas, contestadas, caducadas, mediana de días hasta que el BOCG publica la respuesta y % en más de 60 días. El plazo del Gobierno se mide en congreso_preguntas_plazo. Elaboración propia."
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura."
+        tests: [not_null]
+      - name: legislatura_romano
+        description: "Número en romanos."
+      - name: presidente
+        description: "Presidente del Gobierno el día de la calificación."
+      - name: partido_presidente
+        description: "Partido del presidente."
+      - name: grupo_siglas
+        description: "Siglas del grupo de los autores ('Total' para todos)."
+        tests: [not_null]
+      - name: grupo_corto
+        description: "Nombre corto del grupo."
+      - name: siglas_familia
+        description: "Familia política."
+      - name: bloque
+        description: "Bloque."
+      - name: preguntas
+        description: "Preguntas registradas y calificadas."
+      - name: contestadas
+        description: "Preguntas contestadas."
+      - name: contestadas_pct
+        description: "Contestadas sobre registradas, en %."
+      - name: caducadas
+        description: "Caducadas (normalmente por la disolución)."
+      - name: retiradas
+        description: "Retiradas por sus autores."
+      - name: mediana_dias_cierre
+        description: "Mediana de días naturales de la calificación al cierre (publicación de la respuesta en el BOCG), contestadas. Incluye la publicación de la pregunta y la de la respuesta: no es el tiempo de respuesta del Gobierno."
+      - name: mas_de_60_dias_pct
+        description: "Contestadas cuyo cierre llega más de 60 días naturales después de la calificación, en %."
+
+  - name: congreso_preguntas_mensual
+    description: "Preguntas escritas al Gobierno por mes de calificación (XII-XV): registradas, contestadas y mediana de días hasta que el BOCG publica la respuesta. Elaboración propia."
+    columns:
+      - name: fecha
+        description: "Primer día del mes de calificación."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: legislatura
+        description: "Número de la legislatura."
+      - name: presidente
+        description: "Presidente del Gobierno ese mes."
+      - name: preguntas
+        description: "Preguntas calificadas ese mes."
+      - name: contestadas
+        description: "De ellas, contestadas."
+      - name: contestadas_pct
+        description: "Contestadas, en %."
+      - name: mediana_dias_cierre
+        description: "Mediana de días naturales de la calificación a la publicación de la respuesta (contestadas)."
+
+  - name: congreso_preguntas_plazo
+    description: "Plazo de respuesta del Gobierno a las preguntas escritas por legislatura y Gobierno (XII-XV), medido en una muestra aleatoria de fichas de preguntas: % contestadas en más de 20 días hábiles desde la publicación de la pregunta (art. 190 del Reglamento del Congreso), intervalo de confianza, % al límite y medianas de cada tramo. Elaboración propia (docs/elaboracion-propia/congreso.md)."
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura."
+        tests: [not_null]
+      - name: legislatura_romano
+        description: "Número en romanos."
+      - name: presidente
+        description: "Presidente del Gobierno el día de la publicación de la pregunta."
+        tests: [not_null]
+      - name: muestra
+        description: "Preguntas de la muestra (fichas leídas con pregunta)."
+      - name: contestadas
+        description: "De ellas, contestadas (la base de los porcentajes)."
+      - name: fuera_plazo
+        description: "Contestadas en más de 20 días hábiles desde la publicación."
+      - name: fuera_plazo_pct
+        description: "Fuera de plazo, en % de las contestadas de la muestra."
+      - name: ic95_pp
+        description: "Semiamplitud del intervalo de confianza al 95 % de fuera_plazo_pct, en puntos porcentuales (aproximación normal con corrección de Agresti-Coull)."
+      - name: al_limite_pct
+        description: "Contestadas entre el día hábil 15 y el 20 del plazo, en %."
+      - name: mediana_dias_habiles
+        description: "Mediana de días hábiles de la publicación de la pregunta a la llegada de la respuesta."
+      - name: mediana_dias_naturales
+        description: "Lo mismo en días naturales."
+      - name: mediana_dias_calificacion_publicacion
+        description: "Mediana de días naturales de la calificación por la Mesa a la publicación de la pregunta en el BOCG."
+      - name: mediana_dias_publicacion_respuesta
+        description: "Mediana de días naturales de la llegada de la respuesta a su publicación en el BOCG (cierre)."
+      - name: fuera_plazo_cierre_pct
+        description: "Lo que saldría como fuera de plazo contando de la calificación al cierre (lo único que permite el export del buscador), en %: mide el sesgo de esa aproximación."
+
+  - name: congreso_preguntas_plazo_dias
+    description: "Distribución de los días hábiles de la publicación de la pregunta a la llegada de la respuesta del Gobierno, por legislatura (muestra de fichas, XII-XV). Elaboración propia."
+    columns:
+      - name: legislatura
+        description: "Número de la legislatura."
+        tests: [not_null]
+      - name: dias_habiles
+        description: "Días hábiles (30 = 30 o más)."
+        tests: [not_null]
+      - name: preguntas
+        description: "Preguntas contestadas de la muestra con esos días."
+      - name: preguntas_pct
+        description: "En % de las contestadas de la muestra de esa legislatura."
+
+  - name: congreso_presupuesto_cortes
+    description: "Gasto de la sección 02 Cortes Generales del Presupuesto del Estado por año (2008-), en millones de euros corrientes y reales y en euros por habitante. Fuente: IGAE, ejecución de diciembre publicada en el BOE; INE (deflactor y población)."
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [unique, not_null]
+      - name: credito_inicial_meur
+        description: "Crédito inicial, millones de euros corrientes."
+      - name: obligaciones_meur
+        description: "Obligaciones reconocidas (gasto), millones de euros corrientes."
+      - name: obligaciones_meur_real
+        description: "Obligaciones reconocidas en millones de euros del año base."
+      - name: obligaciones_eur_hab
+        description: "Euros corrientes por habitante."
+      - name: obligaciones_eur_hab_real
+        description: "Euros del año base por habitante."
+      - name: anio_base
+        description: "Año de los euros constantes."
+      - name: poblacion
+        description: "Población de España a 1 de enero."
+      - name: boe
+        description: "Identificador del BOE de la resolución de la IGAE."

@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: raw_condiciones
+    description: "Condiciones de trabajo: accidentes, enfermedades profesionales, huelgas y convenios (Ministerio de Trabajo, Anuario de Estadísticas), Eurostat, OIT, OCDE e INE (ETCL), cargados por ingestion/condiciones.py"
+    schema: raw
+    tables:
+      - name: condiciones_anuario_atr
+        description: "Ministerio de Trabajo, Anuario de Estadísticas, Accidentes de Trabajo (ATR), anuarios 2014 en adelante: accidentes con baja por gravedad (jornada e in itinere) e índices de incidencia (generales y de mortales) por territorio (España, comunidad, provincia; códigos INE) o por sector (Total, Agrario, Industria, Construcción, Servicios), en formato largo con el anuario de origen."
+      - name: condiciones_anuario_epr
+        description: "Ministerio de Trabajo, Anuario, Enfermedades Profesionales (EPR, datos de CEPROSS): partes comunicados con y sin baja (España, EPR-1) e índice de incidencia por 100.000 trabajadores por comunidad (EPR-8)."
+      - name: condiciones_anuario_hue
+        description: "Ministerio de Trabajo, Anuario, Huelgas y Cierres Patronales (HUE-1), anuarios 2002 en adelante: huelgas desarrolladas, trabajadores participantes y jornadas no trabajadas por año (unidades, ya pasadas de miles a unidades)."
+      - name: condiciones_anuario_cct
+        description: "Ministerio de Trabajo, Anuario, Convenios Colectivos (CCT-1 de 2002-2012 y CCT-5 desde 2013, total de convenios con efectos económicos): convenios, empresas, trabajadores, variación salarial pactada y revisada (%) y jornada media pactada (horas/año); `provisional` marca los años con (*)."
+      - name: condiciones_eurostat
+        description: "Eurostat: hsw_n2_02 y hsw_n2_01 (accidentes mortales y no mortales, tasa de incidencia estandarizada por 100.000 trabajadores), lfsa_ewhan2 (horas efectivas semanales, ocupados 15-64), lfsa_ehomp (trabaja desde casa habitual u ocasionalmente, % de ocupados 15-64), lfsa_eppgai (parcial involuntaria, % del empleo a tiempo parcial 15-64). Formato largo (indicador, geo, anio, valor)."
+      - name: condiciones_ilo_huelgas
+        description: "OIT, ILOSTAT STR_DAYS_ECO_RT_A: días no trabajados por huelgas y cierres por 1.000 trabajadores, filas de total por clasificación y fuente (ISO3)."
+      - name: condiciones_ocde_sindicatos
+        description: "OCDE/AIAS ICTWSS: DF_TUD (afiliación sindical, % de asalariados) y DF_CBC (asalariados cubiertos por la negociación colectiva, %), por país (ISO3) y año."
+      - name: condiciones_ine_etcl
+        description: "INE, Encuesta Trimestral de Coste Laboral, tabla 6063: horas pactadas, pagadas, efectivas, no trabajadas y extraordinarias por trabajador y mes, ambas jornadas, industria, construcción y servicios, por comunidad y total nacional, trimestral desde 2008."

@@ -161,6 +161,12 @@ SELECT * FROM ${liquidaciones} ORDER BY anio DESC LIMIT 1
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Quantes reclamacions per informació denegada resol el Consell de Transparència, en quantes dóna la raó al ciutadà i quins ministeris n'acumulen més.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Mostra les reclamacions →</span>
     </a>
+    <a href="/ca/transparencia/financiacion-de-partidos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
+        <span class="text-3xl" aria-hidden="true">💶</span>
+        <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">De què viuen els partits</h3>
+        <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Subvencions de l'Estat, diners públics i privats, donacions i deute dels partits; euros per vot i escó.</p>
+        <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Mostra el finançament →</span>
+    </a>
 </Grid>
 
 Les fonts de dades obertes d'Espanya són recollides a [Dades obertes a Espanya](/ca/varios/datos-abiertos).

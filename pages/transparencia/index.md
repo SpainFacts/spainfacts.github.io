@@ -195,6 +195,14 @@ SELECT * FROM ${liquidaciones} ORDER BY anio DESC LIMIT 1
         <p class="mb-0 text-sm text-slate-600 dark:text-slate-400">Cuántas reclamaciones por información denegada resuelve el Consejo de Transparencia, en cuántas da la razón al ciudadano y qué ministerios acumulan más.</p>
         <span class="sf-card-cta">Ver las reclamaciones →</span>
     </a>
+    <a href="/transparencia/financiacion-de-partidos" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>
+        </div>
+        <h3 class="mt-3 text-base font-bold text-slate-900 dark:text-white">De qué viven los partidos</h3>
+        <p class="mb-0 text-sm text-slate-600 dark:text-slate-400">Subvenciones del Estado, dinero público y privado, donaciones y deuda de los partidos; euros por voto y escaño.</p>
+        <span class="sf-card-cta">Ver la financiación →</span>
+    </a>
 </Grid>
 
 <div class="sf-sources-footer">

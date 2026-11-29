@@ -1,0 +1,214 @@
+[
+  {
+    "tabla": "riqueza_eff_hogares",
+    "usar": true,
+    "tema": "Riqueza neta y renta de los hogares en España según su renta, edad, trabajo, estudios y vivienda, en cada oleada de la Encuesta Financiera de las Familias",
+    "preguntas": [
+      "¿Cuánta riqueza tiene un hogar mediano en España?",
+      "¿Cuánto patrimonio tienen los propietarios frente a los inquilinos?",
+      "¿Cuánta riqueza tienen los hogares con más renta?",
+      "¿Ha bajado la riqueza de las familias desde 2008?"
+    ],
+    "medidas": [
+      { "columna": "riqueza_mediana_eur_real", "nombre": "riqueza neta mediana del hogar, descontada la inflación", "unidad": "€", "tipo": "media", "principal": true },
+      { "columna": "riqueza_media_eur_real", "nombre": "riqueza neta media del hogar, descontada la inflación", "unidad": "€", "tipo": "media" },
+      { "columna": "renta_mediana_eur_real", "nombre": "renta bruta anual mediana del hogar, descontada la inflación", "unidad": "€", "tipo": "media" },
+      { "columna": "renta_media_eur_real", "nombre": "renta bruta anual media del hogar, descontada la inflación", "unidad": "€", "tipo": "media" },
+      { "columna": "hogares_pct", "nombre": "porcentaje de hogares del grupo", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "dimension", "nombre": "característica del hogar", "total": "Total" },
+      { "columna": "categoria", "nombre": "grupo de hogares", "total": "Todos los hogares" }
+    ],
+    "filtros": [],
+    "notas": "Banco de España, EFF: oleadas 2002, 2005, 2008, 2011, 2014, 2017, 2020, 2022 y 2024 (no anual). Riqueza neta = activos reales y financieros menos deudas, sin vehículos. Euros constantes con el IPC del INE."
+  },
+  {
+    "tabla": "riqueza_brecha_edad",
+    "usar": true,
+    "tema": "Brecha de riqueza entre hogares jóvenes y mayores y años de renta que equivale su riqueza (elaboración propia con la Encuesta Financiera de las Familias)",
+    "preguntas": [
+      "¿Cuántas veces más riqueza tienen los mayores que los jóvenes?",
+      "¿Cuánta riqueza tienen los hogares de menores de 35 años?",
+      "¿Cuántos años de sueldo vale la riqueza de un hogar joven?",
+      "¿Ha crecido la brecha de riqueza entre generaciones?"
+    ],
+    "medidas": [
+      { "columna": "veces_menor_35", "nombre": "veces que la riqueza neta mediana del grupo multiplica la de los hogares menores de 35 años", "unidad": "veces", "tipo": "ratio", "principal": true },
+      { "columna": "veces_menor_35_media", "nombre": "veces que la riqueza neta media del grupo multiplica la de los hogares menores de 35 años", "unidad": "veces", "tipo": "ratio" },
+      { "columna": "anios_de_renta", "nombre": "años de renta mediana que equivale la riqueza neta mediana", "unidad": "años", "tipo": "ratio" },
+      { "columna": "riqueza_mediana_eur_real", "nombre": "riqueza neta mediana del hogar, descontada la inflación", "unidad": "€", "tipo": "media" },
+      { "columna": "riqueza_media_eur_real", "nombre": "riqueza neta media del hogar, descontada la inflación", "unidad": "€", "tipo": "media" },
+      { "columna": "renta_mediana_eur_real", "nombre": "renta bruta anual mediana del hogar, descontada la inflación", "unidad": "€", "tipo": "media" },
+      { "columna": "hogares_pct", "nombre": "porcentaje de hogares con cabeza de familia de esa edad", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "grupo_edad", "nombre": "edad del cabeza de familia", "total": "Todos los hogares" }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia (docs/elaboracion-propia/riqueza.md): cocientes de medianas del Banco de España, no medianas de cocientes. En 2014 y 2017 la mediana de los jóvenes es de pocos miles de euros y el cociente con medianas se dispara."
+  },
+  {
+    "tabla": "riqueza_eff_tenencia",
+    "usar": true,
+    "tema": "Qué porcentaje de hogares tiene vivienda, otras propiedades, acciones, fondos, planes de pensiones o deudas",
+    "preguntas": [
+      "¿Cuántos hogares tienen acciones en bolsa?",
+      "¿Qué porcentaje de familias es propietaria de su vivienda?",
+      "¿Cuántos hogares tienen un plan de pensiones?",
+      "¿Cuántas familias tienen alguna deuda?"
+    ],
+    "medidas": [
+      { "columna": "hogares_pct", "nombre": "porcentaje de hogares que tienen el activo o la deuda", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "tipo", "nombre": "tipo (activo real, activo financiero o deuda)", "total": null },
+      { "columna": "activo", "nombre": "activo o deuda", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Banco de España, EFF, todos los hogares. Oleadas 2002, 2005, 2011, 2014, 2017, 2020, 2022 y 2024 (falta 2008)."
+  },
+  {
+    "tabla": "riqueza_concentracion",
+    "usar": true,
+    "tema": "Cuánta riqueza tienen los hogares más ricos y la mitad menos rica, y el Gini de la riqueza, en España y la zona euro",
+    "preguntas": [
+      "¿Qué parte de la riqueza tiene el 10 % más rico en España?",
+      "¿Está la riqueza más concentrada en España que en Alemania?",
+      "¿Cuál es el coeficiente de Gini de la riqueza en España?",
+      "¿Cuánta riqueza tiene la mitad más pobre de los hogares?"
+    ],
+    "medidas": [
+      { "columna": "riqueza_top10_pct", "nombre": "parte de la riqueza neta del 10 % de hogares más ricos", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "riqueza_top5_pct", "nombre": "parte de la riqueza neta del 5 % de hogares más ricos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "riqueza_mitad_inferior_pct", "nombre": "parte de la riqueza neta de la mitad de hogares menos rica", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "gini_riqueza", "nombre": "coeficiente de Gini de la riqueza neta", "unidad": "índice 0-100", "tipo": "indice" },
+      { "columna": "riqueza_mediana_hogar_eur", "nombre": "riqueza neta mediana por hogar", "unidad": "€", "tipo": "media", "real": "riqueza_mediana_hogar_eur_real" },
+      { "columna": "riqueza_media_hogar_eur", "nombre": "riqueza neta media por hogar", "unidad": "€", "tipo": "media", "real": "riqueza_media_hogar_eur_real" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "trimestral", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "BCE, cuentas distributivas de la riqueza (DWA), solo países de la zona euro; EA es la zona euro. España desde el cuarto trimestre de 2011."
+  },
+  {
+    "tabla": "riqueza_balance_habitante",
+    "usar": true,
+    "tema": "Qué tienen (vivienda, depósitos, acciones, fondos) y qué deben los hogares por habitante en España y la zona euro",
+    "preguntas": [
+      "¿Cuánto dinero tienen los españoles en depósitos por habitante?",
+      "¿Qué parte del patrimonio de las familias es vivienda?",
+      "¿Cuánto deben los hogares por habitante en hipotecas?",
+      "¿Cuál es la riqueza neta por habitante en España frente a Francia?"
+    ],
+    "medidas": [
+      { "columna": "eur_hab_real", "nombre": "euros por habitante, descontada la inflación", "unidad": "€ por habitante", "tipo": "nivel", "principal": true },
+      { "columna": "eur_hab", "nombre": "euros por habitante", "unidad": "€ por habitante", "tipo": "nivel", "real": "eur_hab_real" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "trimestral", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "partida", "nombre": "partida del balance", "total": null, "defecto": "Riqueza neta" },
+      { "columna": "lado", "nombre": "activo, pasivo o neto", "total": null }
+    ],
+    "filtros": [],
+    "notas": "BCE, DWA. Los totales (activos, pasivos, riqueza neta) no se suman con sus componentes. Euros constantes con el IPCA de cada país; NULL en el año en curso."
+  },
+  {
+    "tabla": "riqueza_ahorro_deuda_paises",
+    "usar": true,
+    "tema": "Tasa de ahorro, deuda y activos financieros netos de los hogares en % de su renta, por país europeo y año",
+    "preguntas": [
+      "¿Cuánto ahorran las familias españolas al año?",
+      "¿Qué país de la UE ahorra más?",
+      "¿Cuánta deuda tienen los hogares españoles sobre su renta?",
+      "¿Están los hogares españoles más endeudados que en 2007?"
+    ],
+    "medidas": [
+      { "columna": "tasa_ahorro_pct", "nombre": "tasa de ahorro bruto de los hogares", "unidad": "% de la renta disponible", "tipo": "porcentaje", "principal": true },
+      { "columna": "deuda_renta_pct", "nombre": "préstamos de los hogares sobre su renta disponible", "unidad": "% de la renta disponible", "tipo": "porcentaje" },
+      { "columna": "activos_financieros_netos_renta_pct", "nombre": "activos financieros netos de los hogares sobre su renta disponible", "unidad": "% de la renta disponible", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat nasa_10_ki, hogares e ISFLSH. La UE-27 es cod_pais = EU27_2020."
+  },
+  {
+    "tabla": "riqueza_ahorro_trimestral",
+    "usar": true,
+    "tema": "Tasa de ahorro de los hogares trimestre a trimestre en España y Europa",
+    "preguntas": [
+      "¿Cuál es la tasa de ahorro de los hogares este trimestre?",
+      "¿Cuánto ahorraron las familias en la pandemia?",
+      "¿Ahorran más los hogares españoles que los franceses?"
+    ],
+    "medidas": [
+      { "columna": "tasa_ahorro_pct", "nombre": "tasa de ahorro bruto de los hogares (desestacionalizada)", "unidad": "% de la renta disponible", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "trimestral", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat nasq_10_ki, serie desestacionalizada y corregida de calendario. La UE-27 es cod_pais = EU27_2020."
+  },
+  {
+    "tabla": "riqueza_tipos_interes",
+    "usar": true,
+    "tema": "Euríbor a 12 meses y tipos de interés de las hipotecas nuevas en España y la zona euro",
+    "preguntas": [
+      "¿Cuánto está el euríbor?",
+      "¿Qué tipo de interés tienen las hipotecas nuevas en España?",
+      "¿Son más caras las hipotecas en España que en Alemania?",
+      "¿Cuánto cuesta una hipoteca a tipo fijo?"
+    ],
+    "medidas": [
+      { "columna": "tipo_pct", "nombre": "tipo de interés anual", "unidad": "%", "tipo": "tasa", "principal": true }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "serie", "nombre": "serie de tipo de interés", "total": null, "defecto": "Hipotecas nuevas: tipo medio" }
+    ],
+    "filtros": [],
+    "notas": "BCE: MIR (coste de financiación de los préstamos nuevos a hogares para vivienda) y FM (euríbor a 12 meses, media mensual, cod_pais EA)."
+  }
+]

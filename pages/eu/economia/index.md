@@ -258,6 +258,34 @@ Hileko batez besteko soldata gordina, inflazioa kenduta. [Hazkundea, sektoreak e
         <div class="font-semibold"><span aria-hidden="true">🏗️</span> Eraikuntza</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">2007ko burbuila, kolapsoa eta susperraldia: enplegua, lizitatutako obra publikoa, ikus-onetsitako etxebizitzak eta zementua EBrekin alderatuta</div>
     </a>
+    <a href="/eu/economia/afiliacion-y-contratos" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">📝</span> Afiliazioa, kontratuak eta gutxieneko soldata</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Gizarte Segurantzako afiliatuak sektore, lurralde, adin eta nazionalitatearen arabera, kontratu mugagabeak eta aldi baterakoak lan-erreformaren aurretik eta ondoren, gutxieneko soldata euro konstantetan 1980az geroztik, Kaitz indizea eta ABEEE (ERTE)</div>
+    </a>
+    <a href="/eu/economia/condiciones-de-trabajo" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🦺</span> Lan-baldintzak</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Lan-istripuak eta heriotzak 100.000 langileko, lanbide-gaixotasunak, orduak, telelana, hitzarmenak inflazioaren aldean, sindikatuak eta grebak</div>
+    </a>
+    <a href="/eu/economia/productividad" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🧮</span> Produktibitatea eta Europarekiko konbergentzia</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Zergatik ez den Espainia EBko batez bestekora iristen: orduko produktibitatea, orduak, enplegua, inbertsioa, soldatak, enpresa-tamaina eta erkidegoak</div>
+    </a>
+    <a href="/eu/economia/riqueza-de-los-hogares" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🏦</span> Etxeen aberastasuna, aurrezkia eta zorra</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Etxeen aberastasun garbia inflazioa kenduta, gazteen eta adinekoen arteko arrakala, familiek zer aktibo dituzten, kontzentrazioa eurogunearen aldean, aurrezkia, zorra eta hipoteken interes-tasak</div>
+    </a>
+    <a href="/eu/economia/coste-de-la-vida" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🧺</span> Bizi-kostua</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Zenbat igo diren produktuak, zenbat balio duten eurotan eta lan-minututan, inflazioa diru-sarreren arabera eta Espainia garestia den Europarekin alderatuta</div>
+    </a>
+    <a href="/eu/economia/socios-e-inversion-extranjera" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🤝</span> Merkataritza-bazkideak eta atzerriko inbertsioa</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Norekin egiten du merkataritza Espainiak, zer saltzen eta erosten duen, nondik datorren energia, Txinarekiko mendekotasuna, ordainketa-balantza eta atzerriko inbertsioa</div>
+    </a>
+    <a href="/eu/economia/ciencia-e-innovacion" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🔬</span> Zientzia eta berrikuntza</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Nork ordaintzen duen I+G, I+G+B aurrekontutik zenbat gastatzen den benetan, Europarekiko atzerapen-urteak, ikertzaileak, patenteak eta enpresa berritzaileak</div>
+    </a>
 </Grid>
 
 ---

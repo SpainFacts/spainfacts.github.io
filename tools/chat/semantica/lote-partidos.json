@@ -1,0 +1,133 @@
+[
+  {
+    "tabla": "partidos_subvenciones_anual",
+    "usar": true,
+    "tema": "Subvención anual del Estado a los partidos políticos, total y por habitante",
+    "preguntas": [
+      "¿Cuánto dinero da el Estado a los partidos políticos cada año?",
+      "¿Cuánto pagamos por habitante para financiar a los partidos?",
+      "¿Ha bajado la subvención a los partidos desde la crisis?"
+    ],
+    "medidas": [
+      { "columna": "subv_total_eur", "nombre": "subvención estatal a los partidos", "unidad": "€", "tipo": "flujo", "principal": true, "real": "subv_total_eur_real" },
+      { "columna": "subv_total_eur_real", "nombre": "subvención estatal a los partidos descontada la inflación", "unidad": "€ constantes", "tipo": "flujo" },
+      { "columna": "subv_eur_hab_real", "nombre": "subvención estatal a los partidos por habitante descontada la inflación", "unidad": "€ constantes por habitante", "tipo": "ratio" },
+      { "columna": "subv_funcionamiento_eur", "nombre": "subvención para funcionamiento ordinario", "unidad": "€", "tipo": "flujo" },
+      { "columna": "subv_seguridad_eur", "nombre": "subvención para gastos de seguridad", "unidad": "€", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Resoluciones trimestrales del Ministerio del Interior en el BOE desde 1996. 2004 y 2006 están incompletos (es_completo falso) porque el BOE no publicó todos los trimestres; 2005 no tiene dato. El último año está en curso."
+  },
+  {
+    "tabla": "partidos_subvenciones_estado",
+    "usar": true,
+    "tema": "Subvención anual del Estado a cada partido con representación en el Congreso",
+    "preguntas": [
+      "¿Cuánto dinero recibe el PP del Estado al año?",
+      "¿Qué partido recibe más subvención estatal?",
+      "¿Cuánto cobra Vox de subvención pública?",
+      "¿Cómo ha cambiado la subvención al PSOE?"
+    ],
+    "medidas": [
+      { "columna": "subv_total_eur", "nombre": "subvención estatal al partido", "unidad": "€", "tipo": "flujo", "principal": true, "real": "subv_total_eur_real" },
+      { "columna": "subv_total_eur_real", "nombre": "subvención estatal al partido descontada la inflación", "unidad": "€ constantes", "tipo": "flujo" },
+      { "columna": "subv_funcionamiento_eur", "nombre": "subvención para funcionamiento ordinario", "unidad": "€", "tipo": "flujo" },
+      { "columna": "subv_seguridad_eur", "nombre": "subvención para gastos de seguridad", "unidad": "€", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "partido", "nombre": "partido", "total": null },
+      { "columna": "familia", "nombre": "familia política", "total": null },
+      { "columna": "bloque", "nombre": "bloque político", "total": null }
+    ],
+    "filtros": [],
+    "notas": "BOE (Ministerio del Interior) desde 1996. Las coaliciones cobran por partidos (PSC aparte del PSOE; cada partido de Sumar o Unidas Podemos por separado). Años con es_completo falso tienen trimestres sin publicar."
+  },
+  {
+    "tabla": "partidos_subvenciones_por_voto",
+    "usar": true,
+    "tema": "Cuánto dinero público recibe cada partido por voto y por escaño en cada legislatura (elaboración propia)",
+    "preguntas": [
+      "¿Cuánto cobra un partido por cada voto?",
+      "¿Cuánto dinero da el Estado por cada escaño?",
+      "¿Ha bajado la subvención por voto en las últimas legislaturas?"
+    ],
+    "medidas": [
+      { "columna": "eur_real_por_voto_anio", "nombre": "subvención estatal por voto y año descontada la inflación", "unidad": "€ constantes por voto", "tipo": "ratio", "principal": true },
+      { "columna": "eur_real_por_escano_anio", "nombre": "subvención estatal por escaño y año descontada la inflación", "unidad": "€ constantes por escaño", "tipo": "ratio" },
+      { "columna": "subv_anual_eur_real", "nombre": "subvención estatal media anual en la legislatura", "unidad": "€ constantes", "tipo": "media" },
+      { "columna": "votos", "nombre": "votos al Congreso", "unidad": "votos", "tipo": "nivel" },
+      { "columna": "escanos", "nombre": "escaños en el Congreso", "unidad": "escaños", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio_eleccion", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "familia", "nombre": "familia política", "total": null },
+      { "columna": "bloque", "nombre": "bloque político", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia: subvención del BOE por legislatura (desde la de 1996) entre los votos y escaños de esas elecciones al Congreso. Las familias que concurrieron en coalición con otra no tienen votos propios. La última legislatura sigue abierta."
+  },
+  {
+    "tabla": "partidos_cuentas",
+    "usar": true,
+    "tema": "Cuentas de cada partido según el Tribunal de Cuentas: ingresos públicos y privados, donaciones, cuotas y deuda con los bancos",
+    "preguntas": [
+      "¿Qué parte de los ingresos del PSOE es dinero público?",
+      "¿Cuánto deben los partidos a los bancos?",
+      "¿Qué partido recibe más donaciones?",
+      "¿Cuánto pagan los afiliados del PP en cuotas?"
+    ],
+    "medidas": [
+      { "columna": "ingresos_publicos_eur", "nombre": "recursos públicos ordinarios", "unidad": "€", "tipo": "flujo", "principal": true, "real": "ingresos_publicos_eur_real" },
+      { "columna": "ingresos_privados_eur", "nombre": "recursos privados", "unidad": "€", "tipo": "flujo", "real": "ingresos_privados_eur_real" },
+      { "columna": "dependencia_publica_pct", "nombre": "peso del dinero público en los ingresos ordinarios", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "deuda_credito_eur", "nombre": "deuda con entidades de crédito al cierre del año", "unidad": "€", "tipo": "nivel", "real": "deuda_credito_eur_real" },
+      { "columna": "anios_ingresos_deuda", "nombre": "deuda bancaria en años de ingresos", "unidad": "años", "tipo": "ratio" },
+      { "columna": "donaciones_eur", "nombre": "donaciones", "unidad": "€", "tipo": "flujo", "real": "donaciones_eur_real" },
+      { "columna": "cuotas_afiliados_eur", "nombre": "cuotas de afiliados", "unidad": "€", "tipo": "flujo" },
+      { "columna": "aportaciones_cargos_eur", "nombre": "aportaciones de cargos públicos", "unidad": "€", "tipo": "flujo" },
+      { "columna": "subv_electoral_eur", "nombre": "subvenciones electorales", "unidad": "€", "tipo": "flujo", "real": "subv_electoral_eur_real" },
+      { "columna": "subv_estatal_eur", "nombre": "subvención estatal", "unidad": "€", "tipo": "flujo" },
+      { "columna": "subv_autonomica_eur", "nombre": "subvenciones autonómicas", "unidad": "€", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "partido", "nombre": "partido", "total": null },
+      { "columna": "familia", "nombre": "familia política", "total": null },
+      { "columna": "bloque", "nombre": "bloque político", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Informes de fiscalización del Tribunal de Cuentas, ejercicios 2007-2020. Una fila por formación fiscalizada: no sumar formaciones de una misma familia (coaliciones y sus partidos se contarían dos veces). En 2016 la subvención estatal incluye las electorales; 2014, 2015 y 2018 sin deuda."
+  },
+  {
+    "tabla": "partidos_cuentas_totales",
+    "usar": true,
+    "tema": "Ingresos y deuda del conjunto de partidos fiscalizados por el Tribunal de Cuentas, total y por habitante",
+    "preguntas": [
+      "¿Cuánto dinero público reciben en total los partidos políticos?",
+      "¿Qué parte de los ingresos de los partidos es dinero público?",
+      "¿Cuánto deben los partidos a los bancos en total?"
+    ],
+    "medidas": [
+      { "columna": "ingresos_publicos_eur", "nombre": "recursos públicos ordinarios de los partidos", "unidad": "€", "tipo": "flujo", "principal": true, "real": "ingresos_publicos_eur_real" },
+      { "columna": "ingresos_publicos_eur_hab_real", "nombre": "recursos públicos de los partidos por habitante descontada la inflación", "unidad": "€ constantes por habitante", "tipo": "ratio" },
+      { "columna": "ingresos_privados_eur", "nombre": "recursos privados de los partidos", "unidad": "€", "tipo": "flujo", "real": "ingresos_privados_eur_real" },
+      { "columna": "dependencia_publica_pct", "nombre": "peso del dinero público en los ingresos ordinarios", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "deuda_credito_eur", "nombre": "deuda de los partidos con entidades de crédito", "unidad": "€", "tipo": "nivel", "real": "deuda_credito_eur_real" },
+      { "columna": "anios_ingresos_deuda", "nombre": "deuda bancaria en años de ingresos", "unidad": "años", "tipo": "ratio" },
+      { "columna": "subv_electoral_eur", "nombre": "subvenciones electorales", "unidad": "€", "tipo": "flujo", "real": "subv_electoral_eur_real" },
+      { "columna": "donaciones_eur", "nombre": "donaciones", "unidad": "€", "tipo": "flujo", "real": "donaciones_eur_real" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Filas TOTAL de los anexos del Tribunal de Cuentas, ejercicios 2007-2020. Las formaciones fiscalizadas cambian cada año. En 2016 la subvención estatal incluye las electorales."
+  }
+]

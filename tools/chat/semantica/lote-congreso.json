@@ -1,0 +1,250 @@
+[
+  {
+    "tabla": "congreso_legislaturas",
+    "usar": true,
+    "tema": "Composición y actividad del Congreso de los Diputados en cada legislatura: mujeres, edad, renovación, votaciones, preguntas y leyes",
+    "preguntas": ["¿Cuántas mujeres hay en el Congreso?", "¿Cuál es la edad media de los diputados?", "¿Cuántas leyes aprobó la última legislatura?", "¿Cuántos diputados repiten de una legislatura a otra?"],
+    "medidas": [
+      { "columna": "mujeres_pct", "nombre": "porcentaje de mujeres entre los diputados", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "nuevos_pct", "nombre": "porcentaje de diputados en su primera legislatura", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "edad_media", "nombre": "edad media de los diputados al tomar posesión", "unidad": "años", "tipo": "media" },
+      { "columna": "sustitutos", "nombre": "diputados que entraron como sustitutos", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "votaciones", "nombre": "votaciones del Pleno", "unidad": "votaciones", "tipo": "flujo" },
+      { "columna": "votaciones_por_anio", "nombre": "votaciones del Pleno por año", "unidad": "votaciones al año", "tipo": "tasa" },
+      { "columna": "preguntas_escritas", "nombre": "preguntas escritas al Gobierno", "unidad": "preguntas", "tipo": "flujo" },
+      { "columna": "leyes_aprobadas", "nombre": "leyes aprobadas", "unidad": "leyes", "tipo": "flujo" },
+      { "columna": "leyes_por_anio", "nombre": "leyes aprobadas por año", "unidad": "leyes al año", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "legislatura", "grano": "sin_tiempo", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Una fila por legislatura (I-XV). Votaciones desde la X (2011), preguntas desde la XII (2016). Mujeres, nuevos y edad sobre los diputados que tomaron posesión al empezar."
+  },
+  {
+    "tabla": "congreso_grupos_composicion",
+    "usar": true,
+    "tema": "Diputados de cada grupo parlamentario del Congreso por legislatura, con mujeres y edad media",
+    "preguntas": ["¿Cuántos diputados tiene cada grupo en el Congreso?", "¿Qué grupo parlamentario tiene más mujeres?", "¿Qué grupo tiene los diputados más jóvenes?"],
+    "medidas": [
+      { "columna": "diputados", "nombre": "diputados", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "mujeres_pct", "nombre": "porcentaje de mujeres", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "edad_media", "nombre": "edad media", "unidad": "años", "tipo": "media" },
+      { "columna": "nuevos_pct", "nombre": "porcentaje de diputados nuevos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "sustitutos", "nombre": "sustitutos", "unidad": "personas", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "legislatura", "grano": "sin_tiempo", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "grupo_corto", "nombre": "grupo parlamentario", "total": null },
+      { "columna": "bloque", "nombre": "bloque ideológico", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Cada diputado cuenta en el último grupo al que perteneció. Edad solo desde la X Legislatura."
+  },
+  {
+    "tabla": "congreso_circunscripciones",
+    "usar": true,
+    "tema": "Diputados que elige cada provincia y cuántos habitantes representa cada uno",
+    "preguntas": ["¿Cuántos diputados elige Soria?", "¿En qué provincia vale más un voto?", "¿Cuántos habitantes hay por diputado en Madrid?"],
+    "medidas": [
+      { "columna": "habitantes_por_escano", "nombre": "habitantes por diputado", "unidad": "habitantes", "tipo": "ratio", "principal": true },
+      { "columna": "escanos", "nombre": "diputados elegidos", "unidad": "escaños", "tipo": "nivel" },
+      { "columna": "indice_representacion", "nombre": "índice de representación (1 = proporcional a la población)", "unidad": "índice", "tipo": "indice" },
+      { "columna": "mujeres_pct", "nombre": "porcentaje de mujeres entre los diputados de la provincia", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "legislatura", "grano": "sin_tiempo", "parcial": false },
+    "territorio": { "niveles": ["provincia"], "nivel": null, "codigo": "cod_prov", "nombre": "provincia", "espana": null },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Habitantes por escaño solo desde 1996 (población del INE). Elaboración propia."
+  },
+  {
+    "tabla": "congreso_votaciones",
+    "usar": true,
+    "tema": "Votaciones del Pleno del Congreso desde 2011: resultado, tipo y si las perdió el Gobierno",
+    "preguntas": ["¿Cuántas votaciones pierde el Gobierno en el Congreso?", "¿Cuántas votaciones hay en el Congreso cada año?", "¿Qué votaciones perdió el Gobierno de Pedro Sánchez?"],
+    "medidas": [
+      { "columna": "a_favor", "nombre": "votos a favor", "unidad": "votos", "tipo": "nivel", "principal": true },
+      { "columna": "en_contra", "nombre": "votos en contra", "unidad": "votos", "tipo": "nivel" },
+      { "columna": "abstenciones", "nombre": "abstenciones", "unidad": "votos", "tipo": "nivel" },
+      { "columna": "no_votan", "nombre": "diputados que no votan", "unidad": "diputados", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "diario", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "tipo", "nombre": "tipo de votación", "total": null },
+      { "columna": "resultado", "nombre": "resultado", "total": null },
+      { "columna": "presidente", "nombre": "presidente del Gobierno", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Una fila por votación. Para contar votaciones, contar filas; gobierno_pierde marca las derrotas del Gobierno (elaboración propia). Resultado calculado con los totales."
+  },
+  {
+    "tabla": "congreso_grupos_voto",
+    "usar": true,
+    "tema": "Cómo vota cada grupo parlamentario del Congreso: síes, noes, participación, disciplina y coincidencia con el Gobierno",
+    "preguntas": ["¿Qué grupo vota más veces con el Gobierno?", "¿Qué grupo parlamentario tiene más disciplina de voto?", "¿Cuántas veces vota que no el PP?"],
+    "medidas": [
+      { "columna": "coincide_gobierno_pct", "nombre": "porcentaje de votaciones en que vota como el Gobierno", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "si_pct", "nombre": "porcentaje de votaciones en que vota sí", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "no_pct", "nombre": "porcentaje de votaciones en que vota no", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "abstencion_pct", "nombre": "porcentaje de abstenciones", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "participacion_pct", "nombre": "participación de sus diputados en las votaciones", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "disciplina_pct", "nombre": "disciplina de voto", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "lado_ganador_pct", "nombre": "porcentaje de votaciones en que acaba en el lado ganador", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "legislatura", "grano": "sin_tiempo", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "grupo_corto", "nombre": "grupo parlamentario", "total": null },
+      { "columna": "bloque", "nombre": "bloque ideológico", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Legislaturas X-XV. La posición del grupo es lo que votó la mayoría de sus diputados. Elaboración propia."
+  },
+  {
+    "tabla": "congreso_coincidencia",
+    "usar": true,
+    "tema": "Cuánto coinciden al votar cada par de grupos parlamentarios del Congreso",
+    "preguntas": ["¿Cuántas veces vota el PSOE igual que el PP?", "¿Con quién vota más Junts?", "¿Qué grupos votan más parecido en el Congreso?"],
+    "medidas": [
+      { "columna": "coincidencia_pct", "nombre": "porcentaje de votaciones en que votan lo mismo", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "coincidencia_esperada_pct", "nombre": "coincidencia esperada si votaran al azar", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "votaciones_comunes", "nombre": "votaciones comparadas", "unidad": "votaciones", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "legislatura", "grano": "sin_tiempo", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "grupo_a_nombre", "nombre": "grupo", "total": null },
+      { "columna": "grupo_b_nombre", "nombre": "grupo con el que se compara", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Cada par aparece dos veces (A con B y B con A). Sin el Grupo Mixto. Elaboración propia."
+  },
+  {
+    "tabla": "congreso_apoyos_gobierno",
+    "usar": true,
+    "tema": "Qué grupos apoyan al Gobierno en las votaciones que gana en el Congreso y cuáles son decisivos",
+    "preguntas": ["¿Con quién saca adelante el Gobierno sus votaciones?", "¿Qué grupo es decisivo para el Gobierno?", "¿Cuántas veces apoya Junts al Gobierno?"],
+    "medidas": [
+      { "columna": "apoyo_pct", "nombre": "porcentaje de votaciones ganadas por el Gobierno en que el grupo vota sí", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "decisivo_pct", "nombre": "porcentaje en que los votos del grupo fueron decisivos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "votaciones", "nombre": "votaciones ganadas por el Gobierno con su sí", "unidad": "votaciones", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "legislatura", "grano": "sin_tiempo", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "grupo_corto", "nombre": "grupo parlamentario", "total": null },
+      { "columna": "presidente", "nombre": "presidente del Gobierno", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Legislaturas X-XV. Elaboración propia con los datos abiertos de votaciones."
+  },
+  {
+    "tabla": "congreso_iniciativas_legislativas",
+    "usar": true,
+    "tema": "Proyectos y proposiciones de ley del Congreso desde 2011: cuáles se aprueban, caducan o rechazan y cuánto tardan",
+    "preguntas": ["¿Cuántas leyes aprueba el Congreso?", "¿Cuántas proposiciones de ley de los grupos salen adelante?", "¿Cuánto tarda en aprobarse una ley?"],
+    "medidas": [
+      { "columna": "dias_tramitacion", "nombre": "días de tramitación", "unidad": "días", "tipo": "media", "principal": true }
+    ],
+    "tiempo": { "columna": "fecha_presentada", "grano": "diario", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "origen", "nombre": "origen de la iniciativa", "total": null },
+      { "columna": "estado", "nombre": "resultado", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Una fila por iniciativa (X-XV); para contar leyes aprobadas, contar filas con aprobada = true. Días con ±15 de error."
+  },
+  {
+    "tabla": "congreso_preguntas_plazo",
+    "usar": true,
+    "tema": "Si el Gobierno contesta en plazo las preguntas escritas de los diputados (20 días hábiles), por legislatura y Gobierno",
+    "preguntas": ["¿Contesta el Gobierno a tiempo las preguntas del Congreso?", "¿Cuántas preguntas escritas contesta el Gobierno fuera de plazo?", "¿Cuánto tarda el Gobierno en responder a los diputados?"],
+    "medidas": [
+      { "columna": "fuera_plazo_pct", "nombre": "porcentaje de preguntas contestadas fuera de plazo", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "al_limite_pct", "nombre": "porcentaje contestado en los últimos días del plazo (días 15 a 20)", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "mediana_dias_habiles", "nombre": "mediana de días hábiles hasta la respuesta", "unidad": "días", "tipo": "media" },
+      { "columna": "mediana_dias_naturales", "nombre": "mediana de días naturales hasta la respuesta", "unidad": "días", "tipo": "media" },
+      { "columna": "ic95_pp", "nombre": "margen de error del porcentaje fuera de plazo", "unidad": "puntos", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "legislatura", "grano": "sin_tiempo", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "presidente", "nombre": "presidente del Gobierno", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Muestra aleatoria de fichas de preguntas (XII-XV): de la publicación de la pregunta en el BOCG a la llegada de la respuesta. Elaboración propia."
+  },
+  {
+    "tabla": "congreso_preguntas_plazo_dias",
+    "usar": true,
+    "tema": "Cuántos días hábiles tarda el Gobierno en contestar las preguntas escritas: distribución por legislatura",
+    "preguntas": ["¿En qué día del plazo contesta el Gobierno las preguntas escritas?", "¿Apura el Gobierno el plazo para contestar a los diputados?"],
+    "medidas": [
+      { "columna": "preguntas_pct", "nombre": "porcentaje de las preguntas contestadas", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "preguntas", "nombre": "preguntas de la muestra", "unidad": "preguntas", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "legislatura", "grano": "sin_tiempo", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "dias_habiles", "nombre": "días hábiles hasta la respuesta (30 = 30 o más)", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Muestra aleatoria de fichas de preguntas (XII-XV). Elaboración propia."
+  },
+  {
+    "tabla": "congreso_preguntas_resumen",
+    "usar": true,
+    "tema": "Preguntas escritas de los diputados al Gobierno: cuántas se hacen y cuántas se contestan, por Gobierno y grupo",
+    "preguntas": ["¿Cuántas preguntas escritas hace el PP?", "¿Qué parte de las preguntas escritas contesta el Gobierno?"],
+    "medidas": [
+      { "columna": "preguntas", "nombre": "preguntas registradas", "unidad": "preguntas", "tipo": "flujo", "principal": true },
+      { "columna": "contestadas_pct", "nombre": "porcentaje de preguntas contestadas", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "mediana_dias_cierre", "nombre": "mediana de días hasta que se publica la respuesta", "unidad": "días", "tipo": "media" },
+      { "columna": "mas_de_60_dias_pct", "nombre": "porcentaje con la respuesta publicada más de 60 días después", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "legislatura", "grano": "sin_tiempo", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "grupo_corto", "nombre": "grupo que pregunta", "total": "Todos los grupos" },
+      { "columna": "presidente", "nombre": "presidente del Gobierno", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Legislaturas XII-XV. Los días van hasta la publicación de la respuesta en el BOCG, no hasta su llegada: para el plazo del Gobierno, congreso_preguntas_plazo. Elaboración propia."
+  },
+  {
+    "tabla": "congreso_preguntas_mensual",
+    "usar": true,
+    "tema": "Preguntas escritas al Gobierno cada mes y cuánto tarda en publicarse la respuesta",
+    "preguntas": ["¿Cuántas preguntas escritas se hacen al mes en el Congreso?", "¿Han aumentado las preguntas escritas al Gobierno?"],
+    "medidas": [
+      { "columna": "preguntas", "nombre": "preguntas calificadas", "unidad": "preguntas", "tipo": "flujo", "principal": true },
+      { "columna": "contestadas_pct", "nombre": "porcentaje contestadas", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "mediana_dias_cierre", "nombre": "mediana de días hasta que se publica la respuesta", "unidad": "días", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Por mes de calificación de la pregunta, desde la XII Legislatura (2016)."
+  },
+  {
+    "tabla": "congreso_presupuesto_cortes",
+    "usar": true,
+    "tema": "Cuánto cuestan las Cortes Generales (Congreso y Senado) cada año",
+    "preguntas": ["¿Cuánto cuesta el Congreso?", "¿Cuánto gastan las Cortes por habitante?", "¿Ha subido el presupuesto de las Cortes?"],
+    "medidas": [
+      { "columna": "obligaciones_eur_hab_real", "nombre": "gasto por habitante en euros constantes", "unidad": "€ por habitante", "tipo": "ratio", "principal": true },
+      { "columna": "obligaciones_meur", "nombre": "gasto en millones de euros corrientes", "unidad": "millones de €", "tipo": "flujo", "real": "obligaciones_meur_real" },
+      { "columna": "obligaciones_meur_real", "nombre": "gasto en millones de euros constantes", "unidad": "millones de €", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Sección 02 del Presupuesto del Estado, obligaciones reconocidas (IGAE). Faltan 2017 y 2020."
+  }
+]

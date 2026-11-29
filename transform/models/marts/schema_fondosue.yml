@@ -1,0 +1,418 @@
+version: 2
+
+models:
+  - name: stg_fondosue_ue
+    description: >
+      Intermedio: presupuesto de la UE por Estado miembro y año (Comisión Europea, EU spending and
+      revenue) en una fila: gasto por bloque de política, NextGenerationEU, contribución nacional,
+      recursos propios tradicionales y RNB, en millones de euros corrientes.
+
+  - name: fondosue_saldo_paises
+    description: >
+      Saldo de cada Estado miembro con el presupuesto de la UE desde 2000 (Comisión Europea, DG BUDG,
+      «EU spending and revenue»): gasto de la UE asignado al país, contribución nacional y recursos
+      propios tradicionales, RNB y saldo operativo calculado con el método de la Comisión (elaboración
+      propia; ver docs/elaboracion-propia/fondosue.md), en millones de euros corrientes, en % de la RNB
+      y en euros constantes por habitante (IPCA de cada país, deflactor_paises). Desde 2021 el gasto
+      incluye NextGenerationEU, que se financia con deuda común y tiene su saldo estimado aparte.
+      Reino Unido hasta 2020.
+    columns:
+      - name: anio
+        description: Año del presupuesto (ejecución).
+        tests: [not_null]
+      - name: cod_pais
+        description: Código ISO 3166-1 alfa-2.
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país en castellano.
+        tests: [not_null]
+      - name: es_ue_actual
+        description: Falso para el Reino Unido (miembro hasta 2020).
+      - name: poblacion
+        description: Población del país (Eurostat/Banco Mundial, poblacion_paises; el último año disponible para años sin dato).
+      - name: gasto_ue_meur
+        description: Gasto de la UE asignado al país (millones de euros corrientes), con NextGenerationEU desde 2021.
+        tests: [not_null]
+      - name: gasto_ngeu_meur
+        description: Parte de NextGenerationEU (MRR, REACT-EU, Transición Justa, FEADER...) desde 2021; 0 antes.
+      - name: gasto_operativo_meur
+        description: Gasto asignado sin administración ni NextGenerationEU (base del saldo operativo).
+      - name: aportacion_nacional_meur
+        description: Contribución nacional al presupuesto (recursos IVA y RNB, corrección británica y reducciones; desde 2021 también recurso plástico y saldos y ajustes).
+        tests: [not_null]
+      - name: rpt_meur
+        description: Recursos propios tradicionales (aranceles y cotizaciones del azúcar netos de gastos de recaudación); la Comisión no los cuenta como aportación del país.
+      - name: recursos_propios_meur
+        description: Contribución nacional más recursos propios tradicionales.
+      - name: saldo_operativo_meur
+        description: Saldo operativo (elaboración propia, método de la Comisión) = gasto operativo - contribución nacional ajustada para que el saldo de la UE sume cero. Positivo = receptor neto.
+      - name: saldo_ngeu_estimado_meur
+        description: NextGenerationEU recibido menos la parte de su devolución futura que correspondería al país según su peso en la RNB de la UE (elaboración propia, aproximada).
+      - name: saldo_contable_meur
+        description: Gasto asignado total menos todo lo aportado (contribución nacional y aranceles), sin ajustes.
+      - name: rnb_meur
+        description: Renta nacional bruta del país (millones de euros, SEC 2010), del mismo fichero de la Comisión.
+      - name: gasto_ue_pct_rnb
+        description: Gasto de la UE en el país en % de su RNB.
+      - name: aportacion_nacional_pct_rnb
+        description: Contribución nacional en % de la RNB.
+      - name: saldo_operativo_pct_rnb
+        description: Saldo operativo en % de la RNB.
+      - name: saldo_ngeu_estimado_pct_rnb
+        description: Saldo estimado de NextGenerationEU en % de la RNB.
+      - name: anio_base
+        description: Año de los euros constantes.
+      - name: gasto_ue_meur_real
+        description: Gasto asignado en millones de euros constantes (IPCA del país).
+      - name: saldo_operativo_meur_real
+        description: Saldo operativo en millones de euros constantes.
+      - name: gasto_ue_eur_hab_real
+        description: Gasto asignado por habitante, euros constantes.
+      - name: gasto_ngeu_eur_hab_real
+        description: NextGenerationEU recibido por habitante, euros constantes.
+      - name: recursos_propios_eur_hab_real
+        description: Contribución nacional más aranceles por habitante, euros constantes.
+      - name: aportacion_nacional_eur_hab_real
+        description: Contribución nacional por habitante, euros constantes.
+      - name: saldo_operativo_eur_hab_real
+        description: Saldo operativo por habitante, euros constantes.
+      - name: saldo_ngeu_estimado_eur_hab_real
+        description: Saldo estimado de NextGenerationEU por habitante, euros constantes.
+      - name: saldo_operativo_acum_meur_real
+        description: Saldo operativo acumulado desde 2000, millones de euros constantes (elaboración propia).
+      - name: saldo_operativo_acum_eur_hab_real
+        description: Suma desde 2000 del saldo operativo por habitante de cada año, euros constantes (elaboración propia).
+
+  - name: fondosue_gasto_politicas
+    description: >
+      Gasto del presupuesto de la UE en cada Estado miembro por política desde 2000 (Comisión Europea,
+      EU spending and revenue), agrupado en políticas comparables entre marcos financieros: PAC (pagos
+      directos y mercados), desarrollo rural, pesca y medio ambiente, cohesión, investigación y
+      competitividad, administración, otras y, desde 2021, NextGenerationEU (MRR y otros). Millones de
+      euros corrientes, euros constantes por habitante y % de la RNB. Hasta 2006 el desarrollo rural
+      del FEOGA-Orientación en regiones de objetivo 1 va dentro de cohesión.
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_pais
+        description: Código ISO 3166-1 alfa-2.
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país en castellano.
+      - name: politica_cod
+        description: Código de la política.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pac_mercados', 'rural_medioambiente', 'cohesion', 'competitividad', 'administracion', 'otras', 'ngeu_mrr', 'ngeu_otros']
+      - name: politica
+        description: Nombre de la política.
+        tests: [not_null]
+      - name: gasto_meur
+        description: Gasto asignado al país en esa política, millones de euros corrientes.
+        tests: [not_null]
+      - name: gasto_meur_real
+        description: Lo mismo en millones de euros constantes (IPCA del país).
+      - name: gasto_eur_hab_real
+        description: Gasto por habitante, euros constantes.
+      - name: gasto_pct_rnb
+        description: Gasto en % de la RNB del país.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: fondosue_rrf_paises
+    description: >
+      Mecanismo de Recuperación y Resiliencia en contabilidad nacional por país y año desde 2020
+      (Eurostat gov_rrf_fa y gov_rrf_use): fondos recibidos de la Comisión y gasto público financiado
+      con ellos, por instrumento (subvenciones, préstamos, total), en millones de euros, % del PIB,
+      % de la asignación y euros constantes por habitante, con acumulados. Incluye la UE-27
+      (EU27_2020). La asignación es una estimación a partir de los porcentajes de Eurostat.
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_pais
+        description: Código ISO 3166-1 alfa-2 (EU27_2020 la UE).
+        tests: [not_null]
+      - name: pais
+        description: Nombre en castellano.
+      - name: instrumento_cod
+        description: GRNT subvenciones, LOAN préstamos, TOTAL.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['GRNT', 'LOAN', 'TOTAL']
+      - name: instrumento
+        description: Subvenciones, Préstamos o Total.
+      - name: recibido_meur
+        description: Fondos del MRR recibidos en el año (operaciones netas), millones de euros.
+      - name: recibido_pct_pib
+        description: Recibido en % del PIB.
+      - name: recibido_pct_asignacion
+        description: Recibido en % de la asignación del país.
+      - name: gastado_meur
+        description: Gasto público financiado con el MRR en el año (usos), millones de euros.
+      - name: gastado_pct_pib
+        description: Gasto financiado con el MRR en % del PIB.
+      - name: gastado_pct_asignacion
+        description: Gasto financiado con el MRR en % de la asignación.
+      - name: recibido_acum_meur
+        description: Recibido acumulado desde 2020, millones de euros.
+      - name: gastado_acum_meur
+        description: Gastado acumulado desde 2020, millones de euros.
+      - name: recibido_sin_gastar_acum_meur
+        description: Recibido acumulado menos gastado acumulado (elaboración propia).
+      - name: recibido_acum_pct_asignacion
+        description: Suma de los porcentajes anuales recibidos sobre la asignación.
+      - name: gastado_acum_pct_asignacion
+        description: Suma de los porcentajes anuales gastados sobre la asignación.
+      - name: asignacion_estimada_meur
+        description: Asignación estimada = suma de millones recibidos / suma de % de la asignación x 100 (solo si se ha recibido al menos un 5 %).
+      - name: asignacion_estimada_eur_hab
+        description: Asignación estimada por habitante, euros corrientes.
+      - name: recibido_eur_hab_real
+        description: Recibido por habitante, euros constantes (IPCA del país).
+      - name: gastado_eur_hab_real
+        description: Gastado por habitante, euros constantes.
+      - name: recibido_acum_eur_hab_real
+        description: Suma de lo recibido por habitante cada año, euros constantes.
+      - name: gastado_acum_eur_hab_real
+        description: Suma de lo gastado por habitante cada año, euros constantes.
+      - name: poblacion
+        description: Población del país.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: fondosue_mrr_ejecucion
+    description: >
+      Ejecución presupuestaria del Mecanismo de Recuperación y Resiliencia en el presupuesto del
+      Estado (servicio 50) por año desde 2021 (IGAE, estadística mensual de ejecución del presupuesto,
+      libro de diciembre; el año en curso con el último mes publicado, es_parcial). Elaboración propia
+      de lo presupuestado frente a lo ejecutado: crédito definitivo, compromisos, obligaciones
+      reconocidas netas y pagos, crédito sin ejecutar y porcentajes, en millones de euros corrientes,
+      constantes (IPC) y por habitante.
+    columns:
+      - name: anio
+        tests: [not_null, unique]
+      - name: mes
+        description: Último mes del año incluido (12 = año cerrado).
+      - name: es_parcial
+        description: Verdadero si el año aún no está cerrado.
+      - name: credito_inicial_meur
+        description: Créditos iniciales (presupuesto aprobado o prorrogado), millones de euros.
+      - name: modificaciones_meur
+        description: Modificaciones de crédito netas (descontada la adaptación por prórroga en 2025-2026).
+      - name: credito_definitivo_meur
+        description: Crédito definitivo (total ajustado en años de prórroga), millones de euros.
+        tests: [not_null]
+      - name: comprometido_meur
+        description: Gastos comprometidos.
+      - name: obligaciones_meur
+        description: Obligaciones reconocidas netas (gasto ejecutado).
+        tests: [not_null]
+      - name: pagos_meur
+        description: Pagos realizados.
+      - name: credito_sin_ejecutar_meur
+        description: Crédito definitivo menos obligaciones reconocidas.
+      - name: obligaciones_pendientes_pago_meur
+        description: Obligaciones reconocidas aún no pagadas al cierre.
+      - name: ejecucion_pct
+        description: Obligaciones reconocidas en % del crédito definitivo.
+      - name: pagado_sobre_obligaciones_pct
+        description: Pagos en % de las obligaciones reconocidas.
+      - name: credito_definitivo_meur_real
+        description: Crédito definitivo en millones de euros constantes (IPC, deflactor).
+      - name: obligaciones_meur_real
+        description: Obligaciones en millones de euros constantes.
+      - name: pagos_meur_real
+        description: Pagos en millones de euros constantes.
+      - name: credito_definitivo_eur_hab_real
+        description: Crédito definitivo por habitante, euros constantes.
+      - name: obligaciones_eur_hab_real
+        description: Obligaciones por habitante, euros constantes.
+      - name: pagos_eur_hab_real
+        description: Pagos por habitante, euros constantes.
+      - name: obligaciones_acum_meur_real
+        description: Obligaciones acumuladas desde 2021, millones de euros constantes.
+      - name: pagos_acum_meur_real
+        description: Pagos acumulados desde 2021, millones de euros constantes.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: fondosue_mrr_ministerios
+    description: >
+      Ejecución del MRR en el presupuesto del Estado por ministerio (sección) y año (IGAE), con los
+      nombres de cada año: crédito definitivo, compromisos, obligaciones, pagos y porcentajes, en
+      millones de euros.
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: mes
+        description: Último mes incluido.
+      - name: es_parcial
+        description: Año en curso sin cerrar.
+      - name: orden
+        description: Orden de la sección en el cuadro de la IGAE.
+      - name: ministerio
+        description: Ministerio (sección presupuestaria) con el nombre abreviado que usa la IGAE ese año.
+        tests: [not_null]
+      - name: credito_definitivo_meur
+        description: Crédito definitivo, millones de euros.
+      - name: comprometido_meur
+        description: Gastos comprometidos.
+      - name: obligaciones_meur
+        description: Obligaciones reconocidas netas.
+      - name: pagos_meur
+        description: Pagos realizados.
+      - name: credito_sin_ejecutar_meur
+        description: Crédito definitivo menos obligaciones.
+      - name: ejecucion_pct
+        description: Obligaciones en % del crédito definitivo.
+      - name: pagado_sobre_obligaciones_pct
+        description: Pagos en % de las obligaciones.
+      - name: obligaciones_meur_real
+        description: Obligaciones en millones de euros constantes.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: fondosue_mrr_componentes
+    description: >
+      Ejecución del MRR en el presupuesto del Estado por componente del Plan de Recuperación y año
+      (IGAE, suma de los programas cuyo nombre lleva el componente). La suma de los programas puede
+      diferir algo del total por ministerios (en 2021 faltan hojas de algunos ministerios en el libro).
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: mes
+        description: Último mes incluido.
+      - name: es_parcial
+        description: Año en curso sin cerrar.
+      - name: componente_cod
+        description: C01-C31, o SC sin componente identificado.
+        tests: [not_null]
+      - name: componente
+        description: Nombre del componente (seed fondosue_componentes).
+      - name: politica_palanca
+        description: Política palanca del Plan a la que pertenece el componente.
+      - name: credito_definitivo_meur
+        description: Crédito definitivo, millones de euros.
+      - name: obligaciones_meur
+        description: Obligaciones reconocidas netas.
+      - name: pagos_meur
+        description: Pagos.
+      - name: ejecucion_pct
+        description: Obligaciones en % del crédito definitivo.
+      - name: obligaciones_meur_real
+        description: Obligaciones en millones de euros constantes.
+      - name: obligaciones_acum_meur_real
+        description: Obligaciones acumuladas desde 2021, millones de euros constantes.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: fondosue_mrr_capitulos
+    description: >
+      Ejecución del MRR en el presupuesto del Estado por capítulo económico y año (IGAE, hoja MRR 01):
+      crédito definitivo, obligaciones, pagos y ejecución.
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: mes
+        description: Último mes incluido.
+      - name: es_parcial
+        description: Año en curso sin cerrar.
+      - name: capitulo_cod
+        description: Capítulo económico (1-9).
+        tests: [not_null]
+      - name: capitulo
+        description: Nombre del capítulo.
+      - name: credito_definitivo_meur
+        description: Crédito definitivo, millones de euros.
+      - name: obligaciones_meur
+        description: Obligaciones reconocidas netas.
+      - name: pagos_meur
+        description: Pagos.
+      - name: ejecucion_pct
+        description: Obligaciones en % del crédito definitivo.
+      - name: obligaciones_meur_real
+        description: Obligaciones en millones de euros constantes.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: fondosue_cohesion_paises
+    description: >
+      Fondos de la política de cohesión y de desarrollo rural y pesca por país, fondo y periodo de
+      programación (2014-2020 y 2021-2027): importe UE planificado y pagos acumulados de la UE a final
+      de cada año y absorción (pagos / planificado), con importes por habitante (euros corrientes,
+      población del último año). Comisión Europea, Cohesion Open Data Platform. Filas TOTAL (todos
+      los fondos) y COHESION (FEDER, FSE, FC, FTJ, IEJ, FEAD). Sin fondos de Interior ni Interreg.
+    columns:
+      - name: periodo
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['2014-2020', '2021-2027']
+      - name: anio
+        description: Año al final del cual se mide lo pagado (acumulado).
+        tests: [not_null]
+      - name: es_parcial
+        description: Año en curso (pagos hasta la última actualización).
+      - name: cod_pais
+        description: Código ISO 3166-1 alfa-2.
+        tests: [not_null]
+      - name: pais
+        description: Nombre en castellano.
+      - name: fondo_cod
+        description: FEDER, FSE, FC, IEJ, FEAD, FTJ, FEADER, FEMP, COHESION o TOTAL.
+        tests: [not_null]
+      - name: fondo
+        description: Nombre del fondo.
+      - name: grupo
+        description: Cohesión, Desarrollo rural y pesca o Total.
+      - name: planificado_meur
+        description: Importe UE planificado del periodo (última versión de los programas), millones de euros.
+      - name: pagado_meur
+        description: Pagos netos acumulados de la UE (prefinanciación y pagos intermedios), millones de euros.
+      - name: absorcion_pct
+        description: Pagos acumulados en % del importe planificado.
+      - name: planificado_eur_hab
+        description: Importe planificado por habitante (euros corrientes, población del último año).
+      - name: pagado_eur_hab
+        description: Pagos acumulados por habitante (euros corrientes, población del último año).
+
+  - name: fondosue_cohesion_ccaa
+    description: >
+      Absorción de los programas regionales de fondos europeos de cada comunidad autónoma (elaboración
+      propia con la Cohesion Open Data Platform de la Comisión Europea): importe UE planificado, pagos
+      acumulados de la UE y absorción por comunidad, fondo (FEDER, FSE/FSE+, FEADER en 2014-2020 y
+      TOTAL), periodo y año, con importes por habitante (euros corrientes, población de 2025). No
+      incluye los programas plurirregionales ni estatales.
+    columns:
+      - name: periodo
+        tests: [not_null]
+      - name: anio
+        tests: [not_null]
+      - name: es_parcial
+        description: Año en curso.
+      - name: cod_ccaa
+        description: Código INE de la comunidad.
+        tests: [not_null]
+      - name: ccaa
+        description: Nombre de la comunidad (territorios).
+        tests: [not_null]
+      - name: fondo_cod
+        description: FEDER, FSE, FEADER o TOTAL.
+        tests: [not_null]
+      - name: fondo
+        description: Nombre del fondo.
+      - name: planificado_meur
+        description: Importe UE planificado, millones de euros.
+      - name: pagado_meur
+        description: Pagos acumulados de la UE, millones de euros.
+      - name: absorcion_pct
+        description: Pagos en % del importe planificado.
+      - name: planificado_eur_hab
+        description: Planificado por habitante (euros corrientes).
+      - name: pagado_eur_hab
+        description: Pagado por habitante (euros corrientes).

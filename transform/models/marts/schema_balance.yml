@@ -1,0 +1,316 @@
+version: 2
+
+models:
+  - name: stg_balance_paises
+    description: "Auxiliar (vista de staging): por país (código Eurostat) y año, código ISO2, nombre, PIB corriente, población media y factor a euros constantes (España: IPC del INE; resto: IPCA)."
+    columns:
+      - name: geo
+        description: "Código Eurostat del país."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+
+  - name: balance_financiero
+    description: >
+      Balance financiero de las administraciones públicas (S13), consolidado, a 31 de diciembre,
+      por país, año e instrumento (Eurostat nasa_10_f_bs; para España, Cuentas Financieras del
+      Banco de España). Activos y pasivos a valor de mercado y patrimonio financiero neto
+      (activos - pasivos). Los pasivos no son la deuda PDE (valor nominal, sin otras cuentas
+      pendientes de pago). Desde 1995.
+    columns:
+      - name: anio
+        description: "Año (saldo a 31 de diciembre)."
+        tests: [not_null]
+      - name: cod_pais
+        description: "País (ISO 3166-1 alfa-2; EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+        tests: [not_null]
+      - name: es_ue
+        description: "País miembro de la UE-27."
+      - name: es_agregado
+        description: "Fila del agregado UE-27."
+      - name: lado
+        description: "Activos, Pasivos o Patrimonio financiero neto."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Activos', 'Pasivos', 'Patrimonio financiero neto']
+      - name: cod_instrumento
+        description: "Código SEC 2010 del instrumento (F total, F2 efectivo y depósitos, F3 valores, F4 préstamos, F5 acciones y participaciones, F6 seguros y pensiones, F7 derivados, F8 otras cuentas pendientes, F81 créditos comerciales, BF90 patrimonio financiero neto...)."
+        tests: [not_null]
+      - name: instrumento
+        description: "Nombre del instrumento en castellano."
+      - name: orden
+        description: "Orden de presentación."
+      - name: es_desglose
+        description: "Instrumento de primer nivel (F2...F8) que suma el total; para gráficas apiladas."
+      - name: valor_meur
+        description: "Saldo en millones de euros corrientes."
+      - name: valor_meur_real
+        description: "Saldo en millones de euros constantes de anio_base."
+      - name: valor_eur_hab_real
+        description: "Saldo por habitante (población media) en euros constantes de anio_base."
+      - name: valor_pct_pib
+        description: "Saldo en % del PIB del año."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: balance_capital
+    description: >
+      Activos no financieros de las administraciones públicas (S13): stock de capital neto a 31
+      de diciembre por tipo de activo, por país y año (Eurostat nama_10_nfa_bs). España: detalle
+      desde 2012 (viviendas desde 1995); sin terrenos.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_pais
+        description: "País (ISO2; EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: es_ue
+        description: "País miembro de la UE-27."
+      - name: es_agregado
+        description: "Fila del agregado UE-27."
+      - name: cod_activo
+        description: "Código SEC 2010 del activo (N11N capital fijo, N111N viviendas, N1121N edificios no residenciales, N1122N infraestructuras, N11MN maquinaria y armamento, N117N propiedad intelectual...)."
+        tests: [not_null]
+      - name: activo
+        description: "Nombre del tipo de activo en castellano."
+      - name: orden
+        description: "Orden de presentación."
+      - name: es_desglose
+        description: "Tipo que suma el capital fijo N11N; para gráficas apiladas."
+      - name: valor_meur
+        description: "Stock neto en millones de euros corrientes."
+      - name: valor_meur_real
+        description: "Stock neto en millones de euros constantes de anio_base."
+      - name: valor_eur_hab_real
+        description: "Stock neto por habitante en euros constantes de anio_base."
+      - name: valor_pct_pib
+        description: "Stock neto en % del PIB del año."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: balance_cuenta
+    description: >
+      «Cuenta de resultados» de las administraciones públicas (S13) por país y año (Eurostat
+      gov_10a_main): ingresos, gasto total y sus grandes partidas, ahorro bruto, inversión,
+      desgaste del capital, saldo; y dos partidas de elaboración propia: gasto corriente
+      aproximado (TE - P51G - D9PAY) e inversión neta (P51G - P51C).
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_pais
+        description: "País (ISO2; EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: es_ue
+        description: "País miembro de la UE-27."
+      - name: es_agregado
+        description: "Fila del agregado UE-27."
+      - name: cod_partida
+        description: "Código SEC 2010 (TR, TE, B8G, P51G, P51C, D1PAY, P2, D62PAY, D632PAY, D41PAY, D3PAY, D7PAY, D9PAY, B9) o propio (GC gasto corriente aprox., INV_NETA inversión neta)."
+        tests: [not_null]
+      - name: partida
+        description: "Nombre de la partida en castellano."
+      - name: orden
+        description: "Orden de presentación."
+      - name: es_elaboracion_propia
+        description: "Partida calculada por SpainFacts (GC e INV_NETA)."
+      - name: valor_meur
+        description: "Millones de euros corrientes."
+      - name: valor_meur_real
+        description: "Millones de euros constantes de anio_base."
+      - name: valor_eur_hab_real
+        description: "Euros por habitante, constantes de anio_base."
+      - name: valor_pct_pib
+        description: "% del PIB (de Eurostat cuando lo publica; si no, calculado con nama_10_gdp)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: balance_inversion
+    description: >
+      Inversión pública (formación bruta de capital fijo), desgaste del capital (consumo de
+      capital fijo) e inversión neta de las AAPP por país y año (Eurostat gov_10a_main), y la
+      inversión neta acumulada desde 2008 en euros constantes (elaboración propia).
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_pais
+        description: "País (ISO2; EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: es_ue
+        description: "País miembro de la UE-27."
+      - name: es_agregado
+        description: "Fila del agregado UE-27."
+      - name: fbcf_meur
+        description: "Formación bruta de capital fijo (inversión), millones de euros corrientes."
+      - name: ccf_meur
+        description: "Consumo de capital fijo (desgaste), millones de euros corrientes."
+      - name: inversion_neta_meur
+        description: "Inversión neta (fbcf - ccf), millones de euros corrientes."
+      - name: fbcf_pct_pib
+        description: "Inversión bruta en % del PIB."
+      - name: ccf_pct_pib
+        description: "Desgaste del capital en % del PIB."
+      - name: inversion_neta_pct_pib
+        description: "Inversión neta en % del PIB."
+      - name: fbcf_eur_hab_real
+        description: "Inversión bruta por habitante, euros constantes de anio_base."
+      - name: ccf_eur_hab_real
+        description: "Desgaste del capital por habitante, euros constantes de anio_base."
+      - name: inversion_neta_eur_hab_real
+        description: "Inversión neta por habitante, euros constantes de anio_base."
+      - name: inversion_neta_acum_2008_meur_real
+        description: "Elaboración propia: inversión neta acumulada de 2008 al año de la fila, millones de euros constantes de anio_base. NULL antes de 2008 o si falta algún año."
+      - name: inversion_neta_acum_2008_eur_hab_real
+        description: "Elaboración propia: la acumulada anterior dividida por la población del año de la fila (euros constantes por habitante)."
+      - name: inversion_neta_acum_2008_pct_pib
+        description: "Elaboración propia: la acumulada anterior en % del PIB del año de la fila."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: balance_contingentes
+    description: >
+      Pasivos contingentes y otros compromisos fuera de la deuda pública oficial, por país, año,
+      partida y subsector (Eurostat gov_cl_guar, gov_cl_liab, gov_cl_ppp, gov_cl_npl, desde 2010):
+      garantías concedidas, pasivos de empresas públicas clasificadas fuera de las AAPP,
+      colaboraciones público-privadas fuera de balance y préstamos dudosos concedidos.
+    columns:
+      - name: anio
+        description: "Año (saldo a 31 de diciembre)."
+        tests: [not_null]
+      - name: cod_pais
+        description: "País (ISO2; EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: es_ue
+        description: "País miembro de la UE-27."
+      - name: es_agregado
+        description: "Fila del agregado UE-27."
+      - name: tabla
+        description: "Tabla de Eurostat de origen (gov_cl_guar, gov_cl_liab, gov_cl_ppp, gov_cl_npl)."
+      - name: cod_partida
+        description: "Código Eurostat de la partida (FGT, FGO_T, FGO_PC, FGO_FC, FGST, TLGCE, LIFA, LIOA, LIOALM, OFF_PPP, F4M2)."
+        tests: [not_null]
+      - name: partida
+        description: "Nombre de la partida en castellano."
+      - name: orden
+        description: "Orden de presentación."
+      - name: cod_subsector
+        description: "Subsector (S13 total, S1311 central, S1312 comunidades, S1313 locales, S1314 Seguridad Social)."
+        tests: [not_null]
+      - name: subsector
+        description: "Nombre del subsector."
+      - name: valor_meur
+        description: "Millones de euros corrientes (solo España; el resto de países viene en moneda nacional)."
+      - name: valor_eur_hab_real
+        description: "Euros por habitante, constantes de anio_base (solo España)."
+      - name: valor_pct_pib
+        description: "% del PIB."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: balance_pensiones_devengadas
+    description: >
+      Derechos de pensión devengados hasta la fecha (Eurostat nasa_10_pens1, tabla
+      complementaria 29, F63_LE) por país, año y esquema: valor actual de las pensiones ya
+      generadas con las reglas vigentes. No es deuda exigible. Años 2012, 2015, 2018 y 2021.
+    columns:
+      - name: anio
+        description: "Año de referencia (saldo al cierre)."
+        tests: [not_null]
+      - name: cod_pais
+        description: "País (ISO2)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: es_ue
+        description: "País miembro de la UE-27."
+      - name: es_agregado
+        description: "Fila del agregado UE-27."
+      - name: cod_esquema
+        description: "Esquema de Eurostat (S1P todos, S13PU públicos sin fondos, S13PS Seguridad Social, S13PBX empleados públicos fuera de las cuentas centrales, S13PBI empleados públicos en las cuentas centrales, S12P privados, S1PF con fondos)."
+        tests: [not_null]
+      - name: esquema
+        description: "Nombre del esquema en castellano."
+      - name: orden
+        description: "Orden de presentación."
+      - name: valor_meur
+        description: "Millones de euros corrientes (NULL si Eurostat solo da el % del PIB)."
+      - name: valor_meur_real
+        description: "Millones de euros constantes de anio_base."
+      - name: valor_eur_hab_real
+        description: "Euros por habitante, constantes de anio_base."
+      - name: valor_pct_pib
+        description: "% del PIB (de Eurostat si lo publica; si no, calculado)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: balance_fondo_reserva
+    description: >
+      Fondo de Reserva de la Seguridad Social a 31 de diciembre de cada año desde 2000 (seed del
+      informe anual a las Cortes Generales): euros corrientes, constantes, por habitante y % del PIB.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null, unique]
+      - name: saldo_meur
+        description: "Valor del Fondo a 31 de diciembre, millones de euros corrientes."
+        tests: [not_null]
+      - name: variacion_meur
+        description: "Cambio respecto al año anterior, millones de euros corrientes."
+      - name: saldo_meur_real
+        description: "Valor en millones de euros constantes de anio_base."
+      - name: saldo_eur_hab_real
+        description: "Valor por habitante en euros constantes de anio_base."
+      - name: saldo_pct_pib
+        description: "Valor en % del PIB del año."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: balance_resumen
+    description: >
+      Balance resumido de las AAPP españolas por año, en euros por residente y % del PIB:
+      activos y pasivos financieros, patrimonio financiero neto, capital fijo, pasivos
+      contingentes, derechos de pensión devengados y Fondo de Reserva. Mezcla datos oficiales y
+      sumas propias (es_elaboracion_propia); método en docs/elaboracion-propia/balance.md.
+    columns:
+      - name: anio
+        description: "Año (saldo a 31 de diciembre)."
+        tests: [not_null]
+      - name: cod_concepto
+        description: "ACT_FIN, PAS_FIN, PFN, CAP_FIJO, PN_CAP, CONT, PN_AMPL, PENS, FRSS."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ACT_FIN', 'PAS_FIN', 'PFN', 'CAP_FIJO', 'PN_CAP', 'CONT', 'PN_AMPL', 'PENS', 'FRSS']
+      - name: concepto
+        description: "Nombre del concepto."
+      - name: orden
+        description: "Orden de presentación."
+      - name: es_elaboracion_propia
+        description: "Suma o resta hecha por SpainFacts (PN_CAP, CONT, PN_AMPL)."
+      - name: valor_meur
+        description: "Millones de euros corrientes."
+      - name: valor_meur_real
+        description: "Millones de euros constantes de anio_base."
+      - name: valor_eur_hab_real
+        description: "Euros por habitante, constantes de anio_base."
+      - name: valor_pct_pib
+        description: "% del PIB."
+      - name: anio_base
+        description: "Año de los euros constantes."

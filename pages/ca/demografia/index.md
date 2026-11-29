@@ -153,6 +153,10 @@ El {crecimiento_ultimo[0]?.anio} la població va créixer {formatNumber(crecimie
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏠</span> Llars</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Mida mitjana de la llar i llars d'una sola persona, per comunitat i província.</p>
     </a>
+    <a href="/ca/demografia/familias" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-pink-400 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💍</span> Famílies</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Casaments i divorcis per habitant, edat en casar-se i al primer fill, custòdia compartida, fills fora del matrimoni i escola bressol.</p>
+    </a>
 </div>
 
 ---

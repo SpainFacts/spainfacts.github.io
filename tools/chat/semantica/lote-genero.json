@@ -1,0 +1,315 @@
+[
+  {
+    "tabla": "genero_brecha_salarial_paises",
+    "usar": true,
+    "tema": "Brecha salarial entre mujeres y hombres por hora en los países de Europa, por sector, edad y jornada, y brecha de pensiones",
+    "preguntas": [
+      "¿Cuánto menos cobran las mujeres por hora en España?",
+      "¿Es la brecha salarial de España mayor que la media europea?",
+      "¿En qué sector es mayor la brecha salarial de género?",
+      "¿Cuánto más baja es la pensión de las mujeres?"
+    ],
+    "medidas": [
+      { "columna": "brecha_pct", "nombre": "brecha de género en % de lo que cobran los hombres", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "desglose", "nombre": "desglose", "total": "Total" },
+      { "columna": "grupo", "nombre": "sector, edad o jornada", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Eurostat earn_gr_gpgr2 (sin ajustar, ganancia por hora, empresas de 10 o más trabajadores) y ilc_pnp13 (pensiones, 65 y más). desglose = 'Pensiones' es la brecha de pensiones, no salarial. La UE-27 (EU27_2020) solo está en Total y Pensiones."
+  },
+  {
+    "tabla": "genero_indicadores_paises",
+    "usar": true,
+    "tema": "Empleo, paro, jornada parcial y cuidados por sexo, y presencia de mujeres en parlamentos, gobiernos, consejos de empresas, alcaldías y titulaciones de ciencias, por país",
+    "preguntas": [
+      "¿Qué porcentaje de mujeres trabaja en España?",
+      "¿Cuántas alcaldesas hay en España?",
+      "¿Qué porcentaje de los consejos de administración son mujeres?",
+      "¿Cuántas mujeres trabajan a tiempo parcial para cuidar de sus hijos?"
+    ],
+    "medidas": [
+      { "columna": "mujeres_pct", "nombre": "tasa de las mujeres o porcentaje de mujeres en el grupo", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "hombres_pct", "nombre": "tasa de los hombres", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "brecha_pp", "nombre": "diferencia entre hombres y mujeres", "unidad": "puntos", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "indicador_nombre", "nombre": "indicador", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Formato largo: hay que filtrar siempre un indicador. En las filas tipo = 'cuota' mujeres_pct es el % de mujeres en el grupo y hombres_pct está vacío. Fuentes: Eurostat (EPA, sdg_05_50, educ_uoe_grad02) y EIGE (consejos y alcaldías)."
+  },
+  {
+    "tabla": "genero_indice_eige",
+    "usar": true,
+    "tema": "Índice de igualdad de género del Instituto Europeo de la Igualdad de Género por país y dominio",
+    "preguntas": [
+      "¿Qué puntuación tiene España en el índice de igualdad de género?",
+      "¿Qué país de la UE es más igualitario?",
+      "¿En qué dominio de igualdad está peor España?"
+    ],
+    "medidas": [
+      { "columna": "puntuacion", "nombre": "puntuación del índice (1 a 100)", "unidad": "puntos", "tipo": "indice", "principal": true },
+      { "columna": "puesto_ue", "nombre": "puesto en la UE", "unidad": "puesto", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "dominio_nombre", "nombre": "dominio", "total": "Índice de igualdad de género" }
+    ],
+    "filtros": [],
+    "notas": "Solo la edición 2025: el EIGE cambió el método y no publica serie comparable."
+  },
+  {
+    "tabla": "genero_eige_ccaa",
+    "usar": true,
+    "tema": "Mujeres en los parlamentos y gobiernos de cada comunidad autónoma",
+    "preguntas": [
+      "¿Qué porcentaje de diputadas tiene el parlamento de Andalucía?",
+      "¿Qué comunidades tienen presidenta?",
+      "¿En qué parlamento autonómico hay más mujeres?"
+    ],
+    "medidas": [
+      { "columna": "mujeres_pct", "nombre": "porcentaje de mujeres en el cargo", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["ccaa"],
+      "nivel": null,
+      "codigo": "cod_ccaa",
+      "nombre": "ccaa",
+      "espana": { "columna": "cod_ccaa", "valor": "00" }
+    },
+    "dimensiones": [
+      { "columna": "cargo_nombre", "nombre": "cargo", "total": null }
+    ],
+    "filtros": [],
+    "notas": "EIGE wmid_region. Para las presidencias, 100 = la ocupa una mujer y 0 = un hombre. cod_ccaa 00 es el conjunto de comunidades, no el Gobierno de España. No incluye Ceuta ni Melilla."
+  },
+  {
+    "tabla": "genero_ganancia_anual",
+    "usar": true,
+    "tema": "Lo que ganan al año las mujeres y los hombres en España, total y por ocupación, edad y jornada, y la brecha salarial anual",
+    "preguntas": [
+      "¿Cuánto gana al año de media una mujer en España?",
+      "¿Cuál es la brecha salarial anual entre hombres y mujeres?",
+      "¿En qué edades es mayor la brecha salarial?",
+      "¿En qué ocupaciones cobran menos las mujeres?"
+    ],
+    "medidas": [
+      { "columna": "brecha_pct", "nombre": "brecha salarial anual en % de lo que ganan los hombres", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "mujeres_eur", "nombre": "ganancia media anual de las mujeres", "unidad": "€", "tipo": "media", "real": "mujeres_eur_real" },
+      { "columna": "hombres_eur", "nombre": "ganancia media anual de los hombres", "unidad": "€", "tipo": "media", "real": "hombres_eur_real" },
+      { "columna": "diferencia_eur", "nombre": "diferencia de ganancia anual entre hombres y mujeres", "unidad": "€", "tipo": "media", "real": "diferencia_eur_real" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "dimension", "nombre": "desglose", "total": "Total" },
+      { "columna": "grupo", "nombre": "ocupación, edad o jornada", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "INE, Encuesta anual de estructura salarial (tablas 28191, 28186, 28189, 28187). Euros constantes con el IPC del INE."
+  },
+  {
+    "tabla": "genero_ganancia_ccaa",
+    "usar": true,
+    "tema": "Salario anual medio y mediano y salario por hora de mujeres y hombres en cada comunidad autónoma",
+    "preguntas": [
+      "¿En qué comunidad es mayor la brecha salarial entre hombres y mujeres?",
+      "¿Cuánto cobran por hora las mujeres en Madrid?",
+      "¿Cuál es el salario mediano de las mujeres en Cataluña?"
+    ],
+    "medidas": [
+      { "columna": "brecha_media_pct", "nombre": "brecha en la ganancia media anual", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "brecha_mediana_pct", "nombre": "brecha en la ganancia mediana anual", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "brecha_hora_pct", "nombre": "brecha en la ganancia por hora", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "media_mujeres_eur", "nombre": "ganancia media anual de las mujeres", "unidad": "€", "tipo": "media", "real": "media_mujeres_eur_real" },
+      { "columna": "media_hombres_eur", "nombre": "ganancia media anual de los hombres", "unidad": "€", "tipo": "media", "real": "media_hombres_eur_real" },
+      { "columna": "hora_mujeres_eur", "nombre": "ganancia media por hora de las mujeres", "unidad": "€/hora", "tipo": "media", "real": "hora_mujeres_eur_real" },
+      { "columna": "hora_hombres_eur", "nombre": "ganancia media por hora de los hombres", "unidad": "€/hora", "tipo": "media", "real": "hora_hombres_eur_real" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "ccaa"],
+      "nivel": null,
+      "codigo": "cod_ccaa",
+      "nombre": "ccaa",
+      "espana": { "columna": "cod_ccaa", "valor": "00" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "INE tablas 28191 y 30046. No hay Ceuta ni Melilla."
+  },
+  {
+    "tabla": "genero_brecha_descomposicion",
+    "usar": true,
+    "tema": "Cuánto de la brecha salarial anual entre mujeres y hombres se debe a que se les pagan menos horas y cuánto a que cobran menos por hora",
+    "preguntas": [
+      "¿La brecha salarial se debe a las horas o al salario por hora?",
+      "¿Cuántas horas pagadas tienen las mujeres respecto a los hombres?",
+      "¿En qué comunidad pesa más la jornada en la brecha salarial?"
+    ],
+    "medidas": [
+      { "columna": "parte_horas_pct", "nombre": "parte de la brecha anual debida a las horas pagadas", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "parte_hora_pct", "nombre": "parte de la brecha anual debida al salario por hora", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "horas_relativas_pct", "nombre": "horas pagadas a las mujeres en % de las de los hombres", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "brecha_anual_pct", "nombre": "brecha en la ganancia anual", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "brecha_hora_pct", "nombre": "brecha en la ganancia por hora", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "ccaa"],
+      "nivel": null,
+      "codigo": "cod_ccaa",
+      "nombre": "ccaa",
+      "espana": { "columna": "cod_ccaa", "valor": "00" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia a partir del INE (tablas 28191 y 30046); método en docs/elaboracion-propia/genero.md. Las dos partes suman 100."
+  },
+  {
+    "tabla": "genero_vg_feminicidios_anual",
+    "usar": true,
+    "tema": "Mujeres asesinadas por su pareja o expareja en España cada año desde 2003, con denuncia previa, huérfanos y menores asesinados",
+    "preguntas": [
+      "¿Cuántas mujeres han sido asesinadas por violencia de género este año?",
+      "¿Cuántas mujeres asesinadas habían denunciado a su agresor?",
+      "¿Cuántas mujeres han sido asesinadas por violencia machista desde 2003?",
+      "¿Cuántos niños se han quedado huérfanos por violencia de género?"
+    ],
+    "medidas": [
+      { "columna": "victimas_mortales", "nombre": "mujeres asesinadas por su pareja o expareja", "unidad": "mujeres", "tipo": "flujo", "principal": true },
+      { "columna": "victimas_por_millon_mujeres", "nombre": "mujeres asesinadas por millón de mujeres de 15 y más años", "unidad": "por millón de mujeres", "tipo": "tasa" },
+      { "columna": "con_denuncia_previa", "nombre": "asesinadas que habían denunciado a su agresor", "unidad": "mujeres", "tipo": "flujo" },
+      { "columna": "denuncia_previa_pct", "nombre": "porcentaje de asesinadas con denuncia previa", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "huerfanos_menores", "nombre": "huérfanos menores de edad", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "menores_victimas_mortales", "nombre": "menores asesinados", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "victimas_acumuladas", "nombre": "mujeres asesinadas desde 2003", "unidad": "mujeres", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "DGVG: fichas de víctimas mortales desde 2012 y Boletín Estadístico Anual 2013 para 2003-2011. El año en curso es provisional (anio_incompleto)."
+  },
+  {
+    "tabla": "genero_vg_territorio",
+    "usar": true,
+    "tema": "Violencia de género por comunidad y provincia: asesinadas, denuncias, órdenes de protección concedidas y denegadas, casos VioGén, pulseras y llamadas al 016",
+    "preguntas": [
+      "¿Cuántas denuncias por violencia de género hubo en Andalucía?",
+      "¿Qué porcentaje de órdenes de protección se deniegan en Madrid?",
+      "¿Cuántos casos activos tiene VioGén?",
+      "¿Qué provincia tiene más mujeres asesinadas por violencia de género?"
+    ],
+    "medidas": [
+      { "columna": "denuncias", "nombre": "denuncias por violencia de género", "unidad": "denuncias", "tipo": "flujo", "principal": true },
+      { "columna": "denuncias_por_10000_mujeres", "nombre": "denuncias por 10.000 mujeres de 15 y más años", "unidad": "por 10.000 mujeres", "tipo": "tasa" },
+      { "columna": "victimas_mortales", "nombre": "mujeres asesinadas por su pareja o expareja", "unidad": "mujeres", "tipo": "flujo" },
+      { "columna": "victimas_por_millon_mujeres", "nombre": "mujeres asesinadas por millón de mujeres de 15 y más años", "unidad": "por millón de mujeres", "tipo": "tasa" },
+      { "columna": "ordenes_incoadas", "nombre": "órdenes de protección pedidas", "unidad": "órdenes", "tipo": "flujo" },
+      { "columna": "ordenes_adoptadas", "nombre": "órdenes de protección adoptadas", "unidad": "órdenes", "tipo": "flujo" },
+      { "columna": "ordenes_denegadas", "nombre": "órdenes de protección denegadas", "unidad": "órdenes", "tipo": "flujo" },
+      { "columna": "denegadas_pct", "nombre": "porcentaje de órdenes de protección denegadas", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "denegadas_dif_espana_pp", "nombre": "diferencia con España en órdenes denegadas", "unidad": "puntos", "tipo": "ratio" },
+      { "columna": "viogen_casos_activos", "nombre": "casos activos en VioGén", "unidad": "casos", "tipo": "nivel" },
+      { "columna": "dispositivos_activos", "nombre": "dispositivos telemáticos de alejamiento activos", "unidad": "dispositivos", "tipo": "nivel" },
+      { "columna": "atenpro_activas", "nombre": "usuarias de ATENPRO", "unidad": "usuarias", "tipo": "nivel" },
+      { "columna": "llamadas_016", "nombre": "llamadas pertinentes al 016", "unidad": "llamadas", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "ccaa", "provincia"],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": { "columna": "nivel", "valor": "pais" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "DGVG, anexos de los Boletines Estadísticos Anuales 2013-2024 (algunas cifras desde 2007), fichas de víctimas mortales y boletín 2013. Las llamadas al 016 solo para España. Las tasas faltan en los años en que el boletín no trae la población."
+  },
+  {
+    "tabla": "genero_vg_ine",
+    "usar": true,
+    "tema": "Víctimas y denunciados de violencia de género por edad y lugar de nacimiento en cada comunidad, y condenados y absueltos",
+    "preguntas": [
+      "¿Cuántas víctimas de violencia de género se registraron en 2025?",
+      "¿Qué edad tienen las víctimas de violencia de género?",
+      "¿Cuántos denunciados por violencia de género son extranjeros?",
+      "¿Cuántos hombres fueron condenados por violencia de género?"
+    ],
+    "medidas": [
+      { "columna": "personas", "nombre": "personas", "unidad": "personas", "tipo": "flujo", "principal": true },
+      { "columna": "pct_del_total", "nombre": "porcentaje del total", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "ccaa"],
+      "nivel": null,
+      "codigo": "cod_ccaa",
+      "nombre": "ccaa",
+      "espana": { "columna": "cod_ccaa", "valor": "00" }
+    },
+    "dimensiones": [
+      { "columna": "rol", "nombre": "rol", "total": null },
+      { "columna": "desglose", "nombre": "desglose", "total": null },
+      { "columna": "grupo", "nombre": "grupo de edad o lugar de nacimiento", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "INE, Estadística de Violencia Doméstica y de Género (Registro Central). Hay que filtrar un rol y un desglose para no contar dos veces. Absueltos solo hasta 2021."
+  },
+  {
+    "tabla": "genero_vg_paises",
+    "usar": true,
+    "tema": "Mujeres asesinadas por su pareja y violencia en la pareja en los países de Europa",
+    "preguntas": [
+      "¿Cuántas mujeres mata su pareja en Europa por cada 100.000?",
+      "¿Qué porcentaje de mujeres ha sufrido violencia de su pareja en España frente a Europa?",
+      "¿En qué país europeo hay más feminicidios?"
+    ],
+    "medidas": [
+      { "columna": "valor", "nombre": "valor del indicador", "unidad": "según la columna unidad", "tipo": "tasa", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "indicador_nombre", "nombre": "indicador", "total": null },
+      { "columna": "sexo", "nombre": "sexo", "total": "Total" },
+      { "columna": "unidad", "nombre": "unidad", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Eurostat crim_hom_vrel (estadística policial, número y por 100.000 del mismo sexo) y gbv_ipv_type (encuesta EU-GBV 2021, % de mujeres). Hay que filtrar indicador, sexo y unidad. EU_V es la media de los países encuestados."
+  }
+]

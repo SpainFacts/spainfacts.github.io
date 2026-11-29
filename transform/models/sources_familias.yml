@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: raw_familias
+    description: "Tema Familias (página /demografia/familias): tablas del INE y de Eurostat cargadas por ingestion/familias.py"
+    schema: raw
+    tables:
+      - name: familias_ine
+        description: >
+          INE (API Tempus3), formato Tempus: una fila por tabla, serie (nombre con las
+          dimensiones separadas por «. ») y año. Tablas de los Indicadores Demográficos Básicos
+          (1456, 1493, 1430, 1429, 1457, 1444, 25204, 25212, 25210, 25211), del Movimiento
+          Natural de la Población (matrimonios 6529, 9109, 9110, 37643, 53667; nacimientos 6511)
+          y de la Estadística de Nulidades, Separaciones y Divorcios (20171, 21475, 21477,
+          21478, 21549). Se omiten los puntos sin valor.
+      - name: familias_eurostat
+        description: >
+          Eurostat (API de difusión JSON-stat), formato largo: una fila por dataset, país
+          (geo, código Eurostat), año y combinación de dimensiones (dims, «clave=valor»
+          separadas por «|»). Datasets demo_nind, demo_ndivind, demo_find, yth_demo_030,
+          ilc_lvph02 e ilc_caindformal. Solo UE-27 (EU27_2020) y sus países miembros.

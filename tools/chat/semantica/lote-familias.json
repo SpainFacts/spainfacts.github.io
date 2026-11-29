@@ -1,0 +1,159 @@
+[
+  {
+    "tabla": "familias_matrimonios",
+    "usar": true,
+    "tema": "Bodas en España, sus comunidades y provincias: cuántas, a qué edad, civiles o religiosas, entre personas del mismo sexo y con extranjeros",
+    "preguntas": ["¿Cuántas bodas hubo en España el año pasado?", "¿A qué edad se casan las mujeres por primera vez?", "¿Qué porcentaje de bodas son civiles en Cataluña?", "¿Cuántos matrimonios entre personas del mismo sexo se celebran?"],
+    "medidas": [
+      { "columna": "tasa_nupcialidad_por_1000_hab", "nombre": "matrimonios por 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "matrimonios", "nombre": "matrimonios", "unidad": "matrimonios", "tipo": "flujo" },
+      { "columna": "matrimonios_mismo_sexo", "nombre": "matrimonios entre personas del mismo sexo", "unidad": "matrimonios", "tipo": "flujo" },
+      { "columna": "matrimonios_mismo_sexo_pct", "nombre": "porcentaje de matrimonios entre personas del mismo sexo", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "edad_primer_matrimonio_hombres", "nombre": "edad media de los hombres al primer matrimonio", "unidad": "años", "tipo": "media" },
+      { "columna": "edad_primer_matrimonio_mujeres", "nombre": "edad media de las mujeres al primer matrimonio", "unidad": "años", "tipo": "media" },
+      { "columna": "matrimonios_civiles_pct", "nombre": "porcentaje de bodas civiles", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "matrimonios_extranjero", "nombre": "matrimonios con al menos un cónyuge extranjero", "unidad": "matrimonios", "tipo": "flujo" },
+      { "columna": "matrimonios_extranjero_pct", "nombre": "porcentaje de matrimonios con al menos un cónyuge extranjero", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "INE, Movimiento Natural de la Población e Indicadores Demográficos Básicos, por residencia de los cónyuges. En provincias solo hay tasa de nupcialidad."
+  },
+  {
+    "tabla": "familias_rupturas",
+    "usar": true,
+    "tema": "Divorcios, separaciones y nulidades en España, sus comunidades y provincias, y la probabilidad aproximada de que un matrimonio acabe en divorcio",
+    "preguntas": ["¿Cuántos divorcios hubo en España?", "¿Qué comunidad tiene más divorcios por habitante?", "¿Cuántos matrimonios acaban en divorcio?", "¿A qué edad se divorcian los españoles?"],
+    "medidas": [
+      { "columna": "tasa_divorcios_por_1000_hab", "nombre": "divorcios por 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "divorcios", "nombre": "divorcios", "unidad": "divorcios", "tipo": "flujo" },
+      { "columna": "separaciones", "nombre": "separaciones", "unidad": "separaciones", "tipo": "flujo" },
+      { "columna": "nulidades", "nombre": "nulidades", "unidad": "nulidades", "tipo": "flujo" },
+      { "columna": "indicador_coyuntural_divorcialidad", "nombre": "divorcios por persona a lo largo de la vida", "unidad": "divorcios por persona", "tipo": "indice" },
+      { "columna": "indicador_coyuntural_nupcialidad", "nombre": "matrimonios por persona a lo largo de la vida", "unidad": "matrimonios por persona", "tipo": "indice" },
+      { "columna": "edad_media_divorcio_hombres", "nombre": "edad media de los hombres al divorciarse", "unidad": "años", "tipo": "media" },
+      { "columna": "edad_media_divorcio_mujeres", "nombre": "edad media de las mujeres al divorciarse", "unidad": "años", "tipo": "media" },
+      { "columna": "divorcios_contenciosos_pct", "nombre": "porcentaje de divorcios contenciosos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "divorcios_por_100_matrimonios", "nombre": "divorcios por cada 100 bodas del mismo año", "unidad": "divorcios por 100 matrimonios", "tipo": "ratio" },
+      { "columna": "divorcio_probabilidad_pct", "nombre": "probabilidad aproximada de que un matrimonio acabe en divorcio", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "INE, Estadística de Nulidades, Separaciones y Divorcios (desde 2005). Divorcios por 100 matrimonios y probabilidad de divorcio son elaboración propia; la probabilidad es una medida de un solo año, no de generaciones reales."
+  },
+  {
+    "tabla": "familias_divorcios_perfil",
+    "usar": true,
+    "tema": "Cómo son los divorcios: cuánto duró el matrimonio, si había hijos y quién se queda con la custodia",
+    "preguntas": ["¿Cuántos divorcios acaban en custodia compartida?", "¿Cuánto duran los matrimonios que se divorcian?", "¿Qué porcentaje de divorcios tienen hijos menores?"],
+    "medidas": [
+      { "columna": "divorcios_pct", "nombre": "porcentaje de divorcios", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "divorcios", "nombre": "divorcios", "unidad": "divorcios", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "dimension", "nombre": "aspecto del divorcio (duracion, hijos, custodia)", "total": null },
+      { "columna": "categoria", "nombre": "categoría", "total": null }
+    ],
+    "filtros": [],
+    "notas": "INE, ENSD, desde 2013. Siempre filtrar por dimension. En custodia el porcentaje es sobre los divorcios en los que hay que decidir la custodia de hijos menores, solo parejas de distinto sexo."
+  },
+  {
+    "tabla": "familias_nacimientos",
+    "usar": true,
+    "tema": "Nacimientos de madre no casada y de madres de 40 años o más en España y sus comunidades",
+    "preguntas": ["¿Qué porcentaje de niños nacen fuera del matrimonio?", "¿Cuántos bebés tienen madres de más de 40 años?", "¿En qué comunidad nacen más niños de madre no casada?"],
+    "medidas": [
+      { "columna": "nacidos_madre_no_casada_pct", "nombre": "porcentaje de nacidos de madre no casada", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "nacimientos", "nombre": "nacimientos", "unidad": "nacimientos", "tipo": "flujo" },
+      { "columna": "nacimientos_madre_40_mas", "nombre": "nacimientos de madres de 40 años o más", "unidad": "nacimientos", "tipo": "flujo" },
+      { "columna": "nacimientos_madre_40_mas_pct", "nombre": "porcentaje de nacimientos de madres de 40 años o más", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "nacimientos_madre_menor_20_pct", "nombre": "porcentaje de nacimientos de madres menores de 20 años", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "INE, Movimiento Natural de la Población, por residencia de la madre. La edad media a la maternidad está en demografia_anual."
+  },
+  {
+    "tabla": "familias_ue",
+    "usar": true,
+    "tema": "Bodas, divorcios, edad al primer hijo y nacimientos fuera del matrimonio en los países de la UE",
+    "preguntas": ["¿Hay más divorcios en España que en la media de la UE?", "¿En qué país europeo se casa la gente más tarde?", "¿Qué país de la UE tiene más nacimientos fuera del matrimonio?"],
+    "medidas": [
+      { "columna": "tasa_divorcios_por_1000_hab", "nombre": "divorcios por 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "tasa_nupcialidad_por_1000_hab", "nombre": "matrimonios por 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "tasa" },
+      { "columna": "divorcios_por_100_matrimonios", "nombre": "divorcios por cada 100 matrimonios", "unidad": "divorcios por 100 matrimonios", "tipo": "ratio" },
+      { "columna": "edad_primer_matrimonio_mujeres", "nombre": "edad media de las mujeres al primer matrimonio", "unidad": "años", "tipo": "media" },
+      { "columna": "edad_primer_matrimonio_hombres", "nombre": "edad media de los hombres al primer matrimonio", "unidad": "años", "tipo": "media" },
+      { "columna": "edad_primer_hijo", "nombre": "edad media de la madre al primer hijo", "unidad": "años", "tipo": "media" },
+      { "columna": "nacidos_fuera_matrimonio_pct", "nombre": "porcentaje de nacidos fuera del matrimonio", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "edad_emancipacion", "nombre": "edad media de salida del hogar de los padres", "unidad": "años", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat (demo_nind, demo_ndivind, demo_find, yth_demo_030). EU27_2020 es la media de la UE-27."
+  },
+  {
+    "tabla": "familias_hogares_ue",
+    "usar": true,
+    "tema": "Tipos de hogar en los países de la UE: personas solas, familias monoparentales, parejas con y sin hijos",
+    "preguntas": ["¿Cuántos hogares son monoparentales en España?", "¿Qué porcentaje de hogares son de una persona mayor sola?", "¿Hay más parejas con hijos en España que en la UE?"],
+    "medidas": [
+      { "columna": "hogares_pct", "nombre": "porcentaje de hogares", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "tipo_hogar", "nombre": "tipo de hogar", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Eurostat ilc_lvph02 (EU-SILC). Los tipos se solapan: no sumar entre tipos."
+  },
+  {
+    "tabla": "familias_cuidado_infantil_ue",
+    "usar": true,
+    "tema": "Niños que van a la escuela infantil o tienen cuidado formal en los países de la UE, por edad y horas",
+    "preguntas": ["¿Cuántos niños menores de 3 años van a la guardería en España?", "¿Qué país de la UE escolariza más a los niños de 0 a 2 años?", "¿Cuántas horas pasan los niños pequeños en la escuela infantil?"],
+    "medidas": [
+      { "columna": "cuidado_formal_pct", "nombre": "porcentaje de niños en educación o cuidado formal", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "cuidado_30h_mas_pct", "nombre": "porcentaje de niños con 30 horas semanales o más", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cuidado_1_29h_pct", "nombre": "porcentaje de niños con 1 a 29 horas semanales", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "sin_cuidado_formal_pct", "nombre": "porcentaje de niños sin cuidado formal", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "edad", "nombre": "grupo de edad del niño", "total": null, "defecto": "Menos de 3 años" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat ilc_caindformal (EU-SILC)."
+  },
+  {
+    "tabla": "familias_calendario",
+    "usar": true,
+    "tema": "A qué edad se van de casa, se casan y tienen el primer hijo los españoles, año a año",
+    "preguntas": ["¿A qué edad tienen las mujeres su primer hijo?", "¿Cuánto se ha retrasado la edad de casarse?", "¿Cuántos años pasan entre irse de casa y tener el primer hijo?"],
+    "medidas": [
+      { "columna": "edad_primer_hijo", "nombre": "edad media de la madre al primer hijo", "unidad": "años", "tipo": "media", "principal": true },
+      { "columna": "edad_emancipacion", "nombre": "edad media de salida del hogar de los padres", "unidad": "años", "tipo": "media" },
+      { "columna": "edad_emancipacion_mujeres", "nombre": "edad media de salida del hogar de los padres, mujeres", "unidad": "años", "tipo": "media" },
+      { "columna": "edad_emancipacion_hombres", "nombre": "edad media de salida del hogar de los padres, hombres", "unidad": "años", "tipo": "media" },
+      { "columna": "edad_primer_matrimonio_mujeres", "nombre": "edad media de las mujeres al primer matrimonio", "unidad": "años", "tipo": "media" },
+      { "columna": "edad_primer_matrimonio_hombres", "nombre": "edad media de los hombres al primer matrimonio", "unidad": "años", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia que junta Eurostat (emancipación, desde 2000) e INE (matrimonio desde 1976, primer hijo desde 1975). Solo España."
+  }
+]

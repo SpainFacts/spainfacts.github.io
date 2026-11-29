@@ -174,6 +174,10 @@ Com ens movem a Espanya: els cotxes que es compren i els que circulen, l'avenç 
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🛢️</span> Oleoductes i gasoductes</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">La xarxa d'oleoductes d'Exolum, quant combustible va per canonada, vaixell o camió, els gasoductes i les regasificadores i d'on ve el gas.</p>
     </a>
+    <a href="/ca/movilidad/seguridad-vial" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚦</span> Seguretat viària</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Morts i ferits en accidents de trànsit des de 1970: per habitant i per km, qui mor, en quines vies i a quines hores, alcohol i drogues, províncies i Europa.</p>
+    </a>
 </div>
 
 <LastRefreshed prefix="Dades actualitzades" />

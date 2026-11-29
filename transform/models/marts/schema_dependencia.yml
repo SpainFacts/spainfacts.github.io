@@ -1,0 +1,433 @@
+version: 2
+
+models:
+  - name: dependencia_mensual
+    description: >
+      Sistema para la Autonomía y Atención a la Dependencia (SAAD) mes a mes desde
+      2012 por España y comunidad autónoma (IMSERSO, estadística mensual; situación a
+      fin de mes): solicitudes, resoluciones de grado, personas con derecho, personas
+      con prestación, lista de espera, pendientes de valoración, «limbo» (elaboración
+      propia), prestaciones por tipo y tasas por 1.000 personas de 65 y más (padrón
+      INE). Ceuta y Melilla solo desde que el IMSERSO las publica por separado.
+    columns:
+      - name: fecha
+        description: "Primer día del mes (la situación es la de fin de mes)."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: mes
+        description: "Mes (1-12)."
+      - name: nivel
+        description: "pais o ccaa."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa']
+      - name: cod
+        description: "Código INE ('00' España, '01'-'19' comunidades)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio (mother.territorios)."
+        tests: [not_null]
+      - name: solicitudes
+        description: "Solicitudes registradas en vigor (expedientes vivos)."
+        tests: [not_null]
+      - name: resoluciones_grado
+        description: "Personas con resolución de grado (valoradas), incluidas las «sin grado»."
+      - name: con_derecho
+        description: "Personas beneficiarias con derecho a prestación (grado I, II o III)."
+      - name: con_prestacion
+        description: "Personas beneficiarias con prestación; desde 2023 el IMSERSO las llama «personas con resolución de PIA» (misma serie)."
+      - name: pendientes_valoracion
+        description: "Solicitudes en vigor sin resolución de grado (solicitudes - resoluciones_grado)."
+      - name: lista_espera
+        description: "Personas con derecho y sin prestación (con_derecho - con_prestacion), definición del IMSERSO."
+      - name: limbo
+        description: "Elaboración propia: pendientes_valoracion + lista_espera (personas que han pedido ayuda y aún no la tienen asignada)."
+      - name: prestaciones
+        description: "Número total de prestaciones (una persona puede tener varias)."
+      - name: prest_prevencion
+        description: "Prestaciones de prevención de la dependencia y promoción de la autonomía personal."
+      - name: prest_teleasistencia
+        description: "Prestaciones de teleasistencia."
+      - name: prest_ayuda_domicilio
+        description: "Prestaciones de ayuda a domicilio."
+      - name: prest_centros_dia
+        description: "Prestaciones de centro de día o de noche."
+      - name: prest_residencial
+        description: "Prestaciones de atención residencial (plaza pública o concertada)."
+      - name: prest_pe_vinculada
+        description: "Prestaciones económicas vinculadas al servicio (para pagar un servicio privado)."
+      - name: prest_pe_cuidados_familiares
+        description: "Prestaciones económicas para cuidados en el entorno familiar."
+      - name: prest_pe_asistencia_personal
+        description: "Prestaciones económicas de asistencia personal."
+      - name: cuidados_familiares_pct
+        description: "Prestaciones económicas para cuidados familiares en % del total de prestaciones."
+      - name: lista_espera_pct
+        description: "Lista de espera en % de las personas con derecho."
+      - name: poblacion_65
+        description: "Población de 65 y más (padrón INE, 1 de enero de anio_poblacion)."
+      - name: poblacion_80
+        description: "Población de 80 y más (padrón INE)."
+      - name: anio_poblacion
+        description: "Año del padrón usado (el del mes o el último publicado)."
+      - name: solicitudes_por_1000_mayores
+        description: "Solicitudes por 1.000 personas de 65 y más."
+      - name: con_derecho_por_1000_mayores
+        description: "Personas con derecho por 1.000 personas de 65 y más."
+      - name: con_prestacion_por_1000_mayores
+        description: "Personas con prestación por 1.000 personas de 65 y más (incluye atendidos menores de 65)."
+      - name: lista_espera_por_1000_mayores
+        description: "Lista de espera por 1.000 personas de 65 y más."
+      - name: limbo_por_1000_mayores
+        description: "Elaboración propia: limbo por 1.000 personas de 65 y más."
+      - name: prest_residencial_por_1000_mayores
+        description: "Prestaciones de atención residencial por 1.000 personas de 65 y más."
+      - name: con_prestacion_por_1000_mayores_80
+        description: "Personas con prestación por 1.000 personas de 80 y más."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(fecha as varchar) || '|' || cast(cod as varchar)"
+
+  - name: dependencia_gestion
+    description: >
+      Gestión del sistema de dependencia por mes y comunidad desde 2023 (IMSERSO):
+      tiempo medio oficial de resolución, personas pendientes desde hace 6 meses o más,
+      personas con PIA sin prestación efectiva y tiempo de espera implícito
+      (elaboración propia: pendientes divididos por el ritmo de resolución de los 12
+      meses anteriores; ver docs/elaboracion-propia/dependencia.md).
+    columns:
+      - name: fecha
+        description: "Primer día del mes del informe."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: mes
+        description: "Mes."
+      - name: nivel
+        description: "pais o ccaa."
+      - name: cod
+        description: "Código INE."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: pendientes_valoracion
+        description: "Solicitudes sin resolución de grado (de dependencia_mensual)."
+      - name: lista_espera
+        description: "Personas con derecho sin prestación (de dependencia_mensual)."
+      - name: limbo
+        description: "pendientes_valoracion + lista_espera."
+      - name: pia_sin_efectividad
+        description: "Personas con resolución de PIA que aún no reciben ninguna prestación efectiva (hoja 12)."
+      - name: limbo_ampliado
+        description: "Elaboración propia: limbo + pia_sin_efectividad (pendientes de valoración, de PIA y de que la prestación llegue)."
+      - name: limbo_ampliado_por_1000_mayores
+        description: "Elaboración propia: limbo_ampliado por 1.000 personas de 65 y más."
+      - name: sin_efectividad_motivo_ajeno
+        description: "Personas con PIA sin prestación efectiva por motivo no imputable a la Administración."
+      - name: sin_efectividad_6m_o_mas
+        description: "Personas con PIA sin prestación efectiva desde hace 6 meses o más, sin motivo de exclusión."
+      - name: pendientes_grado_6m
+        description: "Solicitantes pendientes de resolución de grado desde hace 6 meses o más, sin motivo de exclusión."
+      - name: pendientes_pia_6m
+        description: "Personas con derecho pendientes de resolución de PIA desde hace 6 meses o más, sin motivo de exclusión."
+      - name: pendientes_6m
+        description: "Suma de las dos anteriores (plazo legal de 6 meses superado)."
+      - name: resoluciones_grado_12m
+        description: "Primeras resoluciones de grado de los 12 meses anteriores."
+      - name: resoluciones_pia_12m
+        description: "Primeras resoluciones de prestación de los 12 meses anteriores."
+      - name: dias_solicitud_grado
+        description: "Tiempo medio oficial (días) de la solicitud a la resolución de grado."
+      - name: dias_grado_pia
+        description: "Tiempo medio oficial (días) de la resolución de grado a la de prestación."
+      - name: dias_solicitud_pia
+        description: "Tiempo medio oficial (días) de la solicitud a la resolución de prestación."
+      - name: espera_implicita_valoracion_dias
+        description: "Elaboración propia: 365 x pendientes_valoracion / resoluciones_grado_12m."
+      - name: espera_implicita_pia_dias
+        description: "Elaboración propia: 365 x lista_espera / resoluciones_pia_12m."
+      - name: espera_implicita_total_dias
+        description: "Elaboración propia: suma de las dos esperas implícitas."
+      - name: poblacion_65
+        description: "Población de 65 y más (padrón INE)."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(fecha as varchar) || '|' || cast(cod as varchar)"
+
+  - name: dependencia_cuidadores
+    description: >
+      Personas cuidadoras no profesionales con convenio especial en la Seguridad Social
+      (IMSERSO con datos de la TGSS), por mes y comunidad desde 2013, en relación con
+      las prestaciones económicas para cuidados familiares.
+    columns:
+      - name: fecha
+        description: "Primer día del mes (situación a fin de mes)."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+      - name: mes
+        description: "Mes."
+      - name: nivel
+        description: "pais o ccaa."
+      - name: cod
+        description: "Código INE."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: convenios
+        description: "Convenios especiales de cuidadores no profesionales en alta."
+        tests: [not_null]
+      - name: convenios_mujeres
+        description: "Convenios suscritos por mujeres (solo España)."
+      - name: mujeres_pct
+        description: "% de mujeres entre las personas cuidadoras con convenio (solo España)."
+      - name: prest_pe_cuidados_familiares
+        description: "Prestaciones económicas para cuidados familiares del mismo mes (dependencia_mensual)."
+      - name: convenios_por_100_pe_cuidados
+        description: "Convenios por cada 100 prestaciones económicas para cuidados familiares."
+      - name: convenios_por_1000_mayores
+        description: "Convenios por 1.000 personas de 65 y más."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(fecha as varchar) || '|' || cast(cod as varchar)"
+
+  - name: dependencia_fallecidos
+    description: >
+      Personas que fallecen cada año en el sistema de dependencia según la fase del
+      procedimiento (IMSERSO, desde 2024): sin valorar, con grado y sin prestación, con
+      prestación. Año en curso acumulado hasta el último mes publicado.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: meses
+        description: "Meses acumulados del año."
+      - name: es_parcial
+        description: "true si el año no está completo."
+      - name: nivel
+        description: "pais o ccaa."
+      - name: cod
+        description: "Código INE."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: fallecidos_solicitantes
+        description: "Personas solicitantes fallecidas en el periodo (todas las fases)."
+      - name: fallecidos_sin_valorar
+        description: "Fallecidas con la solicitud sin valorar."
+      - name: fallecidos_pendientes_prestacion
+        description: "Fallecidas con grado reconocido y pendientes de recibir prestación."
+      - name: fallecidos_en_espera
+        description: "fallecidos_sin_valorar + fallecidos_pendientes_prestacion."
+      - name: fallecidos_con_prestacion
+        description: "Fallecidas que ya tenían prestación reconocida."
+      - name: fallecidos_sin_grado
+        description: "Fallecidas valoradas sin grado (no dependientes)."
+      - name: en_espera_pct
+        description: "Fallecidas en espera en % de todas las solicitantes fallecidas."
+      - name: en_espera_por_100k_mayores
+        description: "Fallecidas en espera por 100.000 personas de 65 y más."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(anio as varchar) || '|' || cast(cod as varchar)"
+
+  - name: dependencia_financiacion
+    description: >
+      Financiación del sistema de dependencia por año y comunidad (IMSERSO): aportación
+      de la Administración General del Estado (nivel mínimo y acordado) frente al gasto
+      certificado por cada comunidad, en euros corrientes y constantes, por persona
+      atendida y por persona de 65 y más.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: es_parcial
+        description: "true en el año en curso (solo lo abonado por la AGE hasta el mes del libro)."
+      - name: nivel
+        description: "pais o ccaa."
+      - name: cod
+        description: "Código INE."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: age_nivel_minimo_eur
+        description: "Nivel mínimo abonado por la AGE (euros corrientes)."
+      - name: age_nivel_acordado_eur
+        description: "Nivel acordado asignado por la AGE (euros corrientes)."
+      - name: age_total_eur
+        description: "Total de la AGE: nivel mínimo + acordado (euros corrientes)."
+      - name: gasto_certificado_eur
+        description: "Gasto en dependencia certificado por la comunidad (euros corrientes, desde 2012)."
+      - name: aportacion_ccaa_eur
+        description: "Gasto certificado - aportación de la AGE (comunidad y copago de usuarios)."
+      - name: age_pct
+        description: "Aportación de la AGE en % del gasto certificado."
+      - name: anio_base
+        description: "Año de los euros constantes."
+      - name: age_total_eur_real
+        description: "age_total_eur en euros constantes."
+      - name: gasto_certificado_eur_real
+        description: "gasto_certificado_eur en euros constantes."
+      - name: aportacion_ccaa_eur_real
+        description: "aportacion_ccaa_eur en euros constantes."
+      - name: personas_atendidas_dic
+        description: "Personas con prestación en diciembre del año."
+      - name: gasto_por_atendida_eur_real
+        description: "Gasto certificado por persona con prestación en diciembre, euros constantes."
+      - name: age_por_atendida_eur_real
+        description: "Aportación de la AGE por persona con prestación, euros constantes."
+      - name: gasto_por_mayor_eur_real
+        description: "Gasto certificado por persona de 65 y más, euros constantes."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(anio as varchar) || '|' || cast(cod as varchar)"
+
+  - name: dependencia_residencias
+    description: >
+      Centros residenciales de servicios sociales por España, comunidad y provincia
+      (IMSERSO, Censo de centros residenciales 2025): centros por tipo y titularidad,
+      plazas, concertadas, ocupación, residentes de 65 y más y de 80 y más, personal y
+      tasas por población mayor. Las plazas incluyen las residencias de personas con
+      discapacidad.
+    columns:
+      - name: anio
+        description: "Año del censo."
+        tests: [not_null]
+      - name: nivel
+        description: "pais, ccaa o provincia."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa', 'provincia']
+      - name: cod
+        description: "Código INE."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+        tests: [not_null]
+      - name: centros_mayores
+        description: "Centros residenciales de personas mayores."
+      - name: centros_discapacidad
+        description: "Centros residenciales de personas con discapacidad."
+      - name: viviendas_residenciales
+        description: "Viviendas residenciales (mayores y discapacidad)."
+      - name: centros_publicos
+        description: "Centros de titularidad y gestión pública (todos los tipos)."
+      - name: centros_publicos_gestion_privada
+        description: "Centros de titularidad pública y gestión privada."
+      - name: centros_privados_sin_lucro
+        description: "Centros privados sin ánimo de lucro."
+      - name: centros_privados_con_lucro
+        description: "Centros privados con ánimo de lucro."
+      - name: centros_privados_con_lucro_pct
+        description: "Centros privados con ánimo de lucro en % de los centros con titularidad declarada."
+      - name: plazas
+        description: "Plazas permanentes + temporales."
+      - name: plazas_permanentes
+        description: "Plazas permanentes."
+      - name: plazas_concertadas
+        description: "Plazas permanentes concertadas."
+      - name: plazas_concertadas_pct
+        description: "Plazas concertadas en % de las permanentes."
+      - name: ocupacion_pct
+        description: "Plazas permanentes ocupadas en % de las permanentes."
+      - name: residentes_65
+        description: "Residentes de 65 y más."
+      - name: residentes_80
+        description: "Residentes de 80 y más."
+      - name: residentes_65_grado_iii_pct
+        description: "% de los residentes de 65 y más con grado III de dependencia."
+      - name: personal
+        description: "Personal de plantilla y subcontratado."
+      - name: personal_por_100_plazas
+        description: "Personal por cada 100 plazas."
+      - name: poblacion_65
+        description: "Población de 65 y más (padrón INE de anio_poblacion)."
+      - name: anio_poblacion
+        description: "Año del padrón usado."
+      - name: plazas_por_100_mayores
+        description: "Plazas por 100 personas de 65 y más (incluye plazas para personas con discapacidad)."
+      - name: residentes_65_por_100_mayores
+        description: "Residentes de 65 y más por 100 personas de 65 y más."
+      - name: residentes_80_por_100_mayores_80
+        description: "Residentes de 80 y más por 100 personas de 80 y más."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(nivel as varchar) || '|' || cast(cod as varchar)"
+
+  - name: dependencia_europa
+    description: >
+      Cuidados de larga duración en los países europeos por año (Eurostat): gasto
+      sanitario en cuidados de larga duración (HC.3) en % del PIB y PPS por habitante,
+      camas en centros de cuidados de larga duración por 1.000 personas de 65 y más,
+      mayores que viven solos y cuidadores informales (EHIS).
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano."
+      - name: es_ue
+        description: "Miembro de la UE-27."
+      - name: es_media_ue
+        description: "Fila del agregado UE-27."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: gasto_cld_sanitario_pib_pct
+        description: "Gasto en cuidados de larga duración, parte sanitaria (HC.3), % del PIB."
+      - name: gasto_cld_sanitario_pps_hab
+        description: "Gasto HC.3 en PPS por habitante."
+      - name: camas_cld
+        description: "Camas en centros de cuidados de larga duración."
+      - name: camas_cld_por_1000_mayores
+        description: "Camas de cuidados de larga duración por 1.000 personas de 65 y más."
+      - name: poblacion_65
+        description: "Población de 65 y más a 1 de enero."
+      - name: poblacion_80_pct
+        description: "% de la población con 80 y más."
+      - name: mayores_viven_solos_pct
+        description: "% de las personas de 65 y más que viven solas (EU-SILC)."
+      - name: cuidadores_informales_pct
+        description: "% de la población de 15 y más que presta cuidados informales (EHIS)."
+      - name: cuidadoras_informales_mujeres_pct
+        description: "% de las mujeres de 15 y más que prestan cuidados informales (EHIS)."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(cod_pais as varchar) || '|' || cast(anio as varchar)"
+
+  - name: dependencia_proyeccion
+    description: >
+      Proyecciones de población EUROPOP2023 (Eurostat, escenario base) por país europeo
+      y año hasta 2100: % de 65 y más, % de 80 y más y tasa de dependencia de mayores.
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "País en castellano."
+      - name: es_media_ue
+        description: "Fila del agregado UE-27."
+      - name: anio
+        description: "Año proyectado."
+        tests: [not_null]
+      - name: poblacion_65_pct
+        description: "% de la población con 65 y más."
+      - name: poblacion_80_pct
+        description: "% de la población con 80 y más."
+      - name: dependencia_mayores
+        description: "Personas de 65 y más por cada 100 de 15 a 64."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(cod_pais as varchar) || '|' || cast(anio as varchar)"

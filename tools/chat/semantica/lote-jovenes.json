@@ -1,0 +1,243 @@
+[
+  {
+    "tabla": "jovenes_emancipacion",
+    "usar": true,
+    "tema": "A qué edad se van los jóvenes de casa de sus padres y cuántos siguen viviendo con ellos, en España y en la UE",
+    "preguntas": [
+      "¿A qué edad se emancipan los jóvenes en España?",
+      "¿Cuántos jóvenes de 25 a 29 años viven con sus padres?",
+      "¿En qué país de Europa se van antes de casa los jóvenes?",
+      "¿Se van los jóvenes españoles de casa más tarde que hace 15 años?"
+    ],
+    "medidas": [
+      { "columna": "edad_emancipacion_anios", "nombre": "edad media a la que los jóvenes dejan el hogar familiar", "unidad": "años", "tipo": "media", "principal": true },
+      { "columna": "viven_padres_18_34_pct", "nombre": "porcentaje de personas de 18 a 34 años que viven con sus padres", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "viven_padres_25_29_pct", "nombre": "porcentaje de personas de 25 a 29 años que viven con sus padres", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat yth_demo_030 (edad, desde 2000) e ilc_lvps08 (EU-SILC, desde 2003). La UE-27 es cod_pais = EU27_2020."
+  },
+  {
+    "tabla": "jovenes_indicadores_ue",
+    "usar": true,
+    "tema": "Paro, temporalidad, parcialidad involuntaria, sobrecualificación, pobreza y sobrecarga de la vivienda por edad en los países de la UE",
+    "preguntas": [
+      "¿Cuál es el paro juvenil en España comparado con Europa?",
+      "¿Cuántos jóvenes tienen contrato temporal?",
+      "¿Qué porcentaje de jóvenes está en riesgo de pobreza frente a los mayores?",
+      "¿Cuántos jóvenes titulados trabajan en empleos por debajo de su formación?"
+    ],
+    "medidas": [
+      { "columna": "valor_pct", "nombre": "valor del indicador", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "indicador", "nombre": "indicador", "total": null, "defecto": "paro" },
+      { "columna": "grupo_edad", "nombre": "grupo de edad", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Formato largo de Eurostat: hay que filtrar siempre un indicador (paro, temporalidad, parcialidad_involuntaria, sobrecualificacion, riesgo_pobreza, sobrecarga_vivienda). Cada indicador tiene sus grupos de edad; es_total marca el de referencia. Los porcentajes no se suman."
+  },
+  {
+    "tabla": "jovenes_renta_ue",
+    "usar": true,
+    "tema": "Renta mediana de cada grupo de edad en España y en la UE, descontada la inflación",
+    "preguntas": [
+      "¿Tienen más renta los jubilados que los jóvenes?",
+      "¿Cuál es la renta mediana de los mayores de 65 en España?",
+      "¿Cómo ha cambiado la renta de los jóvenes desde 2008?"
+    ],
+    "medidas": [
+      { "columna": "renta_mediana_eur", "nombre": "renta neta equivalente mediana", "unidad": "€ al año", "tipo": "media", "real": "renta_mediana_eur_real" },
+      { "columna": "renta_mediana_eur_real", "nombre": "renta neta equivalente mediana descontada la inflación", "unidad": "€ constantes al año", "tipo": "media", "principal": true },
+      { "columna": "renta_relativa_pct", "nombre": "renta mediana del grupo frente a la de toda la población", "unidad": "% (100 = igual)", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "grupo_edad", "nombre": "grupo de edad", "total": "Todas las edades" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat ilc_di03 (EU-SILC): el año es el de la encuesta y la renta, la del año anterior. Euros constantes con el IPCA de cada país."
+  },
+  {
+    "tabla": "jovenes_salarios_edad",
+    "usar": true,
+    "tema": "Cuánto cobran los trabajadores en España según su edad, descontada la inflación, desde 2008",
+    "preguntas": [
+      "¿Cuánto gana un trabajador de 25 a 29 años?",
+      "¿Cobran los jóvenes de hoy menos que los de 2008?",
+      "¿Cuánto más gana un trabajador de 50 años que uno de 25?"
+    ],
+    "medidas": [
+      { "columna": "salario_medio_eur", "nombre": "ganancia media anual por trabajador", "unidad": "€ al año", "tipo": "media", "real": "salario_medio_eur_real" },
+      { "columna": "salario_medio_eur_real", "nombre": "ganancia media anual por trabajador descontada la inflación", "unidad": "€ constantes al año", "tipo": "media", "principal": true },
+      { "columna": "salario_relativo_total_pct", "nombre": "ganancia del grupo frente a la media de todas las edades", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "salario_relativo_50_54_pct", "nombre": "ganancia del grupo frente a la de 50 a 54 años", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "indice_real_2008", "nombre": "salario real del grupo frente al mismo grupo en 2008", "unidad": "índice (2008 = 100)", "tipo": "indice" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" },
+      { "columna": "grupo_edad", "nombre": "grupo de edad", "total": "Todas las edades" }
+    ],
+    "filtros": [],
+    "notas": "INE, Encuesta anual de estructura salarial (tabla 28189), total nacional. baja_fiabilidad marca celdas de muestra pequeña (sobre todo menores de 20)."
+  },
+  {
+    "tabla": "jovenes_tenencia_edad",
+    "usar": true,
+    "tema": "Cuántos hogares son propietarios o inquilinos de su vivienda según la edad, en España",
+    "preguntas": [
+      "¿Cuántos jóvenes tienen vivienda en propiedad?",
+      "¿Cuántos hogares jóvenes viven de alquiler?",
+      "¿Ha bajado la propiedad de vivienda entre los jóvenes?"
+    ],
+    "medidas": [
+      { "columna": "hogares_pct", "nombre": "porcentaje de hogares del grupo de edad en ese régimen de tenencia", "unidad": "% de hogares", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "grupo_edad", "nombre": "edad de la persona de referencia del hogar", "total": "Total" },
+      { "columna": "regimen", "nombre": "régimen de tenencia", "total": null, "defecto": "Propiedad" }
+    ],
+    "filtros": [],
+    "notas": "INE, Encuesta de condiciones de vida (tabla 9994). Propiedad es la suma de propiedad con y sin hipoteca (es_desglose = false): no sumar las dos cosas."
+  },
+  {
+    "tabla": "jovenes_gasto_edad_ue",
+    "usar": true,
+    "tema": "Gasto público en vejez frente a educación, familia y vivienda, y gasto por persona mayor y por joven, en España y la UE",
+    "preguntas": [
+      "¿Cuánto gasta España en pensiones de vejez frente a educación?",
+      "¿Cuántas veces más gasta el Estado por cada jubilado que por cada joven?",
+      "¿Qué país europeo gasta más en familia?"
+    ],
+    "medidas": [
+      { "columna": "vejez_pib_pct", "nombre": "gasto público en vejez", "unidad": "% del PIB", "tipo": "porcentaje" },
+      { "columna": "educacion_pib_pct", "nombre": "gasto público en educación", "unidad": "% del PIB", "tipo": "porcentaje" },
+      { "columna": "familia_pib_pct", "nombre": "gasto público en familia e hijos", "unidad": "% del PIB", "tipo": "porcentaje" },
+      { "columna": "vivienda_pib_pct", "nombre": "gasto público en vivienda (protección social)", "unidad": "% del PIB", "tipo": "porcentaje" },
+      { "columna": "gasto_mayores_eur_hab_real", "nombre": "gasto en vejez por persona de 65 años o más", "unidad": "€ constantes por persona", "tipo": "media" },
+      { "columna": "gasto_jovenes_eur_hab_real", "nombre": "gasto en educación, familia y vivienda por menor de 30 años", "unidad": "€ constantes por persona", "tipo": "media" },
+      { "columna": "gasto_mayores_jovenes_ratio", "nombre": "veces que el gasto por mayor supera al gasto por joven", "unidad": "veces", "tipo": "ratio", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat gov_10a_exp (COFOG) y demo_pjangroup. El gasto por persona de cada edad es elaboración propia y aproximada (ver docs/elaboracion-propia/jovenes.md)."
+  },
+  {
+    "tabla": "jovenes_migraciones",
+    "usar": true,
+    "tema": "Cuántos jóvenes españoles emigran al extranjero por edad, comparado con otros países",
+    "preguntas": [
+      "¿Cuántos jóvenes españoles se van al extranjero cada año?",
+      "¿Emigran más los jóvenes ahora que en la crisis?",
+      "¿Emigran más los jóvenes españoles que los italianos o portugueses?"
+    ],
+    "medidas": [
+      { "columna": "emigraciones", "nombre": "emigraciones al extranjero", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "inmigraciones", "nombre": "inmigraciones desde el extranjero", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "saldo", "nombre": "saldo migratorio", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "poblacion", "nombre": "población de esa edad y nacionalidad", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "emigraciones_por_1000_hab", "nombre": "emigraciones por 1.000 habitantes de esa edad y nacionalidad", "unidad": "por cada 1.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "saldo_por_1000_hab", "nombre": "saldo migratorio por 1.000 habitantes de esa edad y nacionalidad", "unidad": "por cada 1.000 habitantes", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "nacionalidad", "nombre": "nacionalidad", "total": "Todas" },
+      { "columna": "grupo_edad", "nombre": "grupo de edad", "total": "Todas las edades" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat migr_emi1ctz, migr_imm1ctz y migr_pop1ctz; solo España, Portugal, Italia, Francia, Alemania, Grecia e Irlanda. Nacionales = ciudadanos del propio país. Para España, bajas padronales: un mínimo."
+  },
+  {
+    "tabla": "jovenes_peso_electoral",
+    "usar": true,
+    "tema": "Cuánto pesan los jóvenes y los mayores entre los adultos (votantes) en España, hoy y en las proyecciones",
+    "preguntas": [
+      "¿Hay más votantes mayores de 65 que jóvenes?",
+      "¿Qué porcentaje de los adultos tiene entre 20 y 29 años?",
+      "¿Cuántos mayores habrá en 2050?"
+    ],
+    "medidas": [
+      { "columna": "cuota_pct", "nombre": "porcentaje sobre la población de 20 años o más", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "poblacion", "nombre": "personas del grupo de edad", "unidad": "personas", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "serie", "nombre": "población (españoles, residentes o proyección)", "total": null, "defecto": "Españoles" },
+      { "columna": "grupo_edad", "nombre": "grupo de edad", "total": null }
+    ],
+    "filtros": [],
+    "notas": "INE: Estadística continua de población (59585) a 1 de enero y Proyecciones de población (36643) para los años futuros, solo residentes. Españoles residentes = aproximación al censo electoral (sin CERA)."
+  },
+  {
+    "tabla": "jovenes_brecha_generacional",
+    "usar": true,
+    "tema": "Índice de brecha generacional: cuánto mejor están los mayores de 65 que los jóvenes en renta, pobreza, vivienda y gasto público, por país",
+    "preguntas": [
+      "¿Están mejor los mayores que los jóvenes en España?",
+      "¿En qué país europeo es mayor la brecha entre generaciones?",
+      "¿Ha crecido la brecha generacional desde 2008?"
+    ],
+    "medidas": [
+      { "columna": "ventaja_mayores", "nombre": "ventaja de los mayores de 65 sobre los jóvenes (1 = igualdad)", "unidad": "veces", "tipo": "ratio", "principal": true },
+      { "columna": "valor_jovenes", "nombre": "valor del componente en los jóvenes", "unidad": "según el componente", "tipo": "media" },
+      { "columna": "valor_mayores", "nombre": "valor del componente en los mayores de 65", "unidad": "según el componente", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "componente", "nombre": "componente", "total": null, "defecto": "indice" }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia de SpainFacts con Eurostat (y el INE para la propiedad, solo España). El índice es la media geométrica de renta, pobreza, sobrecarga de la vivienda y gasto público; método en docs/elaboracion-propia/jovenes.md."
+  }
+]

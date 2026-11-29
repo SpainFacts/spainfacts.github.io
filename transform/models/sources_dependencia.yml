@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: raw_dependencia
+    description: "Sistema de dependencia (IMSERSO), censo de centros residenciales (IMSERSO) y cuidados de larga duración en Europa (Eurostat), cargados por ingestion/dependencia.py"
+    schema: raw
+    tables:
+      - name: dependencia_saad
+        description: "IMSERSO, estadística mensual del SAAD (libros estsisaad, desde 2012): por mes (fecha = primer día del mes; situación a fin de mes), comunidad (código INE; '00' España; '18+19' Ceuta y Melilla juntas hasta 2022) y variable (solicitudes, resoluciones_grado, con_derecho, con_prestacion, prestaciones y prest_<tipo>), en formato largo."
+      - name: dependencia_saad_gestion
+        description: "IMSERSO, estadística mensual del SAAD (libros desde 2023): tiempo medio de resolución en días (solicitud-grado, grado-PIA, solicitud-PIA) y resoluciones de los 12 meses anteriores, personas pendientes desde hace 6 meses o más y personas con PIA sin prestación efectiva, por mes y comunidad, en formato largo."
+      - name: dependencia_cuidadores
+        description: "IMSERSO con datos de la TGSS: convenios especiales de personas cuidadoras no profesionales en alta, por mes y comunidad (y por sexo en España), desde enero de 2013."
+      - name: dependencia_fallecidos
+        description: "IMSERSO: personas fallecidas en el año (acumulado hasta el mes del libro) según la fase del procedimiento de dependencia (sin valorar, con prestación, pendientes de recibir prestación...), por comunidad (cuadro 'ccaa') y por mes en España (cuadro 'mes'), desde 2024."
+      - name: dependencia_financiacion
+        description: "IMSERSO, financiación del SAAD (libro f_general): por año y comunidad, nivel mínimo abonado por la AGE, total de la AGE (mínimo + acordado) y gasto en dependencia certificado por la comunidad (desde 2012), en euros corrientes."
+      - name: dependencia_censo_residencias
+        description: "IMSERSO, censo de centros residenciales 2025 (datos de 2024), agregado por provincia: centros por tipo y titularidad, plazas permanentes, concertadas y temporales, residentes por sexo, edad y grado, personal. Columnas con el nombre de la variable del diccionario en minúsculas."
+      - name: dependencia_eurostat
+        description: "Eurostat, por país y año (formato largo con unidad): gasto sanitario en cuidados de larga duración HC.3 (hlth_sha11_hc), camas en centros de cuidados de larga duración (hlth_rs_bdltc), población de 65 y más (demo_pjanbroad) y % de 80 y más (demo_pjanind), mayores que viven solos (ilc_lvps30), cuidadores informales (hlth_ehis_ic1e) y proyecciones EUROPOP2023 (proj_23ndbi)."

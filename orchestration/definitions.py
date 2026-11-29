@@ -17,6 +17,7 @@ from dagster import (
     AssetExecutionContext,
     AssetKey,
     AssetSelection,
+    DefaultScheduleStatus,
     Definitions,
     ScheduleDefinition,
     asset,
@@ -91,6 +92,43 @@ from ingestion.observatorios import observatorios
 from ingestion.recarga import recarga
 from ingestion.ree import ree
 from ingestion.ree_visiona import ree_visiona
+# Temas añadidos en noviembre de 2026
+from ingestion.afiliacion import afiliacion
+from ingestion.aire import aire
+from ingestion.balance import balance
+from ingestion.cargos import cargos
+from ingestion.catastrofes import catastrofes
+from ingestion.ciencia import ciencia
+from ingestion.condiciones import condiciones
+from ingestion.corporaciones import corporaciones
+from ingestion.costevida import costevida
+from ingestion.defensa import defensa
+from ingestion.dependencia import dependencia
+from ingestion.desahucios import desahucios
+from ingestion.congreso import congreso
+from ingestion.deuda import deuda
+from ingestion.digital import digital
+from ingestion.escuela import escuela
+from ingestion.exterior import exterior
+from ingestion.familias import familias
+from ingestion.financiacion import financiacion
+from ingestion.fondosue import fondosue
+from ingestion.genero import genero
+from ingestion.habitos import habitos
+from ingestion.impuestos import impuestos
+from ingestion.jovenes import jovenes
+from ingestion.justicia import justicia
+from ingestion.luz import luz
+from ingestion.nomina import nomina
+from ingestion.parquevivienda import parquevivienda
+from ingestion.partidos import partidos
+from ingestion.primaria import primaria
+from ingestion.productividad import productividad
+from ingestion.proteccion import proteccion
+from ingestion.residuos import residuos
+from ingestion.riqueza import riqueza
+from ingestion.universidad import universidad
+from ingestion.vial import vial
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TRANSFORM_DIR = REPO_ROOT / "transform"
@@ -570,13 +608,277 @@ def medios_libertad_assets(context: AssetExecutionContext, dlt_resource: Dagster
     yield from dlt_resource.run(context=context)
 
 
+# --- Temas añadidos en noviembre de 2026 (huecos frente a USAFacts) ---------
+# Notas de cada tema en data/huecos/notas/<tema>.md; casi todos son datos anuales o mensuales
+# que basta con releer una vez al mes. Los que dependen de marts de otros temas (raw_pensiones,
+# ine_poblacion_provincias...) los resuelve el traductor de dbt: no hace falta nada aquí.
+
+# Deuda pública: Banco de España (be11, deuda PDE mensual por subsector y por tenedor), Tesoro y
+# Eurostat. Trampa: la deuda PDE va a valor nominal y no cuadra con los pasivos del balance.
+@dlt_assets(dlt_source=deuda(), dlt_pipeline=_pipeline_motherduck("deuda"), name="deuda", group_name="ingesta_mensual")
+def deuda_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Impuestos: distribución del IRPF por deciles (AEAT), recaudación, Taxation Trends, Taxing Wages
+# (OCDE) y Eurostat. Trampa: los cuantiles P99/P999 van DENTRO del decil 10, no se suman.
+@dlt_assets(dlt_source=impuestos(), dlt_pipeline=_pipeline_motherduck("impuestos"), name="impuestos", group_name="ingesta_mensual")
+def impuestos_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Tu nómina: escalas del IRPF del Manual de Renta de la AEAT, EAES y EPF (INE), OCDE y Eurostat.
+# Dato anual (julio, primavera y otoño); los parámetros legales van a mano en seeds nomina_*.
+@dlt_assets(dlt_source=nomina(), dlt_pipeline=_pipeline_motherduck("nomina"), name="nomina", group_name="ingesta_mensual")
+def nomina_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Financiación autonómica (Hacienda): liquidaciones del sistema (Excel desde 2015, PDF 2009-2014)
+# y entregas a cuenta. La liquidación de un año sale dos años y medio después (julio).
+@dlt_assets(dlt_source=financiacion(), dlt_pipeline=_pipeline_motherduck("financiacion"), name="financiacion", group_name="ingesta_mensual")
+def financiacion_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Defensa: gasto de la OTAN, IGAE (resolución de diciembre en el BOE), exportaciones de material
+# (Comercio), Eurostat y SIPRI (Banco Mundial). En frío tarda 25-35 min; con caché, menos de 2.
+@dlt_assets(dlt_source=defensa(), dlt_pipeline=_pipeline_motherduck("defensa"), name="defensa", group_name="ingesta_mensual")
+def defensa_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# España y el dinero de la UE: presupuesto UE por Estado (DG BUDG), ejecución del MRR (IGAE),
+# cohesión (Socrata) y Eurostat. Trampa: desde 2021 NextGenerationEU va en otra tabla.
+@dlt_assets(dlt_source=fondosue(), dlt_pipeline=_pipeline_motherduck("fondosue"), name="fondosue", group_name="ingesta_mensual")
+def fondosue_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Balance del sector público (Eurostat): balance financiero, capital fijo, avales y pensiones
+# devengadas. Trampa: los pasivos van a valor de mercado y no coinciden con la deuda PDE.
+@dlt_assets(dlt_source=balance(), dlt_pipeline=_pipeline_motherduck("balance"), name="balance", group_name="ingesta_mensual")
+def balance_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Afiliación, contratos, ERTE y SMI: libros de la Seguridad Social, CSV del SEPE, BEL, INE, Eurostat
+# y OCDE (~4 min sin caché). Trampa: las hojas de los libros cambiaron de nombre en 2025.
+@dlt_assets(dlt_source=afiliacion(), dlt_pipeline=_pipeline_motherduck("afiliacion"), name="afiliacion", group_name="ingesta_mensual")
+def afiliacion_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Condiciones de trabajo: anuarios del Ministerio de Trabajo (accidentes, enfermedades, huelgas y
+# convenios) y ETCL. Trampa: antes de 2014 el índice es un frameset y las rutas se construyen.
+@dlt_assets(dlt_source=condiciones(), dlt_pipeline=_pipeline_motherduck("condiciones"), name="condiciones", group_name="ingesta_mensual")
+def condiciones_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Productividad y convergencia: Eurostat (nama_10_lp_ulc...), OCDE y Maddison. Trampa: EMP_HAB es
+# ocupados de contabilidad nacional entre la población total, no la tasa de empleo de la EPA.
+@dlt_assets(dlt_source=productividad(), dlt_pipeline=_pipeline_motherduck("productividad"), name="productividad", group_name="ingesta_mensual")
+def productividad_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Riqueza, ahorro y deuda de los hogares: EFF (cuadros en PDF; la web interactiva rechaza robots),
+# cuentas financieras (DWA), tipos del Banco de España y Eurostat.
+@dlt_assets(dlt_source=riqueza(), dlt_pipeline=_pipeline_motherduck("riqueza"), name="riqueza", group_name="ingesta_mensual")
+def riqueza_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Coste de la vida: IPC por subclases ECOICOP v2 (INE), EPF y niveles de precios de Eurostat.
+# Trampa: cada subclase empieza en un año distinto y las nuevas de la base 2025, en 2026.
+@dlt_assets(dlt_source=costevida(), dlt_pipeline=_pipeline_motherduck("costevida"), name="costevida", group_name="ingesta_mensual")
+def costevida_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Sector exterior: Comext (socios y productos), balanza de pagos, DataInvex e ICEX (~10 min sin
+# caché). Trampa: Comext usa GB, no UK, y sus agregados UE se recalculan con la UE-27 fija.
+@dlt_assets(dlt_source=exterior(), dlt_pipeline=_pipeline_motherduck("exterior"), name="exterior", group_name="ingesta_mensual")
+def exterior_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Ciencia e innovación: créditos de I+D+I aprobados y ejecutados (SICTI), Eurostat y Banco Mundial.
+# OJO: la caché de data/ciencia_cache/ no caduca; para recoger datos nuevos hay que vaciarla.
+@dlt_assets(dlt_source=ciencia(), dlt_pipeline=_pipeline_motherduck("ciencia"), name="ciencia", group_name="ingesta_mensual")
+def ciencia_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Justicia, policía y prisiones: series del CGPJ, Interior, Instituciones Penitenciarias y Eurostat.
+# Dato anual. Trampa: los territorios del CGPJ son los 17 TSJ, no las comunidades.
+@dlt_assets(dlt_source=justicia(), dlt_pipeline=_pipeline_motherduck("justicia"), name="justicia", group_name="ingesta_mensual")
+def justicia_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Protección social: ESSPROS (Eurostat), IMV, prestaciones por desempleo y no contributivas e informe
+# de rentas mínimas. Usa _TERRITORIOS de ingestion/pensiones.py.
+@dlt_assets(dlt_source=proteccion(), dlt_pipeline=_pipeline_motherduck("proteccion"), name="proteccion", group_name="ingesta_mensual")
+def proteccion_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Dependencia: estadística mensual del SAAD (IMSERSO, sale hacia el día 15), residencias y Eurostat.
+# La primera carga baja 176 libros (10-15 min; imserso.es corta con «SSL EOF»).
+@dlt_assets(dlt_source=dependencia(), dlt_pipeline=_pipeline_motherduck("dependencia"), name="dependencia", group_name="ingesta_mensual")
+def dependencia_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Igualdad y violencia de género: Eurostat, EIGE, INE y fichas y boletines de la DGVG (PDF).
+# Lento: unos 25-30 min con pdfplumber; la ficha de víctimas del año en curso se baja siempre.
+@dlt_assets(dlt_source=genero(), dlt_pipeline=_pipeline_motherduck("genero"), name="genero", group_name="ingesta_mensual")
+def genero_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Jóvenes: brecha entre generaciones (Eurostat e INE). OJO: sin JOVENES_REFRESCAR=1 reutiliza la
+# caché JSON de data/jovenes_cache/ y no baja nada nuevo.
+@dlt_assets(dlt_source=jovenes(), dlt_pipeline=_pipeline_motherduck("jovenes"), name="jovenes", group_name="ingesta_mensual")
+def jovenes_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Hábitos de vida, drogas y salud mental: encuestas de salud del INE (PC-Axis y tpx), OEDA (PDF de
+# 18 MB), IVE y vacunación (Sanidad) y Eurostat. HABITOS_REFRESCAR=1 lo vuelve a bajar todo.
+@dlt_assets(dlt_source=habitos(), dlt_pipeline=_pipeline_motherduck("habitos"), name="habitos", group_name="ingesta_mensual")
+def habitos_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Universidad: tablas PC-Axis del SIIU (estudiantes, precios, becas, afiliación de egresados,
+# financiación y personal) y Eurostat; ~3 min sin caché.
+@dlt_assets(dlt_source=universidad(), dlt_pipeline=_pipeline_motherduck("universidad"), name="universidad", group_name="ingesta_mensual")
+def universidad_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# La escuela por dentro: EDUCAbase, Education at a Glance (OCDE), Eurostat y PISA (dos PDF, 163 MB,
+# que no cambian y se quedan en caché). Dato anual.
+@dlt_assets(dlt_source=escuela(), dlt_pipeline=_pipeline_motherduck("escuela"), name="escuela", group_name="ingesta_mensual")
+def escuela_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Atención primaria: INCLASNS (export JSON de su aplicación), EGSP, colegiados (INE) y Eurostat.
+@dlt_assets(dlt_source=primaria(), dlt_pipeline=_pipeline_motherduck("primaria"), name="primaria", group_name="ingesta_mensual")
+def primaria_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Internet y brecha digital: cobertura de banda ancha por municipio (libros de datos.gob.es que la web
+# nueva ya no enlaza), CNMC (mensual), INE TIC-H y Eurostat. Caché de 20 días.
+@dlt_assets(dlt_source=digital(), dlt_pipeline=_pipeline_motherduck("digital"), name="digital", group_name="ingesta_mensual")
+def digital_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Financiación de los partidos: subvenciones trimestrales del BOE (buscador, ~230 textos con 1 s de
+# pausa) y cuentas del Tribunal de Cuentas (PDF; el informe anual exige mantenimiento manual).
+@dlt_assets(dlt_source=partidos(), dlt_pipeline=_pipeline_motherduck("partidos"), name="partidos", group_name="ingesta_mensual")
+def partidos_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Familias: bodas, divorcios, custodia e hijos (INE: IDB, MNP, ENSD; Eurostat). Con caché tarda
+# segundos; FAMILIAS_REFRESCAR=1 fuerza la descarga.
+@dlt_assets(dlt_source=familias(), dlt_pipeline=_pipeline_motherduck("familias"), name="familias", group_name="ingesta_mensual")
+def familias_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Calidad del aire: estadísticas anuales por estación de la EEA (ArcGIS, paginado de 1.000 en 1.000),
+# muertes atribuibles y emisiones. Trampa: una fila por estación y punto de muestreo.
+@dlt_assets(dlt_source=aire(), dlt_pipeline=_pipeline_motherduck("aire"), name="aire", group_name="ingesta_mensual")
+def aire_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Residuos, reciclaje y agua: Eurostat (env_wasmun, cei_*), INE y MITECO. Trampa: los destinos se
+# calculan sobre lo generado y no suman 100 %.
+@dlt_assets(dlt_source=residuos(), dlt_pipeline=_pipeline_motherduck("residuos"), name="residuos", group_name="ingesta_mensual")
+def residuos_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Catástrofes naturales: daños del Consorcio (vía INE ODS; el robots.txt del Consorcio prohíbe su
+# web), Eurostat, OMS y terremotos del IGN.
+@dlt_assets(dlt_source=catastrofes(), dlt_pipeline=_pipeline_motherduck("catastrofes"), name="catastrofes", group_name="ingesta_mensual")
+def catastrofes_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Precio de la luz: OMIE, ESIOS (necesita ESIOS_TOKEN) y MIBGAS, que publican cada día; por eso va
+# en el diario. stg_luz_horario usa electricidad_horaria (ree_visiona). Primera carga ~10 min.
+@dlt_assets(dlt_source=luz(), dlt_pipeline=_pipeline_motherduck("luz"), name="luz", group_name="ingesta")
+def luz_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Parque de viviendas y tenencia: estimación del parque (MIVAU, .XLS que en realidad es XLSX),
+# vivienda protegida, Censo 2021, ECV y Eurostat.
+@dlt_assets(dlt_source=parquevivienda(), dlt_pipeline=_pipeline_motherduck("parquevivienda"), name="parquevivienda", group_name="ingesta_mensual")
+def parquevivienda_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Desahucios, ocupación y sinhogarismo: libros del CGPJ (nombres cambiantes; se rastrea la página y
+# se respeta su Crawl-delay de 5 s), ejecuciones hipotecarias (INE), Interior y Eurostat.
+@dlt_assets(dlt_source=desahucios(), dlt_pipeline=_pipeline_motherduck("desahucios"), name="desahucios", group_name="ingesta_mensual")
+def desahucios_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Actividad del Congreso: datos abiertos y buscadores de congreso.es (votaciones agregadas por grupo,
+# diputados, iniciativas y preguntas escritas; 1,2 s entre peticiones) y sección 02 de la ejecución de la
+# IGAE en el BOE. La primera carga sin caché tarda horas: sembrar data/congreso_cache/ antes.
+@dlt_assets(dlt_source=congreso(), dlt_pipeline=_pipeline_motherduck("congreso"), name="congreso", group_name="ingesta_mensual")
+def congreso_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Seguridad vial: series y microdatos de la DGT (~12 min la primera vez; 404 intermitentes, se
+# reintenta), Eurostat e ITF. Trampa: fallecidos a 30 días estimados con factores hasta 2010.
+@dlt_assets(dlt_source=vial(), dlt_pipeline=_pipeline_motherduck("vial"), name="vial", group_name="ingesta_mensual")
+def vial_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Diputados y senadores (datos abiertos del Congreso y del Senado). Grupo y job propios: el
+# robots.txt del Senado pide Visit-time 02:00-06:00 y Crawl-delay 60 (la ingesta ya espera 61 s y
+# fuera de la franja usa su caché de menos de 7 días; sin caché, falla). Por eso no va en el diario
+# (06:00) sino en actualizacion_cargos, los lunes a las 03:00 (hora de Madrid). CARGOS_SIN_SENADO=1
+# (solo en local) quita el recurso del Senado al construir la fuente.
+@dlt_assets(dlt_source=cargos(), dlt_pipeline=_pipeline_motherduck("cargos"), name="cargos", group_name="ingesta_cargos")
+def cargos_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+# Corporaciones municipales y contacto de los ayuntamientos: registro de cargos electos (a menudo «en
+# mantenimiento» con un 200 en HTML) o, si no, electos de 2023 de Interior; BDGEL, DIR3 y Wikidata y
+# comprobación propia de las webs. OJO: lee bdgel/dir3/wikidata de CORPORACIONES_ROBOT_CACHE
+# (data/transparencia_robot_cache), que hoy se llena a mano: en el servidor hay que copiarlos.
+@dlt_assets(dlt_source=corporaciones(), dlt_pipeline=_pipeline_motherduck("corporaciones"), name="corporaciones", group_name="ingesta_mensual")
+def corporaciones_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
 # --- Transformación: dbt --------------------------------------------------
 
 dbt_project = DbtProject(project_dir=TRANSFORM_DIR)
 dbt_project.prepare_if_dev()  # en dev genera target/manifest.json; en Docker lo hace el entrypoint
 
 
-PIPELINE_POR_TEMA = {"ciudades", "clima", "demografia", "educacion", "elecciones", "empresas", "internacional", "mercado", "pensiones", "renta", "sanidad", "transparencia_gobierno", "turismo", "vivienda", "transparencia_internacional", "transparencia_publicidad_activa", "vivienda_publica", "medios_publicidad", "medios_subvenciones", "medios_publicidad_territorial", "medios_contratos", "primario", "industria", "construccion", "diputados_inmuebles", "medios_contratos_ccaa", "medios_sector", "medios_confianza", "medios_libertad", "medios_subvenciones_pv", "sanidad_privada", "educacion_privada", "sermas", "gasto_oculto", "aena", "carburantes", "oleoductos", "carreteras", "suelos", "ferrocarril", "pa_registros", "pa_contratos", "pa_bdns"}
+PIPELINE_POR_TEMA = {"ciudades", "clima", "demografia", "educacion", "elecciones", "empresas", "internacional", "mercado", "pensiones", "renta", "sanidad", "transparencia_gobierno", "turismo", "vivienda", "transparencia_internacional", "transparencia_publicidad_activa", "vivienda_publica", "medios_publicidad", "medios_subvenciones", "medios_publicidad_territorial", "medios_contratos", "primario", "industria", "construccion", "diputados_inmuebles", "medios_contratos_ccaa", "medios_sector", "medios_confianza", "medios_libertad", "medios_subvenciones_pv", "sanidad_privada", "educacion_privada", "sermas", "gasto_oculto", "aena", "carburantes", "oleoductos", "carreteras", "suelos", "ferrocarril", "pa_registros", "pa_contratos", "pa_bdns",
+    # noviembre de 2026
+    "deuda", "impuestos", "nomina", "financiacion", "defensa", "fondosue", "balance", "afiliacion", "condiciones", "productividad", "riqueza", "costevida", "exterior", "ciencia", "justicia", "proteccion", "dependencia", "genero", "jovenes", "habitos", "universidad", "escuela", "primaria", "digital", "partidos", "familias", "aire", "residuos", "catastrofes", "luz", "parquevivienda", "desahucios", "vial", "cargos", "corporaciones", "congreso"}
 
 
 class _Translator(DagsterDbtTranslator):
@@ -624,9 +926,11 @@ def deploy_web(context: AssetExecutionContext):
 # --- Job y schedule -------------------------------------------------------
 
 # El diario lo refresca todo salvo las fuentes lentas de dato anual (grupo
-# ingesta_mensual); dbt y el deploy van en los dos jobs.
+# ingesta_mensual) y los cargos (ingesta_cargos, con franja horaria propia); dbt y el deploy van
+# en todos los jobs.
 actualizacion_diaria = define_asset_job(
-    "actualizacion_diaria", selection=AssetSelection.all() - AssetSelection.groups("ingesta_mensual")
+    "actualizacion_diaria",
+    selection=AssetSelection.all() - AssetSelection.groups("ingesta_mensual", "ingesta_cargos"),
 )
 
 actualizacion_mensual = define_asset_job(
@@ -646,10 +950,28 @@ schedule_mensual = ScheduleDefinition(
     execution_timezone="Europe/Madrid",
 )
 
+# Cargos (diputados y senadores): el Senado solo admite robots entre las 02:00 y las 06:00 (Visit-time
+# de su robots.txt) y con 60 s entre peticiones; la carga dura ~2 min. Job semanal propio con la
+# ingesta de cargos y solo lo que depende de ella en dbt (y el deploy). Apagado por defecto: se
+# activa en la UI cuando haya caché o se quiera la primera carga (que tiene que caer en la franja).
+actualizacion_cargos = define_asset_job(
+    "actualizacion_cargos",
+    selection=AssetSelection.groups("ingesta_cargos").downstream(),
+)
+
+schedule_cargos = ScheduleDefinition(
+    job=actualizacion_cargos,
+    cron_schedule="0 3 * * 1",  # lunes a las 03:00, dentro de la franja del Senado
+    execution_timezone="Europe/Madrid",
+    default_status=DefaultScheduleStatus.STOPPED,
+)
+
 defs = Definitions(
-    assets=[ine_assets, eurostat_assets, miteco_assets, observatorios_assets, incendios_assets, ree_assets, emisiones_assets, ree_visiona_assets, aemet_assets, bde_assets, dgt_assets, recarga_assets, almacenamiento_assets, hacienda_ccaa_assets, gem_assets, alcaldes_assets, conprel_assets, hacienda_transparencia_assets, empleo_publico_assets, criminalidad_assets, migracion_assets, mercado_assets, vivienda_assets, pensiones_assets, renta_assets, educacion_assets, turismo_assets, demografia_assets, clima_assets, empresas_assets, sanidad_assets, sanidad_privada_assets, educacion_privada_assets, elecciones_assets, internacional_assets, ciudades_assets, transparencia_gobierno_assets, transparencia_internacional_assets, transparencia_publicidad_activa_assets, pa_registros_assets, pa_contratos_assets, pa_bdns_assets, vivienda_publica_assets, medios_publicidad_assets, medios_subvenciones_assets, medios_subvenciones_pv_assets, medios_publicidad_territorial_assets, medios_contratos_assets, medios_contratos_ccaa_assets, primario_assets, industria_assets, construccion_assets, diputados_inmuebles_assets, medios_sector_assets, medios_confianza_assets, medios_libertad_assets, sermas_assets, gasto_oculto_assets, aena_assets, carburantes_assets, oleoductos_assets, carreteras_assets, ferrocarril_assets, suelos_assets, transform_assets, deploy_web],
-    jobs=[actualizacion_diaria, actualizacion_mensual],
-    schedules=[schedule_diario, schedule_mensual],
+    assets=[ine_assets, eurostat_assets, miteco_assets, observatorios_assets, incendios_assets, ree_assets, emisiones_assets, ree_visiona_assets, aemet_assets, bde_assets, dgt_assets, recarga_assets, almacenamiento_assets, hacienda_ccaa_assets, gem_assets, alcaldes_assets, conprel_assets, hacienda_transparencia_assets, empleo_publico_assets, criminalidad_assets, migracion_assets, mercado_assets, vivienda_assets, pensiones_assets, renta_assets, educacion_assets, turismo_assets, demografia_assets, clima_assets, empresas_assets, sanidad_assets, sanidad_privada_assets, educacion_privada_assets, elecciones_assets, internacional_assets, ciudades_assets, transparencia_gobierno_assets, transparencia_internacional_assets, transparencia_publicidad_activa_assets, pa_registros_assets, pa_contratos_assets, pa_bdns_assets, vivienda_publica_assets, medios_publicidad_assets, medios_subvenciones_assets, medios_subvenciones_pv_assets, medios_publicidad_territorial_assets, medios_contratos_assets, medios_contratos_ccaa_assets, primario_assets, industria_assets, construccion_assets, diputados_inmuebles_assets, medios_sector_assets, medios_confianza_assets, medios_libertad_assets, sermas_assets, gasto_oculto_assets, aena_assets, carburantes_assets, oleoductos_assets, carreteras_assets, ferrocarril_assets, suelos_assets,
+        deuda_assets, impuestos_assets, nomina_assets, financiacion_assets, defensa_assets, fondosue_assets, balance_assets, afiliacion_assets, condiciones_assets, productividad_assets, riqueza_assets, costevida_assets, exterior_assets, ciencia_assets, justicia_assets, proteccion_assets, dependencia_assets, genero_assets, jovenes_assets, habitos_assets, universidad_assets, escuela_assets, primaria_assets, digital_assets, partidos_assets, familias_assets, aire_assets, residuos_assets, catastrofes_assets, luz_assets, parquevivienda_assets, desahucios_assets, vial_assets, cargos_assets, corporaciones_assets, congreso_assets,
+        transform_assets, deploy_web],
+    jobs=[actualizacion_diaria, actualizacion_mensual, actualizacion_cargos],
+    schedules=[schedule_diario, schedule_mensual, schedule_cargos],
     resources={
         "dlt_resource": DagsterDltResource(),
         "dbt": DbtCliResource(project_dir=str(TRANSFORM_DIR), profiles_dir=str(TRANSFORM_DIR)),

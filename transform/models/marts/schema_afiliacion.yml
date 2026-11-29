@@ -1,0 +1,505 @@
+version: 2
+
+models:
+  - name: afiliacion_mensual
+    description: >
+      Afiliados medios a la Seguridad Social en España mes a mes: total desde enero de 2001 y por
+      gran sector desde enero de 2022, con la serie desestacionalizada de la Seguridad Social
+      (desde 2022), variación mensual desestacionalizada e interanual, y afiliados por 100
+      habitantes de 16 a 64 años.
+    columns:
+      - name: fecha
+        description: Primer día del mes.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: mes
+        description: Mes (1-12).
+      - name: sector
+        description: "'Total', 'Agricultura', 'Industria', 'Construcción' o 'Servicios'."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Total', 'Agricultura', 'Industria', 'Construcción', 'Servicios']
+      - name: afiliados
+        description: Afiliados medios del mes (cuidadores no profesionales incluidos).
+        tests: [not_null]
+      - name: afiliados_desest
+        description: Afiliados desestacionalizados (Seguridad Social; desde 2022).
+      - name: variacion_mensual_desest
+        description: Afiliados desestacionalizados menos los del mes anterior.
+      - name: variacion_interanual
+        description: Afiliados menos los del mismo mes del año anterior.
+      - name: variacion_interanual_pct
+        description: Variación interanual en %.
+      - name: afiliados_por_100_16_64
+        description: Afiliados por cada 100 habitantes de 16 a 64 años (solo Total).
+  - name: afiliacion_territorio
+    description: >
+      Afiliados medios por mes y territorio (España, comunidad, provincia; códigos INE) desde
+      enero de 2021: afiliados, % de autónomos, extranjeros (desde 2022) y su %, afiliados por 100
+      habitantes de 16 a 64 años y variación interanual.
+    columns:
+      - name: nivel
+        description: "'pais', 'ccaa' o 'provincia'."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa', 'provincia']
+      - name: cod
+        description: Código INE del territorio ('00' España).
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio (mother.territorios).
+        tests: [not_null]
+      - name: fecha
+        description: Primer día del mes.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: mes
+        description: Mes.
+      - name: afiliados
+        description: Afiliados medios del mes, todos los regímenes.
+        tests: [not_null]
+      - name: autonomos_pct
+        description: "% de afiliados en el régimen de autónomos (con SETA)."
+      - name: extranjeros
+        description: Afiliados de nacionalidad extranjera (desde 2022).
+      - name: extranjeros_ue
+        description: Afiliados con nacionalidad de otro país de la UE.
+      - name: extranjeros_pct
+        description: "% de afiliados extranjeros."
+      - name: poblacion_16_64
+        description: Población de 16 a 64 años a 1 de enero (INE).
+      - name: afiliados_por_100_16_64
+        description: Afiliados por cada 100 habitantes de 16 a 64 años.
+      - name: variacion_interanual_pct
+        description: Variación de los afiliados frente al mismo mes del año anterior, en %.
+  - name: afiliacion_sector
+    description: >
+      Afiliados medios por división CNAE a dos dígitos y mes (Régimen General + Autónomos) desde
+      enero de 2021; CNAE-2009 hasta 2025 y CNAE-2025 desde 2026.
+    columns:
+      - name: fecha
+        description: Primer día del mes.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: mes
+        description: Mes.
+      - name: cnae
+        description: "'CNAE-2009' o 'CNAE-2025'."
+        tests: [not_null]
+      - name: division
+        description: División CNAE (dos dígitos).
+        tests: [not_null]
+      - name: division_nombre
+        description: Nombre de la división.
+        tests: [not_null]
+      - name: seccion
+        description: Letra de la sección CNAE.
+      - name: seccion_nombre
+        description: Nombre de la sección (solo CNAE-2009).
+      - name: sector
+        description: Gran sector (solo CNAE-2009).
+      - name: afiliados
+        description: Afiliados medios del mes.
+        tests: [not_null]
+      - name: mujeres_pct
+        description: "% de mujeres."
+      - name: autonomos_pct
+        description: "% de autónomos."
+  - name: afiliacion_sector_cambio
+    description: >
+      Elaboración propia: afiliados ganados o perdidos por sección y división CNAE-2009 entre el
+      primer y el último año completo (media anual), en número, en % y como contribución al
+      cambio total. Método en docs/elaboracion-propia/afiliacion.md.
+    columns:
+      - name: nivel
+        description: "'seccion' o 'division'."
+        tests: [not_null]
+      - name: codigo
+        description: Letra de la sección o división a dos dígitos.
+        tests: [not_null]
+      - name: nombre
+        description: Nombre de la sección o división.
+      - name: seccion
+        description: Letra de la sección.
+      - name: sector
+        description: Gran sector.
+      - name: anio_inicio
+        description: Año de partida (primer año completo).
+      - name: anio_fin
+        description: Año de llegada (último año completo con CNAE-2009).
+      - name: afiliados_inicio
+        description: Afiliados medios del año de partida.
+      - name: afiliados_fin
+        description: Afiliados medios del año de llegada.
+      - name: cambio
+        description: afiliados_fin - afiliados_inicio.
+      - name: cambio_pct
+        description: Cambio en % de los afiliados de partida.
+      - name: contribucion_pct
+        description: Cambio de la actividad en % del cambio total.
+      - name: mujeres_pct_fin
+        description: "% de mujeres en el año de llegada."
+  - name: afiliacion_perfil
+    description: Afiliados medios por sexo y tramo de edad, mes a mes desde enero de 2021, con su peso y variación interanual.
+    columns:
+      - name: fecha
+        description: Primer día del mes.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: mes
+        description: Mes.
+      - name: sexo
+        description: "'Total', 'Mujeres' u 'Hombres'."
+        tests: [not_null]
+      - name: tramo_edad
+        description: "'Total', '16-19', '20-24', ... '60-64', '65 y más'."
+        tests: [not_null]
+      - name: afiliados
+        description: Afiliados medios.
+        tests: [not_null]
+      - name: afiliados_pct
+        description: "% de los afiliados de ese sexo."
+      - name: variacion_interanual_pct
+        description: Variación frente al mismo mes del año anterior, en %.
+  - name: afiliacion_erte
+    description: Trabajadores en ERTE el último día de cada mes desde marzo de 2020, por suspensión total o parcial, y por cada 100 afiliados.
+    columns:
+      - name: fecha
+        description: Primer día del mes (el dato es del último día).
+        tests: [not_null, unique]
+      - name: anio
+        description: Año.
+      - name: mes
+        description: Mes.
+      - name: etapa
+        description: "'COVID-19' (hasta marzo de 2022) o 'Estatuto de los Trabajadores'."
+      - name: trabajadores_erte
+        description: Trabajadores en ERTE.
+        tests: [not_null]
+      - name: suspension_total
+        description: Con el contrato suspendido.
+      - name: suspension_parcial
+        description: Con reducción de jornada.
+      - name: erte_por_100_afiliados
+        description: Trabajadores en ERTE por cada 100 afiliados medios del mes.
+  - name: afiliacion_smi
+    description: >
+      Salario mínimo interprofesional por año desde 1980 (Ministerio de Trabajo, BEL): mensual
+      vigente y medio, anual (14 pagas, desde 1990), en euros de cada año y constantes, subida
+      nominal y real, norma y fecha de efectos.
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null, unique]
+      - name: smi_mes
+        description: SMI mensual vigente al final del año (euros, 14 pagas).
+        tests: [not_null]
+      - name: smi_mes_medio
+        description: SMI mensual medio del año ponderado por días.
+      - name: smi_anual
+        description: 14 x smi_mes_medio (desde 1990).
+      - name: smi_mes_real
+        description: smi_mes en euros constantes del año base.
+      - name: smi_mes_medio_real
+        description: smi_mes_medio en euros constantes.
+      - name: smi_anual_real
+        description: smi_anual en euros constantes.
+      - name: anio_base
+        description: Año de los euros constantes.
+      - name: origen_deflactor
+        description: "'INE' (desde 1996) o 'Banco Mundial enlazado' (1980-1995)."
+      - name: incremento_pct
+        description: Subida del SMI mensual vigente frente al año anterior, en %.
+      - name: incremento_real_pct
+        description: Subida del SMI mensual medio en euros constantes, en %.
+      - name: norma
+        description: Última norma del año (texto del BEL; el año del real decreto puede venir truncado).
+      - name: fecha_efectos
+        description: Fecha de efectos de esa norma.
+  - name: afiliacion_smi_ccaa
+    description: >
+      Elaboración propia: SMI anual frente a la ganancia bruta anual mediana, media y del
+      percentil 10 de cada comunidad y de España (INE, EAES, tabla 28191), desde 2008.
+    columns:
+      - name: nivel
+        description: "'pais' o 'ccaa'."
+        tests: [not_null]
+      - name: cod
+        description: Código INE ('00' España).
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio.
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: smi_anual
+        description: SMI anual del año (14 pagas del SMI medio).
+      - name: ganancia_media
+        description: Ganancia bruta anual media por trabajador (euros de cada año).
+      - name: ganancia_mediana
+        description: Ganancia bruta anual mediana.
+      - name: ganancia_p10
+        description: Ganancia bruta anual del percentil 10.
+      - name: smi_sobre_mediana_pct
+        description: SMI anual / ganancia mediana x 100.
+      - name: smi_sobre_media_pct
+        description: SMI anual / ganancia media x 100.
+      - name: ganancia_mediana_real
+        description: Ganancia mediana en euros constantes del año base.
+      - name: anio_base
+        description: Año de los euros constantes.
+  - name: afiliacion_smi_ue
+    description: Salario mínimo mensual (12 mensualidades) de los países europeos por semestre desde 1999, en euros, PPS y euros constantes (Eurostat earn_mw_cur).
+    columns:
+      - name: cod_pais
+        description: ISO 3166-1 alfa-2.
+        tests: [not_null]
+      - name: pais
+        description: País en castellano.
+      - name: fecha
+        description: 1 de enero o 1 de julio.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: semestre
+        description: 1 o 2.
+      - name: smi_eur
+        description: Euros corrientes al mes.
+      - name: smi_pps
+        description: Estándar de poder de compra al mes.
+      - name: smi_eur_real
+        description: Euros constantes del año base (IPCA de cada país).
+      - name: anio_base
+        description: Año de los euros constantes.
+  - name: afiliacion_smi_kaitz
+    description: Salario mínimo en % del salario mediano y medio de los trabajadores a tiempo completo por país y año desde 1980 (OCDE, MIN2AVE).
+    columns:
+      - name: cod_pais
+        description: ISO 3166-1 alfa-2.
+        tests: [not_null]
+      - name: pais
+        description: País en castellano.
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: kaitz_mediana_pct
+        description: Salario mínimo / salario mediano x 100.
+      - name: kaitz_media_pct
+        description: Salario mínimo / salario medio x 100.
+  - name: afiliacion_smi_alcance
+    description: "% de trabajadores por tramos de ganancia anual en múltiplos del SMI, por sexo y jornada, desde 2008 (INE, EAES, tabla 28182)."
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: sexo
+        description: "'Ambos sexos', 'Mujeres', 'Hombres'."
+        tests: [not_null]
+      - name: jornada
+        description: "'Total' o 'Tiempo completo' (el INE no publica la tabla para tiempo parcial)."
+        tests: [not_null]
+      - name: tramo
+        description: Tramo de ganancia en múltiplos del SMI.
+        tests: [not_null]
+      - name: orden
+        description: Orden del tramo (1-9).
+      - name: trabajadores_pct
+        description: "% de trabajadores."
+  - name: afiliacion_temporalidad
+    description: Asalariados, temporales, indefinidos y fijos discontinuos (miles) y tasa de temporalidad por sector público, privado y total y sexo, trimestral desde 2002 (INE, EPA, 65195 y 65196).
+    columns:
+      - name: fecha
+        description: Primer día del trimestre.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: trimestre
+        description: Trimestre (1-4).
+      - name: sector
+        description: "'Público', 'Privado' o 'Total'."
+        tests: [not_null]
+      - name: sexo
+        description: "'Ambos sexos', 'Hombres', 'Mujeres'."
+        tests: [not_null]
+      - name: asalariados
+        description: Asalariados (miles).
+      - name: temporales
+        description: Asalariados con contrato temporal (miles).
+      - name: indefinidos
+        description: Asalariados con contrato indefinido (miles).
+      - name: fijos_discontinuos
+        description: Indefinidos discontinuos (miles).
+      - name: tasa_temporalidad_pct
+        description: Temporales / asalariados x 100.
+      - name: fijos_discontinuos_pct
+        description: Fijos discontinuos / asalariados x 100.
+  - name: afiliacion_temporalidad_ue
+    description: Asalariados temporales de 15 a 64 años en % del total de asalariados por país, año y nacionalidad desde 1995 (Eurostat, lfsa_etpgan).
+    columns:
+      - name: cod_pais
+        description: ISO 3166-1 alfa-2 (EU27_2020 la UE).
+        tests: [not_null]
+      - name: pais
+        description: País en castellano.
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: nacionalidad
+        description: "'Total', 'Nacionales' o 'Extranjeros'."
+        tests: [not_null]
+      - name: temporales_pct
+        description: "% de asalariados con contrato temporal."
+  - name: afiliacion_contratos
+    description: >
+      Afiliados del Régimen General por tipo de contrato (indefinido a tiempo completo y parcial,
+      fijo discontinuo, temporal a tiempo completo y parcial, formativo, otros) y sus %, por mes y
+      territorio desde enero de 2021.
+    columns:
+      - name: nivel
+        description: "'pais', 'ccaa' o 'provincia'."
+        tests: [not_null]
+      - name: cod
+        description: Código INE.
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio.
+      - name: fecha
+        description: Primer día del mes.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: mes
+        description: Mes.
+      - name: afiliados_rg
+        description: Afiliados medios del Régimen General.
+        tests: [not_null]
+      - name: indefinidos_completo
+        description: Indefinidos a tiempo completo.
+      - name: indefinidos_parcial
+        description: Indefinidos a tiempo parcial.
+      - name: fijos_discontinuos
+        description: Fijos discontinuos.
+      - name: temporales_completo
+        description: Temporales a tiempo completo.
+      - name: temporales_parcial
+        description: Temporales a tiempo parcial.
+      - name: formativos
+        description: Contratos de aprendizaje, formación y prácticas.
+      - name: otros
+        description: Otros.
+      - name: indefinidos_pct
+        description: "% de indefinidos (con fijos discontinuos)."
+      - name: temporales_pct
+        description: "% de temporales."
+      - name: fijos_discontinuos_pct
+        description: "% de fijos discontinuos."
+      - name: parcial_pct
+        description: "% a tiempo parcial."
+  - name: afiliacion_contratos_edad
+    description: Tipo de contrato de los afiliados del Régimen General por tramo de edad y sexo, mes a mes desde enero de 2021 (España).
+    columns:
+      - name: fecha
+        description: Primer día del mes.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: mes
+        description: Mes.
+      - name: sexo
+        description: "'Total', 'Mujeres', 'Hombres'."
+        tests: [not_null]
+      - name: tramo_edad
+        description: "'Total', '16-19', ... '65 y más'."
+        tests: [not_null]
+      - name: afiliados_rg
+        description: Afiliados medios del Régimen General.
+      - name: indefinidos_pct
+        description: "% de indefinidos (con fijos discontinuos)."
+      - name: temporales_pct
+        description: "% de temporales."
+      - name: fijos_discontinuos_pct
+        description: "% de fijos discontinuos."
+      - name: parcial_pct
+        description: "% a tiempo parcial."
+  - name: afiliacion_contratos_registrados
+    description: >
+      Contratos registrados en el mes (SEPE) por España, comunidad y provincia desde enero de
+      2006: total, indefinidos (iniciales y convertidos), temporales, % de indefinidos, por sexo y
+      sector, y por 100 habitantes de 16 a 64 años.
+    columns:
+      - name: nivel
+        description: "'pais', 'ccaa' o 'provincia'."
+        tests: [not_null]
+      - name: cod
+        description: Código INE.
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio.
+      - name: fecha
+        description: Primer día del mes.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: mes
+        description: Mes.
+      - name: contratos
+        description: Contratos registrados en el mes.
+        tests: [not_null]
+      - name: indefinidos
+        description: Indefinidos iniciales + convertidos.
+      - name: indefinidos_iniciales
+        description: Contratos indefinidos iniciales.
+      - name: convertidos
+        description: Contratos temporales convertidos en indefinidos.
+      - name: temporales
+        description: Contratos temporales iniciales.
+      - name: indefinidos_pct
+        description: "% de indefinidos sobre el total."
+      - name: mujeres
+        description: Contratos a mujeres.
+      - name: hombres
+        description: Contratos a hombres.
+      - name: agricultura
+        description: Contratos en agricultura.
+      - name: industria
+        description: Contratos en industria.
+      - name: construccion
+        description: Contratos en construcción.
+      - name: servicios
+        description: Contratos en servicios.
+      - name: contratos_por_100_16_64
+        description: Contratos del mes por 100 habitantes de 16 a 64 años.
+      - name: celdas_ocultas
+        description: Cifras «<5» del CSV municipal (cuentan como 2).
+  - name: afiliacion_extranjeros
+    description: Afiliados medios por nacionalidad (ISO alfa-2), mes a mes desde enero de 2022, con % de mujeres, peso entre los extranjeros y variación interanual.
+    columns:
+      - name: cod_pais
+        description: País de nacionalidad (ISO 3166-1 alfa-2).
+        tests: [not_null]
+      - name: pais
+        description: País en castellano.
+      - name: fecha
+        description: Primer día del mes.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: mes
+        description: Mes.
+      - name: afiliados
+        description: Afiliados medios del mes.
+        tests: [not_null]
+      - name: mujeres_pct
+        description: "% de mujeres."
+      - name: pct_extranjeros
+        description: "% del total de afiliados extranjeros (NULL para España)."
+      - name: variacion_interanual_pct
+        description: Variación frente al mismo mes del año anterior, en %.

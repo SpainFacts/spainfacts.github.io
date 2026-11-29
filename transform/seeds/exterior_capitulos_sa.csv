@@ -1,0 +1,99 @@
+capitulo,capitulo_nombre,seccion,es_energia
+01,Animales vivos,Agroalimentario,false
+02,Carne y despojos,Agroalimentario,false
+03,Pescados y mariscos,Agroalimentario,false
+04,Leche y productos lácteos; huevos; miel,Agroalimentario,false
+05,Otros productos de origen animal,Agroalimentario,false
+06,Plantas vivas y flores,Agroalimentario,false
+07,Hortalizas,Agroalimentario,false
+08,Frutas y frutos secos,Agroalimentario,false
+09,Café; té y especias,Agroalimentario,false
+10,Cereales,Agroalimentario,false
+11,Productos de molinería,Agroalimentario,false
+12,Semillas y frutos oleaginosos,Agroalimentario,false
+13,Gomas y resinas vegetales,Agroalimentario,false
+14,Materias trenzables vegetales,Agroalimentario,false
+15,Grasas y aceites (incluido el de oliva),Agroalimentario,false
+16,Conservas de carne y pescado,Agroalimentario,false
+17,Azúcares y artículos de confitería,Agroalimentario,false
+18,Cacao y sus preparaciones,Agroalimentario,false
+19,Preparaciones de cereales y pastelería,Agroalimentario,false
+20,Conservas de hortalizas y frutas,Agroalimentario,false
+21,Preparaciones alimenticias diversas,Agroalimentario,false
+22,Bebidas (vino; cerveza; licores),Agroalimentario,false
+23,Residuos de la industria alimentaria y piensos,Agroalimentario,false
+24,Tabaco,Agroalimentario,false
+25,Sal; azufre; tierras; piedras; cemento,Minerales,false
+26,Minerales metalíferos,Minerales,false
+27,Combustibles; petróleo; gas y electricidad,Energía,true
+28,Productos químicos inorgánicos,Química y plásticos,false
+29,Productos químicos orgánicos,Química y plásticos,false
+30,Productos farmacéuticos,Química y plásticos,false
+31,Abonos,Química y plásticos,false
+32,Tintes; pinturas y barnices,Química y plásticos,false
+33,Perfumería y cosmética,Química y plásticos,false
+34,Jabones y detergentes,Química y plásticos,false
+35,Materias albuminoideas; colas; enzimas,Química y plásticos,false
+36,Pólvoras y explosivos,Química y plásticos,false
+37,Productos fotográficos,Química y plásticos,false
+38,Productos químicos diversos,Química y plásticos,false
+39,Plástico y sus manufacturas,Química y plásticos,false
+40,Caucho y sus manufacturas,Química y plásticos,false
+41,Pieles y cueros,Textil; calzado y cuero,false
+42,Manufacturas de cuero; bolsos,Textil; calzado y cuero,false
+43,Peletería,Textil; calzado y cuero,false
+44,Madera y sus manufacturas,Madera y papel,false
+45,Corcho,Madera y papel,false
+46,Cestería,Madera y papel,false
+47,Pasta de papel,Madera y papel,false
+48,Papel y cartón,Madera y papel,false
+49,Libros y artes gráficas,Madera y papel,false
+50,Seda,Textil; calzado y cuero,false
+51,Lana,Textil; calzado y cuero,false
+52,Algodón,Textil; calzado y cuero,false
+53,Otras fibras vegetales,Textil; calzado y cuero,false
+54,Filamentos sintéticos,Textil; calzado y cuero,false
+55,Fibras sintéticas discontinuas,Textil; calzado y cuero,false
+56,Guata y fieltro; cordelería,Textil; calzado y cuero,false
+57,Alfombras,Textil; calzado y cuero,false
+58,Tejidos especiales,Textil; calzado y cuero,false
+59,Tejidos técnicos,Textil; calzado y cuero,false
+60,Tejidos de punto,Textil; calzado y cuero,false
+61,Prendas de vestir de punto,Textil; calzado y cuero,false
+62,Prendas de vestir excepto de punto,Textil; calzado y cuero,false
+63,Otros artículos textiles,Textil; calzado y cuero,false
+64,Calzado,Textil; calzado y cuero,false
+65,Sombreros,Textil; calzado y cuero,false
+66,Paraguas y bastones,Textil; calzado y cuero,false
+67,Plumas y flores artificiales,Textil; calzado y cuero,false
+68,Manufacturas de piedra y yeso,Minerales,false
+69,Productos cerámicos,Minerales,false
+70,Vidrio,Minerales,false
+71,Perlas; piedras y metales preciosos; oro,Metales,false
+72,Fundición; hierro y acero,Metales,false
+73,Manufacturas de hierro y acero,Metales,false
+74,Cobre,Metales,false
+75,Níquel,Metales,false
+76,Aluminio,Metales,false
+78,Plomo,Metales,false
+79,Cinc,Metales,false
+80,Estaño,Metales,false
+81,Otros metales comunes,Metales,false
+82,Herramientas y cuchillería,Metales,false
+83,Manufacturas diversas de metal,Metales,false
+84,Máquinas y aparatos mecánicos,Maquinaria y electrónica,false
+85,Máquinas y aparatos eléctricos y electrónicos,Maquinaria y electrónica,false
+86,Material ferroviario,Material de transporte,false
+87,Vehículos automóviles y sus piezas,Material de transporte,false
+88,Aeronaves y vehículos espaciales,Material de transporte,false
+89,Barcos,Material de transporte,false
+90,Instrumentos ópticos; médicos y de precisión,Maquinaria y electrónica,false
+91,Relojería,Maquinaria y electrónica,false
+92,Instrumentos musicales,Otras manufacturas,false
+93,Armas y municiones,Otras manufacturas,false
+94,Muebles; colchones y luminarias,Otras manufacturas,false
+95,Juguetes y artículos de deporte,Otras manufacturas,false
+96,Manufacturas diversas,Otras manufacturas,false
+97,Objetos de arte y antigüedades,Otras manufacturas,false
+98,Plantas industriales completas,Otras manufacturas,false
+99,Códigos especiales y operaciones sin clasificar,Otras manufacturas,false

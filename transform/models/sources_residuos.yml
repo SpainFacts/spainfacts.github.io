@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: raw_residuos
+    description: "Residuos, reciclaje y agua: Eurostat (residuos municipales, envases, generación por actividad, indicadores de agua, depuración, espacios protegidos y captación) e INE (recogida de residuos por comunidad y suministro y saneamiento del agua), cargados por ingestion/residuos.py"
+    schema: raw
+    tables:
+      - name: residuos_eurostat_municipales
+        description: "Eurostat env_wasmun: residuos municipales generados (GEN) y tratados por operación (vertedero DSP_L_OTH, incineración DSP_I, valorización energética RCV_E, reciclaje RCY, de materiales RCY_M, compostaje y digestión RCY_C_D...), en kg por habitante (KG_HAB) y miles de toneladas (THS_T), todos los países, 1995-."
+      - name: residuos_eurostat_envases_tasa
+        description: "Eurostat cei_wm020: tasa de reciclado de residuos de envases por material con el método de cálculo de los objetivos de 2025 (RT_TGT2025), todos los países, 2000-."
+      - name: residuos_eurostat_envases_generados
+        description: "Eurostat env_waspac: residuos de envases generados (GEN) por material en kg por habitante, todos los países."
+      - name: residuos_eurostat_generacion
+        description: "Eurostat env_wasgen: residuos generados (todas las categorías, waste=TOTAL) por actividad NACE y hogares, totales y peligrosos, en kg por habitante y toneladas, bienal desde 2004."
+      - name: residuos_eurostat_indicadores
+        description: "Eurostat, indicadores de un valor por país y año en formato largo (indicador, valor): circularidad (env_ac_cur, %), reciclaje_municipal (sdg_11_60, %), wei (sdg_06_60, WEI+ anual, %), depuracion_secundaria y depuracion_total (env_ww_con, % de la población), protegida_terrestre y protegida_marina (env_bio4, % de la superficie), banos_costa_excelente y banos_interior_excelente (sdg_14_40, % de las zonas de baño) y nitratos_subterraneas (sdg_06_40, mg/l)."
+      - name: residuos_eurostat_agua_captacion
+        description: "Eurostat env_wat_abs: captación de agua dulce (superficial y subterránea, FRW) por sector (ABST total, ABS_PWS abastecimiento público, ABS_AGR agricultura, ABS_IND industria, ABS_ELC_CL refrigeración eléctrica, ABS_SER servicios), millones de m³ y m³ por habitante."
+      - name: residuos_ine_recogida
+        description: "INE, Estadísticas sobre Recogida y Tratamiento de Residuos, tabla 67547: toneladas de residuos municipales recogidos por tipo de residuo y comunidad autónoma (sin Ceuta ni Melilla), 2010-."
+      - name: residuos_ine_agua
+        description: "INE, Estadística sobre el Suministro y Saneamiento del Agua, tablas 53454 (litros por habitante y día y % de pérdidas reales), 53456 (coste unitario €/m³), 53448 (volumen por usuario e importes, miles de m³ y miles de €), 53447 (agua suministrada y no registrada, miles de m³) y 53445 (captación por origen, miles de m³), por comunidad (Ceuta y Melilla juntas) y año, 2000-."

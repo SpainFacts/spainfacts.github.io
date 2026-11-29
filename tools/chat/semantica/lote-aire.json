@@ -1,0 +1,242 @@
+[
+  {
+    "tabla": "aire_estaciones_anual",
+    "usar": true,
+    "tema": "Contaminación del aire medida en cada estación de España cada año: dióxido de nitrógeno, partículas PM10 y PM2,5 y ozono, y si supera los límites legales, los de 2030 y las guías de la OMS",
+    "preguntas": [
+      "¿Qué estación de Madrid tiene más dióxido de nitrógeno?",
+      "¿Cuántas estaciones superan el límite de partículas finas?",
+      "¿Cuál es la media de NO2 en la estación de Plaza Elíptica?",
+      "¿Dónde hay más días de ozono por encima del valor objetivo?"
+    ],
+    "medidas": [
+      { "columna": "media_ugm3", "nombre": "concentración media anual", "unidad": "µg/m³", "tipo": "media", "principal": true },
+      { "columna": "dias_superacion", "nombre": "días por encima del umbral diario (PM10 50 µg/m³, ozono 120 µg/m³)", "unidad": "días", "tipo": "flujo" },
+      { "columna": "dias_superacion_3a", "nombre": "días de ozono por encima de 120 µg/m³, media de tres años", "unidad": "días", "tipo": "media" },
+      { "columna": "horas_superacion", "nombre": "horas de NO2 por encima de 200 µg/m³", "unidad": "horas", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["municipio"], "nivel": null, "codigo": "cod_mun", "nombre": "municipio", "espana": null },
+    "dimensiones": [
+      { "columna": "contaminante", "nombre": "contaminante", "total": null, "defecto": "NO2" },
+      { "columna": "tipo_estacion", "nombre": "tipo de estación", "total": null },
+      { "columna": "zona", "nombre": "zona de la estación", "total": null },
+      { "columna": "estacion", "nombre": "estación", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Estadísticas de la EEA (AirBase hasta 2014, e-Reporting desde 2015); sin datos de 2020; solo años con 75 % de datos válidos. No sumar estaciones: son medias."
+  },
+  {
+    "tabla": "aire_espana_anual",
+    "usar": true,
+    "tema": "Evolución de la contaminación del aire en España: media de las estaciones por tipo (tráfico urbano, fondo urbano, rural, industrial) y porcentaje de estaciones por encima de los límites",
+    "preguntas": [
+      "¿Ha bajado la contaminación por dióxido de nitrógeno en España?",
+      "¿Qué porcentaje de estaciones supera el límite de 2030 de partículas finas?",
+      "¿Cuánto NO2 hay de media en las estaciones de tráfico?"
+    ],
+    "medidas": [
+      { "columna": "media_ugm3", "nombre": "concentración media anual de las estaciones", "unidad": "µg/m³", "tipo": "media", "principal": true },
+      { "columna": "supera_limite_vigente_pct", "nombre": "estaciones por encima del límite vigente", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "supera_limite_2030_pct", "nombre": "estaciones por encima del límite de la UE para 2030", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "supera_guia_oms_pct", "nombre": "estaciones por encima de la guía de la OMS", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "n_estaciones", "nombre": "estaciones con dato", "unidad": "estaciones", "tipo": "nivel" },
+      { "columna": "dias_superacion_3a_medios", "nombre": "días medios de ozono por encima de 120 µg/m³ (media de tres años)", "unidad": "días", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "contaminante", "nombre": "contaminante", "total": null, "defecto": "NO2" },
+      { "columna": "grupo_estaciones", "nombre": "tipo de estaciones", "total": "Todas" }
+    ],
+    "filtros": [],
+    "notas": "Medias simples de las estaciones que midieron cada año (la red cambia); sin datos de 2020."
+  },
+  {
+    "tabla": "aire_municipios",
+    "usar": true,
+    "tema": "Contaminación del aire en cada municipio con estaciones: media de sus estaciones y la peor estación, por año",
+    "preguntas": [
+      "¿Qué ciudad tiene más dióxido de nitrógeno?",
+      "¿Cuánta contaminación por partículas finas hay en Sevilla?",
+      "¿Cuál es la peor estación de Barcelona?"
+    ],
+    "medidas": [
+      { "columna": "max_ugm3", "nombre": "concentración media anual de la peor estación", "unidad": "µg/m³", "tipo": "media", "principal": true },
+      { "columna": "media_ugm3", "nombre": "media de las estaciones del municipio", "unidad": "µg/m³", "tipo": "media" },
+      { "columna": "n_estaciones", "nombre": "estaciones del municipio", "unidad": "estaciones", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["municipio"], "nivel": null, "codigo": "cod_mun", "nombre": "municipio", "espana": null },
+    "dimensiones": [
+      { "columna": "contaminante", "nombre": "contaminante", "total": null, "defecto": "NO2" }
+    ],
+    "filtros": [],
+    "notas": "Solo municipios con estación; el código INE sale del código nacional de la estación."
+  },
+  {
+    "tabla": "aire_umbral_poblacion",
+    "usar": true,
+    "tema": "Cuánta gente vive en municipios con alguna estación por encima de los límites de contaminación actuales, de 2030 o de la OMS (elaboración propia)",
+    "preguntas": [
+      "¿Cuántos españoles respiran aire por encima de las recomendaciones de la OMS?",
+      "¿Qué porcentaje de la población vive donde se supera el límite de 2030 de NO2?",
+      "¿Cuántas estaciones superan el valor objetivo de ozono?"
+    ],
+    "medidas": [
+      { "columna": "poblacion_sobre_pct", "nombre": "población en municipios con alguna estación por encima del umbral", "unidad": "% de la población de España", "tipo": "porcentaje", "principal": true },
+      { "columna": "poblacion_sobre", "nombre": "personas en municipios con alguna estación por encima del umbral", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "estaciones_sobre_pct", "nombre": "estaciones por encima del umbral", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "n_estaciones_sobre", "nombre": "número de estaciones por encima del umbral", "unidad": "estaciones", "tipo": "nivel" },
+      { "columna": "n_municipios_sobre", "nombre": "municipios con alguna estación por encima", "unidad": "municipios", "tipo": "nivel" },
+      { "columna": "poblacion_cubierta_pct", "nombre": "población de municipios con estación", "unidad": "% de la población de España", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "contaminante", "nombre": "contaminante", "total": null, "defecto": "PM2.5" },
+      { "columna": "umbral", "nombre": "umbral", "total": null, "defecto": "Límite UE 2030" }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia (docs/elaboracion-propia/aire.md): cota de exposición; los municipios sin estación no cuentan."
+  },
+  {
+    "tabla": "aire_ciudades_retraso",
+    "usar": true,
+    "tema": "Cuándo bajaría cada ciudad del límite de contaminación de 2030 al ritmo de los últimos diez años y cuántos años de retraso lleva (elaboración propia, aproximación)",
+    "preguntas": [
+      "¿Llegará Madrid a tiempo al límite de NO2 de 2030?",
+      "¿Qué ciudades llegarán tarde al límite de partículas finas?",
+      "¿Cuántos años de retraso tiene Barcelona con la contaminación?"
+    ],
+    "medidas": [
+      { "columna": "retraso_anios", "nombre": "años de retraso respecto a 2030", "unidad": "años", "tipo": "ratio", "principal": true },
+      { "columna": "anio_cumple", "nombre": "año en que cumpliría el límite de 2030", "unidad": "año", "tipo": "nivel" },
+      { "columna": "valor_ultimo", "nombre": "media anual de la peor estación en el último año", "unidad": "µg/m³", "tipo": "media" },
+      { "columna": "pendiente_anual", "nombre": "tendencia anual de la peor estación", "unidad": "µg/m³ al año", "tipo": "ratio" }
+    ],
+    "tiempo": null,
+    "territorio": { "niveles": ["municipio"], "nivel": null, "codigo": "cod_mun", "nombre": "municipio", "espana": null },
+    "dimensiones": [
+      { "columna": "contaminante", "nombre": "contaminante", "total": null, "defecto": "NO2" },
+      { "columna": "situacion", "nombre": "situación", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Proyección lineal de la peor estación en diez años; aproximación, no previsión."
+  },
+  {
+    "tabla": "aire_salud_paises",
+    "usar": true,
+    "tema": "Muertes atribuibles a la contaminación del aire (partículas finas, NO2 y ozono) por país europeo, por 100.000 habitantes, y concentración media ponderada por población",
+    "preguntas": [
+      "¿Cuántas muertes causa la contaminación en España?",
+      "¿Mueren más personas por la contaminación en España o en Italia?",
+      "¿Cuánta contaminación por partículas finas respira de media un español?"
+    ],
+    "medidas": [
+      { "columna": "muertes_por_100k_hab", "nombre": "muertes atribuibles por 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "muertes", "nombre": "muertes atribuibles", "unidad": "muertes", "tipo": "flujo" },
+      { "columna": "conc_ponderada_ugm3", "nombre": "concentración media ponderada por población", "unidad": "µg/m³", "tipo": "media" },
+      { "columna": "somo35_ugm3_dia", "nombre": "exposición al ozono (SOMO35) ponderada por población", "unidad": "µg/m³·día", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "contaminante", "nombre": "contaminante", "total": null, "defecto": "PM2.5" }
+    ],
+    "filtros": [],
+    "notas": "EEA, escenario guías OMS 2021; no sumar contaminantes (se solapan); estimaciones con intervalo de confianza."
+  },
+  {
+    "tabla": "aire_salud_provincias",
+    "usar": true,
+    "tema": "Muertes atribuibles a la contaminación del aire por provincia, por 100.000 habitantes (sin Canarias)",
+    "preguntas": [
+      "¿En qué provincia mata más la contaminación?",
+      "¿Cuántas muertes por partículas finas hay en Madrid?",
+      "¿Cuánta contaminación respira de media la población de Barcelona provincia?"
+    ],
+    "medidas": [
+      { "columna": "muertes_por_100k_hab", "nombre": "muertes atribuibles por 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "muertes", "nombre": "muertes atribuibles", "unidad": "muertes", "tipo": "flujo" },
+      { "columna": "conc_ponderada_ugm3", "nombre": "concentración media ponderada por población", "unidad": "µg/m³", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["provincia"], "nivel": null, "codigo": "cod_prov", "nombre": "provincia", "espana": null },
+    "dimensiones": [
+      { "columna": "contaminante", "nombre": "contaminante", "total": null, "defecto": "PM2.5" }
+    ],
+    "filtros": [],
+    "notas": "EEA por NUTS3; Canarias no está; no sumar contaminantes."
+  },
+  {
+    "tabla": "aire_ciudades_europa",
+    "usar": true,
+    "tema": "Contaminación por partículas finas y NO2 que respira de media la población de cada ciudad europea, y muertes atribuibles",
+    "preguntas": [
+      "¿Madrid está más contaminada que París?",
+      "¿Qué ciudad europea tiene más partículas finas?",
+      "¿Cómo ha cambiado la contaminación de Barcelona frente a otras capitales?"
+    ],
+    "medidas": [
+      { "columna": "conc_ponderada_ugm3", "nombre": "concentración media ponderada por población", "unidad": "µg/m³", "tipo": "media", "principal": true },
+      { "columna": "muertes_por_100k_afectados", "nombre": "muertes atribuibles por 100.000 personas de 30 años o más", "unidad": "por cada 100.000 personas de 30 años o más", "tipo": "tasa" },
+      { "columna": "muertes", "nombre": "muertes atribuibles", "unidad": "muertes", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["ciudad"], "nivel": null, "codigo": "cod_ciudad", "nombre": "ciudad", "espana": null },
+    "dimensiones": [
+      { "columna": "contaminante", "nombre": "contaminante", "total": null, "defecto": "PM2.5" },
+      { "columna": "pais", "nombre": "país", "total": null }
+    ],
+    "filtros": [],
+    "notas": "EEA, mapas de concentración (estaciones y modelos) sobre el término municipal de la Urban Audit."
+  },
+  {
+    "tabla": "aire_emisiones_sectores",
+    "usar": true,
+    "tema": "Emisiones de contaminantes del aire de España (NOx, partículas finas, amoniaco, óxidos de azufre, COVNM) por sector, en kilos por habitante",
+    "preguntas": [
+      "¿Quién emite más óxidos de nitrógeno en España?",
+      "¿Cuánto amoniaco emite la ganadería?",
+      "¿Han bajado las emisiones de partículas del tráfico?"
+    ],
+    "medidas": [
+      { "columna": "kg_hab", "nombre": "emisiones por habitante", "unidad": "kg por habitante", "tipo": "flujo", "principal": true },
+      { "columna": "toneladas", "nombre": "emisiones", "unidad": "t", "tipo": "flujo" },
+      { "columna": "cuota_pct", "nombre": "cuota del sector en el total", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "contaminante", "nombre": "contaminante", "total": null, "defecto": "Óxidos de nitrógeno (NOx)" },
+      { "columna": "sector", "nombre": "sector", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Eurostat env_air_emis (inventario del MITECO); no sumar contaminantes distintos."
+  },
+  {
+    "tabla": "aire_emisiones_paises",
+    "usar": true,
+    "tema": "Emisiones de contaminantes del aire por país europeo en kilos por habitante, variación desde 2005 y compromisos de reducción de España",
+    "preguntas": [
+      "¿Cumple España los techos de emisión de contaminantes?",
+      "¿Cuántos óxidos de nitrógeno emite un español frente a un alemán?",
+      "¿Cuánto han bajado las emisiones de azufre desde 2005?"
+    ],
+    "medidas": [
+      { "columna": "kg_hab", "nombre": "emisiones por habitante", "unidad": "kg por habitante", "tipo": "flujo", "principal": true },
+      { "columna": "toneladas", "nombre": "emisiones", "unidad": "t", "tipo": "flujo" },
+      { "columna": "var_2005_pct", "nombre": "variación desde 2005", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "compromiso_2020_pct", "nombre": "reducción exigida a España desde 2020", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "compromiso_2030_pct", "nombre": "reducción exigida a España desde 2030", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "contaminante", "nombre": "contaminante", "total": null, "defecto": "Óxidos de nitrógeno (NOx)" }
+    ],
+    "filtros": [],
+    "notas": "Total nacional de cumplimiento (NFR_TOT_NAT_C); compromisos solo para España (Directiva 2016/2284)."
+  }
+]

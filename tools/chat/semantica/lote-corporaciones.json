@@ -1,0 +1,85 @@
+[
+  {
+    "tabla": "concejales_actuales",
+    "usar": true,
+    "tema": "Quiénes son los concejales de cada ayuntamiento en el mandato 2023-2027 y de qué partido",
+    "preguntas": [
+      "¿Quiénes son los concejales de Alcorcón?",
+      "¿Qué concejales tiene el PSOE en el ayuntamiento de Soria?",
+      "¿Cuántos concejales tiene Vox en la provincia de Toledo?",
+      "¿Cuántas concejalas hay en el ayuntamiento de Bilbao?"
+    ],
+    "medidas": [
+      { "columna": "votos_candidato", "nombre": "votos personales del concejal (pueblos de menos de 250 habitantes)", "unidad": "votos", "tipo": "nivel", "principal": true }
+    ],
+    "tiempo": null,
+    "territorio": {
+      "niveles": ["municipio"],
+      "nivel": null,
+      "codigo": "cod_mun",
+      "nombre": "municipio",
+      "espana": null
+    },
+    "dimensiones": [
+      { "columna": "familia", "nombre": "familia política", "total": null },
+      { "columna": "cargo", "nombre": "cargo en la corporación", "total": null },
+      { "columna": "sexo", "nombre": "sexo", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Una fila por persona (unas 67.000). Para contar concejales se cuentan filas. Mientras el registro de cargos electos no publique la corporación completa, los concejales son los electos de las municipales de mayo de 2023 (Interior, origen = interior_electos_2023: sin sustituciones posteriores ni cargo de teniente de alcalde) y la alcaldía es la vigente de alcaldes_actuales (es_alcalde). Nombres en mayúsculas."
+  },
+  {
+    "tabla": "concejales_resumen",
+    "usar": true,
+    "tema": "Cuántos concejales tiene cada partido en cada ayuntamiento y cuántas son mujeres",
+    "preguntas": [
+      "¿Cuántos concejales tiene cada partido en Zaragoza?",
+      "¿Qué porcentaje de concejalas hay en el ayuntamiento de Valencia?",
+      "¿En qué municipios tiene mayoría absoluta el PP?",
+      "¿Cuántos concejales tiene el ayuntamiento de Gijón?"
+    ],
+    "medidas": [
+      { "columna": "concejales", "nombre": "número de concejales", "unidad": "concejales", "tipo": "nivel", "principal": true },
+      { "columna": "mujeres", "nombre": "número de concejalas", "unidad": "concejales", "tipo": "nivel" },
+      { "columna": "hombres", "nombre": "número de concejales hombres", "unidad": "concejales", "tipo": "nivel" },
+      { "columna": "mujeres_pct", "nombre": "porcentaje de mujeres en la corporación", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cuota_pct", "nombre": "porcentaje de los concejales del municipio que tiene la familia", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": null,
+    "territorio": {
+      "niveles": ["municipio"],
+      "nivel": null,
+      "codigo": "cod_mun",
+      "nombre": "municipio",
+      "espana": null
+    },
+    "dimensiones": [
+      { "columna": "familia", "nombre": "familia política", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Mandato 2023-2027, electos de mayo de 2023 con la alcaldía vigente. Fila familia = Total por municipio: no sumarla con las de cada familia. tiene_alcaldia marca la familia del alcalde."
+  },
+  {
+    "tabla": "municipios_contacto",
+    "usar": false,
+    "tema": "Cómo contactar con cada ayuntamiento: dirección, teléfono, correo, web, sede electrónica y portal de transparencia",
+    "preguntas": [
+      "¿Cuál es el teléfono del ayuntamiento de Teruel?",
+      "¿Dónde está la sede electrónica del ayuntamiento de Getafe?",
+      "¿Qué correo tiene el ayuntamiento de Lugo?",
+      "¿Cuál es la dirección del ayuntamiento de Cáceres?"
+    ],
+    "medidas": [],
+    "tiempo": null,
+    "territorio": {
+      "niveles": ["municipio"],
+      "nivel": null,
+      "codigo": "cod_mun",
+      "nombre": "municipio",
+      "espana": null
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Directorio sin cifras (como observatorios_detalle): sirve para buscar el contacto de un ayuntamiento, no para contar. Una fila por municipio (8.132). Correo y código DIR3 del directorio DIR3; dirección y teléfono de la BDGEL de Hacienda; web de la BDGEL o de Wikidata. Sede electrónica y portal de transparencia solo si están enlazados desde la portada de la web municipal el día de la comprobación (fecha_comprobacion); vacíos no significa que no existan."
+  }
+]

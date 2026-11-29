@@ -258,6 +258,34 @@ Salari mitjà mensual brut descomptada la inflació. [Creixement, sectors i deci
         <div class="font-semibold"><span aria-hidden="true">🏗️</span> Construcció</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">La bombolla del 2007, l'enfonsament i la recuperació: ocupació, obra pública licitada, habitatges visats i ciment davant la UE</div>
     </a>
+    <a href="/ca/economia/afiliacion-y-contratos" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">📝</span> Afiliació, contractes i salari mínim</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Afiliats a la Seguretat Social per sector, territori, edat i nacionalitat, contractes indefinits i temporals abans i després de la reforma laboral, salari mínim en euros constants des de 1980, índex de Kaitz i ERTO</div>
+    </a>
+    <a href="/ca/economia/condiciones-de-trabajo" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🦺</span> Condicions de treball</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Accidents de treball i morts per 100.000 treballadors, malalties professionals, hores, teletreball, convenis davant la inflació, sindicats i vagues</div>
+    </a>
+    <a href="/ca/economia/productividad" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🧮</span> Productivitat i convergència amb Europa</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Per què Espanya no arriba a la mitjana de la UE: productivitat per hora, hores, ocupació, inversió, salaris, mida d'empresa i comunitats</div>
+    </a>
+    <a href="/ca/economia/riqueza-de-los-hogares" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🏦</span> Riquesa, estalvi i deute de les llars</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Riquesa neta de les llars descomptada la inflació, bretxa entre joves i grans, quins actius tenen les famílies, concentració davant la zona euro, estalvi, deute i tipus de les hipoteques</div>
+    </a>
+    <a href="/ca/economia/coste-de-la-vida" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🧺</span> Cost de la vida</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Quant han pujat els productes, quant costen en euros i en minuts de feina, la inflació segons els ingressos i si Espanya és cara respecte a Europa</div>
+    </a>
+    <a href="/ca/economia/socios-e-inversion-extranjera" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🤝</span> Socis comercials i inversió estrangera</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Amb qui comercia Espanya, què ven i compra, d'on ve l'energia, dependència de la Xina, balança de pagaments i inversió estrangera</div>
+    </a>
+    <a href="/ca/economia/ciencia-e-innovacion" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
+        <div class="font-semibold"><span aria-hidden="true">🔬</span> Ciència i innovació</div>
+        <div class="text-sm text-gray-600 dark:text-gray-400">Qui paga l'R+D, quant del pressupost d'R+D+I es gasta de veritat, anys de retard respecte d'Europa, investigadors, patents i empreses innovadores</div>
+    </a>
 </Grid>
 
 ---

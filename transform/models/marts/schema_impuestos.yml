@@ -1,0 +1,368 @@
+version: 2
+
+models:
+  - name: stg_impuestos_deciles
+    description: "Deciles y cuantiles altos del IRPF (AEAT, DistribucionesIRPF.xlsx) con el territorio traducido a código INE. Régimen común."
+    columns:
+      - name: cod
+        tests: [not_null]
+      - name: cuantil
+        tests: [not_null]
+
+  - name: stg_impuestos_indices
+    description: "Índices de desigualdad y progresividad del IRPF (AEAT) con el territorio traducido a código INE."
+    columns:
+      - name: cod
+        tests: [not_null]
+
+  - name: impuestos_irpf_deciles
+    description: "Reparto del IRPF por deciles de rendimientos (D01-D10) y por el 1 %, 0,1 % y 0,01 % de declaraciones con más rendimientos (P99, P999, P9999, dentro del decil 10), España y comunidades de régimen común, desde 2003. Fuente: AEAT, Distribución de las declaraciones de IRPF (nota 3 del Informe Anual de Recaudación 2020, actualizada). Declaraciones incluidas: las que tienen cuota resultante positiva (la AEAT excluye las que darían tipo medio negativo). Tipo medio = cuota resultante de la autoliquidación / rendimientos."
+    columns:
+      - name: anio
+        description: "Ejercicio fiscal (año de la renta)."
+        tests: [not_null]
+      - name: nivel
+        description: "pais (España, solo régimen común) o ccaa."
+        tests: [not_null]
+      - name: cod
+        description: "Código INE del territorio (00 España)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio (mother.territorios)."
+      - name: cuantil
+        description: "Código AEAT: D01-D10 (deciles), P99, P999, P9999 (1 %, 0,1 % y 0,01 % superior)."
+        tests: [not_null]
+      - name: cuantil_nombre
+        description: "Nombre legible: Decil 1 ... Decil 10, 1 % superior, 0,1 % superior, 0,01 % superior."
+      - name: orden
+        description: "Orden: 1-10 deciles, 11-13 cuantiles altos."
+      - name: es_cuantil_alto
+        description: "Verdadero para P99, P999 y P9999 (están dentro del decil 10: no se suman a los deciles)."
+      - name: limite_eur
+        description: "Rendimientos que marcan el límite superior del decil (inferior en los cuantiles altos), euros corrientes. NULL en el decil 10."
+      - name: limite_eur_real
+        description: "limite_eur en euros constantes de anio_base."
+      - name: declarantes
+        description: "Número de declaraciones del grupo."
+      - name: rendimientos_meur
+        description: "Rendimientos totales declarados (trabajo, capital, actividades, ganancias e imputaciones), millones de euros corrientes."
+      - name: cuota_meur
+        description: "Cuota resultante de la autoliquidación (lo que se paga de IRPF antes de restar retenciones), millones de euros corrientes."
+      - name: rend_medio_eur_real
+        description: "Rendimientos por declaración en euros constantes de anio_base."
+      - name: cuota_media_eur_real
+        description: "Cuota por declaración en euros constantes de anio_base."
+      - name: tipo_medio_pct
+        description: "Tipo medio: cuota / rendimientos, en %."
+      - name: declarantes_pct
+        description: "Peso del grupo en el número de declaraciones (%)."
+      - name: rendimientos_pct
+        description: "Parte de los rendimientos totales que declara el grupo (%)."
+      - name: cuota_pct
+        description: "Parte de la cuota total del IRPF que paga el grupo (%)."
+      - name: trabajo_pct
+        description: "Rendimientos del trabajo en % de los rendimientos del grupo."
+      - name: capital_mobiliario_pct
+        description: "Rendimientos del capital mobiliario (intereses, dividendos...) en % de los rendimientos del grupo."
+      - name: capital_inmobiliario_pct
+        description: "Rendimientos del capital inmobiliario (alquileres) en % de los rendimientos del grupo."
+      - name: actividades_pct
+        description: "Rendimientos de actividades económicas (autónomos, profesionales) en % de los rendimientos del grupo."
+      - name: ganancias_pct
+        description: "Ganancias patrimoniales en % de los rendimientos del grupo."
+      - name: imputados_pct
+        description: "Rentas imputadas (inmuebles a disposición, transparencia...) en % de los rendimientos del grupo."
+      - name: anio_base
+        description: "Año de los euros constantes (mother.deflactor)."
+
+  - name: impuestos_irpf_territorios
+    description: "IRPF por territorio y año (AEAT): declaraciones con cuota, rendimientos, cuota resultante, tipo medio, cuota por habitante y por declaración en euros constantes e índices de desigualdad (Gini) y progresividad (Kakwani). España y comunidades de régimen común (sin País Vasco ni Navarra, que tienen IRPF foral); la fila de España se divide por la población de España sin esas dos comunidades. Desde 2003."
+    columns:
+      - name: anio
+        description: "Ejercicio fiscal."
+        tests: [not_null]
+      - name: nivel
+        description: "pais o ccaa."
+      - name: cod
+        description: "Código INE (00 España de régimen común)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: declarantes
+        description: "Declaraciones con cuota incluidas en el reparto de la AEAT."
+      - name: rendimientos_meur
+        description: "Rendimientos declarados, millones de euros corrientes."
+      - name: rendimientos_meur_real
+        description: "Rendimientos declarados, millones de euros de anio_base."
+      - name: cuota_meur
+        description: "Cuota resultante de la autoliquidación, millones de euros corrientes."
+      - name: cuota_meur_real
+        description: "Cuota resultante, millones de euros de anio_base."
+      - name: tipo_medio_pct
+        description: "Cuota / rendimientos, en %."
+      - name: rend_medio_eur_real
+        description: "Rendimientos por declaración, euros de anio_base."
+      - name: cuota_media_eur_real
+        description: "Cuota por declaración, euros de anio_base."
+      - name: poblacion
+        description: "Población del territorio (padrón; para España, sin País Vasco ni Navarra)."
+      - name: cuota_eur_hab_real
+        description: "Cuota del IRPF por habitante, euros de anio_base."
+      - name: rendimientos_eur_hab_real
+        description: "Rendimientos declarados por habitante, euros de anio_base."
+      - name: declarantes_por_100_hab
+        description: "Declaraciones con cuota por cada 100 habitantes."
+      - name: indice_gini
+        description: "Índice de Gini de los rendimientos declarados (0-1), según la AEAT."
+      - name: indice_concentracion
+        description: "Índice de concentración de la cuota (0-1), según la AEAT."
+      - name: indice_kakwani
+        description: "Índice de Kakwani (concentración de la cuota menos Gini de los rendimientos): cuanto mayor, más progresivo."
+      - name: indice_palma
+        description: "Índice de Palma: rendimientos del 10 % superior / 40 % inferior."
+      - name: s80_s20
+        description: "Rendimientos del 20 % superior / 20 % inferior."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: impuestos_irpf_reparto
+    description: "Elaboración propia a partir de los deciles de la AEAT: parte de las declaraciones, de los rendimientos y de la cuota del IRPF que corresponde al 50 % inferior, al 40 % intermedio, al 10 % superior y al 1 %, 0,1 % y 0,01 % superior (estos tres, dentro del 10 %). España y comunidades de régimen común, desde 2003. Método en docs/elaboracion-propia/impuestos.md."
+    columns:
+      - name: anio
+        tests: [not_null]
+        description: "Ejercicio fiscal."
+      - name: nivel
+        description: "pais o ccaa."
+      - name: cod
+        description: "Código INE."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: grupo
+        description: "50 % inferior, 40 % intermedio, 10 % superior, 1 % superior, 0,1 % superior, 0,01 % superior."
+        tests: [not_null]
+      - name: orden
+        description: "Orden del grupo (1 = 50 % inferior ... 6 = 0,01 % superior)."
+      - name: declarantes
+        description: "Declaraciones del grupo."
+      - name: declarantes_pct
+        description: "Peso del grupo en las declaraciones (%)."
+      - name: rendimientos_pct
+        description: "Parte de los rendimientos (%)."
+      - name: cuota_pct
+        description: "Parte de la cuota del IRPF que paga el grupo (%)."
+      - name: tipo_medio_pct
+        description: "Cuota / rendimientos del grupo (%)."
+      - name: cuota_media_eur_real
+        description: "Cuota por declaración, euros de anio_base."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: impuestos_irpf_curva
+    description: "Elaboración propia: curva de concentración del IRPF (porcentaje acumulado de declaraciones ordenadas por rendimientos frente a porcentaje acumulado de rendimientos y de cuota), puntos 0, 10 ... 90, 99, 99,9, 99,99 y 100, por año y territorio de régimen común. Fuente: deciles de la AEAT."
+    columns:
+      - name: anio
+        description: "Ejercicio fiscal."
+        tests: [not_null]
+      - name: nivel
+        description: "pais o ccaa."
+      - name: cod
+        description: "Código INE."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: punto
+        description: "Percentil de declaraciones (0-100) en el que se mide la curva."
+        tests: [not_null]
+      - name: declarantes_acum_pct
+        description: "Porcentaje acumulado de declaraciones hasta ese punto (según los recuentos de la AEAT, casi igual a punto)."
+      - name: rendimientos_acum_pct
+        description: "Porcentaje acumulado de los rendimientos declarados."
+      - name: cuota_acum_pct
+        description: "Porcentaje acumulado de la cuota del IRPF."
+
+  - name: impuestos_irpf_tipo_renta_real
+    description: "Elaboración propia: tipo medio del IRPF interpolado para una misma renta en euros constantes (12.000, 20.000, 30.000, 45.000, 60.000, 100.000 y 200.000 euros de anio_base) en cada año, España de régimen común, declaraciones con cuota. Interpolación lineal entre los rendimientos medios de grupos sin solapes (deciles y cuantiles altos de la AEAT). Mide la progresividad en frío (inflación sobre tramos sin deflactar) junto con los cambios de ley."
+    columns:
+      - name: anio
+        description: "Ejercicio fiscal."
+        tests: [not_null]
+      - name: renta_eur_real
+        description: "Rendimientos anuales de referencia en euros de anio_base."
+        tests: [not_null]
+      - name: renta_eur
+        description: "La misma renta en euros corrientes de ese año."
+      - name: tipo_medio_pct
+        description: "Tipo medio (cuota / rendimientos) interpolado para esa renta, en %."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: impuestos_irpf_tramos
+    description: "IRPF por tramos de rendimientos e imputaciones (AEAT, Estadística de los declarantes del IRPF), España de régimen común, desde 2007: todas las liquidaciones (también las que no pagan), las que tienen cuota, cuota resultante, base imponible (general más ahorro) y tipo efectivo. Los tramos son nominales; sus límites en euros constantes (elaboración propia) muestran la progresividad en frío."
+    columns:
+      - name: anio
+        description: "Ejercicio fiscal."
+        tests: [not_null]
+      - name: orden
+        description: "Orden del tramo (1 negativo o cero ... 10 más de 601.000 €; 99 total)."
+        tests: [not_null]
+      - name: tramo
+        description: "Tramo de rendimientos e imputaciones, euros nominales del año."
+        tests: [not_null]
+      - name: limite_inferior_eur
+        description: "Límite inferior del tramo, euros nominales (fijo desde 2007)."
+      - name: limite_superior_eur
+        description: "Límite superior del tramo, euros nominales."
+      - name: limite_inferior_eur_real
+        description: "Límite inferior en euros de anio_base (lo que vale ese límite descontada la inflación)."
+      - name: limite_superior_eur_real
+        description: "Límite superior en euros de anio_base."
+      - name: liquidaciones
+        description: "Liquidaciones (declaraciones; una conjunta cuenta una vez) del tramo."
+      - name: liquidaciones_con_cuota
+        description: "Liquidaciones con cuota resultante de la autoliquidación distinta de cero."
+      - name: liquidaciones_pct
+        description: "Peso del tramo en el total de liquidaciones (%)."
+      - name: sin_cuota_pct
+        description: "Porcentaje de las liquidaciones del tramo sin cuota (no pagan IRPF en la declaración)."
+      - name: cuota_meur
+        description: "Cuota resultante de la autoliquidación, millones de euros corrientes."
+      - name: cuota_meur_real
+        description: "Cuota resultante, millones de euros de anio_base."
+      - name: cuota_pct
+        description: "Parte de la cuota total que paga el tramo (%)."
+      - name: base_imponible_meur
+        description: "Base imponible general más base imponible del ahorro, millones de euros corrientes."
+      - name: tipo_efectivo_pct
+        description: "Cuota / base imponible, en %."
+      - name: cuota_media_eur_real
+        description: "Cuota por liquidación del tramo (contando las que no pagan), euros de anio_base."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: impuestos_recaudacion
+    description: "Recaudación tributaria por figura (AEAT, Informe Anual de Recaudación Tributaria, cuadro 1.6), 1995-: IRPF, IVA, Sociedades, impuestos especiales, renta de no residentes, otros y total. Caja neta de devoluciones, antes del reparto con comunidades y ayuntamientos, régimen común. Euros corrientes, constantes y por habitante constantes."
+    columns:
+      - name: anio
+        description: "Año de recaudación."
+        tests: [not_null]
+      - name: figura
+        description: "IRPF, IVA, Impuesto sobre Sociedades, Impuestos especiales, Renta de no residentes, Otros, Total."
+        tests: [not_null]
+      - name: orden
+        description: "Orden de la figura (9 = total)."
+      - name: recaudacion_meur
+        description: "Millones de euros corrientes."
+      - name: recaudacion_meur_real
+        description: "Millones de euros de anio_base (NULL antes de 1996, sin deflactor)."
+      - name: recaudacion_eur_hab_real
+        description: "Euros por habitante de anio_base (población de toda España)."
+      - name: peso_pct
+        description: "Peso de la figura en el total de ingresos tributarios (%)."
+      - name: es_provisional
+        description: "Verdadero en los años marcados como provisionales (p) en el cuadro."
+      - name: poblacion
+        description: "Población de España usada para el por habitante."
+      - name: anio_base
+        description: "Año de los euros constantes."
+      - name: informe
+        description: "Año del Informe Anual de Recaudación del que salen los datos."
+
+  - name: impuestos_tipos_efectivos
+    description: "Tipos efectivos de los principales impuestos (AEAT, Informe Anual de Recaudación Tributaria, cuadro 1.3), 1995-: impuesto devengado entre su base macroeconómica (renta bruta de los hogares para el IRPF, base consolidada para Sociedades, gasto final sujeto para el IVA, consumos gravados para los especiales)."
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: impuesto
+        description: "Impuesto o parte del impuesto."
+        tests: [not_null]
+      - name: base
+        description: "Base macroeconómica sobre la que se mide."
+      - name: orden
+        description: "Orden de presentación."
+      - name: tipo_efectivo_pct
+        description: "Tipo efectivo, %."
+      - name: es_provisional
+        description: "Verdadero en los años marcados como provisionales (p) en el cuadro."
+
+  - name: impuestos_ue
+    description: "Presión fiscal y su composición por figura en la UE, Noruega, Islandia y Suiza (Eurostat gov_10a_taxag, S13_S212), % del PIB, desde 1995."
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 la UE)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: figura
+        description: "Total (impuestos y cotizaciones), impuestos sobre la renta de las personas, cotizaciones sociales, IVA, otros impuestos sobre productos, impuesto sobre sociedades, otros impuestos sobre la producción, otros impuestos corrientes, impuestos sobre el capital."
+        tests: [not_null]
+      - name: orden
+        description: "Orden (0 = total)."
+      - name: pct_pib
+        description: "Recaudación en % del PIB."
+      - name: es_ue
+        description: "País miembro de la UE."
+      - name: es_agregado
+        description: "Fila de la media UE-27."
+
+  - name: impuestos_ue_funcion
+    description: "Impuestos sobre el consumo, el trabajo y el capital en % del PIB y tipos implícitos sobre consumo y trabajo (Comisión Europea, DG TAXUD, Taxation Trends), UE, Noruega e Islandia, desde 2012."
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 la UE)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: base
+        description: "Consumo, Trabajo o Capital."
+        tests: [not_null]
+      - name: orden
+        description: "Orden."
+      - name: pct_pib
+        description: "Impuestos sobre esa base en % del PIB."
+      - name: tipo_implicito_pct
+        description: "Tipo implícito (impuestos sobre la base / base macroeconómica), %. NULL para el capital."
+      - name: es_ue
+        description: "País miembro de la UE."
+      - name: es_agregado
+        description: "Fila de la UE-27."
+
+  - name: impuestos_cuna_fiscal
+    description: "Cuña fiscal sobre el salario (OCDE, Taxing Wages), % del coste laboral, por tipo de hogar y salario, países de la OCDE y media OCDE, desde 2000; descomposición para el soltero sin hijos con el salario medio."
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (OECD la media OCDE)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: hogar
+        description: "Tipo de hogar y salario en % del salario medio del país."
+        tests: [not_null]
+      - name: orden
+        description: "Orden del hogar (2 = soltero sin hijos con el salario medio, el caso de referencia)."
+      - name: cuna_fiscal_pct
+        description: "Impuesto sobre la renta más cotizaciones del trabajador y de la empresa menos prestaciones, en % del coste laboral."
+      - name: irpf_estatal_pct
+        description: "Parte de la cuña que es impuesto sobre la renta estatal (central), % del coste laboral. Solo hogar de referencia."
+      - name: irpf_regional_local_pct
+        description: "Impuesto sobre la renta regional o local (en España, el tramo autonómico del IRPF), % del coste laboral. Solo hogar de referencia."
+      - name: cotizacion_trabajador_pct
+        description: "Cotizaciones sociales del trabajador, % del coste laboral. Solo hogar de referencia."
+      - name: cotizacion_empresa_pct
+        description: "Cotizaciones sociales de la empresa, % del coste laboral. Solo hogar de referencia."
+      - name: prestaciones_pct
+        description: "Prestaciones en efectivo (restan de la cuña), % del coste laboral. Solo hogar de referencia."
+      - name: es_ue
+        description: "País miembro de la UE."
+      - name: es_agregado
+        description: "Fila de la media OCDE."

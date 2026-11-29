@@ -1,0 +1,335 @@
+version: 2
+
+models:
+  - name: defensa_gasto_paises
+    description: >
+      Gasto en defensa de los aliados de la OTAN y de los agregados de la OTAN, año a año desde
+      2014 (última edición de «Defence Expenditure of NATO Countries»; los dos últimos años son
+      estimaciones). Desde la edición 2026 es el «gasto básico en defensa» del compromiso de
+      La Haya, con toda la serie revisada. Incluye el reparto por categorías, los efectivos
+      militares y el puesto de cada aliado por gasto en % del PIB.
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2; NATO = total de la OTAN; NATO_EUCA = aliados europeos y Canadá."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano (paises_iso o el del agregado)."
+        tests: [not_null]
+      - name: es_agregado
+        description: "Verdadero en los dos agregados de la OTAN."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: es_estimacion
+        description: "Verdadero en los años que la OTAN publica como estimación (los dos últimos)."
+      - name: gasto_pib_pct
+        description: "Gasto en defensa en % del PIB real (precios de 2021), Tabla 3 de la OTAN."
+      - name: gasto_hab_usd
+        description: "Gasto en defensa por habitante, dólares constantes de 2021 (Tabla 6)."
+      - name: gasto_musd
+        description: "Gasto en defensa, millones de dólares constantes de 2021 (Tabla 2)."
+      - name: variacion_real_pct
+        description: "Variación anual real del gasto en defensa, % (Tabla 3)."
+      - name: equipo_pct
+        description: "% del gasto en equipamiento principal e I+D asociada (Tabla 8a)."
+      - name: personal_pct
+        description: "% del gasto en personal militar y civil, con pensiones (Tabla 8a)."
+      - name: infraestructura_pct
+        description: "% del gasto en infraestructura, incluida la común de la OTAN (Tabla 8b)."
+      - name: otros_pct
+        description: "% del gasto en operaciones y mantenimiento, otra I+D y lo no asignado (Tabla 8b)."
+      - name: militares_miles
+        description: "Efectivos militares en tiempo de paz, miles (Tabla 7)."
+      - name: poblacion
+        description: "Población deducida de la OTAN: PIB real / PIB real por habitante."
+      - name: militares_por_1000_hab
+        description: "Militares por 1.000 habitantes."
+      - name: cumple_2pct
+        description: "Verdadero si el gasto llega al 2 % del PIB."
+      - name: cumple_equipo_20pct
+        description: "Verdadero si al menos el 20 % del gasto va a equipamiento."
+      - name: puesto_pib
+        description: "Puesto por gasto en % del PIB entre los aliados que eran miembros ese año (1 = el mayor)."
+      - name: aliados_con_dato
+        description: "Aliados que entran en la clasificación de ese año."
+      - name: es_aliado
+        description: "Verdadero si el país ya era miembro de la OTAN ese año."
+      - name: anio_ingreso
+        description: "Año de ingreso en la OTAN."
+      - name: edicion
+        description: "Edición del informe de la OTAN de la que salen los datos."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || anio"
+
+  - name: defensa_espana_objetivo
+    description: >
+      España frente a los objetivos de gasto de la OTAN desde 2014 (elaboración propia con los
+      datos que España declara a la OTAN): gasto en euros corrientes, constantes y por habitante,
+      lo que falta o sobra para el 2 % y para el 3,5 % del PIB, reparto del gasto por habitante
+      en euros constantes y militares por 1.000 habitantes (padrón del INE). Método en
+      docs/elaboracion-propia/defensa.md.
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null, unique]
+      - name: es_estimacion
+        description: "Verdadero en los años que la OTAN publica como estimación."
+      - name: gasto_pib_pct
+        description: "Gasto en defensa en % del PIB (OTAN)."
+      - name: gasto_meur
+        description: "Gasto en defensa, millones de euros corrientes (OTAN, Tabla 1)."
+      - name: gasto_meur_real
+        description: "Gasto en defensa, millones de euros constantes (anio_base)."
+      - name: gasto_eur_hab_real
+        description: "Gasto en defensa por habitante, euros constantes."
+      - name: gasto_eur_hab
+        description: "Gasto en defensa por habitante, euros corrientes."
+      - name: pib_meur
+        description: "PIB implícito en la cifra de la OTAN: gasto / (% del PIB / 100), millones de euros corrientes."
+      - name: brecha_2pct_meur
+        description: "Lo que falta (positivo) o sobra (negativo) para el 2 % del PIB, millones de euros corrientes."
+      - name: brecha_2pct_meur_real
+        description: "Lo mismo en millones de euros constantes."
+      - name: brecha_2pct_eur_hab_real
+        description: "Lo mismo en euros constantes por habitante."
+      - name: brecha_3_5pct_meur_real
+        description: "Lo que falta o sobra para el 3,5 % del PIB (La Haya), millones de euros constantes."
+      - name: brecha_3_5pct_eur_hab_real
+        description: "Lo mismo por habitante, euros constantes."
+      - name: equipo_pct
+        description: "% del gasto en equipamiento (OTAN)."
+      - name: personal_pct
+        description: "% del gasto en personal (OTAN)."
+      - name: infraestructura_pct
+        description: "% del gasto en infraestructura (OTAN)."
+      - name: otros_pct
+        description: "% del gasto en operaciones, mantenimiento y otros (OTAN)."
+      - name: equipo_eur_hab_real
+        description: "Gasto en equipamiento por habitante, euros constantes."
+      - name: personal_eur_hab_real
+        description: "Gasto en personal por habitante, euros constantes."
+      - name: infraestructura_eur_hab_real
+        description: "Gasto en infraestructura por habitante, euros constantes."
+      - name: otros_eur_hab_real
+        description: "Gasto en operaciones, mantenimiento y otros por habitante, euros constantes."
+      - name: brecha_equipo_20pct_meur_real
+        description: "Lo que falta (positivo) o sobra (negativo) para dedicar el 20 % a equipamiento, millones de euros constantes."
+      - name: militares_miles
+        description: "Efectivos militares, miles (OTAN)."
+      - name: militares_por_1000_hab
+        description: "Militares por 1.000 habitantes (padrón del INE)."
+      - name: puesto_pib
+        description: "Puesto de España entre los aliados por gasto en % del PIB (1 = el mayor)."
+      - name: aliados_con_dato
+        description: "Aliados en la clasificación de ese año."
+      - name: poblacion
+        description: "Población de España a 1 de enero (INE; el último año sin padrón usa el último disponible)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: defensa_cofog
+    description: >
+      Gasto de las administraciones públicas en defensa (función COFOG 02) por país y año desde
+      1995 (Eurostat gov_10a_exp): en % del PIB, en % del gasto público y en euros por habitante
+      corrientes y constantes (IPCA de cada país).
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 = UE-27, EA = zona euro)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano."
+      - name: es_ue
+        description: "País miembro de la UE-27."
+      - name: es_agregado
+        description: "Agregado (UE-27, zona euro)."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: gasto_pib_pct
+        description: "Gasto en defensa (COFOG 02) en % del PIB."
+      - name: defensa_militar_pib_pct
+        description: "Defensa militar (COFOG 02.1) en % del PIB."
+      - name: id_defensa_pib_pct
+        description: "I+D de defensa (COFOG 02.4) en % del PIB."
+      - name: gasto_pct_gasto_publico
+        description: "Gasto en defensa en % del gasto total de las administraciones."
+      - name: gasto_meur
+        description: "Gasto en defensa, millones de euros corrientes."
+      - name: gasto_eur_hab
+        description: "Gasto en defensa por habitante, euros corrientes (población de Eurostat)."
+      - name: gasto_eur_hab_real
+        description: "Gasto en defensa por habitante, euros constantes (IPCA del país; NULL sin deflactor)."
+      - name: gasto_meur_real
+        description: "Gasto en defensa, millones de euros constantes."
+      - name: poblacion
+        description: "Población (Eurostat)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || anio"
+
+  - name: defensa_gasto_largo
+    description: >
+      Serie larga del gasto militar en % del PIB y en % del gasto público y del comercio de
+      armas (valores indicadores de tendencia, TIV) por país desde 1960 (Banco Mundial con datos
+      del SIPRI).
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020, OECD, WLD para los agregados)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano."
+      - name: es_ue
+        description: "País miembro de la UE-27."
+      - name: es_agregado
+        description: "Agregado del Banco Mundial."
+      - name: es_otan
+        description: "País miembro de la OTAN hoy."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: gasto_pib_pct
+        description: "Gasto militar en % del PIB (SIPRI)."
+      - name: gasto_pct_gasto_publico
+        description: "Gasto militar en % del gasto de las administraciones (SIPRI)."
+      - name: exportaciones_tiv_m
+        description: "Exportaciones de armas convencionales principales, millones de TIV del SIPRI (volumen, no precio)."
+      - name: importaciones_tiv_m
+        description: "Importaciones de armas convencionales principales, millones de TIV del SIPRI."
+      - name: exportaciones_tiv_por_millon_hab
+        description: "Exportaciones de armas, TIV por millón de habitantes."
+      - name: poblacion
+        description: "Población (Banco Mundial)."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || anio"
+
+  - name: defensa_presupuesto
+    description: >
+      Presupuesto del Ministerio de Defensa (Sección 14 del Presupuesto del Estado) desde 2008:
+      créditos iniciales, modificaciones por tipo, créditos definitivos, obligaciones reconocidas
+      y pagos, la desviación entre lo aprobado y lo gastado, y el gasto en defensa que España
+      declara a la OTAN fuera de la Sección 14 (elaboración propia con la resolución de diciembre
+      de la IGAE en el BOE y la OTAN). Millones de euros corrientes, constantes y por habitante.
+      Faltan 2017 y 2020 (los PDF del BOE de esos años son imagen).
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null, unique]
+      - name: credito_inicial_meur
+        description: "Créditos iniciales de la Sección 14, millones de euros."
+        tests: [not_null]
+      - name: modificaciones_meur
+        description: "Modificaciones de crédito netas del año, millones de euros."
+      - name: credito_definitivo_meur
+        description: "Créditos definitivos (iniciales + modificaciones), millones de euros."
+      - name: obligaciones_meur
+        description: "Obligaciones reconocidas netas (gasto del año), millones de euros."
+        tests: [not_null]
+      - name: pagos_meur
+        description: "Pagos realizados, millones de euros."
+      - name: remanentes_meur
+        description: "Crédito definitivo que quedó sin gastar, millones de euros."
+      - name: desviacion_meur
+        description: "Obligaciones - créditos iniciales, millones de euros."
+      - name: desviacion_pct
+        description: "Desviación en % de los créditos iniciales."
+      - name: ampliaciones_meur
+        description: "Ampliaciones de crédito (créditos ampliables: misiones en el exterior y otros), millones de euros."
+      - name: extraordinarios_suplementos_meur
+        description: "Créditos extraordinarios y suplementos de crédito, millones de euros."
+      - name: transferencias_netas_meur
+        description: "Transferencias de crédito recibidas menos cedidas, millones de euros."
+      - name: incorporaciones_meur
+        description: "Incorporaciones de remanentes del año anterior, millones de euros."
+      - name: generados_ingresos_meur
+        description: "Créditos generados por ingresos, millones de euros."
+      - name: bajas_otras_meur
+        description: "Bajas por anulación y rectificación y otras modificaciones, millones de euros."
+      - name: pct_gasto_estado
+        description: "Obligaciones de Defensa en % de las obligaciones de todo el Presupuesto del Estado."
+      - name: credito_inicial_meur_real
+        description: "Créditos iniciales, millones de euros constantes."
+      - name: obligaciones_meur_real
+        description: "Obligaciones reconocidas, millones de euros constantes."
+      - name: desviacion_meur_real
+        description: "Desviación, millones de euros constantes."
+      - name: credito_inicial_eur_hab_real
+        description: "Créditos iniciales por habitante, euros constantes."
+      - name: obligaciones_eur_hab_real
+        description: "Obligaciones reconocidas por habitante, euros constantes."
+      - name: gasto_otan_meur
+        description: "Gasto en defensa que España declara a la OTAN, millones de euros corrientes."
+      - name: gasto_otan_meur_real
+        description: "Lo mismo en millones de euros constantes."
+      - name: otros_gastos_otan_meur
+        description: "Gasto declarado a la OTAN que no está en las obligaciones de la Sección 14, millones de euros."
+      - name: otros_gastos_otan_meur_real
+        description: "Lo mismo en millones de euros constantes."
+      - name: poblacion
+        description: "Población de España a 1 de enero (INE)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: defensa_exportaciones
+    description: >
+      Exportaciones realizadas de material de defensa por país de destino y año (Secretaría de
+      Estado de Comercio, informe anual), en euros corrientes y constantes, y cuota de cada
+      destino en el total del año. Solo los años en que la tabla por países del informe cuadra
+      con su total.
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 del destino."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano (paises_iso)."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: es_ue
+        description: "Destino miembro de la UE-27."
+      - name: es_otan
+        description: "Destino miembro de la OTAN ese año."
+      - name: exportaciones_meur
+        description: "Exportaciones realizadas, millones de euros corrientes."
+      - name: exportaciones_meur_real
+        description: "Exportaciones realizadas, millones de euros constantes."
+      - name: cuota_pct
+        description: "% del total exportado por España ese año."
+      - name: anio_base
+        description: "Año de los euros constantes."
+    tests:
+      - unique:
+          arguments:
+            column_name: "cod_pais || '|' || anio"
+
+  - name: defensa_exportaciones_anual
+    description: >
+      Total de exportaciones realizadas de material de defensa de España por año desde 2005
+      (Secretaría de Estado de Comercio), en euros corrientes, constantes y por habitante, y
+      parte destinada a países de la UE y de la OTAN (cuando el informe trae el detalle por país).
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null, unique]
+      - name: exportaciones_meur
+        description: "Exportaciones realizadas, millones de euros corrientes."
+        tests: [not_null]
+      - name: exportaciones_meur_real
+        description: "Exportaciones realizadas, millones de euros constantes."
+      - name: exportaciones_eur_hab_real
+        description: "Exportaciones realizadas por habitante, euros constantes."
+      - name: destinos
+        description: "Número de países de destino con exportaciones mayores que cero (NULL sin detalle por país)."
+      - name: ue_pct
+        description: "% exportado a países de la UE-27 (NULL sin detalle por país)."
+      - name: otan_pct
+        description: "% exportado a aliados de la OTAN de ese año (NULL sin detalle por país)."
+      - name: anio_base
+        description: "Año de los euros constantes."

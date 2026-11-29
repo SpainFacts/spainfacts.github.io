@@ -1,0 +1,41 @@
+-- España en cifras: valor anual bruto de cada indicador del catálogo (seed cifras_catalogo),
+-- antes de ajustarlo por población o inflación. La consulta la genera la macro cifras_extraer.
+--
+-- Tablas de origen (una línea por tabla que use el catálogo; dbt las necesita para el orden):
+-- depends_on: {{ ref('calor_anual') }}
+-- depends_on: {{ ref('clima_electricidad_anual') }}
+-- depends_on: {{ ref('clima_emisiones_anual') }}
+-- depends_on: {{ ref('crimen_balance') }}
+-- depends_on: {{ ref('crimen_serie_larga') }}
+-- depends_on: {{ ref('cuentas_balance_anual') }}
+-- depends_on: {{ ref('demografia_anual') }}
+-- depends_on: {{ ref('demografia_envejecimiento') }}
+-- depends_on: {{ ref('deuda_paises') }}
+-- depends_on: {{ ref('economia_pib_per_capita') }}
+-- depends_on: {{ ref('economia_salarios_anual') }}
+-- depends_on: {{ ref('educacion_gasto') }}
+-- depends_on: {{ ref('educacion_indicadores') }}
+-- depends_on: {{ ref('educacion_pisa') }}
+-- depends_on: {{ ref('elecciones_participacion') }}
+-- depends_on: {{ ref('gobierno_actos_anual') }}
+-- depends_on: {{ ref('gobierno_presupuestos') }}
+-- depends_on: {{ ref('internacional_europa') }}
+-- depends_on: {{ ref('justicia_europa') }}
+-- depends_on: {{ ref('mercado_ipc_mensual') }}
+-- depends_on: {{ ref('mercado_paro_trimestral') }}
+-- depends_on: {{ ref('movilidad_matriculaciones_mensual') }}
+-- depends_on: {{ ref('movilidad_transporte_modos') }}
+-- depends_on: {{ ref('parquevivienda_hogares_viviendas') }}
+-- depends_on: {{ ref('pensiones_anual') }}
+-- depends_on: {{ ref('productividad_paises') }}
+-- depends_on: {{ ref('renta_ecv_ccaa') }}
+-- depends_on: {{ ref('salud_causas_muerte') }}
+-- depends_on: {{ ref('salud_esperanza_vida') }}
+-- depends_on: {{ ref('sanidad_gasto') }}
+-- depends_on: {{ ref('sanidad_listas_espera') }}
+-- depends_on: {{ ref('sanidad_recursos') }}
+-- depends_on: {{ ref('transparencia_internacional') }}
+-- depends_on: {{ ref('vivienda_esfuerzo') }}
+-- depends_on: {{ ref('vivienda_ipv') }}
+
+{{ cifras_extraer(ref('cifras_catalogo')) }}

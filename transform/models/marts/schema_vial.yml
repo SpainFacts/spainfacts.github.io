@@ -1,0 +1,352 @@
+version: 2
+
+models:
+  - name: vial_espana
+    description: >
+      Siniestralidad vial en España por año. Fallecidos a 30 días de la DGT desde 1993 y, de
+      1970 a 1992, fallecidos a 24 horas de la OCDE / Foro Internacional del Transporte (los
+      mismos que publicaba la DGT; la DGT los multiplica por 1,30 para estimarlos a 30 días, aquí
+      no). Accidentes con víctimas, heridos y fallecidos por zona desde 1993; tasas por millón de
+      habitantes (padrón del INE desde 1996, Eurostat antes), por 100.000 vehículos del parque
+      (DGT) y por 1.000 millones de vehículos-km (ITF, desde 1995); elaboración propia «vidas
+      ahorradas»: fallecidos que habría habido con la tasa por habitante de 2003 menos los
+      registrados.
+    columns:
+      - name: anio
+        description: Año del accidente.
+        tests: [not_null, unique]
+      - name: fallecidos
+        description: Personas muertas en el accidente o en los 30 días siguientes (desde 1993); en las 24 horas siguientes hasta 1992.
+        tests: [not_null]
+      - name: computo
+        description: "Plazo del cómputo de fallecidos: «30 días» (desde 1993) o «24 horas» (1970-1992)."
+        tests: [not_null]
+      - name: accidentes
+        description: Accidentes con víctimas (al menos un muerto o herido) en vías públicas.
+      - name: heridos_hospitalizados
+        description: Heridos ingresados más de 24 horas en un hospital (hasta 2013, «heridos graves»).
+      - name: heridos_no_hospitalizados
+        description: Heridos sin ingreso hospitalario o con ingreso de menos de 24 horas (hasta 2013, «heridos leves»).
+      - name: fallecidos_interurbanas
+        description: Fallecidos en carreteras y vías interurbanas.
+      - name: fallecidos_urbanas
+        description: Fallecidos en vías urbanas (calles y travesías).
+      - name: poblacion
+        description: Población a 1 de enero (padrón del INE desde 1996; Eurostat antes).
+      - name: fallecidos_por_millon_hab
+        description: Fallecidos por millón de habitantes.
+      - name: heridos_hospitalizados_por_100k_hab
+        description: Heridos hospitalizados por 100.000 habitantes.
+      - name: parque_vehiculos
+        description: Parque de vehículos a 31 de diciembre según la DGT (tabla 16 del Anuario, desde 1993).
+      - name: fallecidos_por_100k_vehiculos
+        description: Fallecidos por 100.000 vehículos del parque.
+      - name: fallecidos_por_1000m_vehkm
+        description: Fallecidos por 1.000 millones de vehículos-km recorridos (OCDE / ITF, desde 1995).
+      - name: fallecidos_por_100_accidentes
+        description: Letalidad, fallecidos por cada 100 accidentes con víctimas.
+      - name: fallecidos_esperados_tasa_2003
+        description: Elaboración propia. Fallecidos que habría habido con la tasa por habitante de 2003 y la población del año (desde 2003).
+      - name: vidas_ahorradas_2003
+        description: Elaboración propia. Fallecidos esperados con la tasa de 2003 menos fallecidos registrados (desde 2003).
+  - name: vial_provincias
+    description: >
+      Fallecidos a 30 días, heridos hospitalizados y accidentes con víctimas por provincia y
+      comunidad autónoma (suma de sus provincias) desde 1993, según el lugar del accidente (DGT,
+      tablas 7, 8 y 9 del Anuario), con tasas por habitante (padrón del INE, desde 1996) y la
+      tasa de fallecidos de los tres últimos años para que las provincias pequeñas no salten
+      tanto de un año a otro.
+    tests:
+      - unique:
+          column_name: "coalesce(cast(anio as varchar), '') || '|' || coalesce(cast(nivel as varchar), '') || '|' || coalesce(cast(cod as varchar), '')"
+    columns:
+      - name: anio
+        description: Año del accidente.
+        tests: [not_null]
+      - name: nivel
+        description: "Nivel territorial: ccaa o provincia."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ccaa', 'provincia']
+      - name: cod
+        description: Código INE de la comunidad (2 cifras) o de la provincia (2 cifras).
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio (mother.territorios).
+        tests: [not_null]
+      - name: fallecidos
+        description: Fallecidos a 30 días en accidentes ocurridos en el territorio.
+      - name: fallecidos_interurbanas
+        description: Fallecidos en vías interurbanas.
+      - name: fallecidos_urbanas
+        description: Fallecidos en vías urbanas.
+      - name: heridos_hospitalizados
+        description: Heridos hospitalizados.
+      - name: accidentes
+        description: Accidentes con víctimas.
+      - name: poblacion
+        description: Población a 1 de enero (padrón del INE; NULL antes de 1996).
+      - name: fallecidos_por_millon_hab
+        description: Fallecidos por millón de habitantes.
+      - name: heridos_hospitalizados_por_100k_hab
+        description: Heridos hospitalizados por 100.000 habitantes.
+      - name: fallecidos_por_millon_hab_3_anios
+        description: Fallecidos del año y los dos anteriores por millón de habitantes-año (NULL si falta la población de alguno de los tres).
+  - name: vial_usuarios
+    description: >
+      Fallecidos a 30 días y heridos hospitalizados por tipo de usuario (peatones y conductores
+      y pasajeros de bicicletas, patinetes y otros VMP, ciclomotores, motocicletas, turismos,
+      furgonetas, camiones, autobuses y otros), por año desde 1993 y zona (DGT, tablas 14, 17 y
+      18 del Anuario). Los VMP se cuentan aparte desde 2020 (antes iban en «Otros»: NULL).
+    tests:
+      - unique:
+          column_name: "coalesce(cast(anio as varchar), '') || '|' || coalesce(cast(zona as varchar), '') || '|' || coalesce(cast(usuario as varchar), '')"
+    columns:
+      - name: anio
+        description: Año del accidente.
+        tests: [not_null]
+      - name: zona
+        description: "Zona: todas, interurbanas o urbanas."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['todas', 'interurbanas', 'urbanas']
+      - name: usuario
+        description: Clave del tipo de usuario (peaton, bicicleta, vmp, ciclomotor, motocicleta, turismo, furgoneta, camion, autobus, otro).
+        tests: [not_null]
+      - name: usuario_nombre
+        description: Nombre del tipo de usuario.
+      - name: usuario_orden
+        description: Orden para gráficas y tablas.
+      - name: vulnerable
+        description: "Usuario vulnerable (sin carrocería que lo proteja) según la DGT: peatones, ciclistas, usuarios de VMP y motoristas."
+      - name: fallecidos
+        description: Fallecidos a 30 días (NULL si no se recogía).
+      - name: heridos_hospitalizados
+        description: Heridos hospitalizados (NULL si no se recogía).
+  - name: vial_edad_sexo
+    description: >
+      Fallecidos a 30 días y heridos hospitalizados en todas las vías por grupo de edad y por
+      sexo, desde 1993 (DGT, tablas 12 y 13 del Anuario). `dimension` separa las dos
+      desagregaciones (no se cruzan: la DGT no publica edad por sexo en estas tablas).
+    tests:
+      - unique:
+          column_name: "coalesce(cast(anio as varchar), '') || '|' || coalesce(cast(dimension as varchar), '') || '|' || coalesce(cast(grupo as varchar), '')"
+    columns:
+      - name: anio
+        description: Año del accidente.
+        tests: [not_null]
+      - name: dimension
+        description: "edad o sexo."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['edad', 'sexo']
+      - name: grupo
+        description: Grupo de edad (0 a 14, 15 a 24... 65 y más, No especifica) o sexo (Hombres, Mujeres, Se desconoce).
+        tests: [not_null]
+      - name: grupo_orden
+        description: Orden del grupo.
+      - name: fallecidos
+        description: Fallecidos a 30 días.
+      - name: heridos_hospitalizados
+        description: Heridos hospitalizados.
+  - name: vial_horario
+    description: >
+      Accidentes con víctimas, fallecidos a 30 días y heridos hospitalizados por día de la
+      semana y hora del accidente, por año desde 2016 (microdatos de accidentes con víctimas de
+      la DGT, agregados). Sin los accidentes sin hora.
+    tests:
+      - unique:
+          column_name: "coalesce(cast(anio as varchar), '') || '|' || coalesce(cast(dia_semana as varchar), '') || '|' || coalesce(cast(hora as varchar), '')"
+    columns:
+      - name: anio
+        description: Año del accidente.
+        tests: [not_null]
+      - name: dia_semana
+        description: Día de la semana (1 lunes - 7 domingo).
+        tests: [not_null]
+      - name: dia
+        description: Nombre del día.
+      - name: hora
+        description: Hora del accidente (0 = de 0:00 a 0:59).
+        tests: [not_null]
+      - name: accidentes
+        description: Accidentes con víctimas.
+      - name: fallecidos
+        description: Fallecidos a 30 días.
+      - name: heridos_hospitalizados
+        description: Heridos hospitalizados a 30 días.
+  - name: vial_tipo_via
+    description: >
+      Accidentes con víctimas, fallecidos a 30 días y heridos hospitalizados por tipo de vía y
+      zona, por año desde 2016 (microdatos de la DGT), con la letalidad. Grupos: autopistas y
+      autovías (autopista de peaje, autopista libre, autovía), convencionales (vía para
+      automóviles y carreteras convencionales de una o dos calzadas), ramales de enlace y vías de
+      servicio, calles, vías y sendas ciclistas, otras (caminos vecinales, recintos, otro).
+    tests:
+      - unique:
+          column_name: "coalesce(cast(anio as varchar), '') || '|' || coalesce(cast(zona as varchar), '') || '|' || coalesce(cast(tipo_via as varchar), '')"
+    columns:
+      - name: anio
+        description: Año del accidente.
+        tests: [not_null]
+      - name: zona
+        description: "interurbanas o urbanas."
+        tests: [not_null]
+      - name: tipo_via
+        description: Clave del grupo de vía (autopista, convencional, enlace, calle, ciclista, otra).
+        tests: [not_null]
+      - name: tipo_via_nombre
+        description: Nombre del grupo de vía.
+      - name: tipo_via_orden
+        description: Orden para gráficas.
+      - name: accidentes
+        description: Accidentes con víctimas.
+      - name: fallecidos
+        description: Fallecidos a 30 días.
+      - name: heridos_hospitalizados
+        description: Heridos hospitalizados a 30 días.
+      - name: fallecidos_por_100_accidentes
+        description: Letalidad, fallecidos por cada 100 accidentes con víctimas.
+  - name: vial_toxicologia
+    description: >
+      Alcohol, drogas y psicofármacos en los conductores fallecidos en accidente de tráfico
+      analizados por el Instituto Nacional de Toxicología y Ciencias Forenses, por año desde
+      2016 (memorias anuales; seed vial_toxicologia). Umbral de alcohol: 0,3 g/l hasta 2021 y
+      0,1 g/l desde 2022.
+    columns:
+      - name: anio
+        description: Año de los fallecimientos.
+        tests: [not_null, unique]
+      - name: conductores_analizados
+        description: Conductores fallecidos con autopsia y análisis toxicológico en el INTCF.
+      - name: conductores_positivos
+        description: Conductores con resultado positivo a alcohol, drogas o psicofármacos (solos o combinados).
+      - name: positivos_pct
+        description: Porcentaje de positivos sobre los analizados.
+      - name: alcohol_pct
+        description: Porcentaje de analizados positivos a alcohol (por encima del umbral del año).
+      - name: drogas_pct
+        description: Porcentaje de analizados positivos a drogas de abuso (cocaína, cannabis, anfetaminas, opiáceos...).
+      - name: psicofarmacos_pct
+        description: Porcentaje de analizados positivos a psicofármacos (benzodiacepinas, antidepresivos...).
+      - name: umbral_alcohol_g_l
+        description: Umbral de alcohol en sangre para contar un positivo, en gramos por litro.
+      - name: calculo
+        description: "publicado (porcentaje sobre el total que da la memoria) o calculado (pasado al total desde los porcentajes sobre positivos o los casos que da la memoria)."
+      - name: memoria_url
+        description: Enlace a la memoria del año.
+  - name: vial_europa
+    description: >
+      Fallecidos en carretera (a 30 días) por país europeo y año desde 2000 (Eurostat
+      sdg_11_40, a partir de la base de datos CARE de la Comisión Europea), por millón de
+      habitantes y por tipo de vía, con el objetivo de la UE para 2030 (la mitad de fallecidos
+      que en 2019) y la variación desde 2019.
+    tests:
+      - unique:
+          column_name: "coalesce(cast(cod_pais as varchar), '') || '|' || coalesce(cast(anio as varchar), '')"
+    columns:
+      - name: cod_pais
+        description: Código ISO 3166-1 alfa-2 (EU27_2020 la UE).
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país en castellano.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: fallecidos
+        description: Fallecidos en carretera a 30 días.
+      - name: fallecidos_por_millon_hab
+        description: Fallecidos por millón de habitantes (tasa de Eurostat por 100.000 x 10).
+      - name: fallecidos_autopistas
+        description: Fallecidos en autopistas y autovías.
+      - name: fallecidos_interurbanas
+        description: Fallecidos en carreteras interurbanas que no son autopistas.
+      - name: fallecidos_urbanas
+        description: Fallecidos en vías urbanas.
+      - name: objetivo_2030
+        description: Objetivo de fallecidos para 2030 (mitad de los de 2019, Marco de la UE de seguridad vial 2021-2030).
+      - name: variacion_desde_2019_pct
+        description: Variación de los fallecidos frente a 2019, en %.
+  - name: vial_europa_edad
+    description: >
+      Fallecidos en carretera por millón de habitantes de cada edad y sexo, por país europeo y
+      año (Eurostat tran_sf_roadus, todas las categorías de usuario).
+    tests:
+      - unique:
+          column_name: "coalesce(cast(cod_pais as varchar), '') || '|' || coalesce(cast(anio as varchar), '') || '|' || coalesce(cast(sexo as varchar), '') || '|' || coalesce(cast(edad as varchar), '')"
+    columns:
+      - name: cod_pais
+        description: Código ISO 3166-1 alfa-2 (EU27_2020 la UE).
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país en castellano.
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: sexo
+        description: Total, Hombres o Mujeres.
+        tests: [not_null]
+      - name: edad
+        description: Grupo de edad (Todas las edades, Menos de 15, 15 a 17, 18 a 24, 25 a 49, 50 a 64, 65 y más).
+        tests: [not_null]
+      - name: edad_orden
+        description: Orden del grupo de edad.
+      - name: fallecidos
+        description: Fallecidos a 30 días.
+      - name: fallecidos_por_millon_hab
+        description: Fallecidos por millón de habitantes de esa edad y sexo.
+  - name: vial_riesgo_distancia
+    description: >
+      Fallecidos en carretera por 1.000 millones de vehículos-km recorridos, por país y año
+      desde 1990 (OCDE / Foro Internacional del Transporte). Cada país estima los vehículos-km a
+      su manera: sirve para ver tendencias y órdenes de magnitud.
+    tests:
+      - unique:
+          column_name: "coalesce(cast(cod_pais as varchar), '') || '|' || coalesce(cast(anio as varchar), '')"
+    columns:
+      - name: cod_pais
+        description: Código ISO 3166-1 alfa-2.
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país en castellano.
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: fallecidos_por_1000m_vehkm
+        description: Fallecidos por 1.000 millones de vehículos-km.
+  - name: vial_riesgo_vehiculo
+    description: >
+      Elaboración propia: fallecidos y heridos hospitalizados (conductores y pasajeros, DGT) por
+      1.000 millones de vehículos-km recorridos en España (Eurostat road_tf_vehmov) en turismos
+      y en motos y ciclomotores, desde 2016, y el riesgo de morir por km en moto frente a en
+      turismo. Método en docs/elaboracion-propia/vial.md.
+    tests:
+      - unique:
+          column_name: "coalesce(cast(anio as varchar), '') || '|' || coalesce(cast(vehiculo as varchar), '')"
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: vehiculo
+        description: "turismo o moto (motocicletas y ciclomotores)."
+        tests: [not_null]
+      - name: vehiculo_nombre
+        description: Nombre del tipo de vehículo.
+      - name: fallecidos
+        description: Conductores y pasajeros fallecidos a 30 días (DGT).
+      - name: heridos_hospitalizados
+        description: Conductores y pasajeros heridos hospitalizados (DGT).
+      - name: mio_vehkm
+        description: Millones de vehículos-km recorridos en España (vehículos españoles y extranjeros, Eurostat).
+      - name: fallecidos_por_1000m_vehkm
+        description: Fallecidos por 1.000 millones de vehículos-km.
+      - name: heridos_hospitalizados_por_1000m_vehkm
+        description: Heridos hospitalizados por 1.000 millones de vehículos-km.
+      - name: riesgo_relativo_turismo
+        description: Fallecidos por vehículo-km frente a los de los turismos (turismo = 1).

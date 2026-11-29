@@ -1,0 +1,37 @@
+version: 2
+
+seeds:
+  - name: afiliacion_cnae_secciones
+    description: >
+      Secciones de la CNAE-2009 (letras A-U) con su nombre abreviado y el gran sector
+      (agricultura, industria, construcción, servicios) al que se asignan en la página de
+      afiliación. Fuente: INE, Clasificación Nacional de Actividades Económicas 2009 (Real
+      Decreto 475/2007). Mantenimiento: solo si se añaden las secciones de la CNAE-2025 (A-V),
+      que la Seguridad Social usa desde enero de 2026.
+    config:
+      column_types:
+        cnae: varchar
+        seccion: varchar
+        nombre: varchar
+        sector: varchar
+    columns:
+      - name: seccion
+        tests: [not_null, unique]
+  - name: afiliacion_paises_ss
+    description: >
+      Correspondencia entre el código numérico de nacionalidad de la Seguridad Social (el
+      numérico de la ISO 3166-1, 724 = España) y el código ISO 3166-1 alfa-2 de paises_iso.
+      Generada el 2026-11-16 casando los nombres de los libros de afiliados extranjeros con
+      paises_iso y, para los que no casan, con la tabla oficial ISO 3166-1. Solo están los países
+      con fila en paises_iso. Mantenimiento: revisar si aparece una nacionalidad nueva (la
+      ingesta no falla: esa nacionalidad simplemente no sale en afiliacion_extranjeros).
+    config:
+      column_types:
+        cod_pais_num: integer
+        cod_pais: varchar
+        pais_ss: varchar
+    columns:
+      - name: cod_pais_num
+        tests: [not_null, unique]
+      - name: cod_pais
+        tests: [not_null, unique]

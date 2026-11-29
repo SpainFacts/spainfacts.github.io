@@ -1,0 +1,41 @@
+version: 2
+
+seeds:
+  - name: catastrofes_causas_cie
+    description: >
+      Nombre en castellano y orden de presentación de las causas de muerte de la CIE-10
+      X30-X39 («Exposición a fuerzas de la naturaleza»), según la Clasificación
+      Internacional de Enfermedades 10.ª revisión (OMS; versión española del Ministerio de
+      Sanidad, eCIE10ES). Hecho a mano el 16/11/2026; solo cambia si cambia la CIE.
+    config:
+      column_types:
+        causa_cie: varchar
+        fenomeno: varchar
+        orden: integer
+    columns:
+      - name: causa_cie
+        description: "Código CIE-10 a 3 caracteres (X30-X39)"
+        tests: [not_null, unique]
+      - name: fenomeno
+        description: "Nombre del fenómeno en castellano"
+        tests: [not_null]
+      - name: orden
+        description: "Orden de presentación en la página"
+  - name: catastrofes_ign_sufijos
+    description: >
+      Abreviaturas de provincia y de isla con que el catálogo de terremotos del Instituto
+      Geográfico Nacional termina la localización del epicentro («SW ALGÁMITAS.SE»,
+      «SW VILLA DE MAZO.ILP»), con el código INE de la provincia. Hecho a mano el
+      16/11/2026 a partir de los sufijos presentes en el catálogo; si el IGN añade una
+      abreviatura nueva, el terremoto queda como «Mar y zonas próximas» hasta añadirla aquí.
+    config:
+      column_types:
+        sufijo: varchar
+        cod_prov: varchar
+    columns:
+      - name: sufijo
+        description: "Abreviatura tras el último punto de la localización del IGN"
+        tests: [not_null, unique]
+      - name: cod_prov
+        description: "Código INE de la provincia (2 cifras)"
+        tests: [not_null]

@@ -1,0 +1,56 @@
+subclase,producto,categoria,orden
+Pan y productos de panadería,Pan,Alimentación,1
+"Macarrones, tallarines, cuscús y pastas alimenticias similares",Pasta,Alimentación,2
+"Carne, fresca, refrigerada o congelada",Carne fresca,Alimentación,3
+"Pescado,  fresco, refrigerado o congelado",Pescado fresco,Alimentación,4
+Leche desnatada y semidesnatada,Leche semidesnatada,Alimentación,5
+Queso,Queso,Alimentación,6
+Huevos,Huevos,Alimentación,7
+Aceites vegetales,Aceite (de oliva y otros),Alimentación,8
+Mantequilla y otros aceites y grasas derivados de la leche,Mantequilla,Alimentación,9
+"Frutas de hueso y frutas de pepita, frescas","Manzanas, peras, melocotones...",Alimentación,10
+Cítricos frescos,Naranjas y otros cítricos,Alimentación,11
+"Frutas tropicales, dátiles e higos",Plátanos y fruta tropical,Alimentación,12
+"Hortalizas cultivadas por su fruto, frescas o refrigeradas","Tomates, pimientos y otras hortalizas",Alimentación,13
+Patatas y otros tubérculos,Patatas,Alimentación,14
+Legumbres secas,Legumbres,Alimentación,15
+Azúcar de caña y azúcar de remolacha,Azúcar,Alimentación,16
+"Chocolate, cacao y productos alimenticios a base de cacao",Chocolate y cacao,Alimentación,17
+Café y sucedáneos de café,Café,Alimentación,18
+Agua,Agua embotellada,Alimentación,19
+Refrescos,Refrescos,Alimentación,20
+Cerveza,Cerveza,Alimentación,21
+Vino de uva,Vino,Alimentación,22
+Cigarrillos,Tabaco,Bienes,76
+Alquiler de vivienda principal,Alquiler de la vivienda,Vivienda y suministros,30
+Electricidad,Electricidad,Vivienda y suministros,31
+Gas natural,Gas natural,Vivienda y suministros,32
+Suministro de agua a través de sistemas de red,Agua del grifo,Vivienda y suministros,33
+Gastos comunitarios,Comunidad de vecinos,Vivienda y suministros,34
+Gasolina,Gasolina,Transporte,40
+Gasóleo,Gasóleo,Transporte,41
+Automóviles nuevos,Coche nuevo,Transporte,42
+Automóviles de segunda mano,Coche de segunda mano,Transporte,43
+Seguro de vehículo personal,Seguro del coche,Transporte,44
+Transporte combinado de pasajeros,Abono de transporte público,Transporte,45
+"Transporte de pasajeros por vía aérea, nacional",Vuelos nacionales,Transporte,46
+Transporte de pasajeros por tren,Tren,Transporte,47
+"Restaurantes, cafés y establecimientos similares","Restaurantes, bares y cafeterías",Servicios,50
+"Hoteles, apartamentos y servicios de alojamiento similares",Hoteles,Servicios,51
+Paquetes turísticos,Viajes organizados,Servicios,52
+Seguro relacionado con la salud,Seguro médico,Servicios,53
+Servicios de comunicación móvil,Tarifa de móvil,Servicios,54
+Servicios de telecomunicaciones agrupados,Paquetes de fibra y móvil,Servicios,55
+Peluquerías,Peluquería,Servicios,56
+"Medicamentos, vacunas y otras preparaciones farmacéuticas",Medicamentos,Servicios,57
+Educación Infantil,Escuela infantil,Servicios,58
+Educación Superior,Universidad,Servicios,59
+Residencias para personas mayores y residencias para personas con discapacidad,Residencias de mayores,Servicios,60
+Servicios financieros de bancos,Comisiones bancarias,Servicios,61
+Servicios veterinarios y otros servicios para mascotas,Veterinario,Servicios,62
+Prendas de vestir para mujer o niña,Ropa de mujer,Bienes,70
+Prendas de vestir para hombre o niño,Ropa de hombre,Bienes,71
+Equipos de telefonía móvil,Teléfonos móviles,Bienes,72
+"Ordenadores, portátiles y tabletas",Ordenadores y tabletas,Bienes,73
+Grandes electrodomésticos de cocina,Electrodomésticos de cocina,Bienes,74
+Muebles para el hogar,Muebles,Bienes,75

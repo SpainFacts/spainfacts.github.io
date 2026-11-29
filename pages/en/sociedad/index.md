@@ -173,6 +173,54 @@ How we live in Spain: safety, health, the population arriving from abroad, incom
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🗳️</span> Elections</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">General elections since 1977, European and local elections: turnout, votes by party and bloc, fragmentation, votes per seat and the winner in each province and municipality.</p>
     </a>
+    <a href="/en/sociedad/justicia-y-prisiones" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Justice, police and prisons</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Cases filed and pending in the courts, waiting time by jurisdiction and region, judges and police officers per inhabitant, prisoners per 100,000 inhabitants and public order spending, compared with Europe.</p>
+    </a>
+    <a href="/en/sociedad/proteccion-social" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🤝</span> Social protection: benefits and allowances</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Minimum Living Income, regional minimum incomes, unemployment benefits and non-contributory pensions by region and province, social spending compared with the EU and how much poverty transfers reduce.</p>
+    </a>
+    <a href="/en/sociedad/dependencia-y-cuidados" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🧓</span> Long-term care for older people</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">People served and on the waiting list per 1,000 people 65+, real waiting time, care homes and who pays.</p>
+    </a>
+    <a href="/en/sociedad/igualdad-de-genero" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Women and men: jobs, pay and power</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Hourly and annual pay gap, jobs and care, pensions, women in parliaments, boards and town halls, and the EIGE equality index.</p>
+    </a>
+    <a href="/en/sociedad/violencia-de-genero" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🟣</span> Gender-based violence</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Women killed since 2003 by region and province, complaints, protection orders denied, VioGén, tags, 016 and European comparison.</p>
+    </a>
+    <a href="/en/sociedad/jovenes" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🧑‍🎓</span> Young people: the generation gap</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Leaving home, unemployment, wages by age, income, housing, public spending by age and a generation gap index.</p>
+    </a>
+    <a href="/en/sociedad/habitos-y-salud-mental" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚭</span> Lifestyle, drugs and mental health</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Smoking, obesity, alcohol, drugs, depression, suicide, abortion and vaccination by region, education and compared with Europe.</p>
+    </a>
+    <a href="/en/sociedad/universidad" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🎓</span> University</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Students since 1985, fields of study, tuition by region, grants, jobs and pay by degree, drop-out, funding and teaching staff.</p>
+    </a>
+    <a href="/en/sociedad/escuela-y-profesorado" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏫</span> Inside the school</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">PISA by region, grade repetition, class size, pupils per teacher, teacher pay, early childhood 0-2 and spending per pupil.</p>
+    </a>
+    <a href="/en/sociedad/atencion-primaria" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏥</span> Primary care</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Family doctor appointments, doctors and nurses, consultations per doctor, emergencies, primary care spending and doctor replacement.</p>
+    </a>
+    <a href="/en/sociedad/internet-y-banda-ancha" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🌐</span> Internet, broadband and the digital divide</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Fibre and 5G coverage by municipality, people without fast connection, rural gap, internet use by age, operators and AI use by businesses.</p>
+    </a>
+    <a href="/en/sociedad/congreso" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏛️</span> The Congress in data</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Who sits in Congress, what it votes on, who helps the Government win, how many laws it passes and whether questions are answered on time.</p>
+    </a>
 </div>
 
 <LastRefreshed prefix="Data updated" />

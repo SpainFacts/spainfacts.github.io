@@ -1,0 +1,185 @@
+[
+  {
+    "tabla": "nomina_curva",
+    "usar": true,
+    "tema": "Cuánto IRPF, cotizaciones y salario neto corresponden a cada sueldo bruto según la comunidad (cálculo de SpainFacts)",
+    "preguntas": ["¿Cuánto se cobra neto con 30.000 euros brutos en Madrid?", "¿Qué porcentaje del sueldo se va en IRPF con 50.000 euros?", "¿Cuánto le cuesta a la empresa un sueldo de 25.000 euros?", "¿Cuál es la cuña fiscal de un salario de 40.000 euros?"],
+    "medidas": [
+      { "columna": "salario_neto_eur", "nombre": "salario neto anual", "unidad": "€", "tipo": "nivel", "principal": true },
+      { "columna": "irpf_eur", "nombre": "IRPF a pagar", "unidad": "€", "tipo": "nivel" },
+      { "columna": "cotizacion_trabajador_eur", "nombre": "cotizaciones del trabajador", "unidad": "€", "tipo": "nivel" },
+      { "columna": "cotizacion_empresa_eur", "nombre": "cotizaciones de la empresa", "unidad": "€", "tipo": "nivel" },
+      { "columna": "coste_laboral_eur", "nombre": "coste laboral para la empresa", "unidad": "€", "tipo": "nivel" },
+      { "columna": "tipo_irpf_pct", "nombre": "IRPF en porcentaje del salario bruto", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "tipo_efectivo_pct", "nombre": "IRPF y cotizaciones del trabajador en porcentaje del bruto", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cuna_fiscal_pct", "nombre": "cuña fiscal", "unidad": "% del coste laboral", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["ccaa"], "nivel": null, "codigo": "cod_ccaa", "nombre": "ccaa", "espana": null },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia: salarios hipotéticos de 15.000 a 150.000 euros (columna salario_bruto_eur, de 1.000 en 1.000); soltero, menor de 65, sin hijos, contrato indefinido, sin deducciones autonómicas; sin País Vasco, Navarra, Ceuta ni Melilla. Hay que filtrar por salario_bruto_eur."
+  },
+  {
+    "tabla": "nomina_ccaa_salarios_tipo",
+    "usar": true,
+    "tema": "Salario neto del salario mediano, del percentil 25 y del percentil 90 en cada comunidad autónoma",
+    "preguntas": ["¿En qué comunidad se queda más neto el salario mediano?", "¿Cuánto IRPF paga un sueldo mediano en Cataluña?", "¿Dónde pagan menos impuestos los sueldos altos?"],
+    "medidas": [
+      { "columna": "salario_neto_eur", "nombre": "salario neto anual", "unidad": "€", "tipo": "nivel", "principal": true },
+      { "columna": "irpf_eur", "nombre": "IRPF a pagar", "unidad": "€", "tipo": "nivel" },
+      { "columna": "diferencia_neto_media_ccaa_eur", "nombre": "diferencia del neto con la media de las comunidades", "unidad": "€", "tipo": "nivel" },
+      { "columna": "tipo_irpf_pct", "nombre": "IRPF en porcentaje del salario bruto", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cuna_fiscal_pct", "nombre": "cuña fiscal", "unidad": "% del coste laboral", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["ccaa"], "nivel": null, "codigo": "cod_ccaa", "nombre": "ccaa", "espana": null },
+    "dimensiones": [
+      { "columna": "salario_tipo", "nombre": "salario tipo", "total": null, "defecto": "Mediana" }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia con la normativa del último año; mismo salario bruto en todas las comunidades (percentiles de España de la Encuesta Anual de Estructura Salarial)."
+  },
+  {
+    "tabla": "nomina_evolucion",
+    "usar": true,
+    "tema": "Cuánto se queda neto un mismo salario real con las normas fiscales de cada año desde 2022",
+    "preguntas": ["¿Pagamos más impuestos que en 2022 con el mismo sueldo real?", "¿Cómo ha cambiado el neto del salario mediano por la inflación y los impuestos?", "¿Cuánto ha subido el tipo efectivo de un sueldo alto?"],
+    "medidas": [
+      { "columna": "salario_neto_eur_real", "nombre": "salario neto en euros constantes", "unidad": "€", "tipo": "nivel", "principal": true },
+      { "columna": "tipo_efectivo_pct", "nombre": "IRPF y cotizaciones del trabajador en porcentaje del bruto", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cuna_fiscal_pct", "nombre": "cuña fiscal", "unidad": "% del coste laboral", "tipo": "porcentaje" },
+      { "columna": "irpf_eur_real", "nombre": "IRPF en euros constantes", "unidad": "€", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["ccaa"], "nivel": null, "codigo": "cod_ccaa", "nombre": "ccaa", "espana": null },
+    "dimensiones": [
+      { "columna": "salario_tipo", "nombre": "salario tipo", "total": null, "defecto": "Mediana" }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia: el bruto es el mismo en euros constantes todos los años; los cambios del neto real se deben solo a impuestos y cotizaciones."
+  },
+  {
+    "tabla": "nomina_salarios_distribucion",
+    "usar": true,
+    "tema": "Salario bruto anual medio, mediano y por percentiles en España y cada comunidad",
+    "preguntas": ["¿Cuál es el salario mediano en España?", "¿Cuánto gana el 10 % que más cobra?", "¿Qué comunidad tiene el salario medio más alto?", "¿Cuánto ha cambiado el salario mediano real desde 2008?"],
+    "medidas": [
+      { "columna": "mediana_eur", "nombre": "salario bruto anual mediano", "unidad": "€", "tipo": "nivel", "principal": true, "real": "mediana_eur_real" },
+      { "columna": "salario_medio_eur", "nombre": "salario bruto anual medio", "unidad": "€", "tipo": "media", "real": "salario_medio_eur_real" },
+      { "columna": "percentil_10_eur", "nombre": "percentil 10 del salario", "unidad": "€", "tipo": "nivel", "real": "percentil_10_eur_real" },
+      { "columna": "percentil_25_eur", "nombre": "percentil 25 del salario", "unidad": "€", "tipo": "nivel", "real": "percentil_25_eur_real" },
+      { "columna": "percentil_75_eur", "nombre": "percentil 75 del salario", "unidad": "€", "tipo": "nivel", "real": "percentil_75_eur_real" },
+      { "columna": "percentil_90_eur", "nombre": "percentil 90 del salario", "unidad": "€", "tipo": "nivel", "real": "percentil_90_eur_real" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" }
+    ],
+    "filtros": [],
+    "notas": "INE, Encuesta Anual de Estructura Salarial (tabla 28191): incluye tiempo parcial y trabajadores de parte del año."
+  },
+  {
+    "tabla": "nomina_gasto_hogares",
+    "usar": true,
+    "tema": "Gasto medio anual de los hogares según sus ingresos netos mensuales",
+    "preguntas": ["¿Cuánto gasta un hogar que ingresa 2.000 euros al mes?", "¿Cuánto gastan los hogares de más ingresos frente a los de menos?"],
+    "medidas": [
+      { "columna": "gasto_hogar_eur", "nombre": "gasto medio por hogar", "unidad": "€", "tipo": "media", "principal": true, "real": "gasto_hogar_eur_real" },
+      { "columna": "gasto_persona_eur", "nombre": "gasto medio por persona", "unidad": "€", "tipo": "media" },
+      { "columna": "gasto_uc_eur", "nombre": "gasto medio por unidad de consumo", "unidad": "€", "tipo": "media", "real": "gasto_uc_eur_real" },
+      { "columna": "gasto_total_pct", "nombre": "parte del gasto total de los hogares", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "tramo_ingresos", "nombre": "ingresos mensuales netos del hogar", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "INE, Encuesta de Presupuestos Familiares (tabla 73795); el gasto incluye el alquiler imputado de la vivienda en propiedad."
+  },
+  {
+    "tabla": "nomina_tipo_consumo",
+    "usar": true,
+    "tema": "IVA e impuestos especiales en porcentaje del consumo de los hogares, España y Europa",
+    "preguntas": ["¿Qué parte de lo que gastamos se va en IVA?", "¿Pagamos más impuestos al consumo que en la UE?", "¿Cómo ha evolucionado el tipo efectivo del IVA en España?"],
+    "medidas": [
+      { "columna": "tipo_implicito_pct", "nombre": "IVA e impuestos especiales en porcentaje del consumo de los hogares", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "iva_consumo_pct", "nombre": "IVA en porcentaje del consumo de los hogares", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "iva_meur", "nombre": "recaudación de IVA", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "especiales_meur", "nombre": "recaudación de impuestos especiales", "unidad": "millones de €", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia con Eurostat (gov_10a_taxag y nama_10_fcs); aproximación por arriba porque parte del IVA no recae en el consumo de los hogares."
+  },
+  {
+    "tabla": "nomina_ocde_cuna",
+    "usar": true,
+    "tema": "Cuña fiscal sobre el salario en los países de la OCDE (impuestos y cotizaciones sobre el coste laboral)",
+    "preguntas": ["¿Qué parte del coste de un trabajador se lleva Hacienda en España?", "¿Tiene España más cuña fiscal que la media de la OCDE?", "¿Qué país de la OCDE grava más el salario?"],
+    "medidas": [
+      { "columna": "cuna_fiscal_pct", "nombre": "cuña fiscal", "unidad": "% del coste laboral", "tipo": "porcentaje", "principal": true },
+      { "columna": "irpf_pct", "nombre": "impuesto sobre la renta en porcentaje del salario bruto", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cotizacion_trabajador_pct", "nombre": "cotizaciones del trabajador en porcentaje del salario bruto", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cotizacion_empresa_pct", "nombre": "cotizaciones de la empresa en porcentaje del salario bruto", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [{ "columna": "nivel_salario_pct", "valor": 100 }],
+    "notas": "OCDE, Taxing Wages: soltero sin hijos; nivel_salario_pct = 67, 100 o 167 % del salario medio del país (por defecto 100). Coincide con impuestos_cuna_fiscal."
+  },
+  {
+    "tabla": "nomina_escalas",
+    "usar": false,
+    "tema": "Escalas del IRPF estatal y autonómicas por tramos",
+    "preguntas": ["¿Cuál es el tipo máximo del IRPF en Madrid?", "¿Cuáles son los tramos del IRPF estatal?"],
+    "medidas": [
+      { "columna": "tipo_pct", "nombre": "tipo marginal del tramo", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "base_desde_eur", "nombre": "base liquidable desde", "unidad": "€", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": null, "codigo": "cod_ccaa", "nombre": "ccaa", "espana": { "columna": "cod_ccaa", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Parámetros de la calculadora (AEAT, Manual práctico de Renta); cod_ccaa 00 es la escala estatal."
+  },
+  {
+    "tabla": "nomina_parametros",
+    "usar": false,
+    "tema": "Parámetros legales de la calculadora de la nómina (mínimos, reducciones, bases de cotización)",
+    "preguntas": ["¿Cuál es el mínimo personal del IRPF?"],
+    "medidas": [
+      { "columna": "valor", "nombre": "valor del parámetro", "unidad": "€", "tipo": "nivel", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": null, "codigo": "cod_ccaa", "nombre": "ccaa", "espana": { "columna": "cod_ccaa", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "parametro", "nombre": "parámetro", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Tabla técnica de la calculadora; unidades distintas por parámetro."
+  },
+  {
+    "tabla": "nomina_tipos_cotizacion",
+    "usar": false,
+    "tema": "Tipos de cotización a la Seguridad Social de empresa y trabajador",
+    "preguntas": ["¿Cuánto cotiza la empresa por contingencias comunes?"],
+    "medidas": [
+      { "columna": "tipo_empresa_pct", "nombre": "tipo a cargo de la empresa", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "tipo_trabajador_pct", "nombre": "tipo a cargo del trabajador", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "concepto_nombre", "nombre": "concepto", "total": null },
+      { "columna": "contrato", "nombre": "contrato", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Tabla técnica de la calculadora (Órdenes de cotización del BOE)."
+  }
+]

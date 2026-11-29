@@ -1,0 +1,154 @@
+version: 2
+
+models:
+  - name: concejales_actuales
+    description: >
+      Miembros de la corporación de cada municipio en el mandato 2023-2027, alcaldía
+      incluida (una fila por persona). Contrato con el proyecto «competencias»: cod_mun,
+      nombre, cargo, partido_original, familia y fecha_posesion no cambian de nombre.
+      Mientras el portal del registro de cargos electos (concejales.redsara.es) no sirva la
+      corporación completa, los concejales son los electos de las municipales de 2023
+      (Ministerio del Interior; origen 'interior_electos_2023', cargo «Concejal», sin fecha
+      de posesión) y la alcaldía es la vigente de alcaldes_actuales.
+    columns:
+      - name: cod_mun
+        description: "Código INE del municipio (5 cifras)"
+        tests: [not_null]
+      - name: municipio
+        description: "Nombre del municipio (padrón del INE)"
+        tests: [not_null]
+      - name: cod_prov
+        description: "Código INE de la provincia"
+        tests: [not_null]
+      - name: provincia
+        description: "Nombre de la provincia"
+      - name: cod_ccaa
+        description: "Código INE de la comunidad autónoma"
+      - name: ccaa
+        description: "Nombre de la comunidad autónoma"
+      - name: nombre
+        description: "Nombre y apellidos tal como vienen en la fuente (Interior y el registro, en mayúsculas)"
+        tests: [not_null]
+      - name: sexo
+        description: "Hombre o Mujer (de Interior); null en la fila de un alcalde añadido desde alcaldes_actuales"
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Hombre', 'Mujer']
+      - name: cargo
+        description: "Cargo: Alcalde, Alcalde en Funciones, Presidente Gestor, Teniente de Alcalde, Concejal, Vocal gestor"
+        tests: [not_null]
+      - name: es_alcalde
+        description: "La persona ostenta la alcaldía (Alcalde, Alcalde en Funciones o Presidente Gestor)"
+        tests: [not_null]
+      - name: partido_original
+        description: "Candidatura por la que salió elegido, con la etiqueta de la fuente (siglas de Interior; la del registro para la alcaldía)"
+      - name: familia
+        description: "Familia política (seeds partidos_familias / elecciones_partidos_reglas, como alcaldes_actuales y elecciones_candidaturas)"
+        tests: [not_null]
+      - name: siglas_familia
+        description: "Siglas cortas de la familia"
+      - name: fecha_posesion
+        description: "Toma de posesión (del registro; en el respaldo de Interior solo la de la alcaldía)"
+      - name: cod_candidatura
+        description: "Código de la candidatura en Interior (proceso 04202305); null en filas del registro"
+      - name: orden_lista
+        description: "Puesto en la lista (municipios de 250 o más habitantes, listas cerradas)"
+      - name: votos_candidato
+        description: "Votos personales del candidato (municipios de menos de 250 habitantes, listas abiertas)"
+      - name: origen
+        description: "registro_cargos_electos, interior_electos_2023 o registro_alcaldes (alcalde vigente que no figura entre los electos)"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['registro_cargos_electos', 'interior_electos_2023', 'registro_alcaldes']
+
+  - name: concejales_resumen
+    description: >
+      Composición de cada corporación municipal (mandato 2023-2027): concejales por familia
+      política y por sexo, con una fila familia = 'Total' por municipio.
+    columns:
+      - name: cod_mun
+        description: "Código INE del municipio"
+        tests: [not_null]
+      - name: municipio
+        description: "Nombre del municipio"
+      - name: cod_prov
+        description: "Código INE de la provincia"
+      - name: provincia
+        description: "Nombre de la provincia"
+      - name: cod_ccaa
+        description: "Código INE de la comunidad autónoma"
+      - name: ccaa
+        description: "Nombre de la comunidad autónoma"
+      - name: familia
+        description: "Familia política, o 'Total'"
+        tests: [not_null]
+      - name: siglas_familia
+        description: "Siglas cortas de la familia ('Total' en la fila total)"
+      - name: concejales
+        description: "Miembros de la corporación (alcaldía incluida)"
+        tests: [not_null]
+      - name: mujeres
+        description: "Concejales mujeres"
+      - name: hombres
+        description: "Concejales hombres"
+      - name: sexo_desconocido
+        description: "Concejales sin sexo en la fuente"
+      - name: tiene_alcaldia
+        description: "La familia ostenta la alcaldía (true en la fila Total)"
+      - name: mujeres_pct
+        description: "Mujeres sobre concejales con sexo conocido, en %"
+      - name: cuota_pct
+        description: "Concejales de la familia sobre el total del municipio, en % (100 en la fila Total)"
+
+  - name: municipios_contacto
+    description: >
+      Contacto de cada ayuntamiento (una fila por municipio del padrón más reciente).
+      Contrato con el proyecto «competencias»: cod_mun, dir3, correo, direccion, telefono,
+      web, sede_electronica, portal_transparencia y fecha_comprobacion no cambian de nombre.
+      DIR3 (código, NIF, correo de la unidad), BDGEL de Hacienda (dirección, teléfono, web),
+      Wikidata (web si la BDGEL no la tiene) y comprobación propia de la portada de la web
+      (sede electrónica y portal de transparencia enlazados desde ella).
+    columns:
+      - name: cod_mun
+        description: "Código INE del municipio"
+        tests: [not_null, unique]
+      - name: municipio
+        description: "Nombre del municipio (padrón del INE)"
+        tests: [not_null]
+      - name: cod_prov
+        description: "Código INE de la provincia"
+        tests: [not_null]
+      - name: provincia
+        description: "Nombre de la provincia"
+      - name: cod_ccaa
+        description: "Código INE de la comunidad autónoma"
+      - name: ccaa
+        description: "Nombre de la comunidad autónoma"
+      - name: dir3
+        description: "Código DIR3 de la unidad raíz del ayuntamiento (L01 + INE + dígito de control)"
+      - name: nif
+        description: "NIF del ayuntamiento (DIR3)"
+      - name: correo
+        description: "Correo de contacto de la unidad en DIR3 (nunca el buzón de la BDGEL)"
+      - name: direccion
+        description: "Dirección postal del ayuntamiento (BDGEL): vía, número, código postal y localidad"
+      - name: codigo_postal
+        description: "Código postal (BDGEL)"
+      - name: telefono
+        description: "Teléfono, 9 cifras (BDGEL)"
+      - name: web
+        description: "Web municipal: URL final de la portada si respondió; si no, la registrada (https si el servidor responde por https)"
+      - name: origen_web
+        description: "Registro del que sale la web: bdgel o wikidata"
+      - name: web_comprobada
+        description: "La portada respondió 200 con una página normal el día de la comprobación"
+        tests: [not_null]
+      - name: sede_electronica
+        description: "Sede electrónica enlazada desde la portada de la web municipal (solo si se encontró el enlace)"
+      - name: portal_transparencia
+        description: "Portal o sección de transparencia enlazado desde la portada de la web municipal"
+      - name: fecha_comprobacion
+        description: "Día en que se pidió la portada de la web"

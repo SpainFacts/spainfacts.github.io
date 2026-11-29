@@ -1,0 +1,213 @@
+version: 2
+
+models:
+  - name: genero_brecha_salarial_paises
+    description: >
+      Brecha salarial de género sin ajustar de Eurostat por país y año, en % de la
+      ganancia bruta por hora de los hombres: total (sector B-S_X_O), por sector de
+      actividad, por edad y por jornada; y brecha de pensiones de las personas de 65
+      y más años (EU-SILC, ilc_pnp13).
+    columns:
+      - name: cod_pais
+        description: "Código ISO2 del país (EU27_2020 para la media de la UE)."
+        tests: [not_null]
+      - name: anio
+        tests: [not_null]
+      - name: desglose
+        description: "Total, Sector, Edad, Jornada o Pensiones."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Total', 'Sector', 'Edad', 'Jornada', 'Pensiones']
+      - name: cod_grupo
+        description: "Código del grupo (NACE, tramo de edad, FT/PT, Y_GE65)."
+        tests: [not_null]
+      - name: grupo
+        description: "Nombre del grupo en castellano."
+        tests: [not_null]
+      - name: brecha_pct
+        description: "(hombres − mujeres) / hombres × 100."
+        tests: [not_null]
+
+  - name: genero_indicadores_paises
+    description: >
+      Indicadores de igualdad por país y año (Eurostat y EIGE). Filas por sexo
+      (empleo 20-64, paro 15-74, parcialidad, parcialidad e inactividad por cuidados)
+      con mujeres_pct y hombres_pct, y filas de cuota de mujeres (parlamento, gobierno,
+      consejos de grandes cotizadas, alcaldías, concejos, titulados STEM) con mujeres_pct.
+    columns:
+      - name: indicador
+        tests: [not_null]
+      - name: tipo
+        description: "por_sexo o cuota."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['por_sexo', 'cuota']
+      - name: cod_pais
+        tests: [not_null]
+      - name: anio
+        tests: [not_null]
+      - name: mujeres_pct
+        description: "Tasa de las mujeres (por_sexo) o % de mujeres en el grupo (cuota)."
+        tests: [not_null]
+      - name: hombres_pct
+        description: "Tasa de los hombres (solo por_sexo)."
+      - name: brecha_pp
+        description: "hombres_pct − mujeres_pct, en puntos (solo por_sexo)."
+
+  - name: genero_indice_eige
+    description: >
+      Índice de Igualdad de Género del EIGE por país y dominio (trabajo, dinero,
+      conocimiento, tiempo, poder, salud y subdominios de poder), de 1 a 100.
+      Solo la edición 2025: el EIGE cambió el método y no publica serie comparable.
+    columns:
+      - name: cod_pais
+        tests: [not_null]
+      - name: dominio
+        tests: [not_null]
+      - name: puntuacion
+        tests: [not_null]
+      - name: puesto_ue
+        description: "Puesto entre los 27 países de la UE (1 = más igualdad)."
+
+  - name: genero_eige_ccaa
+    description: >
+      Mujeres en los parlamentos y gobiernos autonómicos por comunidad y año (EIGE,
+      wmid_region): % de diputadas y de consejeras, y si preside el parlamento o el
+      gobierno una mujer (100) o un hombre (0). cod_ccaa 00 = conjunto de comunidades.
+    columns:
+      - name: cod_ccaa
+        tests: [not_null]
+      - name: cargo
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['MEMB_PARL', 'PRES_PARL', 'MEMB_GOV', 'PRES_GOV']
+      - name: mujeres_pct
+        tests: [not_null]
+
+  - name: genero_ganancia_anual
+    description: >
+      Ganancia media anual por trabajador de mujeres y hombres en España (INE,
+      Encuesta anual de estructura salarial), total y por ocupación, edad y jornada,
+      en euros corrientes y constantes (deflactor IPC), con la brecha en %.
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: dimension
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Total', 'Ocupación', 'Edad', 'Jornada']
+      - name: grupo
+        tests: [not_null]
+      - name: mujeres_eur_real
+        description: "Ganancia media anual de las mujeres en euros del año base."
+      - name: brecha_pct
+        description: "(hombres − mujeres) / hombres × 100."
+        tests: [not_null]
+
+  - name: genero_ganancia_ccaa
+    description: >
+      Ganancia anual media y mediana y ganancia por hora de mujeres y hombres por
+      comunidad autónoma y España (INE, tablas 28191 y 30046), en euros corrientes y
+      constantes, con las brechas en %.
+    columns:
+      - name: cod_ccaa
+        tests: [not_null]
+      - name: anio
+        tests: [not_null]
+      - name: brecha_media_pct
+        tests: [not_null]
+
+  - name: genero_brecha_descomposicion
+    description: >
+      Elaboración propia a partir del INE: la brecha en la ganancia anual entre mujeres
+      y hombres separada en la parte que viene del salario por hora y la que viene de
+      las horas pagadas en el año, por comunidad y España. Método en
+      docs/elaboracion-propia/genero.md.
+    columns:
+      - name: cod_ccaa
+        tests: [not_null]
+      - name: anio
+        tests: [not_null]
+      - name: horas_relativas_pct
+        description: "Horas pagadas de las mujeres en % de las de los hombres."
+      - name: parte_hora_pct
+        description: "% de la brecha anual (en logaritmos) que se debe al salario por hora."
+      - name: parte_horas_pct
+        description: "% de la brecha anual (en logaritmos) que se debe a las horas pagadas."
+
+  - name: genero_vg_feminicidios_anual
+    description: >
+      Mujeres asesinadas por su pareja o expareja en España por año desde 2003 (DGVG):
+      víctimas, con denuncia previa, huérfanos menores, menores asesinados, nacidas en
+      el extranjero, acumulado y tasa por millón de mujeres de 15 y más años.
+    columns:
+      - name: anio
+        tests: [not_null, unique]
+      - name: victimas_mortales
+        tests: [not_null]
+      - name: denuncia_previa_pct
+        description: "Víctimas con denuncia previa del agresor / víctimas × 100 (desde 2012)."
+      - name: victimas_por_millon_mujeres
+        description: "Víctimas por millón de mujeres de 15 y más años."
+      - name: anio_incompleto
+        description: "true en el año en curso (dato provisional)."
+
+  - name: genero_vg_territorio
+    description: >
+      Violencia de género por España, comunidad y provincia y año (DGVG): víctimas
+      mortales, denuncias, órdenes de protección (incoadas, adoptadas, denegadas,
+      inadmitidas, % denegadas y diferencia con España), casos VioGén, dispositivos,
+      ATENPRO, llamadas al 016 y tasas por mujeres de 15 y más años.
+    columns:
+      - name: nivel
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa', 'provincia']
+      - name: cod
+        tests: [not_null]
+      - name: nombre
+        tests: [not_null]
+      - name: anio
+        tests: [not_null]
+      - name: denegadas_pct
+        description: "Órdenes denegadas / (adoptadas + denegadas) × 100."
+      - name: denegadas_dif_espana_pp
+        description: "denegadas_pct del territorio − el de España, en puntos."
+
+  - name: genero_vg_ine
+    description: >
+      Víctimas y denunciados de violencia de género inscritos en el Registro Central
+      para la Protección de las Víctimas por comunidad, edad y lugar de nacimiento, y
+      condenados y absueltos por sentencia firme (INE).
+    columns:
+      - name: cod_ccaa
+        tests: [not_null]
+      - name: rol
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Víctimas', 'Denunciados', 'Sentencias firmes']
+      - name: grupo
+        tests: [not_null]
+      - name: personas
+        tests: [not_null]
+
+  - name: genero_vg_paises
+    description: >
+      Violencia contra las mujeres en Europa: víctimas de homicidio por la pareja o un
+      familiar por sexo (Eurostat crim_hom_vrel, número y por 100.000) y prevalencia de
+      la violencia en la pareja según la encuesta europea EU-GBV 2021 (gbv_ipv_type).
+    columns:
+      - name: cod_pais
+        tests: [not_null]
+      - name: indicador
+        tests: [not_null]
+      - name: valor
+        tests: [not_null]

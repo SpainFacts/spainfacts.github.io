@@ -1,0 +1,46 @@
+version: 2
+
+seeds:
+  - name: aire_umbrales
+    description: >
+      Umbrales de calidad del aire que usa la página de calidad del aire (revisado a mano el
+      16-11-2026): valores límite vigentes (Directiva 2008/50/CE, transpuesta por el Real
+      Decreto 102/2011, anexo I), valores límite y objetivo de la Directiva (UE) 2024/2881
+      aplicables desde el 1 de enero de 2030 y niveles de las directrices mundiales de la
+      OMS sobre la calidad del aire de 2021. metrica: media (media anual en µg/m³),
+      dias_superacion (días con media diaria de PM10 > 50 µg/m³ en el año) o
+      dias_superacion_3a (días con máximo diario de las medias octohorarias de O3 > 120 µg/m³,
+      media de tres años). Actualizar si cambia la normativa.
+    config:
+      column_types: {contaminante: varchar, metrica: varchar, umbral: varchar, orden: integer, valor: double, unidad: varchar, norma: varchar}
+    columns:
+      - name: contaminante
+        description: "NO2, PM10, PM2.5 u O3 (como en la EEA)."
+      - name: metrica
+        description: "Estadístico al que se aplica el umbral."
+      - name: umbral
+        description: "Límite vigente, Límite UE 2030 o Guía OMS 2021."
+      - name: orden
+        description: "Orden de presentación (1 vigente, 2 UE 2030, 3 OMS)."
+      - name: valor
+        description: "Valor del umbral en la unidad de la columna unidad."
+      - name: unidad
+        description: "Unidad y estadístico del umbral."
+      - name: norma
+        description: "Norma o documento que lo fija."
+  - name: aire_techos_nec
+    description: >
+      Compromisos nacionales de reducción de emisiones de España frente a 2005 (Directiva (UE)
+      2016/2284, anexo II, transpuesta por el Real Decreto 818/2018, anexo I; revisado a mano
+      el 16-11-2026): % de reducción exigido en cada año de 2020 a 2029 y en cada año desde
+      2030. Códigos de contaminante de Eurostat env_air_emis. Solo cambia si se revisa la
+      directiva.
+    config:
+      column_types: {contaminante: varchar, compromiso_2020_pct: double, compromiso_2030_pct: double}
+    columns:
+      - name: contaminante
+        description: "SOX, NOX, NMVOC, NH3 o PM2_5 (Eurostat)."
+      - name: compromiso_2020_pct
+        description: "Reducción exigida frente a 2005 en cada año de 2020 a 2029, en %."
+      - name: compromiso_2030_pct
+        description: "Reducción exigida frente a 2005 en cada año desde 2030, en %."

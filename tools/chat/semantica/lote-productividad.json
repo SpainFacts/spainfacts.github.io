@@ -1,0 +1,518 @@
+[
+  {
+    "tabla": "productividad_paises",
+    "usar": true,
+    "tema": "Productividad, horas trabajadas, empleo, inversión y salarios de España comparados con la UE y los países europeos desde 1995",
+    "preguntas": [
+      "¿Cuánto produce España por hora trabajada frente a la media europea?",
+      "¿Cuántas horas al año trabaja un ocupado en España y en Alemania?",
+      "¿Ha crecido la productividad en España desde 1995?",
+      "¿Han subido los salarios reales tanto como la productividad?"
+    ],
+    "medidas": [
+      {
+        "columna": "pib_hab_indice_ue",
+        "nombre": "PIB por habitante en paridad de poder de compra (UE-27 = 100)",
+        "unidad": "índice UE-27 = 100",
+        "tipo": "indice"
+      },
+      {
+        "columna": "productividad_hora_indice_ue",
+        "nombre": "productividad por hora trabajada (UE-27 = 100)",
+        "unidad": "índice UE-27 = 100",
+        "tipo": "indice",
+        "principal": true
+      },
+      {
+        "columna": "productividad_hora_pps",
+        "nombre": "PIB por hora trabajada",
+        "unidad": "PPS por hora",
+        "tipo": "ratio"
+      },
+      {
+        "columna": "productividad_ocupado_indice_ue",
+        "nombre": "productividad por ocupado (UE-27 = 100)",
+        "unidad": "índice UE-27 = 100",
+        "tipo": "indice"
+      },
+      {
+        "columna": "productividad_hora_real_i1995",
+        "nombre": "productividad real por hora (1995 = 100)",
+        "unidad": "índice 1995 = 100",
+        "tipo": "indice"
+      },
+      {
+        "columna": "horas_ocupado",
+        "nombre": "horas trabajadas al año por ocupado",
+        "unidad": "horas",
+        "tipo": "media"
+      },
+      {
+        "columna": "tasa_empleo_15_64_pct",
+        "nombre": "ocupados por 100 personas de 15 a 64 años",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "poblacion_15_64_pct",
+        "nombre": "población de 15 a 64 años",
+        "unidad": "% de la población",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "fbcf_pib_pct",
+        "nombre": "inversión en capital fijo",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "propiedad_intelectual_pib_pct",
+        "nombre": "inversión en I+D, software y otros intangibles",
+        "unidad": "% del PIB",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "clu_nominal_i2000",
+        "nombre": "coste laboral unitario nominal (2000 = 100)",
+        "unidad": "índice 2000 = 100",
+        "tipo": "indice"
+      },
+      {
+        "columna": "remuneracion_real_i2000",
+        "nombre": "remuneración real por asalariado (2000 = 100)",
+        "unidad": "índice 2000 = 100",
+        "tipo": "indice"
+      },
+      {
+        "columna": "remuneracion_asalariado_eur_real",
+        "nombre": "remuneración por asalariado en euros constantes",
+        "unidad": "€",
+        "tipo": "media"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "pais_extranjero",
+        "ue"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat (nama_10_lp_ulc, nama_10_pc, nama_10_gdp, nama_10_an6, demo_pjanind). La tasa de empleo es de contabilidad nacional (ocupados de cualquier edad entre población 15-64), no la de la EPA. Niveles en PPS para comparar países en un mismo año."
+  },
+  {
+    "tabla": "productividad_brecha",
+    "usar": true,
+    "tema": "Por qué el PIB por habitante de España está por debajo de la UE y de Alemania: aportación de la productividad, las horas, el empleo y la demografía (elaboración propia)",
+    "preguntas": [
+      "¿Por qué España es más pobre que la media de la UE?",
+      "¿Cuánto de la diferencia con Alemania se debe a la productividad?",
+      "¿Cuánto resta el empleo al PIB por habitante de España frente a Europa?"
+    ],
+    "medidas": [
+      {
+        "columna": "contribucion_pp",
+        "nombre": "aportación del factor a la brecha de PIB por habitante",
+        "unidad": "puntos porcentuales",
+        "tipo": "ratio",
+        "principal": true
+      },
+      {
+        "columna": "brecha_pct",
+        "nombre": "diferencia de PIB por habitante de España con el país",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "log_puntos",
+        "nombre": "diferencia logarítmica del factor",
+        "unidad": "puntos logarítmicos",
+        "tipo": "ratio"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero",
+        "ue"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais_ref",
+      "nombre": "pais_ref",
+      "espana": null
+    },
+    "dimensiones": [
+      {
+        "columna": "factor",
+        "nombre": "factor de la descomposición",
+        "total": null
+      }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia con Eurostat: España frente a UE-27, Alemania, Francia, Italia y Portugal. Las cuatro contribuciones suman brecha_pct. Método en docs/elaboracion-propia/productividad.md."
+  },
+  {
+    "tabla": "productividad_ccaa",
+    "usar": true,
+    "tema": "PIB por habitante, productividad, horas y empleo de cada comunidad autónoma frente a la media española y europea",
+    "preguntas": [
+      "¿Qué comunidad tiene el PIB por habitante más alto?",
+      "¿Está Andalucía convergiendo con la media europea?",
+      "¿Qué comunidad es más productiva por hora trabajada?"
+    ],
+    "medidas": [
+      {
+        "columna": "pib_hab_indice_espana",
+        "nombre": "PIB por habitante (España = 100)",
+        "unidad": "índice España = 100",
+        "tipo": "indice",
+        "principal": true
+      },
+      {
+        "columna": "pib_hab_indice_ue",
+        "nombre": "PIB por habitante en paridad de poder de compra (UE-27 = 100)",
+        "unidad": "índice UE-27 = 100",
+        "tipo": "indice"
+      },
+      {
+        "columna": "pib_hab_eur_real",
+        "nombre": "PIB por habitante en euros constantes",
+        "unidad": "€ por habitante",
+        "tipo": "media"
+      },
+      {
+        "columna": "productividad_hora_indice_espana",
+        "nombre": "productividad por hora (España = 100)",
+        "unidad": "índice España = 100",
+        "tipo": "indice"
+      },
+      {
+        "columna": "productividad_ocupado_indice_espana",
+        "nombre": "productividad por ocupado (España = 100)",
+        "unidad": "índice España = 100",
+        "tipo": "indice"
+      },
+      {
+        "columna": "horas_ocupado",
+        "nombre": "horas trabajadas al año por ocupado",
+        "unidad": "horas",
+        "tipo": "media"
+      },
+      {
+        "columna": "tasa_empleo_15_64_pct",
+        "nombre": "ocupados por 100 personas de 15 a 64 años",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "poblacion_15_64_pct",
+        "nombre": "población de 15 a 64 años",
+        "unidad": "% de la población",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa"
+      ],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": {
+        "columna": "nivel",
+        "valor": "pais"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat, cuentas regionales NUTS 2 (de la Contabilidad Regional del INE), desde 2000. Ocupados por lugar de trabajo: Madrid tiene la tasa de empleo inflada por los desplazamientos diarios."
+  },
+  {
+    "tabla": "productividad_brecha_ccaa",
+    "usar": true,
+    "tema": "Por qué cada comunidad autónoma tiene un PIB por habitante mayor o menor que la media española: productividad, horas, empleo y demografía (elaboración propia)",
+    "preguntas": [
+      "¿Por qué Andalucía tiene menos PIB por habitante que la media?",
+      "¿Se debe la riqueza del País Vasco a la productividad o al empleo?"
+    ],
+    "medidas": [
+      {
+        "columna": "contribucion_pp",
+        "nombre": "aportación del factor a la diferencia con España",
+        "unidad": "puntos porcentuales",
+        "tipo": "ratio",
+        "principal": true
+      },
+      {
+        "columna": "brecha_pct",
+        "nombre": "diferencia de PIB por habitante con la media española",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "log_puntos",
+        "nombre": "diferencia logarítmica del factor",
+        "unidad": "puntos logarítmicos",
+        "tipo": "ratio"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "ccaa"
+      ],
+      "nivel": null,
+      "codigo": "cod_ccaa",
+      "nombre": "ccaa",
+      "espana": null
+    },
+    "dimensiones": [
+      {
+        "columna": "factor",
+        "nombre": "factor de la descomposición",
+        "total": null
+      }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia con Eurostat (cuentas regionales). Las cuatro contribuciones suman brecha_pct."
+  },
+  {
+    "tabla": "productividad_ocde",
+    "usar": true,
+    "tema": "Productividad por hora en dólares a paridad de poder adquisitivo frente a Estados Unidos y fuentes de su crecimiento (capital y productividad total de los factores)",
+    "preguntas": [
+      "¿Cuánto produce España por hora frente a Estados Unidos?",
+      "¿Por qué crece poco la productividad en España, por falta de capital o de eficiencia?",
+      "¿Cuánto vale una hora de trabajo en España en dólares?"
+    ],
+    "medidas": [
+      {
+        "columna": "pib_hora_pct_eeuu",
+        "nombre": "PIB por hora trabajada en % del de Estados Unidos",
+        "unidad": "% de EE. UU.",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "pib_hora_usd_ppa",
+        "nombre": "PIB por hora trabajada",
+        "unidad": "dólares PPA por hora",
+        "tipo": "ratio"
+      },
+      {
+        "columna": "pib_ocupado_usd_ppa",
+        "nombre": "PIB por ocupado",
+        "unidad": "dólares PPA",
+        "tipo": "ratio"
+      },
+      {
+        "columna": "pib_hab_usd_ppa",
+        "nombre": "PIB por habitante",
+        "unidad": "dólares PPA",
+        "tipo": "ratio"
+      },
+      {
+        "columna": "horas_ocupado",
+        "nombre": "horas trabajadas al año por ocupado (OCDE)",
+        "unidad": "horas",
+        "tipo": "media"
+      },
+      {
+        "columna": "crec_vab_hora_pct",
+        "nombre": "crecimiento real del valor añadido por hora",
+        "unidad": "%",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "aporte_capital_pp",
+        "nombre": "aportación del capital por hora al crecimiento de la productividad",
+        "unidad": "puntos porcentuales",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "aporte_ptf_pp",
+        "nombre": "aportación de la productividad total de los factores",
+        "unidad": "puntos porcentuales",
+        "tipo": "tasa"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "pais_extranjero",
+        "ue"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "OCDE, base de productividad. La contabilidad del crecimiento llega hasta 2023-2025 según el país y no existe para la UE-27."
+  },
+  {
+    "tabla": "productividad_tamano_empresa",
+    "usar": true,
+    "tema": "Productividad de las empresas según su tamaño y reparto del empleo entre micro, pequeñas, medianas y grandes empresas en España y Europa",
+    "preguntas": [
+      "¿Son menos productivas las pymes españolas?",
+      "¿Qué parte del empleo está en microempresas en España y en Alemania?",
+      "¿Cuánto valor añadido genera cada trabajador de una gran empresa?"
+    ],
+    "medidas": [
+      {
+        "columna": "productividad_miles_eur",
+        "nombre": "valor añadido por persona ocupada",
+        "unidad": "miles de €",
+        "tipo": "ratio",
+        "principal": true
+      },
+      {
+        "columna": "productividad_miles_eur_real",
+        "nombre": "valor añadido por persona ocupada en euros constantes",
+        "unidad": "miles de €",
+        "tipo": "ratio"
+      },
+      {
+        "columna": "productividad_pct_total",
+        "nombre": "productividad del tramo en % de la media del país",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "ocupados",
+        "nombre": "personas ocupadas",
+        "unidad": "personas",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "ocupados_pct",
+        "nombre": "peso del tramo en el empleo",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "valor_anadido_pct",
+        "nombre": "peso del tramo en el valor añadido",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "pais_extranjero",
+        "ue"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "tamano",
+        "nombre": "tamaño de empresa (personas ocupadas)",
+        "total": "Total"
+      }
+    ],
+    "filtros": [],
+    "notas": "Eurostat sbs_sc_ovw, economía de mercado no financiera (industria, construcción y servicios salvo finanzas), desde 2021. Algunos tramos de la UE-27 son confidenciales."
+  },
+  {
+    "tabla": "productividad_largo",
+    "usar": true,
+    "tema": "PIB por habitante de España desde 1850 comparado con Alemania, Francia, Italia, Reino Unido, Estados Unidos y otros países",
+    "preguntas": [
+      "¿Cuándo convergió España con Europa?",
+      "¿Qué PIB por habitante tenía España en 1950 comparado con Francia?",
+      "¿Cómo ha evolucionado la riqueza de España en el último siglo?"
+    ],
+    "medidas": [
+      {
+        "columna": "espana_pct",
+        "nombre": "PIB por habitante de España en % del de este país",
+        "unidad": "%",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "pib_hab_usd2011",
+        "nombre": "PIB por habitante en dólares internacionales de 2011",
+        "unidad": "dólares de 2011",
+        "tipo": "ratio"
+      },
+      {
+        "columna": "poblacion_miles",
+        "nombre": "población",
+        "unidad": "miles de personas",
+        "tipo": "nivel"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Maddison Project Database 2023 (Universidad de Groningen, CC BY 4.0); estimaciones históricas, menos precisas antes de 1950."
+  }
+]

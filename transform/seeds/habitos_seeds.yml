@@ -1,0 +1,22 @@
+version: 2
+
+seeds:
+  - name: habitos_ccaa_nombres
+    description: >
+      Tema Hábitos (página /sociedad/habitos-y-salud-mental). Traduce a código INE de comunidad
+      autónoma los nombres con que cada fuente escribe las comunidades: tablas del INE de las
+      encuestas de salud 2006-2023 (que cambian de «Madrid (Comunidad de)» a «Madrid, Comunidad de»)
+      e informes de IVE del Ministerio de Sanidad 2023 y 2024 («Castilla - La Mancha», «Madrid»).
+      «Total Nacional» y «TOTAL» son España (00). Mantenido a mano (2026-11-16): añadir una fila si
+      una edición nueva escribe un nombre de otra forma (los modelos descartan los que no casan).
+    config:
+      column_types:
+        nombre_fuente: varchar
+        cod_ccaa: varchar
+    columns:
+      - name: nombre_fuente
+        description: Nombre de la comunidad tal como aparece en la fuente.
+        tests: [not_null, unique]
+      - name: cod_ccaa
+        description: Código INE de la comunidad (01-19) o 00 para el total nacional.
+        tests: [not_null]

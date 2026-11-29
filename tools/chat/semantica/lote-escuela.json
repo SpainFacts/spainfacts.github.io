@@ -1,0 +1,252 @@
+[
+  {
+    "tabla": "escuela_idoneidad",
+    "usar": true,
+    "tema": "Tasa de idoneidad: porcentaje de alumnos que están en el curso que les corresponde por edad, sin haber repetido, por comunidad",
+    "preguntas": ["¿Cuántos alumnos de 15 años no han repetido nunca?", "¿En qué comunidad repiten menos los alumnos?", "¿Cómo ha evolucionado la repetición escolar en España?"],
+    "medidas": [
+      { "columna": "idoneidad_pct", "nombre": "alumnos matriculados en el curso que les corresponde por edad", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "sexo", "nombre": "sexo", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Edades de 8, 10, 12, 14 y 15 años (columna edad); sin filtro de edad conviene usar 15. Los cursos marcados es_avance son provisionales. Ministerio de Educación, EDUCAbase."
+  },
+  {
+    "tabla": "escuela_repetidores",
+    "usar": true,
+    "tema": "Porcentaje de alumnos que repiten curso en primaria, ESO y bachillerato, por comunidad y tipo de centro",
+    "preguntas": ["¿Cuántos alumnos repiten en la ESO?", "¿Se repite más en la pública o en la concertada?", "¿Qué comunidad tiene más repetidores en bachillerato?"],
+    "medidas": [
+      { "columna": "repetidores_pct", "nombre": "alumnos que repiten curso", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "etapa", "nombre": "etapa educativa", "total": null, "defecto": "ESO" },
+      { "columna": "curso_grado", "nombre": "curso", "total": "Todos" },
+      { "columna": "titularidad", "nombre": "tipo de centro", "total": "Todos" }
+    ],
+    "filtros": [],
+    "notas": "Repetidores sobre alumnado matriculado. Los cursos marcados es_avance son provisionales. Ministerio de Educación, EDUCAbase."
+  },
+  {
+    "tabla": "escuela_graduado_eso",
+    "usar": true,
+    "tema": "Tasa bruta de graduado en ESO por comunidad y sexo",
+    "preguntas": ["¿Qué porcentaje de alumnos saca el graduado en ESO?", "¿Se gradúan más las chicas que los chicos en la ESO?", "¿Qué comunidad tiene la tasa de graduado en ESO más baja?"],
+    "medidas": [
+      { "columna": "graduado_eso_pct", "nombre": "tasa bruta de graduado en ESO", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "sexo", "nombre": "sexo", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Graduados por la vía ordinaria sobre la población de la edad teórica de terminar; puede superar o diferir del porcentaje de alumnos que aprueban."
+  },
+  {
+    "tabla": "escuela_infantil",
+    "usar": true,
+    "tema": "Tasa neta de escolarización de los niños de 0 a 2 años en escuelas infantiles, por comunidad, edad y sexo",
+    "preguntas": ["¿Cuántos niños de 0 a 2 años van a la guardería?", "¿Qué comunidad escolariza más a los menores de 3 años?", "¿Cómo ha crecido la escuela infantil en España?"],
+    "medidas": [
+      { "columna": "escolarizacion_pct", "nombre": "niños escolarizados sobre la población de su edad", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "edad", "nombre": "edad", "total": "0 a 2 años" },
+      { "columna": "sexo", "nombre": "sexo", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Matrículas en centros autorizados (Ministerio de Educación). El último curso suele ser avance (es_avance)."
+  },
+  {
+    "tabla": "escuela_aulas",
+    "usar": true,
+    "tema": "Alumnos por grupo (aula) en infantil, primaria, ESO y bachillerato, por comunidad y tipo de centro",
+    "preguntas": ["¿Cuántos alumnos hay por clase en la ESO?", "¿Son más grandes las clases de la concertada que las de la pública?", "¿En qué comunidad hay más alumnos por aula en primaria?"],
+    "medidas": [
+      { "columna": "alumnos_por_grupo", "nombre": "alumnos por grupo", "unidad": "alumnos", "tipo": "media", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "etapa", "nombre": "etapa educativa", "total": null, "defecto": "ESO" },
+      { "columna": "titularidad", "nombre": "tipo de centro", "total": "Todos" }
+    ],
+    "filtros": [],
+    "notas": "Alumnado matriculado entre unidades (grupos) en funcionamiento, Ministerio de Educación."
+  },
+  {
+    "tabla": "escuela_profesorado",
+    "usar": true,
+    "tema": "Profesorado de enseñanzas no universitarias por comunidad y titularidad: número, alumnos por profesor, porcentaje de mujeres y edad",
+    "preguntas": ["¿Cuántos profesores hay en España?", "¿Cuántos alumnos hay por profesor en la pública?", "¿Qué porcentaje de los profesores tiene más de 50 años?", "¿Cuántas profesoras hay?"],
+    "medidas": [
+      { "columna": "alumnos_por_profesor", "nombre": "alumnos por profesor", "unidad": "alumnos", "tipo": "ratio", "principal": true },
+      { "columna": "profesores", "nombre": "profesores", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "alumnos", "nombre": "alumnos de régimen general", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "mujeres_pct", "nombre": "profesoras sobre el total", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "mayores_50_pct", "nombre": "profesores de 50 años o más", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "menores_30_pct", "nombre": "profesores de menos de 30 años", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "curso", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "titularidad", "nombre": "pública o privada", "total": "Todos" }
+    ],
+    "filtros": [],
+    "notas": "Profesorado en personas, no en jornada completa. La edad solo existe desde el curso 2017-18."
+  },
+  {
+    "tabla": "escuela_pisa_ccaa",
+    "usar": true,
+    "tema": "Resultados de PISA por comunidad autónoma: puntuación media en matemáticas y ciencias, por titularidad, sexo y origen",
+    "preguntas": ["¿Qué comunidad saca la mejor nota en PISA?", "¿Cuántos puntos sacó Andalucía en matemáticas en PISA 2022?", "¿Cuánto separa a la pública de la privada en PISA?"],
+    "medidas": [
+      { "columna": "puntuacion", "nombre": "puntuación media de PISA", "unidad": "puntos", "tipo": "media", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "competencia", "nombre": "competencia", "total": null, "defecto": "Matemáticas" },
+      { "columna": "grupo", "nombre": "grupo de alumnos", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Ediciones 2018 y 2022 (informes españoles del INEE). Diferencias pequeñas no son significativas; las brechas no descuentan el nivel socioeconómico."
+  },
+  {
+    "tabla": "escuela_pisa_paises",
+    "usar": true,
+    "tema": "Resultados de PISA de España, la media de la OCDE y otros países",
+    "preguntas": ["¿Cómo queda España en PISA frente a la OCDE?", "¿Qué nota saca Portugal en PISA?", "¿Cuánto bajó España en matemáticas en PISA 2022?"],
+    "medidas": [
+      { "columna": "puntuacion", "nombre": "puntuación media de PISA", "unidad": "puntos", "tipo": "media", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "competencia", "nombre": "competencia", "total": null, "defecto": "Matemáticas" },
+      { "columna": "grupo", "nombre": "grupo de alumnos", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Ediciones 2018 y 2022 tomadas de los informes españoles del INEE; cod_pais OECD es la media de la OCDE."
+  },
+  {
+    "tabla": "escuela_ue_profesorado",
+    "usar": true,
+    "tema": "Docentes en España y otros países europeos: alumnos por docente, edad y porcentaje de mujeres por nivel educativo",
+    "preguntas": ["¿Tiene España más alumnos por profesor que Europa?", "¿Están más envejecidos los profesores españoles que los europeos?", "¿Qué país europeo tiene más profesoras?"],
+    "medidas": [
+      { "columna": "alumnos_por_docente", "nombre": "alumnos por docente a jornada completa", "unidad": "alumnos", "tipo": "ratio", "principal": true },
+      { "columna": "docentes", "nombre": "docentes", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "mujeres_pct", "nombre": "docentes mujeres", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "mayores_50_pct", "nombre": "docentes de 50 años o más", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "menores_30_pct", "nombre": "docentes de menos de 30 años", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "nivel_educativo", "nombre": "nivel educativo", "total": null, "defecto": "Primaria" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat (educ_uoe_perp04 y educ_uoe_perp01); EU27_2020 es la media de la UE."
+  },
+  {
+    "tabla": "escuela_ue_infantil",
+    "usar": true,
+    "tema": "Menores de 3 años que van a educación infantil formal en España y otros países europeos",
+    "preguntas": ["¿Van más niños pequeños a la guardería en España que en Europa?", "¿Qué porcentaje de menores de 3 años está en educación infantil en Francia?"],
+    "medidas": [
+      { "columna": "en_infantil_pct", "nombre": "menores de 3 años en educación infantil formal", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "de_1_a_29_horas_pct", "nombre": "menores de 3 años de 1 a 29 horas semanales", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "de_30_horas_o_mas_pct", "nombre": "menores de 3 años 30 horas semanales o más", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat EU-SILC (ilc_caindformal), encuesta a hogares; no coincide con la tasa de matrícula del Ministerio."
+  },
+  {
+    "tabla": "escuela_ocde_docentes",
+    "usar": true,
+    "tema": "Salario reglamentario y horas lectivas del profesorado de centros públicos en España y otros países de la OCDE",
+    "preguntas": ["¿Cuánto cobra un profesor en España comparado con Alemania?", "¿Cuántas horas de clase da un profesor de secundaria en España?", "¿Cuál es el sueldo máximo de un maestro en la OCDE?"],
+    "medidas": [
+      { "columna": "salario_15_anios_usd_ppa", "nombre": "salario reglamentario con 15 años de experiencia", "unidad": "dólares en paridad de poder de compra", "tipo": "precio", "principal": true },
+      { "columna": "salario_inicial_usd_ppa", "nombre": "salario reglamentario inicial", "unidad": "dólares en paridad de poder de compra", "tipo": "precio" },
+      { "columna": "salario_maximo_usd_ppa", "nombre": "salario reglamentario máximo", "unidad": "dólares en paridad de poder de compra", "tipo": "precio" },
+      { "columna": "horas_lectivas_anio", "nombre": "horas lectivas reglamentarias al año", "unidad": "horas", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "nivel_educativo", "nombre": "nivel educativo", "total": null, "defecto": "Secundaria inferior (ESO)" }
+    ],
+    "filtros": [],
+    "notas": "OCDE, Education at a Glance; salario bruto anual con la cualificación más habitual. cod_pais OECD es la media de la OCDE."
+  },
+  {
+    "tabla": "escuela_ocde_aulas",
+    "usar": true,
+    "tema": "Alumnos por clase en primaria y ESO en España y otros países de la OCDE, por tipo de centro",
+    "preguntas": ["¿Hay más alumnos por clase en España que en la OCDE?", "¿Cuántos alumnos por clase hay en primaria en Italia?"],
+    "medidas": [
+      { "columna": "alumnos_por_clase", "nombre": "alumnos por clase", "unidad": "alumnos", "tipo": "media", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "nivel_educativo", "nombre": "nivel educativo", "total": null, "defecto": "Primaria" },
+      { "columna": "titularidad", "nombre": "tipo de centro", "total": "Todos" }
+    ],
+    "filtros": [],
+    "notas": "OCDE, Education at a Glance; metodología distinta a la del Ministerio (escuela_aulas)."
+  },
+  {
+    "tabla": "escuela_gasto_ccaa",
+    "usar": true,
+    "tema": "Gasto de la consejería de educación de cada comunidad por alumno de la enseñanza pública no universitaria (elaboración propia)",
+    "preguntas": ["¿Qué comunidad gasta más por alumno de la pública?", "¿Cuánto gasta Madrid por alumno en sus colegios públicos?", "¿Cómo ha evolucionado el gasto por alumno en Andalucía?"],
+    "medidas": [
+      { "columna": "gasto_por_alumno_eur_real", "nombre": "gasto por alumno de la pública en euros constantes", "unidad": "€", "tipo": "media", "principal": true },
+      { "columna": "gasto_por_alumno_eur", "nombre": "gasto por alumno de la pública en euros corrientes", "unidad": "€", "tipo": "media", "real": "gasto_por_alumno_eur_real" },
+      { "columna": "gasto_publica_meur", "nombre": "gasto de la consejería en la enseñanza pública", "unidad": "millones de €", "tipo": "flujo", "real": "gasto_publica_meur_real" },
+      { "columna": "gasto_conciertos_meur", "nombre": "gasto de la consejería en conciertos con la privada", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "alumnos_publica", "nombre": "alumnos de centros públicos", "unidad": "personas", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["ccaa"], "nivel": null, "codigo": "cod_ccaa", "nombre": "ccaa", "espana": null },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia: gasto de la consejería sin conciertos entre alumnos de la pública; no incluye ayuntamientos ni Ministerio; sin Ceuta ni Melilla."
+  },
+  {
+    "tabla": "escuela_ccaa_resumen",
+    "usar": true,
+    "tema": "Resumen por comunidad que cruza resultados de PISA con gasto por alumno, alumnos por profesor y repetición (elaboración propia)",
+    "preguntas": ["¿Las comunidades que más gastan por alumno sacan mejor nota en PISA?", "¿Qué comunidad saca en PISA más de lo esperado por lo que gasta?", "¿Cuánto bajó cada comunidad en PISA entre 2018 y 2022?"],
+    "medidas": [
+      { "columna": "pisa_matematicas_2022", "nombre": "matemáticas en PISA 2022", "unidad": "puntos", "tipo": "media", "principal": true },
+      { "columna": "pisa_matematicas_2018", "nombre": "matemáticas en PISA 2018", "unidad": "puntos", "tipo": "media" },
+      { "columna": "pisa_cambio_matematicas", "nombre": "cambio en matemáticas entre 2018 y 2022", "unidad": "puntos", "tipo": "media" },
+      { "columna": "pisa_brecha_privada_publica", "nombre": "diferencia en matemáticas de la privada sobre la pública", "unidad": "puntos", "tipo": "media" },
+      { "columna": "gasto_alumno_medio_eur_real", "nombre": "gasto medio por alumno de la pública 2013-2022 en euros constantes", "unidad": "€", "tipo": "media" },
+      { "columna": "pisa_diferencia_esperada", "nombre": "puntos de PISA por encima o por debajo de lo esperado por el gasto", "unidad": "puntos", "tipo": "media" },
+      { "columna": "alumnos_por_profesor_publica", "nombre": "alumnos por profesor en la pública", "unidad": "alumnos", "tipo": "ratio" },
+      { "columna": "idoneidad_15_pct", "nombre": "alumnos de 15 años en el curso que les toca", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": null,
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia descriptiva, no causal; recursos del curso 2021-22 y recta ajustada con las 17 comunidades."
+  }
+]

@@ -161,6 +161,12 @@ SELECT * FROM ${liquidaciones} ORDER BY anio DESC LIMIT 1
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Cantas reclamacións por información denegada resolve o Consello de Transparencia, en cantas lle dá a razón ao cidadán e que ministerios acumulan máis.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ver as reclamacións →</span>
     </a>
+    <a href="/gl/transparencia/financiacion-de-partidos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
+        <span class="text-3xl" aria-hidden="true">💶</span>
+        <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">De que viven os partidos</h3>
+        <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Subvencións do Estado, diñeiro público e privado, doazóns e débeda dos partidos; euros por voto e escano.</p>
+        <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ver o financiamento →</span>
+    </a>
 </Grid>
 
 As fontes de datos abertos de España están recollidas en [Datos abertos en España](/gl/varios/datos-abiertos).

@@ -1,0 +1,5 @@
+indicador,anio_objetivo,valor_pct,sentido,norma
+reciclaje,2025,55,minimo,"Directiva (UE) 2018/851, art. 11.2.c; Ley 7/2022, art. 26"
+reciclaje,2030,60,minimo,"Directiva (UE) 2018/851, art. 11.2.d; Ley 7/2022, art. 26"
+reciclaje,2035,65,minimo,"Directiva (UE) 2018/851, art. 11.2.e; Ley 7/2022, art. 26"
+vertedero,2035,10,maximo,"Directiva (UE) 2018/850, art. 5.5; Real Decreto 646/2020"

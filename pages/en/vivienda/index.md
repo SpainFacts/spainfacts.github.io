@@ -238,6 +238,14 @@ Real price per square metre in the latest quarter. Click on a region to see its 
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏘️</span> Public rental housing</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Public rental homes per 1,000 inhabitants by region, province and municipality, compared with the Netherlands, Austria, France and the European average, and by party.</p>
     </a>
+    <a href="/en/vivienda/parque-y-tenencia" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏘️</span> Housing stock and tenure</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Dwellings per 1,000 people and per household, how many are empty, how old they are, who owns or rents, and new households versus completed dwellings.</p>
+    </a>
+    <a href="/en/vivienda/desahucios-y-sin-hogar" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏚️</span> Evictions, squatting and homelessness</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Evictions for rent and mortgage by region and province, risk per renting household, mortgage foreclosures, squatting offences, homeless people and shelter places.</p>
+    </a>
 </div>
 
 ---

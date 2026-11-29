@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw_catastrofes
+    description: "Catástrofes naturales: daños asegurados del Consorcio (INE, Agenda 2030), pérdidas por fenómenos meteorológicos y climáticos (Eurostat), defunciones por fuerzas de la naturaleza (OMS) y catálogo de terremotos (IGN), cargados por ingestion/catastrofes.py"
+    schema: raw
+    tables:
+      - name: catastrofes_ods_danos
+        description: "INE, indicadores de la Agenda 2030, serie ODS225 (subindicador 1.5.2.1 / 11.5.2.1), fuente Ministerio de Economía (MECM): daños asegurados en bienes y en las personas causados por riesgos extraordinarios (inundación, terremoto, vientos fuertes, terrorismo...) que indemniza el Consorcio de Compensación de Seguros, en millones de euros corrientes por año, desde 2008."
+      - name: catastrofes_eurostat_perdidas
+        description: "Eurostat cli_iad_loss (CATDAT/RiskLayer vía la Agencia Europea de Medio Ambiente): pérdidas económicas por fenómenos meteorológicos y climáticos por año, país (código Eurostat) y tipo (LOSS total; LOSS_MET, LOSS_HYD y LOSS_CLIM solo para la UE), en millones de euros (MEUR_KP) y euros por habitante (EUR_HAB_KP) a precios constantes, desde 1980. Solo valor anual (VAL_A)."
+      - name: catastrofes_oms_defunciones
+        description: "OMS, WHO Mortality Database (ficheros morticd10): defunciones por exposición a fuerzas de la naturaleza (CIE-10 X30-X39, agrupado a 3 caracteres) por año y país (ISO2), todas las edades y ambos sexos. Un año sin ninguna defunción por una causa no tiene fila."
+      - name: catastrofes_oms_totales
+        description: "OMS, WHO Mortality Database: defunciones por todas las causas (código AAA) por año y país, para saber qué años tienen datos cada país."
+      - name: catastrofes_ign_terremotos
+        description: "Instituto Geográfico Nacional, catálogo de terremotos (recuadro 26-45 N, 20 O-6 E): terremotos de magnitud 4 o más desde 1900 y de intensidad VI o más desde el año 1000. Un terremoto por fila con fecha, hora UTC, coordenadas, profundidad, intensidad máxima (números romanos), magnitud y localización textual."

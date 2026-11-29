@@ -1,0 +1,468 @@
+version: 2
+
+models:
+  - name: proteccion_gasto_funcion
+    description: >
+      Gasto en prestaciones de protección social por función (vejez, enfermedad,
+      supervivencia, discapacidad, desempleo, familia e hijos, exclusión social, vivienda
+      y total), España frente a los países europeos y la UE-27, desde 1990 (Eurostat
+      ESSPROS, spr_exp_func). Una fila por año, país y función.
+    tests:
+      - unique:
+          column_name: "cast(anio as varchar) || '-' || cast(cod_pais as varchar) || '-' || cast(funcion as varchar)"
+    columns:
+      - name: anio
+        description: Año del gasto.
+        tests: [not_null]
+      - name: cod_pais
+        description: País ISO 3166-1 alfa-2 (EU27_2020 la UE-27).
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país en castellano.
+      - name: es_ue
+        description: Fila del agregado UE-27.
+      - name: es_miembro_ue
+        description: País miembro de la UE-27.
+      - name: funcion
+        description: Código ESSPROS de la función (TOTAL, OLD, SICK, SRV, DIS, UNE, FAM, EXCL, HOU).
+        tests: [not_null]
+      - name: funcion_nombre
+        description: Nombre de la función en castellano.
+      - name: orden
+        description: Orden de presentación de la función.
+      - name: gasto_pib_pct
+        description: Gasto en % del PIB.
+      - name: gasto_pps_hab
+        description: Gasto por habitante en estándar de poder de compra (PPS), para comparar países.
+      - name: gasto_eur_hab
+        description: Gasto por habitante en euros corrientes.
+      - name: gasto_eur_hab_real
+        description: Gasto por habitante en euros constantes del año base (IPCA de cada país).
+      - name: gasto_meur
+        description: Gasto total en millones de euros corrientes.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: proteccion_condicionadas
+    description: >
+      Prestaciones de protección social condicionadas a la renta («means-tested») por
+      función y en total, y prestaciones en dinero, en % del PIB y en % del gasto de cada
+      función, por país y año (Eurostat ESSPROS, spr_exp_fol...fex). La fila TOTAL suma las
+      ocho funciones y solo existe si están todas.
+    tests:
+      - unique:
+          column_name: "cast(anio as varchar) || '-' || cast(cod_pais as varchar) || '-' || cast(funcion as varchar)"
+    columns:
+      - name: anio
+        description: Año del gasto.
+        tests: [not_null]
+      - name: cod_pais
+        description: País ISO 3166-1 alfa-2 (EU27_2020 la UE-27).
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país en castellano.
+      - name: es_ue
+        description: Fila del agregado UE-27.
+      - name: es_miembro_ue
+        description: País miembro de la UE-27.
+      - name: funcion
+        description: Código ESSPROS de la función o TOTAL.
+        tests: [not_null]
+      - name: funcion_nombre
+        description: Nombre de la función en castellano.
+      - name: orden
+        description: Orden de presentación.
+      - name: gasto_pib_pct
+        description: Todas las prestaciones de la función, % del PIB.
+      - name: condicionadas_pib_pct
+        description: Prestaciones condicionadas a la renta, % del PIB.
+      - name: condicionadas_cuota_pct
+        description: Porcentaje del gasto de la función que está condicionado a la renta.
+      - name: dinero_pib_pct
+        description: Prestaciones en dinero (no en especie), % del PIB. Vivienda no tiene (todo en especie).
+      - name: gasto_meur
+        description: Gasto total de la función, millones de euros corrientes.
+      - name: condicionadas_meur
+        description: Gasto condicionado a la renta, millones de euros corrientes.
+
+  - name: proteccion_pobreza_transferencias
+    description: >
+      Tasa de riesgo de pobreza (60 % de la mediana) antes de todas las transferencias,
+      antes de las transferencias distintas de las pensiones y después de todas, por país,
+      año de la encuesta EU-SILC y grupo de edad, y los puntos que reduce cada bloque
+      (Eurostat ilc_li09, ilc_li10, ilc_li02).
+    tests:
+      - unique:
+          column_name: "cast(anio as varchar) || '-' || cast(cod_pais as varchar) || '-' || cast(edad as varchar)"
+    columns:
+      - name: anio
+        description: Año de la encuesta EU-SILC.
+        tests: [not_null]
+      - name: anio_renta
+        description: Año de la renta medida (anio - 1).
+      - name: cod_pais
+        description: País ISO 3166-1 alfa-2 (EU27_2020 la UE-27).
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país en castellano.
+      - name: es_ue
+        description: Fila del agregado UE-27.
+      - name: es_miembro_ue
+        description: País miembro de la UE-27.
+      - name: edad
+        description: Grupo de edad (Total, Menores de 18 años, De 18 a 64 años, 65 años o más).
+        tests: [not_null]
+      - name: orden
+        description: Orden del grupo de edad.
+      - name: tasa_antes_todas_pct
+        description: Riesgo de pobreza sin ninguna transferencia social, pensiones incluidas (ilc_li09), %.
+      - name: tasa_antes_otras_pct
+        description: Riesgo de pobreza contando las pensiones como renta pero sin las demás transferencias (ilc_li10), %.
+      - name: tasa_despues_pct
+        description: Riesgo de pobreza con todas las transferencias (ilc_li02), %.
+      - name: reduccion_pensiones_pp
+        description: Puntos porcentuales que reducen las pensiones de jubilación y supervivencia.
+      - name: reduccion_otras_pp
+        description: Puntos porcentuales que reducen las demás transferencias sociales.
+      - name: reduccion_total_pp
+        description: Puntos porcentuales que reducen todas las transferencias.
+      - name: reduccion_otras_pct
+        description: Porcentaje de la pobreza previa (antes de las demás transferencias) que eliminan esas transferencias.
+
+  - name: proteccion_eficacia
+    description: >
+      Elaboración propia. Puntos de riesgo de pobreza que reducen las transferencias
+      distintas de las pensiones por cada punto de PIB gastado en prestaciones en dinero de
+      enfermedad, discapacidad, familia, desempleo y exclusión social más las ayudas a la
+      vivienda (gasto del año de la renta), por país y año de la encuesta. Método en
+      docs/elaboracion-propia/proteccion.md.
+    tests:
+      - unique:
+          column_name: "cast(anio as varchar) || '-' || cast(cod_pais as varchar)"
+    columns:
+      - name: anio
+        description: Año de la encuesta EU-SILC.
+        tests: [not_null]
+      - name: anio_renta
+        description: Año de la renta y del gasto cruzado (anio - 1).
+      - name: cod_pais
+        description: País ISO 3166-1 alfa-2 (EU27_2020 la UE-27).
+        tests: [not_null]
+      - name: pais
+        description: Nombre del país en castellano.
+      - name: es_ue
+        description: Fila del agregado UE-27.
+      - name: es_miembro_ue
+        description: País miembro de la UE-27.
+      - name: tasa_antes_otras_pct
+        description: Riesgo de pobreza antes de las transferencias distintas de las pensiones, %.
+      - name: tasa_despues_pct
+        description: Riesgo de pobreza después de todas las transferencias, %.
+      - name: reduccion_otras_pp
+        description: Puntos de pobreza que reducen las transferencias distintas de las pensiones.
+      - name: gasto_otras_pib_pct
+        description: Gasto en esas prestaciones en el año de la renta, % del PIB.
+      - name: pp_por_punto_pib
+        description: Puntos de pobreza reducidos por cada punto de PIB gastado (eficacia).
+        tests: [not_null]
+      - name: puesto_ue
+        description: Puesto entre los países de la UE-27 ese año (1 = mayor eficacia).
+
+  - name: proteccion_imv_mensual
+    description: >
+      Ingreso Mínimo Vital por mes y territorio (España, comunidad y provincia, códigos INE)
+      desde enero de 2024 (Seguridad Social, nómina mensual): hogares, beneficiarios,
+      menores, hogares con complemento de ayuda para la infancia, cuantía media por hogar
+      (corriente y real) y tasas por 1.000 habitantes.
+    tests:
+      - unique:
+          column_name: "cast(fecha as varchar) || '-' || cast(nivel as varchar) || '-' || cast(cod as varchar)"
+    columns:
+      - name: fecha
+        description: Primer día del mes de la nómina.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: mes
+        description: Mes (1-12).
+      - name: nivel
+        description: pais, ccaa o provincia.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa', 'provincia']
+      - name: cod
+        description: Código INE del territorio (00 España).
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio (mother.territorios).
+        tests: [not_null]
+      - name: hogares
+        description: Prestaciones en nómina (una por hogar o unidad de convivencia).
+        tests: [not_null]
+      - name: beneficiarios
+        description: Personas de esos hogares.
+      - name: beneficiarios_menores
+        description: Beneficiarios menores de 18 años.
+      - name: hogares_capi
+        description: Hogares con complemento de ayuda para la infancia (CAPI).
+      - name: titulares_mujeres_pct
+        description: Porcentaje de titulares que son mujeres.
+      - name: beneficiarios_por_hogar
+        description: Beneficiarios por prestación.
+      - name: importe_bruto_eur
+        description: Importe bruto de la nómina del mes (incluye atrasos), euros corrientes.
+      - name: cuantia_media_hogar_eur
+        description: Cuantía media mensual por hogar sin atrasos, euros corrientes.
+      - name: cuantia_media_hogar_eur_real
+        description: Cuantía media mensual por hogar en euros constantes del año base.
+      - name: anio_base
+        description: Año de los euros constantes.
+      - name: poblacion
+        description: Población del padrón usada (la del año o la última publicada).
+      - name: beneficiarios_por_1000_hab
+        description: Beneficiarios por 1.000 habitantes.
+      - name: hogares_por_1000_hab
+        description: Hogares perceptores por 1.000 habitantes.
+      - name: importe_eur_hab
+        description: Nómina bruta del mes por habitante, euros corrientes.
+
+  - name: proteccion_imv_cobertura
+    description: >
+      Elaboración propia. Beneficiarios del IMV (media de los meses del año) frente a la
+      población con ingresos por unidad de consumo por debajo del 40 % y del 60 % de la
+      mediana nacional (INE ADRH), por España, comunidad y provincia, en los años con ambos
+      datos. Método en docs/elaboracion-propia/proteccion.md.
+    tests:
+      - unique:
+          column_name: "cast(anio as varchar) || '-' || cast(nivel as varchar) || '-' || cast(cod as varchar)"
+    columns:
+      - name: anio
+        description: Año (renta del ADRH y nómina del IMV).
+        tests: [not_null]
+      - name: nivel
+        description: pais, ccaa o provincia.
+        tests: [not_null]
+      - name: cod
+        description: Código INE del territorio.
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio.
+      - name: poblacion
+        description: Población del padrón del año.
+      - name: bajo_40_pct
+        description: Porcentaje de población bajo el 40 % de la mediana (ADRH).
+      - name: bajo_60_pct
+        description: Porcentaje de población bajo el 60 % de la mediana (ADRH).
+      - name: personas_bajo_40
+        description: Personas estimadas bajo el 40 % (porcentaje por población).
+      - name: personas_bajo_60
+        description: Personas estimadas bajo el 60 %.
+      - name: beneficiarios_imv
+        description: Beneficiarios del IMV, media de los meses publicados del año.
+      - name: hogares_imv
+        description: Hogares perceptores del IMV, media de los meses publicados del año.
+      - name: meses_imv
+        description: Meses de nómina usados en la media.
+      - name: beneficiarios_imv_por_1000_hab
+        description: Beneficiarios del IMV por 1.000 habitantes.
+      - name: cobertura_40_pct
+        description: Beneficiarios del IMV por cada 100 personas bajo el 40 % de la mediana.
+      - name: cobertura_60_pct
+        description: Beneficiarios del IMV por cada 100 personas bajo el 60 % de la mediana.
+
+  - name: proteccion_desempleo_anual
+    description: >
+      Prestaciones por desempleo en España por año desde 2004 (gasto desde 2010):
+      beneficiarios por tipo (contributiva, subsidios, renta activa de inserción, PAE), tasa
+      de cobertura oficial, gasto total y por tipo en euros constantes, por habitante y por
+      beneficiario, y cuantía media de la prestación contributiva (Ministerio de Trabajo, PRD).
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null, unique]
+      - name: meses
+        description: Meses con dato (12 en años cerrados).
+      - name: es_parcial
+        description: Año en curso, con menos de 12 meses.
+      - name: beneficiarios
+        description: Beneficiarios, media anual.
+        tests: [not_null]
+      - name: contributiva
+        description: Beneficiarios del nivel contributivo.
+      - name: asistencial
+        description: Beneficiarios del nivel asistencial (subsidios).
+      - name: subsidio
+        description: Subsidio por desempleo (sin los agrarios).
+      - name: agrarios
+        description: Renta agraria y subsidio de trabajadores eventuales agrarios.
+      - name: rai
+        description: Renta activa de inserción.
+      - name: pae
+        description: Programa de activación para el empleo (2015-2021).
+      - name: tasa_cobertura_pct
+        description: Tasa de cobertura oficial del Ministerio de Trabajo, %.
+      - name: beneficiarios_por_1000_hab
+        description: Beneficiarios por 1.000 habitantes.
+      - name: gasto_meur
+        description: Gasto total (con cotizaciones), millones de euros corrientes.
+      - name: gasto_meur_real
+        description: Gasto total, millones de euros constantes del año base.
+      - name: gasto_contributivo_meur_real
+        description: Gasto del nivel contributivo, millones de euros constantes.
+      - name: gasto_asistencial_meur_real
+        description: Gasto del nivel asistencial, millones de euros constantes.
+      - name: gasto_rai_meur_real
+        description: Gasto de la renta activa de inserción, millones de euros constantes.
+      - name: gasto_eur_hab_real
+        description: Gasto por habitante, euros constantes.
+      - name: gasto_por_beneficiario_eur_real
+        description: Gasto anual por beneficiario medio, euros constantes.
+      - name: cuantia_media_contributiva_eur
+        description: Cuantía media mensual de la prestación contributiva (sin cotizaciones), euros corrientes.
+      - name: cuantia_media_contributiva_eur_real
+        description: Cuantía media de la prestación contributiva, euros constantes.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: proteccion_desempleo_territorio
+    description: >
+      Beneficiarios de prestaciones por desempleo por tipo, España, comunidad y provincia,
+      en diciembre de cada año desde 2015 y en el último mes publicado (Ministerio de
+      Trabajo, PRD-7), por 1.000 habitantes y por 100 parados registrados (elaboración propia).
+    tests:
+      - unique:
+          column_name: "cast(fecha as varchar) || '-' || cast(nivel as varchar) || '-' || cast(cod as varchar)"
+    columns:
+      - name: fecha
+        description: Primer día del mes (dato del último día del mes).
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: mes
+        description: Mes.
+      - name: es_ultimo
+        description: Último mes publicado.
+      - name: nivel
+        description: pais, ccaa o provincia.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa', 'provincia']
+      - name: cod
+        description: Código INE del territorio.
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio.
+        tests: [not_null]
+      - name: beneficiarios
+        description: Beneficiarios de prestaciones por desempleo.
+        tests: [not_null]
+      - name: contributiva
+        description: Beneficiarios del nivel contributivo.
+      - name: asistencial
+        description: Beneficiarios del nivel asistencial.
+      - name: agrarios
+        description: Renta agraria y subsidio de eventuales agrarios (Andalucía y Extremadura).
+      - name: rai
+        description: Renta activa de inserción.
+      - name: asistencial_pct
+        description: Porcentaje de beneficiarios en el nivel asistencial.
+      - name: beneficiarios_por_1000_hab
+        description: Beneficiarios por 1.000 habitantes.
+      - name: paro_registrado
+        description: Parados registrados del mismo mes (SEPE, mercado_paro_registrado).
+      - name: beneficiarios_por_100_parados
+        description: Elaboración propia, beneficiarios por cada 100 parados registrados (no es la tasa oficial).
+
+  - name: proteccion_pnc
+    description: >
+      Pensiones no contributivas de la Seguridad Social por año, España, comunidad y
+      provincia desde 2013: beneficiarios por clase, % de mujeres, pensión media mensual
+      (corriente y real) y por 1.000 habitantes (Anuario del Ministerio de Trabajo, datos
+      del IMSERSO).
+    tests:
+      - unique:
+          column_name: "cast(anio as varchar) || '-' || cast(nivel as varchar) || '-' || cast(cod as varchar)"
+    columns:
+      - name: anio
+        description: Año (media anual).
+        tests: [not_null]
+      - name: nivel
+        description: pais, ccaa o provincia.
+        tests: [not_null]
+      - name: cod
+        description: Código INE del territorio.
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio.
+        tests: [not_null]
+      - name: beneficiarios
+        description: Beneficiarios, media anual.
+        tests: [not_null]
+      - name: beneficiarios_invalidez
+        description: Beneficiarios de pensión no contributiva de invalidez.
+      - name: beneficiarios_jubilacion
+        description: Beneficiarios de pensión no contributiva de jubilación.
+      - name: mujeres_pct
+        description: Porcentaje de beneficiarias.
+      - name: pension_media_eur
+        description: Pensión media mensual, euros corrientes (14 pagas).
+      - name: pension_media_eur_real
+        description: Pensión media mensual en euros constantes del año base.
+      - name: anio_base
+        description: Año de los euros constantes.
+      - name: beneficiarios_por_1000_hab
+        description: Beneficiarios por 1.000 habitantes.
+      - name: importe_mensual_eur
+        description: Importe mensual medio de la nómina, euros corrientes.
+
+  - name: proteccion_rentas_minimas
+    description: >
+      Rentas mínimas de inserción autonómicas: titulares, perceptores, gasto ejecutado
+      (corriente, real y por habitante) y cuantía básica, para España desde 2003 y para cada
+      comunidad desde 2024 (Ministerio de Derechos Sociales, Informe de Rentas Mínimas).
+    tests:
+      - unique:
+          column_name: "cast(anio as varchar) || '-' || cast(nivel as varchar) || '-' || cast(cod as varchar)"
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: nivel
+        description: pais o ccaa.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa']
+      - name: cod
+        description: Código INE del territorio.
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio.
+        tests: [not_null]
+      - name: titulares
+        description: Titulares atendidos en el año.
+      - name: perceptores
+        description: Titulares más miembros dependientes.
+      - name: gasto_eur
+        description: Gasto ejecutado, euros corrientes.
+      - name: gasto_eur_real
+        description: Gasto ejecutado, euros constantes del año base.
+      - name: gasto_eur_hab_real
+        description: Gasto por habitante, euros constantes.
+      - name: perceptores_por_1000_hab
+        description: Perceptores por 1.000 habitantes.
+      - name: gasto_por_perceptor_eur_real
+        description: Gasto anual por perceptor, euros constantes.
+      - name: cuantia_basica_eur
+        description: Cuantía mensual para una persona sola (en España, media de las comunidades), euros corrientes.
+      - name: cuantia_basica_eur_real
+        description: Cuantía básica en euros constantes.
+      - name: anio_base
+        description: Año de los euros constantes.
+      - name: poblacion
+        description: Población del padrón usada.

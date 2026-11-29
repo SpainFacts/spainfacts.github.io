@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw_financiacion
+    description: "Financiación autonómica (Ministerio de Hacienda): liquidación del sistema de financiación de las comunidades de régimen común, entregas a cuenta y balanzas fiscales del Sistema de Cuentas Públicas Territorializadas, cargados por ingestion/financiacion.py"
+    schema: raw
+    tables:
+      - name: financiacion_liquidacion
+        description: "Hacienda, liquidación definitiva del sistema de financiación (Ley 22/2009) por año y comunidad de régimen común (15), desde 2009: población y población ajustada, recursos tributarios normativos sujetos y no sujetos a liquidación, capacidad tributaria, transferencia del Fondo de Garantía, Fondo de Suficiencia Global, recursos del sistema, competencias no homogéneas, capacidad fiscal y fondos de convergencia (Competitividad y Cooperación). Miles de euros corrientes. Cuadros 1.9.1, 1.9.3.4, 2.1.3.3, 2.2.1, 2.2.3 y 3 (Excel desde 2015, PDF 2009-2014)."
+      - name: financiacion_entregas_cuenta
+        description: "Hacienda, entregas a cuenta de los recursos del sistema de financiación por año y comunidad de régimen común, desde 2020: IRPF, IVA, impuestos especiales, total de impuestos cedidos, Fondo de Suficiencia, Fondo de Garantía y total. Millones de euros corrientes; el año en curso con las cifras actualizadas por real decreto-ley si lo hay."
+      - name: financiacion_scpt_saldos
+        description: "Hacienda, Sistema de Cuentas Públicas Territorializadas (SCPT), cuadro de saldos fiscales relativos 2011-2014 por comunidad (17, sin Ceuta y Melilla, que vienen juntas): componente de ingresos, de gasto y saldo total en millones de euros, % del PIB regional y euros per cápita. Enfoque carga-beneficio; relativos a la media española (suman cero con Ceuta y Melilla)."
+      - name: financiacion_scpt_homogenea
+        description: "Hacienda, SCPT, financiación regional a competencias homogéneas en euros per cápita (ingresos homogeneizados, cupo o aportación, ajuste por competencias no homogéneas, financiación a igual esfuerzo fiscal, sobreesfuerzo fiscal y financiación observada) e índices sobre la media de régimen común = 100, 2011, 2012 y 2014, para las 17 comunidades (incluidas País Vasco y Navarra) y España."

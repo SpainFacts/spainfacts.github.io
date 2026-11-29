@@ -1,0 +1,49 @@
+version: 2
+
+seeds:
+  - name: vial_provincias_dgt
+    description: >
+      Nombre de cada provincia en las series históricas del Anuario de accidentes de la DGT
+      (hojas *_Provincias de Series-Historicas-Anuario-Accidentes-<año>.xlsx) y su código INE.
+      Las provincias vascas van con su nombre oficial (Araba/Álava, Gipuzkoa, Bizkaia). Revisado
+      el 16-11-2026 con la edición 2024.
+    config:
+      column_types:
+        provincia_dgt: varchar
+        cod_prov: varchar
+    columns:
+      - name: provincia_dgt
+        tests: [not_null, unique]
+      - name: cod_prov
+        tests: [not_null, unique]
+  - name: vial_toxicologia_memorias
+    description: >
+      Conductores fallecidos en accidente de tráfico sometidos a autopsia y análisis toxicológico
+      en el Instituto Nacional de Toxicología y Ciencias Forenses (INTCF), según la memoria anual
+      «Hallazgos toxicológicos en víctimas mortales de accidentes de tráfico» de cada año
+      (Ministerio de la Presidencia, Justicia y Relaciones con las Cortes). Transcrito a mano de
+      las memorias 2016-2025 el 16-11-2026. Los porcentajes son sobre el total de conductores
+      analizados, sin tener en cuenta asociaciones (un conductor con alcohol y cocaína cuenta en
+      las dos columnas). `calculo = publicado`: el porcentaje sale tal cual en la memoria;
+      `calculado`: la memoria de 2016-2019 da el porcentaje sobre los positivos o el número de
+      casos y aquí se pasa al total de analizados (2016: 174 casos de alcohol, 90 de drogas y 54
+      de psicofármacos; 2017-2019: % sobre los positivos por número de positivos). Hasta 2021 se
+      consideraba positivo a alcohol desde 0,3 g/l; desde 2022, desde 0,1 g/l (los dos umbrales
+      se publican en 2022: 443 positivos con 0,3 y 451 con 0,1). Los conductores analizados no
+      son todos los fallecidos: el INTCF no recibe todas las muestras (Cataluña y el País Vasco
+      tienen sus propios servicios).
+    config:
+      column_types:
+        anio: integer
+        conductores_analizados: integer
+        conductores_positivos: integer
+        positivos_pct: double
+        alcohol_pct: double
+        drogas_pct: double
+        psicofarmacos_pct: double
+        umbral_alcohol_g_l: double
+        calculo: varchar
+        memoria_url: varchar
+    columns:
+      - name: anio
+        tests: [not_null, unique]

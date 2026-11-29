@@ -341,6 +341,69 @@ El déficit acumulado a lo largo de los años se financia mediante la emisión d
         <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Pensión media descontada la inflación, afiliados por pensión, gasto en % del PIB frente a la UE y diferencias entre comunidades.</p>
         <span class="sf-card-cta">Ver informe de Pensiones →</span>
     </a>
+
+    <a href="/cuentas-publicas/deuda" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-1">Deuda pública</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Cuánto debe cada habitante, quién tiene la deuda, cuánto cuestan los intereses y prima de riesgo.</p>
+        <span class="sf-card-cta">Ver informe de Deuda Pública →</span>
+    </a>
+
+    <a href="/cuentas-publicas/impuestos" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-1">Impuestos: quién paga y cuánto</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Quién paga el IRPF por deciles, declaraciones sin cuota, tipo medio por renta, recaudación por impuesto, presión fiscal y cuña fiscal frente a la UE y la OCDE.</p>
+        <span class="sf-card-cta">Ver informe de Impuestos →</span>
+    </a>
+
+    <a href="/cuentas-publicas/tu-nomina" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-1">Tu nómina y tus impuestos</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Calculadora: cuánto cuesta tu sueldo a la empresa, cuánto pagas de cotizaciones, IRPF e IVA, cuánto te queda y a qué se destina.</p>
+        <span class="sf-card-cta">Abrir la calculadora →</span>
+    </a>
+
+    <a href="/cuentas-publicas/financiacion-autonomica" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-1">Financiación autonómica</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Cuánto recibe cada comunidad del sistema de financiación por habitante ajustado y en euros reales, qué pone cada fondo, entregas a cuenta, balanzas fiscales y el caso de País Vasco y Navarra.</p>
+        <span class="sf-card-cta">Ver informe de Financiación Autonómica →</span>
+    </a>
+
+    <a href="/cuentas-publicas/defensa" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-1">Defensa</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Gasto en defensa, objetivo del 2 % de la OTAN, presupuesto frente a gasto real y exportaciones de armas.</p>
+        <span class="sf-card-cta">Ver informe de Defensa →</span>
+    </a>
+
+    <a href="/cuentas-publicas/fondos-europeos" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-1">España y el dinero de la UE</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Lo que España aporta y recibe del presupuesto europeo, los fondos Next Generation y la absorción de los fondos de cohesión.</p>
+        <span class="sf-card-cta">Ver informe de Fondos Europeos →</span>
+    </a>
+
+    <a href="/cuentas-publicas/balance-del-estado" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-1">El balance de España</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Lo que el sector público tiene y lo que debe: patrimonio neto, infraestructuras, inversión neta, avales, pensiones devengadas y Fondo de Reserva, por residente.</p>
+        <span class="sf-card-cta">Ver el balance del Estado →</span>
+    </a>
 </Grid>
 
 <div class="sf-sources-footer">

@@ -1,0 +1,490 @@
+version: 2
+
+models:
+  - name: exterior_bienes_anual
+    description: >
+      Resumen anual del comercio de bienes de España desde 2000 (Eurostat Comext DS-045409,
+      concepto comunitario): exportaciones, importaciones y saldo en millones de euros
+      corrientes y constantes, por habitante en euros constantes, tasa de cobertura, peso de
+      la UE-27, China, Estados Unidos, Reino Unido y Marruecos, y saldo energético (capítulo
+      27) y no energético.
+    columns:
+      - name: anio
+        description: "Año (completo; el año en curso no se carga)."
+        tests: [not_null, unique]
+      - name: exportaciones_meur
+        description: "Exportaciones de bienes, millones de euros corrientes."
+        tests: [not_null]
+      - name: importaciones_meur
+        description: "Importaciones de bienes, millones de euros corrientes."
+        tests: [not_null]
+      - name: saldo_meur
+        description: "Exportaciones menos importaciones, millones de euros corrientes."
+      - name: exportaciones_meur_real
+        description: "Exportaciones en millones de euros constantes del año anio_base (deflactor IPC)."
+      - name: importaciones_meur_real
+        description: "Importaciones en millones de euros constantes."
+      - name: saldo_meur_real
+        description: "Saldo en millones de euros constantes."
+      - name: exportaciones_eur_hab_real
+        description: "Exportaciones por habitante, euros constantes."
+      - name: importaciones_eur_hab_real
+        description: "Importaciones por habitante, euros constantes."
+      - name: tasa_cobertura_pct
+        description: "Exportaciones / importaciones x 100."
+      - name: export_ue_pct
+        description: "Peso de la UE-27 (composición de 2020) en las exportaciones, %."
+      - name: import_ue_pct
+        description: "Peso de la UE-27 en las importaciones, %."
+      - name: export_china_pct
+        description: "Peso de China en las exportaciones, %."
+      - name: import_china_pct
+        description: "Peso de China en las importaciones, %."
+      - name: export_eeuu_pct
+        description: "Peso de Estados Unidos en las exportaciones, %."
+      - name: import_eeuu_pct
+        description: "Peso de Estados Unidos en las importaciones, %."
+      - name: export_reino_unido_pct
+        description: "Peso del Reino Unido en las exportaciones, %."
+      - name: import_reino_unido_pct
+        description: "Peso del Reino Unido en las importaciones, %."
+      - name: export_marruecos_pct
+        description: "Peso de Marruecos en las exportaciones, %."
+      - name: import_marruecos_pct
+        description: "Peso de Marruecos en las importaciones, %."
+      - name: saldo_energetico_meur
+        description: "Saldo del capítulo 27 (combustibles, petróleo, gas y electricidad), millones de euros corrientes."
+      - name: saldo_no_energetico_meur
+        description: "Saldo del resto de capítulos, millones de euros corrientes."
+      - name: saldo_energetico_meur_real
+        description: "Saldo energético en millones de euros constantes."
+      - name: saldo_no_energetico_meur_real
+        description: "Saldo no energético en millones de euros constantes."
+      - name: import_energia_pct
+        description: "Peso de la energía (capítulo 27) en las importaciones, %."
+      - name: poblacion
+        description: "Población de España a 1 de enero (INE)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: exterior_socios
+    description: >
+      Comercio de bienes de España por país socio y año desde 2000 (Eurostat Comext): exportaciones,
+      importaciones y saldo bilateral en millones de euros corrientes y constantes, y cuota de cada
+      socio. Los códigos que no son países de paises_iso se agrupan en ZZ.
+    tests:
+      - unique:
+          arguments:
+            column_name: "concat_ws('|', anio, cod_pais)"
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_pais
+        description: "País socio, ISO 3166-1 alfa-2 (ZZ = otros territorios y no especificados)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+        tests: [not_null]
+      - name: es_ue
+        description: "País miembro de la UE-27."
+      - name: exportaciones_meur
+        description: "Exportaciones de España al país, millones de euros corrientes."
+      - name: importaciones_meur
+        description: "Importaciones de España desde el país, millones de euros corrientes."
+      - name: saldo_meur
+        description: "Saldo bilateral, millones de euros corrientes."
+      - name: exportaciones_meur_real
+        description: "Exportaciones, millones de euros constantes."
+      - name: importaciones_meur_real
+        description: "Importaciones, millones de euros constantes."
+      - name: saldo_meur_real
+        description: "Saldo bilateral, millones de euros constantes."
+      - name: cuota_export_pct
+        description: "Peso del país en las exportaciones de España, %."
+      - name: cuota_import_pct
+        description: "Peso del país en las importaciones de España, %."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: exterior_capitulos
+    description: >
+      Comercio de bienes de España por capítulo del Sistema Armonizado (2 cifras) y año desde 2000
+      (Eurostat Comext): exportaciones, importaciones y saldo en millones de euros corrientes y
+      constantes, peso de cada capítulo y parte de las exportaciones que va fuera de la UE.
+    tests:
+      - unique:
+          arguments:
+            column_name: "concat_ws('|', anio, capitulo)"
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: capitulo
+        description: "Capítulo del Sistema Armonizado (2 cifras)."
+        tests: [not_null]
+      - name: capitulo_nombre
+        description: "Nombre corto del capítulo en castellano."
+        tests: [not_null]
+      - name: seccion
+        description: "Gran sector (agrupación propia de capítulos)."
+      - name: es_energia
+        description: "Capítulo 27, energía."
+      - name: exportaciones_meur
+        description: "Exportaciones, millones de euros corrientes."
+      - name: importaciones_meur
+        description: "Importaciones, millones de euros corrientes."
+      - name: saldo_meur
+        description: "Saldo, millones de euros corrientes."
+      - name: exportaciones_meur_real
+        description: "Exportaciones, millones de euros constantes."
+      - name: importaciones_meur_real
+        description: "Importaciones, millones de euros constantes."
+      - name: saldo_meur_real
+        description: "Saldo, millones de euros constantes."
+      - name: cuota_export_pct
+        description: "Peso del capítulo en las exportaciones totales, %."
+      - name: cuota_import_pct
+        description: "Peso del capítulo en las importaciones totales, %."
+      - name: export_fuera_ue_pct
+        description: "Parte de las exportaciones del capítulo que va fuera de la UE, %."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: exterior_energia_origen
+    description: >
+      Importaciones de energía de España por país de origen y año desde 2000 (Eurostat Comext):
+      capítulo 27 completo y partidas 2709 (crudo), 2710 (derivados del petróleo) y 2711 (gas).
+      Millones de euros corrientes y constantes y cuota de cada país.
+    tests:
+      - unique:
+          arguments:
+            column_name: "concat_ws('|', anio, producto, cod_pais)"
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: producto
+        description: "27, 2709, 2710 o 2711."
+        tests: [not_null]
+      - name: producto_nombre
+        description: "Nombre del producto en castellano."
+        tests: [not_null]
+      - name: cod_pais
+        description: "País de origen, ISO2 (ZZ = otros y no especificados)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país."
+      - name: importaciones_meur
+        description: "Importaciones, millones de euros corrientes."
+      - name: importaciones_meur_real
+        description: "Importaciones, millones de euros constantes."
+      - name: cuota_pct
+        description: "Peso del país en las importaciones de ese producto en el año, %."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: exterior_concentracion
+    description: >
+      Elaboración propia: índice de concentración de Herfindahl-Hirschman de las exportaciones de
+      bienes por país de destino y por producto (partida HS4) de España y siete países de la UE,
+      desde 2000, a partir de Eurostat Comext. Método en docs/elaboracion-propia/exterior.md.
+    tests:
+      - unique:
+          arguments:
+            column_name: "concat_ws('|', anio, cod_pais, dimension)"
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_pais
+        description: "País exportador (ISO2)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país exportador."
+      - name: dimension
+        description: "socios (países de destino) o productos (partidas HS4)."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['socios', 'productos']
+      - name: dimension_nombre
+        description: "Descripción de la dimensión."
+      - name: ihh
+        description: "Índice de Herfindahl-Hirschman, 0-10.000 (más alto = más concentrado)."
+        tests: [not_null]
+      - name: numero_equivalente
+        description: "10.000 / ihh: número de destinos o productos de igual peso que darían la misma concentración."
+      - name: cuota_principal_pct
+        description: "Peso del primer destino o producto, %."
+      - name: principal_cod
+        description: "Código del primer destino (ISO2) o producto (HS4)."
+      - name: principal
+        description: "Nombre del primer destino (o código HS4 del primer producto)."
+
+  - name: exterior_dependencias
+    description: >
+      Elaboración propia: productos (subpartidas HS6) en los que más del 50 % de lo que importa
+      España viene de un solo país de fuera de la UE, en el último año completo, con al menos 1
+      millón de euros importado (Eurostat Comext). Método en docs/elaboracion-propia/exterior.md.
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: producto
+        description: "Subpartida HS6."
+        tests: [not_null, unique]
+      - name: producto_en
+        description: "Descripción de Eurostat, en inglés."
+      - name: capitulo
+        description: "Capítulo (2 cifras)."
+      - name: capitulo_nombre
+        description: "Nombre del capítulo en castellano."
+      - name: seccion
+        description: "Gran sector."
+      - name: cod_pais
+        description: "Primer proveedor extracomunitario (ISO2)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país proveedor."
+      - name: importaciones_meur
+        description: "Importaciones totales del producto (de todo el mundo), millones de euros corrientes."
+      - name: importaciones_pais_meur
+        description: "Importaciones del producto desde ese país, millones de euros corrientes."
+      - name: cuota_pct
+        description: "Peso del país en las importaciones totales del producto, %."
+      - name: cuota_ue_pct
+        description: "Peso de la UE-27 en las importaciones del producto, %."
+      - name: repetido_anio_anterior
+        description: "El mismo país ya superaba el 50 % el año anterior."
+
+  - name: exterior_servicios
+    description: >
+      Comercio de servicios por tipo, país y año desde 2010 (Eurostat bop_its6_det): exportaciones
+      (ingresos) e importaciones (pagos) en millones de euros corrientes y constantes (IPCA de cada
+      país), exportaciones por habitante y peso de cada tipo; incluye la partida calculada
+      S_NO_TUR (todos los servicios menos viajes).
+    tests:
+      - unique:
+          arguments:
+            column_name: "concat_ws('|', anio, cod_pais, partida)"
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_pais
+        description: "País (ISO2) o EU27_2020."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país."
+      - name: partida
+        description: "Código BPM6 (S, SC, SD...) o S_NO_TUR."
+        tests: [not_null]
+      - name: partida_nombre
+        description: "Nombre del tipo de servicio."
+      - name: exportaciones_meur
+        description: "Exportaciones (ingresos), millones de euros corrientes."
+      - name: importaciones_meur
+        description: "Importaciones (pagos), millones de euros corrientes."
+      - name: saldo_meur
+        description: "Saldo, millones de euros corrientes."
+      - name: exportaciones_meur_real
+        description: "Exportaciones, millones de euros constantes (IPCA del país)."
+      - name: importaciones_meur_real
+        description: "Importaciones, millones de euros constantes."
+      - name: exportaciones_eur_hab_real
+        description: "Exportaciones por habitante, euros constantes."
+      - name: peso_export_pct
+        description: "Peso del tipo en las exportaciones de servicios del país, %."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: exterior_balanza
+    description: >
+      Balanza de pagos y posición exterior por país y año, en % del PIB: cuenta corriente, de
+      capital, capacidad de financiación, bienes, servicios, rentas (Eurostat bop_gdp6_q anual,
+      desde 1991), posición de inversión internacional neta (Eurostat tipsii10, desde 1995) y
+      entrada neta de inversión extranjera directa (Banco Mundial, desde 1970).
+    tests:
+      - unique:
+          arguments:
+            column_name: "concat_ws('|', anio, cod_pais)"
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_pais
+        description: "País (ISO2) o EU27_2020."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país."
+      - name: cuenta_corriente_pct_pib
+        description: "Saldo de la cuenta corriente, % del PIB."
+      - name: cuenta_capital_pct_pib
+        description: "Saldo de la cuenta de capital, % del PIB."
+      - name: capacidad_financiacion_pct_pib
+        description: "Cuenta corriente más capital: capacidad (+) o necesidad (-) de financiación, % del PIB."
+      - name: bienes_pct_pib
+        description: "Saldo de bienes, % del PIB."
+      - name: servicios_pct_pib
+        description: "Saldo de servicios, % del PIB."
+      - name: renta_primaria_pct_pib
+        description: "Saldo de la renta primaria, % del PIB."
+      - name: renta_secundaria_pct_pib
+        description: "Saldo de la renta secundaria, % del PIB."
+      - name: posicion_inversion_neta_pct_pib
+        description: "Posición de inversión internacional neta a fin de año, % del PIB (negativa = deudora)."
+      - name: ied_entrada_pct_pib
+        description: "Entrada neta de inversión extranjera directa, % del PIB (Banco Mundial)."
+
+  - name: exterior_ied
+    description: >
+      Inversión extranjera directa en España y española en el exterior por año desde 1993
+      (DataInvex, operaciones no ETVE): flujos brutos y netos en millones de euros corrientes y
+      constantes y en euros constantes por habitante.
+    tests:
+      - unique:
+          arguments:
+            column_name: "concat_ws('|', anio, sentido)"
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: sentido
+        description: "recibida (extranjera en España) o emitida (española en el exterior)."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['recibida', 'emitida']
+      - name: sentido_nombre
+        description: "Descripción del sentido."
+      - name: bruta_meur
+        description: "Inversión bruta, millones de euros corrientes."
+      - name: neta_meur
+        description: "Inversión neta (menos desinversiones), millones de euros corrientes."
+      - name: bruta_meur_real
+        description: "Inversión bruta, millones de euros constantes."
+      - name: neta_meur_real
+        description: "Inversión neta, millones de euros constantes."
+      - name: bruta_eur_hab_real
+        description: "Inversión bruta por habitante, euros constantes."
+      - name: neta_eur_hab_real
+        description: "Inversión neta por habitante, euros constantes."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: exterior_ied_ccaa
+    description: >
+      Inversión extranjera directa bruta recibida por comunidad autónoma (sede social de la
+      empresa receptora) y año desde 1993 (DataInvex, no ETVE), en millones de euros corrientes y
+      constantes, euros constantes por habitante y cuota en el total.
+    tests:
+      - unique:
+          arguments:
+            column_name: "concat_ws('|', anio, cod_ccaa)"
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_ccaa
+        description: "Código INE de la comunidad."
+        tests: [not_null]
+      - name: ccaa
+        description: "Nombre de la comunidad."
+        tests: [not_null]
+      - name: bruta_meur
+        description: "Inversión bruta, millones de euros corrientes."
+      - name: bruta_meur_real
+        description: "Inversión bruta, millones de euros constantes."
+      - name: bruta_eur_hab_real
+        description: "Inversión bruta por habitante, euros constantes."
+      - name: cuota_pct
+        description: "Peso de la comunidad en el total asignado a comunidades, %."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: exterior_ied_paises
+    description: >
+      Inversión directa bruta por país y año desde 1993 (DataInvex, no ETVE): extranjera en España
+      por país del inversor último y española en el exterior por país inmediato de destino.
+    tests:
+      - unique:
+          arguments:
+            column_name: "concat_ws('|', anio, sentido, cod_pais)"
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: sentido
+        description: "recibida o emitida."
+        tests: [not_null]
+      - name: cod_pais
+        description: "País (ISO2; ZZ = otros y no especificados)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país."
+      - name: es_ue
+        description: "País de la UE-27."
+      - name: bruta_meur
+        description: "Inversión bruta, millones de euros corrientes."
+      - name: bruta_meur_real
+        description: "Inversión bruta, millones de euros constantes."
+      - name: cuota_pct
+        description: "Peso del país en el total del año y sentido, %."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: exterior_remesas
+    description: >
+      Remesas (transferencias personales entre hogares) recibidas y enviadas por país y año
+      (Eurostat bop_rem6, partida D752),
+      millones de euros corrientes y constantes y euros constantes por habitante.
+    tests:
+      - unique:
+          arguments:
+            column_name: "concat_ws('|', anio, cod_pais)"
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_pais
+        description: "País (ISO2) o EU27_2020."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país."
+      - name: recibidas_meur
+        description: "Remesas recibidas, millones de euros corrientes."
+      - name: enviadas_meur
+        description: "Remesas enviadas, millones de euros corrientes."
+      - name: saldo_meur
+        description: "Recibidas menos enviadas, millones de euros corrientes."
+      - name: recibidas_meur_real
+        description: "Recibidas, millones de euros constantes."
+      - name: enviadas_meur_real
+        description: "Enviadas, millones de euros constantes."
+      - name: recibidas_eur_hab_real
+        description: "Recibidas por habitante, euros constantes."
+      - name: enviadas_eur_hab_real
+        description: "Enviadas por habitante, euros constantes."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: exterior_exportadoras
+    description: >
+      Empresas exportadoras de bienes por país, tamaño y año desde 2012 (Eurostat ext_tec01):
+      número, por 100.000 habitantes, valor exportado y peso de cada tamaño.
+    tests:
+      - unique:
+          arguments:
+            column_name: "concat_ws('|', anio, cod_pais, tamano)"
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_pais
+        description: "País (ISO2) o EU27_2020."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país."
+      - name: tamano
+        description: "Tamaño de la empresa por empleados (Total, Menos de 10, De 10 a 49, De 50 a 249, 250 o más, Desconocido)."
+        tests: [not_null]
+      - name: orden_tamano
+        description: "Orden para las gráficas (0 = Total)."
+      - name: empresas
+        description: "Número de empresas exportadoras."
+      - name: empresas_por_100k_hab
+        description: "Empresas exportadoras por 100.000 habitantes."
+      - name: exportaciones_meur
+        description: "Valor exportado por esas empresas, millones de euros corrientes."
+      - name: peso_export_pct
+        description: "Peso del tamaño en el valor exportado del país, %."

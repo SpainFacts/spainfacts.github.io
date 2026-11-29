@@ -1,0 +1,34 @@
+version: 2
+
+seeds:
+  - name: fondosue_componentes
+    description: >
+      Los 31 componentes del Plan de Recuperación, Transformación y Resiliencia de España
+      (30 del plan aprobado en 2021 y el capítulo REPowerEU añadido en la adenda de 2023) con su
+      política palanca. Mantenido a mano a partir de planderecuperacion.gob.es (consultado el
+      16-11-2026). La ejecución presupuestaria de la IGAE identifica el componente en el nombre
+      del programa («C11.I02 ...»).
+    config:
+      column_types:
+        componente_cod: varchar
+        componente: varchar
+        politica_palanca: varchar
+    columns:
+      - name: componente_cod
+        tests: [not_null, unique]
+  - name: fondosue_fondos
+    description: >
+      Equivalencia de los códigos de fondo de la Cohesion Open Data Platform de la Comisión
+      Europea con su nombre en castellano y el grupo en que se presentan (Cohesión; Desarrollo
+      rural y pesca; Excluido: fondos de Interior y de cooperación exterior, y las dos partes de la
+      Iniciativa de Empleo Juvenil que ya suma la fila YEI). Mantenido a mano (16-11-2026); si la
+      plataforma publica un fondo nuevo, el modelo lo marca como «Sin clasificar».
+    config:
+      column_types:
+        fondo_fuente: varchar
+        fondo_cod: varchar
+        fondo: varchar
+        grupo: varchar
+    columns:
+      - name: fondo_fuente
+        tests: [not_null, unique]

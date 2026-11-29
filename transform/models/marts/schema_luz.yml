@@ -1,0 +1,374 @@
+version: 2
+
+models:
+  - name: stg_luz_horario
+    description: >
+      Una fila por hora (UTC) desde el 1/4/2014: precio del mercado diario español
+      (ESIOS 600), término de energía del PVPC, componente del mecanismo de ajuste del
+      RDL 10/2022 y generación peninsular solar, eólica y total (MW medios, visor de REE,
+      desde 2015). fecha y hora en hora peninsular.
+    columns:
+      - name: hora_utc
+        description: Inicio de la hora en UTC.
+        tests: [not_null, unique]
+      - name: fecha
+        description: Día en hora peninsular.
+      - name: anio
+        description: Año de la fecha.
+      - name: hora
+        description: Hora peninsular (0 a 23).
+      - name: spot_eur_mwh
+        description: Precio del mercado diario en España, €/MWh (media de los cuartos de hora desde el 1/10/2025).
+      - name: pvpc_eur_mwh
+        description: Término de energía del PVPC, €/MWh (2.0A hasta mayo de 2021; 2.0TD península después).
+      - name: ajuste_eur_mwh
+        description: Componente del mecanismo de ajuste del RDL 10/2022 en el precio de la demanda, €/MWh.
+      - name: solar_mw
+        description: Generación solar (fotovoltaica y térmica) peninsular media de la hora, MW.
+      - name: eolica_mw
+        description: Generación eólica peninsular media de la hora, MW.
+      - name: generacion_total_mw
+        description: Generación peninsular total media de la hora, MW.
+
+  - name: luz_mayorista_diario
+    description: >
+      Precio de la electricidad día a día desde el 1/4/2014 (euros corrientes): media,
+      máximo y mínimo horario del mercado diario español, diferencia entre la hora más
+      cara y la más barata, horas a precio cero o negativo, término de energía del PVPC,
+      coste del mecanismo de ajuste del RDL 10/2022 e índice del gas MIBGAS.
+    columns:
+      - name: fecha
+        description: Día (hora peninsular).
+        tests: [not_null, unique]
+      - name: anio
+        description: Año.
+      - name: precio_medio_eur_mwh
+        description: Media de los precios horarios del mercado diario, €/MWh.
+        tests: [not_null]
+      - name: precio_max_eur_mwh
+        description: Precio de la hora más cara, €/MWh.
+      - name: precio_min_eur_mwh
+        description: Precio de la hora más barata, €/MWh.
+      - name: diferencia_max_min_eur_mwh
+        description: Diferencia entre la hora más cara y la más barata del día, €/MWh.
+      - name: horas_cero_o_negativo
+        description: Horas del día con precio cero o negativo.
+      - name: horas
+        description: Horas con precio (23 o 25 los días de cambio de hora).
+      - name: pvpc_eur_mwh
+        description: Media del término de energía del PVPC, €/MWh.
+      - name: ajuste_rdl_eur_mwh
+        description: Coste medio del mecanismo de ajuste del RDL 10/2022 («excepción ibérica») para la demanda, €/MWh (jun. 2022 - dic. 2023).
+      - name: gas_mibgas_eur_mwh
+        description: Índice diario MIBGAS del gas natural en España, €/MWh (desde 2016).
+      - name: gas_tope_iberico_eur_mwh
+        description: Precio del gas natural de referencia para el mecanismo de ajuste (PGN), €/MWh (2022-2023).
+
+  - name: luz_mayorista_mensual
+    description: >
+      Precio de la electricidad mes a mes desde julio de 2007: media del mercado diario
+      de España y Portugal (OMIE), término de energía del PVPC, coste del
+      mecanismo de ajuste del RDL 10/2022, gas MIBGAS y CO2, en euros corrientes y
+      constantes (deflactor anual del IPC).
+    columns:
+      - name: fecha
+        description: Primer día del mes.
+        tests: [not_null, unique]
+      - name: anio
+        description: Año.
+      - name: mes
+        description: Mes (1 a 12).
+      - name: precio_medio_eur_mwh
+        description: Precio medio aritmético del mercado diario en España, €/MWh (OMIE).
+        tests: [not_null]
+      - name: precio_medio_eur_mwh_real
+        description: El mismo precio en euros constantes de anio_base.
+      - name: precio_pt_eur_mwh
+        description: Precio medio aritmético del mercado diario en Portugal, €/MWh (OMIE).
+      - name: pvpc_eur_mwh
+        description: Media del término de energía del PVPC, €/MWh (desde abril de 2014).
+      - name: pvpc_eur_mwh_real
+        description: El mismo precio en euros constantes de anio_base.
+      - name: ajuste_rdl_eur_mwh
+        description: Coste medio del mecanismo de ajuste del RDL 10/2022 para la demanda, €/MWh.
+      - name: gas_mibgas_eur_mwh
+        description: Media del índice diario MIBGAS, €/MWh (desde 2016).
+      - name: gas_mibgas_eur_mwh_real
+        description: El mismo precio en euros constantes de anio_base.
+      - name: co2_eur_t
+        description: Precio de los derechos de emisión de CO2, €/t (ESIOS 1391).
+      - name: anio_base
+        description: Año de los euros constantes.
+      - name: es_parcial
+        description: Mes en curso, con menos días de datos que días del mes.
+
+  - name: luz_mayorista_anual
+    description: >
+      Resumen anual del mercado mayorista de electricidad: precio medio, máximo y mínimo
+      (OMIE desde 2007), horas a precio cero, negativo o por debajo de 10 €/MWh,
+      diferencia diaria entre la hora más cara y la más barata, precio de las horas
+      centrales frente a la punta de la tarde («descuento solar»), precio capturado y
+      apuntamiento de la solar y la eólica, cuotas de generación, PVPC, gas y CO2. Las
+      estadísticas horarias empiezan el 1/4/2014 y las de generación en 2015.
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null, unique]
+      - name: es_parcial
+        description: Año en curso (o sin cierre anual de OMIE).
+      - name: precio_medio_eur_mwh
+        description: Precio medio aritmético del mercado diario en España, €/MWh.
+        tests: [not_null]
+      - name: precio_medio_eur_mwh_real
+        description: El mismo precio en euros constantes de anio_base.
+      - name: precio_max_eur_mwh
+        description: Precio horario máximo del año, €/MWh.
+      - name: precio_min_eur_mwh
+        description: Precio horario mínimo del año, €/MWh.
+      - name: horas
+        description: Horas con precio en ESIOS.
+      - name: horas_cero_o_negativo
+        description: Horas con precio cero o negativo.
+      - name: horas_bajo_10
+        description: Horas con precio por debajo de 10 €/MWh (elaboración propia).
+      - name: horas_bajo_10_pct
+        description: Las mismas horas en % de las horas del año.
+      - name: diferencia_diaria_media_eur_mwh
+        description: Media anual de la diferencia diaria entre la hora más cara y la más barata, €/MWh.
+      - name: precio_horas_centrales_eur_mwh
+        description: Precio medio de las horas de 12 a 16 h, €/MWh.
+      - name: precio_punta_tarde_eur_mwh
+        description: Precio medio de las horas de 19 a 22 h, €/MWh.
+      - name: descuento_solar_pct
+        description: Cuánto más barato es el mediodía que la punta de la tarde, % (elaboración propia).
+      - name: capturado_solar_eur_mwh
+        description: Precio capturado por la solar (media ponderada por su generación horaria), €/MWh.
+      - name: capturado_solar_eur_mwh_real
+        description: El mismo precio en euros constantes de anio_base.
+      - name: capturado_eolica_eur_mwh
+        description: Precio capturado por la eólica, €/MWh.
+      - name: capturado_eolica_eur_mwh_real
+        description: El mismo precio en euros constantes de anio_base.
+      - name: apuntamiento_solar_pct
+        description: Precio capturado por la solar en % del precio medio de las mismas horas.
+      - name: apuntamiento_eolica_pct
+        description: Precio capturado por la eólica en % del precio medio de las mismas horas.
+      - name: cuota_solar_pct
+        description: Cuota de la solar en la generación peninsular, %.
+      - name: cuota_eolica_pct
+        description: Cuota de la eólica en la generación peninsular, %.
+      - name: pvpc_eur_mwh
+        description: Media del término de energía del PVPC, €/MWh.
+      - name: pvpc_eur_mwh_real
+        description: El mismo precio en euros constantes de anio_base.
+      - name: gas_mibgas_eur_mwh
+        description: Media del índice MIBGAS, €/MWh.
+      - name: gas_mibgas_eur_mwh_real
+        description: El mismo precio en euros constantes de anio_base.
+      - name: co2_eur_t
+        description: Precio medio de los derechos de emisión de CO2, €/t.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: luz_perfil_horario
+    description: >
+      Perfil horario medio del precio del mercado diario por año desde 2014 (hora
+      peninsular), con el PVPC y la generación solar y eólica media de cada hora.
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: hora
+        description: Hora peninsular (0 a 23).
+        tests: [not_null]
+      - name: precio_medio_eur_mwh
+        description: Precio medio de esa hora en el año, €/MWh.
+      - name: precio_medio_eur_mwh_real
+        description: El mismo precio en euros constantes de anio_base.
+      - name: pvpc_eur_mwh
+        description: Término de energía del PVPC medio de esa hora, €/MWh.
+      - name: solar_mw
+        description: Generación solar peninsular media de esa hora, MW.
+      - name: eolica_mw
+        description: Generación eólica peninsular media de esa hora, MW.
+      - name: horas
+        description: Horas promediadas.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: luz_impuestos
+    description: >
+      Tipos del IVA y del impuesto especial sobre la electricidad por tramos de fechas
+      (seed luz_impuestos_tramos, a partir del BOE).
+    columns:
+      - name: desde
+        description: Primer día del tramo.
+        tests: [not_null]
+      - name: hasta
+        description: Último día del tramo (2099-12-31 si sigue vigente).
+        tests: [not_null]
+      - name: impuesto
+        description: IVA o Impuesto especial sobre la electricidad.
+        tests: [not_null]
+      - name: tipo_pct
+        description: Tipo aplicable, %.
+        tests: [not_null]
+      - name: tipo_si_precio_bajo_pct
+        description: IVA que se aplica si el mercado mayorista del mes anterior baja de 45 €/MWh (rebajas de 2021-2024).
+      - name: norma
+        description: Norma que fija el tipo.
+      - name: nota
+        description: Aclaración.
+
+  - name: luz_hogar_tipo
+    description: >
+      Elaboración propia: coste anual de la energía de un hogar tipo (3.500 kWh) con
+      PVPC, con el impuesto especial sobre la electricidad y el IVA de cada día, desde
+      2015, en euros corrientes y constantes. No incluye el término de potencia ni el
+      alquiler del contador. Método en docs/elaboracion-propia/luz.md.
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null, unique]
+      - name: consumo_kwh
+        description: Consumo anual supuesto, kWh.
+      - name: dias
+        description: Días con precio PVPC.
+      - name: es_parcial
+        description: Año en curso (calculado con los días que van, en términos anuales).
+      - name: pvpc_eur_mwh
+        description: Media del término de energía del PVPC, €/MWh.
+      - name: energia_eur
+        description: Coste de la energía sin impuestos, €.
+      - name: iee_eur
+        description: Impuesto especial sobre la electricidad, €.
+      - name: iva_eur
+        description: IVA, €.
+      - name: coste_total_eur
+        description: Coste total con impuestos, € corrientes.
+        tests: [not_null]
+      - name: coste_total_eur_real
+        description: Coste total con impuestos en euros constantes de anio_base.
+      - name: energia_eur_real
+        description: Coste de la energía sin impuestos en euros constantes.
+      - name: impuestos_eur_real
+        description: IEE más IVA en euros constantes.
+      - name: coste_mes_eur_real
+        description: Coste total por mes en euros constantes.
+      - name: iva_medio_pct
+        description: Tipo medio de IVA aplicado en el año, %.
+      - name: iee_medio_pct
+        description: Tipo medio del impuesto especial sobre la electricidad, %.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: luz_europa_precios
+    description: >
+      Precio de la electricidad para hogares (banda DC) e industria (banda ID) en Europa,
+      semestral desde 2007 (Eurostat nrg_pc_204 y nrg_pc_205), con tres niveles de
+      impuestos, en euros corrientes, constantes y en PPS.
+    columns:
+      - name: fecha
+        description: Primer día del semestre.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: semestre
+        description: Semestre (AAAA-S1 / AAAA-S2).
+      - name: consumidor
+        description: Hogares o Industria.
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Hogares', 'Industria']
+      - name: banda
+        description: Banda de consumo de Eurostat.
+      - name: impuestos
+        description: Sin impuestos, Sin IVA ni impuestos recuperables o Con todos los impuestos.
+        tests: [not_null]
+      - name: cod_pais
+        description: Código ISO2 del país (EU27_2020 la UE).
+        tests: [not_null]
+      - name: pais
+        description: País en castellano.
+      - name: eur_kwh
+        description: Precio en € por kWh corrientes.
+      - name: eur_kwh_real
+        description: Precio en € por kWh constantes de anio_base (IPCA de cada país).
+      - name: pps_kwh
+        description: Precio en PPS (estándar de poder adquisitivo) por kWh.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: luz_europa_componentes
+    description: >
+      Componentes del precio de la electricidad de los hogares por país y año desde 2017
+      (Eurostat nrg_pc_204_c, banda DC): energía y suministro, redes, impuestos y cargos,
+      IVA y sus desgloses.
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: cod_pais
+        description: Código ISO2 del país.
+        tests: [not_null]
+      - name: pais
+        description: País en castellano.
+      - name: cod_componente
+        description: Código del componente en Eurostat.
+        tests: [not_null]
+      - name: componente
+        description: Componente en castellano.
+      - name: es_principal
+        description: Uno de los cuatro componentes que suman el precio (energía, redes, impuestos y cargos, IVA).
+      - name: eur_kwh
+        description: € por kWh corrientes.
+      - name: eur_kwh_real
+        description: € por kWh constantes de anio_base.
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: luz_europa_mayorista
+    description: >
+      Precio medio mensual del mercado diario de electricidad por país europeo desde
+      2015 (Ember a partir de ENTSO-E), en €/MWh corrientes y constantes.
+    columns:
+      - name: fecha
+        description: Primer día del mes.
+        tests: [not_null]
+      - name: anio
+        description: Año.
+      - name: cod_pais
+        description: Código ISO2 del país.
+        tests: [not_null]
+      - name: pais
+        description: País en castellano.
+      - name: eur_mwh
+        description: Precio medio mensual, €/MWh.
+        tests: [not_null]
+      - name: eur_mwh_real
+        description: El mismo precio en euros constantes de anio_base (IPCA de cada país).
+      - name: anio_base
+        description: Año de los euros constantes.
+
+  - name: luz_pobreza_energetica
+    description: >
+      Pobreza energética en Europa (Eurostat EU-SILC): % de la población que no puede
+      mantener la vivienda a una temperatura adecuada y % con retrasos en las facturas
+      de suministros, total y bajo el umbral de pobreza.
+    columns:
+      - name: anio
+        description: Año de la encuesta.
+        tests: [not_null]
+      - name: cod_pais
+        description: Código ISO2 del país.
+        tests: [not_null]
+      - name: pais
+        description: País en castellano.
+      - name: poblacion
+        description: Total o Bajo el umbral de pobreza.
+        tests: [not_null]
+      - name: no_calienta_pct
+        description: Porcentaje que no puede mantener la vivienda a una temperatura adecuada.
+      - name: retrasos_facturas_pct
+        description: Porcentaje con retrasos en el pago de facturas de suministros.

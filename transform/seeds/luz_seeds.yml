@@ -1,0 +1,29 @@
+version: 2
+
+seeds:
+  - name: luz_impuestos_tramos
+    description: >
+      Tipos del IVA y del impuesto especial sobre la electricidad (IEE) que pagan los
+      hogares, por tramos de fechas. Mantenido a mano a partir del BOE (Ley 37/1992,
+      Ley 26/2009, RDL 20/2012, Ley 66/1997, RDL 12/2021, 17/2021, 29/2021, 6/2022,
+      11/2022, 20/2022 y 8/2023). Revisado el 2026-11-16. tipo_si_precio_bajo_pct: IVA
+      que se aplica si el precio medio del mercado mayorista del mes anterior no supera
+      45 €/MWh (condición de las rebajas de 2021-2024, para potencias de hasta 10 kW).
+      Hay que añadir una fila cada vez que una norma cambie un tipo.
+    config:
+      column_types:
+        desde: date
+        hasta: date
+        impuesto: varchar
+        tipo_pct: double
+        tipo_si_precio_bajo_pct: double
+        norma: varchar
+        nota: varchar
+    columns:
+      - name: desde
+        tests: [not_null]
+      - name: impuesto
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['IVA', 'Impuesto especial sobre la electricidad']

@@ -1,0 +1,11 @@
+causa_cie,fenomeno,orden
+X30,Calor excesivo,1
+X31,Frío excesivo,2
+X32,Luz solar,10
+X33,Rayo,6
+X34,Terremoto,7
+X35,Erupción volcánica,8
+X36,"Alud, desprendimiento y otros movimientos de tierra",5
+X37,"Tormenta y temporal (ciclón, tornado, ventisca)",4
+X38,Inundación,3
+X39,Otras fuerzas de la naturaleza,9

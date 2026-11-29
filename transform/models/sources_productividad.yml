@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw_productividad
+    description: "Productividad y convergencia con Europa: Eurostat (contabilidad nacional y regional, demografía, estadísticas estructurales de empresas), OCDE (base de productividad) y Maddison Project, cargados por ingestion/productividad.py"
+    schema: raw
+    tables:
+      - name: productividad_eurostat_nacional
+        description: "Eurostat, formato largo (dataset, indicador, unidad, geo, anio, valor) para la UE-27, sus 27 miembros, Noruega y Suiza: nama_10_lp_ulc (productividad por hora y por ocupado en PPS e índice UE = 100, productividad real, horas por ocupado, ocupados por habitante, CLU, remuneración por asalariado), nama_10_pc (PIB por habitante en PPS), nama_10_gdp (PIB, FBCF, deflactor), nama_10_an6 (FBCF en propiedad intelectual) y demo_pjanind (peso de 0-14 y 65+ años)."
+      - name: productividad_eurostat_regional
+        description: "Eurostat, formato largo para España y sus 19 regiones NUTS 2 (y la UE-27 cuando existe): nama_10r_2gdp (PIB en PPS y euros, por habitante), nama_10r_2emhrw (miles de horas trabajadas), nama_10r_3empers (miles de ocupados), nama_10r_3popgdp (población media, miles) y demo_r_pjanaggr3 (población a 1 de enero total y de 15 a 64 años), desde 2000."
+      - name: productividad_sbs
+        description: "Eurostat sbs_sc_ovw: productividad aparente del trabajo (LABPRY_TEUR, miles de euros), personas ocupadas (EMP_NR) y valor añadido (AV_MEUR) por tamaño de empresa en la economía de mercado no financiera (B-S_X_O_S94), 2021-último, UE-27 y países de referencia."
+      - name: productividad_ocde
+        description: "OCDE, base de productividad (DSD_PDB@DF_PDB): PIB por hora y por ocupado, PIB por habitante, VAB por hora, horas medias y contabilidad del crecimiento (aportación de la intensidad de capital y de la productividad total de los factores) para el total de la economía, en formato largo por medida, unidad, precios y transformación."
+      - name: productividad_maddison
+        description: "Maddison Project Database 2023 (Universidad de Groningen, CC BY 4.0): PIB por habitante en dólares internacionales de 2011 y población (miles) desde 1850 para España y países de referencia (código ISO3)."

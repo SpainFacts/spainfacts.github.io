@@ -1,0 +1,53 @@
+cod_prov,provincia,litoral
+01,"Álava",false
+02,"Albacete",false
+03,"Alicante",true
+04,"Almería",true
+05,"Ávila",false
+06,"Badajoz",false
+07,"Illes Balears",true
+08,"Barcelona",true
+09,"Burgos",false
+10,"Cáceres",false
+11,"Cádiz",true
+12,"Castellón",true
+13,"Ciudad Real",false
+14,"Córdoba",false
+15,"A Coruña",true
+16,"Cuenca",false
+17,"Girona",true
+18,"Granada",true
+19,"Guadalajara",false
+20,"Gipuzkoa",true
+21,"Huelva",true
+22,"Huesca",false
+23,"Jaén",false
+24,"León",false
+25,"Lleida",false
+26,"La Rioja",false
+27,"Lugo",true
+28,"Madrid",false
+29,"Málaga",true
+30,"Murcia",true
+31,"Navarra",false
+32,"Ourense",false
+33,"Asturias",true
+34,"Palencia",false
+35,"Las Palmas",true
+36,"Pontevedra",true
+37,"Salamanca",false
+38,"Santa Cruz de Tenerife",true
+39,"Cantabria",true
+40,"Segovia",false
+41,"Sevilla",false
+42,"Soria",false
+43,"Tarragona",true
+44,"Teruel",false
+45,"Toledo",false
+46,"Valencia",true
+47,"Valladolid",false
+48,"Bizkaia",true
+49,"Zamora",false
+50,"Zaragoza",false
+51,"Ceuta",true
+52,"Melilla",true

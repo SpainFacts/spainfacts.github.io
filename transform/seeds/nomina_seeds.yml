@@ -1,0 +1,84 @@
+version: 2
+
+seeds:
+  - name: nomina_irpf_escalas
+    description: >
+      Escalas de gravamen de la base liquidable general del IRPF, estatal (cod_ccaa 00) y
+      autonómicas de las 15 comunidades de régimen común, ejercicios 2022 a 2025. Una fila por
+      tramo: base desde la que se aplica el tipo (euros) y tipo (%). Generado con
+      `python -m ingestion.nomina --seed-escalas` desde el Manual práctico de Renta de la AEAT
+      (capítulo 15), que comprueba que la cuota acumulada de cada tramo cuadra. Valencia 2022 y
+      Extremadura 2023 cambiaron de escala a mitad de año: se usa la de «resto de
+      contribuyentes». Sin País Vasco y Navarra (régimen foral) ni Ceuta y Melilla. Revisado el
+      2026-11-16.
+    config:
+      column_types:
+        anio: integer
+        cod_ccaa: varchar
+        tramo: integer
+        base_desde_eur: double
+        tipo_pct: double
+        referencia: varchar
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: cod_ccaa
+        tests: [not_null]
+      - name: tipo_pct
+        tests: [not_null]
+
+  - name: nomina_irpf_parametros
+    description: >
+      Parámetros del IRPF y de la Seguridad Social que usa la calculadora de la nómina, por año
+      y ámbito (cod_ccaa 00 = estatal; 01-17 = comunidad cuando fija sus propios mínimos). Mínimo
+      del contribuyente y por descendientes (estatal y autonómicos, AEAT, Manual práctico de Renta,
+      cap. 14), otros gastos del trabajo y reducción por rendimientos del trabajo en tramos
+      (cap. 3, art. 20 Ley IRPF; importe - pendiente x (rendimiento neto - desde)), deducción por
+      rendimientos del trabajo de 2025 (DA 61.ª Ley IRPF) y bases mínima y máxima de cotización del
+      Régimen General (Órdenes de cotización, BOE). Si una comunidad no tiene fila de un mínimo,
+      se aplica el estatal. Revisado el 2026-11-16; se actualiza cada año con el Manual de Renta
+      (abril) y la Orden de cotización.
+    config:
+      column_types:
+        anio: integer
+        cod_ccaa: varchar
+        parametro: varchar
+        valor: double
+        unidad: varchar
+        referencia: varchar
+    columns:
+      - name: anio
+        tests: [not_null]
+      - name: parametro
+        tests: [not_null]
+      - name: valor
+        tests: [not_null]
+
+  - name: nomina_cotizaciones
+    description: >
+      Tipos de cotización a la Seguridad Social del Régimen General, empresa y trabajador, en %
+      de la base de cotización, por año, concepto y tipo de contrato (indefinido, temporal o
+      todos): contingencias comunes, desempleo, FOGASA, formación profesional, accidentes de
+      trabajo y enfermedades profesionales (tarifa de oficinas, 1 %), mecanismo de equidad
+      intergeneracional (desde 2023) y cotización adicional de solidaridad (desde 2025, por
+      tramos del salario sobre la base máxima: desde_x_base_maxima y hasta_x_base_maxima son
+      múltiplos de la base máxima). Fuente: Órdenes de cotización de cada año (BOE) y
+      disposiciones transitorias 42.ª y 43.ª de la LGSS. Revisado el 2026-11-16.
+    config:
+      column_types:
+        anio: integer
+        concepto: varchar
+        contrato: varchar
+        tipo_empresa_pct: double
+        tipo_trabajador_pct: double
+        desde_x_base_maxima: double
+        hasta_x_base_maxima: double
+        referencia: varchar
+    columns:
+      - name: concepto
+        tests: [not_null]
+      - name: contrato
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['todos', 'indefinido', 'temporal']

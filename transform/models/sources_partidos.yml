@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: raw_partidos
+    description: "Financiación de los partidos políticos: subvenciones estatales publicadas en el BOE (Ministerio del Interior) y cuadros resumen de los informes de fiscalización del Tribunal de Cuentas, cargados por ingestion/partidos.py"
+    schema: raw
+    tables:
+      - name: partidos_boe_subvenciones
+        description: >
+          Ministerio del Interior (resoluciones trimestrales en la sección III del BOE): subvención
+          estatal anual abonada a cada formación con representación en el Congreso, para gastos de
+          funcionamiento ordinario (desde 1995 con texto en el BOE) y para gastos de seguridad
+          (desde el tercer trimestre de 2006). Una fila por resolución y formación; importe en euros
+          (las de pesetas, hasta 2001, convertidas a 166,386 pesetas por euro). No hay resoluciones
+          publicadas entre el segundo trimestre de 2004 y el segundo de 2006.
+      - name: partidos_tcu_cuadros
+        description: >
+          Tribunal de Cuentas, informes de fiscalización de los estados contables de los partidos
+          políticos (ejercicios 2007 a 2020): cada importe de los cuadros resumen por formación
+          (recursos públicos, recursos privados, subvenciones electorales, deuda), con su informe,
+          página, número de columna y cabecera tal como salen del PDF. El concepto de cada columna
+          se fija en el seed partidos_tcu_columnas.

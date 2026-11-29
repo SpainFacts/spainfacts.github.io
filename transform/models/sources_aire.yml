@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: raw_aire
+    description: "Calidad del aire (EEA: estadísticas anuales por estación, AirBase y carga de enfermedad) y emisiones de contaminantes atmosféricos (Eurostat env_air_emis), cargados por ingestion/aire.py"
+    schema: raw
+    tables:
+      - name: aire_ereporting
+        description: "EEA, AQ e-Reporting (servicio AQ_Statistics_WM): estadísticas anuales calculadas por la EEA para cada punto de muestreo de las estaciones españolas, 2013-año en curso. NO2, PM10, PM2.5 y O3; media anual, días y horas de superación. Una fila por punto de muestreo, métrica, año y régimen de evaluación (hay repeticiones)."
+      - name: aire_airbase
+        description: "EEA, AirBase v8: estadísticas anuales por estación española hasta 2012 (media anual de NO2, PM10 y PM2.5, horas de NO2 > 200, días de PM10 > 50, días de O3 > 120)."
+      - name: aire_salud_paises
+        description: "EEA, carga de enfermedad de la contaminación (escenario guías OMS 2021): muertes atribuibles por todas las causas a PM2.5, NO2 y O3 y concentración media ponderada por población, por país y agregados europeos, 2005-2023."
+      - name: aire_salud_nuts
+        description: "EEA, carga de enfermedad de la contaminación: lo mismo que aire_salud_paises por región NUTS3 de España (provincias e islas), 2005-2023."
+      - name: aire_salud_ciudades
+        description: "EEA, carga de enfermedad de la contaminación por ciudad (Urban Audit, límite municipal LAU): muertes atribuibles y concentración ponderada por población, 2005-2023, ciudades europeas."
+      - name: aire_emisiones_sectores
+        description: "Eurostat env_air_emis: emisiones de España de NOx, PM2,5, SOx, NH3 y COVNM en toneladas por sector NFR, desde 1990."
+      - name: aire_emisiones_paises
+        description: "Eurostat env_air_emis: total nacional de cumplimiento (NFR_TOT_NAT_C) de NOx, PM2,5, SOx, NH3 y COVNM en toneladas, todos los países."

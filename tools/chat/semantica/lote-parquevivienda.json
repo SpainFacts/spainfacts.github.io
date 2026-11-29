@@ -1,0 +1,559 @@
+[
+  {
+    "tabla": "parquevivienda_parque",
+    "usar": true,
+    "tema": "Cuántas viviendas hay en España, cada comunidad y cada provincia, por habitante y por hogar, y cuántas no son residencia habitual",
+    "preguntas": [
+      "¿Cuántas viviendas hay en España?",
+      "¿Cuántas viviendas hay por cada 1.000 habitantes en Galicia?",
+      "¿Qué provincia tiene más viviendas por habitante?",
+      "¿Cómo ha evolucionado el número de viviendas por hogar?"
+    ],
+    "medidas": [
+      {
+        "columna": "viviendas_por_1000_hab",
+        "nombre": "viviendas por cada 1.000 habitantes",
+        "unidad": "por cada 1.000 habitantes",
+        "tipo": "tasa",
+        "principal": true
+      },
+      {
+        "columna": "viviendas",
+        "nombre": "número de viviendas",
+        "unidad": "viviendas",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "principales",
+        "nombre": "viviendas principales (hogares)",
+        "unidad": "viviendas",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "no_principales",
+        "nombre": "viviendas no principales (segunda residencia, vacías y otras)",
+        "unidad": "viviendas",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "no_principales_pct",
+        "nombre": "porcentaje de viviendas no principales",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "no_principales_por_1000_hab",
+        "nombre": "viviendas no principales por cada 1.000 habitantes",
+        "unidad": "por cada 1.000 habitantes",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "viviendas_por_hogar",
+        "nombre": "viviendas por hogar",
+        "unidad": "viviendas por hogar",
+        "tipo": "ratio"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa",
+        "provincia"
+      ],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": {
+        "columna": "nivel",
+        "valor": "pais"
+      }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Estimación del Ministerio de Vivienda a 31 de diciembre de cada año; el último año es provisional; Ceuta y Melilla no tienen fila propia."
+  },
+  {
+    "tabla": "parquevivienda_vacias",
+    "usar": true,
+    "tema": "Viviendas vacías y de uso esporádico según el consumo de luz en el Censo de 2021, por comunidad, provincia y municipio",
+    "preguntas": [
+      "¿Cuántas viviendas vacías hay en España?",
+      "¿Qué provincia tiene más viviendas vacías?",
+      "¿Qué porcentaje de viviendas está vacío en Ourense?",
+      "¿Cuántas viviendas de uso esporádico hay en mi municipio?"
+    ],
+    "medidas": [
+      {
+        "columna": "vacias_pct",
+        "nombre": "porcentaje de viviendas vacías",
+        "unidad": "%",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "vacias",
+        "nombre": "viviendas vacías",
+        "unidad": "viviendas",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "esporadicas",
+        "nombre": "viviendas de uso esporádico",
+        "unidad": "viviendas",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "esporadicas_pct",
+        "nombre": "porcentaje de viviendas de uso esporádico",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "bajo_consumo",
+        "nombre": "viviendas con bajo consumo eléctrico",
+        "unidad": "viviendas",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "bajo_consumo_pct",
+        "nombre": "porcentaje de viviendas con bajo consumo",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "viviendas",
+        "nombre": "viviendas totales",
+        "unidad": "viviendas",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "vacias_por_1000_hab",
+        "nombre": "viviendas vacías por cada 1.000 habitantes",
+        "unidad": "por cada 1.000 habitantes",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "viviendas_por_1000_hab",
+        "nombre": "viviendas por cada 1.000 habitantes",
+        "unidad": "por cada 1.000 habitantes",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "mediana_consumo_kwh",
+        "nombre": "consumo eléctrico mediano de las viviendas",
+        "unidad": "kWh al año",
+        "tipo": "media"
+      },
+      {
+        "columna": "vacias_2011_pct",
+        "nombre": "porcentaje de viviendas vacías en el Censo de 2011",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": null,
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa",
+        "provincia",
+        "municipio"
+      ],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": {
+        "columna": "nivel",
+        "valor": "pais"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "tramo_poblacion",
+        "nombre": "tamaño del municipio",
+        "total": null
+      }
+    ],
+    "filtros": [],
+    "notas": "Censo 2021 (1 de enero de 2021). Vacía = sin contrato de luz o consumo inferior al de un mes de una vivienda media del municipio. Solo los municipios que publica el INE uno a uno. El dato de 2011 se midió con otro método."
+  },
+  {
+    "tabla": "parquevivienda_censo",
+    "usar": true,
+    "tema": "Antigüedad de las viviendas y régimen de tenencia (propiedad o alquiler) según el Censo de 2021, por comunidad y provincia",
+    "preguntas": [
+      "¿Cuántas viviendas se construyeron antes de 1980?",
+      "¿Qué porcentaje de hogares vive de alquiler en Barcelona según el censo?",
+      "¿En qué provincia son más antiguas las viviendas?"
+    ],
+    "medidas": [
+      {
+        "columna": "viviendas_pct",
+        "nombre": "porcentaje de viviendas",
+        "unidad": "%",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "viviendas",
+        "nombre": "número de viviendas",
+        "unidad": "viviendas",
+        "tipo": "nivel"
+      }
+    ],
+    "tiempo": null,
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa",
+        "provincia"
+      ],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": {
+        "columna": "nivel",
+        "valor": "pais"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "variable",
+        "nombre": "variable",
+        "total": null,
+        "defecto": "Régimen de tenencia"
+      },
+      {
+        "columna": "categoria",
+        "nombre": "categoría (periodo de construcción o régimen)",
+        "total": null
+      }
+    ],
+    "filtros": [],
+    "notas": "Formato largo: filtrar siempre por variable. En tenencia, % de las viviendas principales; en año de construcción, % de todas las viviendas."
+  },
+  {
+    "tabla": "parquevivienda_tenencia",
+    "usar": true,
+    "tema": "Hogares que viven en propiedad (con o sin hipoteca), de alquiler o cedida en España desde 2004, por edad y nacionalidad",
+    "preguntas": [
+      "¿Qué porcentaje de hogares vive de alquiler en España?",
+      "¿Cuántos jóvenes tienen casa en propiedad?",
+      "¿Cómo ha cambiado la propiedad de la vivienda desde 2004?",
+      "¿Viven más de alquiler los hogares extranjeros?"
+    ],
+    "medidas": [
+      {
+        "columna": "hogares_pct",
+        "nombre": "porcentaje de hogares",
+        "unidad": "%",
+        "tipo": "porcentaje",
+        "principal": true
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": null,
+    "dimensiones": [
+      {
+        "columna": "dimension",
+        "nombre": "desglose",
+        "total": "Total"
+      },
+      {
+        "columna": "grupo",
+        "nombre": "grupo de edad o nacionalidad",
+        "total": "Total"
+      },
+      {
+        "columna": "regimen",
+        "nombre": "régimen de tenencia",
+        "total": null,
+        "defecto": "Propiedad"
+      }
+    ],
+    "filtros": [],
+    "notas": "INE, Encuesta de Condiciones de Vida. «Propiedad» es la suma de propiedad sin y con hipoteca: no sumarla con ellas."
+  },
+  {
+    "tabla": "parquevivienda_tenencia_ccaa",
+    "usar": true,
+    "tema": "Hogares en propiedad y de alquiler en cada comunidad autónoma desde 2004",
+    "preguntas": [
+      "¿En qué comunidad hay más hogares de alquiler?",
+      "¿Qué porcentaje de hogares de Madrid vive en propiedad?",
+      "¿Cómo ha evolucionado el alquiler en Cataluña?"
+    ],
+    "medidas": [
+      {
+        "columna": "hogares_pct",
+        "nombre": "porcentaje de hogares",
+        "unidad": "%",
+        "tipo": "porcentaje",
+        "principal": true
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa"
+      ],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": {
+        "columna": "nivel",
+        "valor": "pais"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "regimen",
+        "nombre": "régimen de tenencia",
+        "total": null,
+        "defecto": "Propiedad"
+      }
+    ],
+    "filtros": [],
+    "notas": "INE, Encuesta de Condiciones de Vida; muestra pequeña en Ceuta, Melilla y las comunidades poco pobladas. «Propiedad» es subtotal."
+  },
+  {
+    "tabla": "parquevivienda_ue",
+    "usar": true,
+    "tema": "Propiedad, alquiler, hacinamiento, coste excesivo de la vivienda y frío en casa en los países de Europa",
+    "preguntas": [
+      "¿Hay más propietarios de vivienda en España que en Alemania?",
+      "¿Qué porcentaje de españoles no puede mantener la casa caliente?",
+      "¿Cuánta gente dedica más del 40 % de su renta a la vivienda en la UE?",
+      "¿Qué país europeo tiene más hacinamiento?"
+    ],
+    "medidas": [
+      {
+        "columna": "valor_pct",
+        "nombre": "porcentaje de la población",
+        "unidad": "%",
+        "tipo": "porcentaje",
+        "principal": true
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "indicador",
+        "nombre": "indicador",
+        "total": null,
+        "defecto": "Propietarios"
+      },
+      {
+        "columna": "grupo",
+        "nombre": "grupo de renta",
+        "total": "Total"
+      }
+    ],
+    "filtros": [],
+    "notas": "Eurostat EU-SILC, % de personas (no de hogares). Sobrecarga = gasto en vivienda superior al 40 % de la renta disponible."
+  },
+  {
+    "tabla": "parquevivienda_hogares_viviendas",
+    "usar": true,
+    "tema": "Hogares que se crean cada año frente a viviendas que se terminan, por comunidad y provincia (elaboración propia)",
+    "preguntas": [
+      "¿Se construyen tantas viviendas como hogares se forman?",
+      "¿Cuántos hogares nuevos se crearon en 2024?",
+      "¿Cuántas viviendas se terminaron en Madrid frente a los hogares nuevos?"
+    ],
+    "medidas": [
+      {
+        "columna": "deficit_por_1000_hab",
+        "nombre": "hogares nuevos menos viviendas terminadas por cada 1.000 habitantes",
+        "unidad": "por cada 1.000 habitantes",
+        "tipo": "tasa",
+        "principal": true
+      },
+      {
+        "columna": "hogares_netos",
+        "nombre": "hogares netos creados",
+        "unidad": "hogares",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "viviendas_terminadas",
+        "nombre": "viviendas terminadas (libres y protegidas)",
+        "unidad": "viviendas",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "terminadas_libres",
+        "nombre": "viviendas libres terminadas",
+        "unidad": "viviendas",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "terminadas_protegidas",
+        "nombre": "viviendas protegidas terminadas (calificaciones definitivas)",
+        "unidad": "viviendas",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "deficit",
+        "nombre": "hogares nuevos menos viviendas terminadas",
+        "unidad": "viviendas",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "hogares_netos_por_1000_hab",
+        "nombre": "hogares netos creados por cada 1.000 habitantes",
+        "unidad": "por cada 1.000 habitantes",
+        "tipo": "tasa"
+      },
+      {
+        "columna": "viviendas_terminadas_por_1000_hab",
+        "nombre": "viviendas terminadas por cada 1.000 habitantes",
+        "unidad": "por cada 1.000 habitantes",
+        "tipo": "tasa"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa",
+        "provincia"
+      ],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": {
+        "columna": "nivel",
+        "valor": "pais"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "fuente_hogares",
+        "nombre": "fuente de los hogares",
+        "total": null
+      }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia. Hogares de la ECH hasta 2020 y de la ECP desde 2021 (cambio de método entre ambas)."
+  },
+  {
+    "tabla": "parquevivienda_deficit",
+    "usar": true,
+    "tema": "Déficit de vivienda acumulado por provincia: hogares creados menos viviendas terminadas y viviendas vacías por hogar nuevo (elaboración propia)",
+    "preguntas": [
+      "¿Qué provincias tienen más déficit de vivienda?",
+      "¿Cuántas viviendas vacías hay por cada hogar nuevo en Soria?",
+      "¿Faltan viviendas en las provincias más caras?"
+    ],
+    "medidas": [
+      {
+        "columna": "deficit_por_1000_hab",
+        "nombre": "hogares nuevos menos viviendas terminadas por cada 1.000 habitantes",
+        "unidad": "por cada 1.000 habitantes",
+        "tipo": "tasa",
+        "principal": true
+      },
+      {
+        "columna": "deficit",
+        "nombre": "hogares nuevos menos viviendas terminadas",
+        "unidad": "viviendas",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "hogares_netos",
+        "nombre": "hogares netos creados",
+        "unidad": "hogares",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "viviendas_terminadas",
+        "nombre": "viviendas terminadas",
+        "unidad": "viviendas",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "viviendas_por_hogar_nuevo",
+        "nombre": "viviendas terminadas por cada hogar nuevo",
+        "unidad": "viviendas por hogar",
+        "tipo": "ratio"
+      },
+      {
+        "columna": "vacias_por_hogar_nuevo",
+        "nombre": "viviendas vacías en 2021 por cada hogar nuevo desde 2021",
+        "unidad": "viviendas por hogar",
+        "tipo": "ratio"
+      },
+      {
+        "columna": "alquiler_m2_mediana",
+        "nombre": "alquiler mediano por metro cuadrado",
+        "unidad": "€/m² al mes",
+        "tipo": "precio"
+      }
+    ],
+    "tiempo": null,
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa",
+        "provincia"
+      ],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": {
+        "columna": "nivel",
+        "valor": "pais"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "periodo",
+        "nombre": "periodo acumulado",
+        "total": null,
+        "defecto": "2015-2025"
+      },
+      {
+        "columna": "grupo",
+        "nombre": "grupo de provincias",
+        "total": null
+      }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia; filtrar por periodo (2015-2020, 2021-último año o 2015-último año); vacías por hogar nuevo solo en el periodo desde 2021."
+  }
+]

@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw_genero
+    description: "Igualdad y violencia de género: Eurostat, EIGE, INE y Delegación del Gobierno contra la Violencia de Género (DGVG), cargados por ingestion/genero.py"
+    schema: raw
+    tables:
+      - name: genero_eurostat
+        description: "Eurostat (formato largo): brecha salarial sin ajustar (earn_gr_gpgr2, ...ag, ...wt), brecha de pensiones (ilc_pnp13), empleo 20-64 (lfsi_emp_a), paro 15-74 (une_rt_a), parcialidad (lfsa_eppga), parcialidad e inactividad por cuidados (lfsa_epgar, lfsa_igar), mujeres en parlamentos y gobiernos (sdg_05_50), titulados superiores por campo (educ_uoe_grad02), víctimas de homicidio por relación con el autor (crim_hom_vrel) y encuesta de violencia de género 2021 (gbv_ipv_type)."
+      - name: genero_eige
+        description: "EIGE Gender Statistics Database: índice de igualdad de género por dominio (index_scores) y mujeres en la toma de decisiones (wmid_comp consejos de grandes cotizadas, wmid_locpol alcaldías y concejos, wmid_region parlamentos y gobiernos autonómicos)."
+      - name: genero_ine
+        description: "INE Tempus: Encuesta de Estructura Salarial (28186, 28187, 28189, 28191, 30046) y Estadística de Violencia Doméstica y de Género (28289, 28290, 28292, 28293, 28196), en formato largo con sexo, territorio, rol, estadístico y grupo."
+      - name: genero_vm_fichas
+        description: "DGVG: fichas estadísticas de víctimas mortales por violencia de género (mujeres desde 2012 y menores desde 2013), versión revisada más reciente de cada año: total, por comunidad, con denuncia previa, nacidas en el extranjero, huérfanos menores y menores asesinados."
+      - name: genero_vm_historico
+        description: "DGVG, Boletín Estadístico Anual 2013: mujeres asesinadas por su pareja o expareja por comunidad y provincia, 2003-2013."
+      - name: genero_bea_anexo
+        description: "DGVG, anexos territoriales de los Boletines Estadísticos Anuales 2013-2024: mujeres de 15 y más años, denuncias, órdenes de protección (incoadas, adoptadas, denegadas, inadmitidas), casos activos VioGén, dispositivos telemáticos, llamadas al 016 acumuladas, ATENPRO y víctimas mortales, por España, comunidad y provincia."

@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: raw_digital
+    description: "Internet, banda ancha y brecha digital: cobertura (Secretaría de Estado de Telecomunicaciones), encuesta TIC (Eurostat), Década Digital (Comisión Europea), suscripciones (OCDE) y mercado de telecomunicaciones (CNMC), cargados por ingestion/digital.py"
+    schema: raw
+    tables:
+      - name: digital_cobertura_municipios
+        description: "Cobertura de banda ancha por municipio (código INE de 5 cifras), periodo y tecnología (ftth, hfc, mbps30, mbps100, gbps1, movil_4g, movil_5g), en proporción 0-1. Libros «Cobertura_BA_España_2013-2020» (hoja Municipio) y «2021-2024» (hoja Municipio_%viviendas) de la Secretaría de Estado de Telecomunicaciones e Infraestructuras Digitales."
+      - name: digital_cobertura_territorios
+        description: "Cobertura de banda ancha oficial por provincia, comunidad y España (hojas Provincia, CCAA y Nacional de los mismos libros), en proporción 0-1, con el código INE asignado por nombre."
+      - name: digital_eurostat_personas
+        description: "Eurostat, encuesta TIC en hogares: % de personas de cada grupo (edad, renta, estudios, grado de urbanización, sexo) que usan internet, lo usan a diario, nunca, compran en línea, tienen competencias digitales básicas o se relacionan con la administración por internet, y % de hogares con acceso a internet; países de la UE-27 y media UE-27."
+      - name: digital_eurostat_regiones
+        description: "Eurostat, encuesta TIC en hogares por región NUTS 2 de España (isoc_r_iuse_i, isoc_r_blt12_i, isoc_r_gov_i, isoc_r_iacc_h), % de personas de 16 a 74 años o de hogares."
+      - name: digital_eurostat_empresas
+        description: "Eurostat, encuesta TIC en empresas: % de empresas que usan inteligencia artificial (isoc_eb_ai), nube de pago (isoc_cicce_use) y venden por comercio electrónico (isoc_ec_eseln2), por tamaño, países de la UE-27."
+      - name: digital_desi
+        description: "Comisión Europea, Década Digital (DESI): cobertura de fibra hasta el hogar (FTTP), redes de muy alta capacidad (VHCN) y 5G, % de hogares totales y rurales, por país y edición."
+      - name: digital_ocde_suscripciones
+        description: "OCDE, Broadband database: suscripciones de banda ancha fija por tecnología y móvil por 100 habitantes y reparto de la fija por tecnología, por país y año."
+      - name: digital_cnmc_mensual
+        description: "CNMC, CNMCData «Telecomunicaciones Mensual» (ds_24495_1): líneas por servicio, operador, tecnología y contrato, y portabilidades importadas y exportadas por operador, mes a mes desde 2007 (sin los servicios mayoristas)."
+      - name: digital_cnmc_provincias
+        description: "CNMC, CNMCData «Telecomunicaciones Geográfico» (ds_24375_1): líneas de banda ancha fija por provincia, operador y tecnología y líneas de telefonía, por año desde 2007."
+      - name: digital_cnmc_anual
+        description: "CNMC, CNMCData «Telecomunicaciones Anual Datos Generales» (ds_24233_1): ingresos del sector por tipo de servicio e inversión en infraestructuras por operador, millones de euros corrientes."

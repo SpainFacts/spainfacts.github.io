@@ -1,0 +1,326 @@
+version: 2
+
+models:
+  - name: stg_habitos_ine
+    description: >
+      Staging de las encuestas de salud del INE (2006-2023): sexo, edad, grupo de estudios
+      (básico e inferior, intermedio, superior), código INE de comunidad y categoría normalizados.
+      Valores en miles de personas.
+    columns:
+      - name: edicion
+        description: Año de la edición de la encuesta.
+        tests: [not_null]
+      - name: encuesta
+        description: ENSE, EESE o ESdE.
+      - name: indicador
+        description: tabaco o imc.
+      - name: corte
+        description: ccaa o estudios.
+      - name: sexo
+        description: Ambos sexos, Hombres o Mujeres.
+        tests: [not_null]
+      - name: edad
+        description: Grupo de edad de la tabla (Total si no hay corte por edad).
+      - name: nivel_estudios
+        description: Grupo de estudios agregado (Total si la tabla es por comunidad).
+      - name: cod_ccaa
+        description: Código INE de la comunidad (00 = España).
+      - name: categoria
+        description: total, no_consta, fumador_diario, obesidad, sobrepeso u otra.
+      - name: miles
+        description: Miles de personas.
+
+  - name: habitos_factores_ccaa
+    description: >
+      Fumadores diarios y obesidad de los adultos en España y por comunidad autónoma, por sexo,
+      en cada edición de las encuestas de salud del INE (ENSE 2006, 2011, 2017; EESE 2009, 2014,
+      2020; ESdE 2023). Porcentaje sobre la población con respuesta. Tabaco: 15 años o más (16 en
+      2006 y 2009); IMC: 18 años o más, con peso y talla declarados.
+    columns:
+      - name: anio
+        description: Año de la edición de la encuesta (la de 2023 se recogió entre sept. 2023 y ago. 2024).
+        tests: [not_null]
+      - name: encuesta
+        description: ENSE (Encuesta Nacional de Salud), EESE (Encuesta Europea de Salud en España) o ESdE (Encuesta de Salud de España).
+      - name: nivel
+        description: pais o ccaa.
+        tests: [not_null]
+      - name: cod
+        description: Código INE (00 España, 01-19 comunidades).
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio (mother.territorios).
+        tests: [not_null]
+      - name: sexo
+        description: Ambos sexos, Hombres o Mujeres.
+        tests: [not_null]
+      - name: fumadores_diarios_pct
+        description: Porcentaje de la población de 15 años o más que fuma a diario.
+      - name: obesidad_pct
+        description: Porcentaje de adultos con obesidad (índice de masa corporal de 30 o más).
+      - name: sobrepeso_pct
+        description: Porcentaje de adultos con sobrepeso (IMC de 25 a menos de 30), sin contar la obesidad.
+      - name: exceso_peso_pct
+        description: Sobrepeso más obesidad (IMC de 25 o más), en porcentaje.
+
+  - name: habitos_factores_estudios
+    description: >
+      Fumadores diarios y obesidad por nivel de estudios, sexo y edad en las encuestas de salud
+      del INE (2009-2023). Los niveles de 2009 y 2011 se agrupan en los tres que el INE usa desde
+      2014.
+    columns:
+      - name: anio
+        description: Año de la edición.
+        tests: [not_null]
+      - name: encuesta
+        description: ENSE, EESE o ESdE.
+      - name: sexo
+        description: Ambos sexos, Hombres o Mujeres.
+        tests: [not_null]
+      - name: edad
+        description: Total (15 o más para el tabaco, 18 o más para el IMC) o De 25 a 64 años (desde 2011).
+        tests: [not_null]
+      - name: nivel_estudios
+        description: Total, Básico e inferior, Intermedio o Superior.
+        tests: [not_null]
+      - name: estudios_orden
+        description: Orden para gráficas (0 total, 1 básico, 2 intermedio, 3 superior).
+      - name: fumadores_diarios_pct
+        description: Porcentaje que fuma a diario.
+      - name: obesidad_pct
+        description: Porcentaje con obesidad (IMC 30 o más).
+
+  - name: habitos_gradiente_social
+    description: >
+      Elaboración propia. Gradiente social del tabaco y la obesidad en España: cociente y
+      diferencia entre el porcentaje de quienes tienen estudios básicos o inferiores y el de
+      quienes tienen estudios superiores, por edición de las encuestas de salud del INE, sexo y
+      edad. Método en docs/elaboracion-propia/habitos.md.
+    columns:
+      - name: anio
+        description: Año de la edición.
+        tests: [not_null]
+      - name: encuesta
+        description: ENSE, EESE o ESdE.
+      - name: sexo
+        description: Ambos sexos, Hombres o Mujeres.
+        tests: [not_null]
+      - name: edad
+        description: Total o De 25 a 64 años (recomendado para comparar, porque los mayores tienen menos estudios).
+        tests: [not_null]
+      - name: indicador
+        description: tabaco u obesidad.
+        tests: [not_null]
+      - name: indicador_nombre
+        description: Fumadores diarios u Obesidad.
+      - name: basico_pct
+        description: Porcentaje entre quienes tienen estudios básicos o inferiores.
+      - name: superior_pct
+        description: Porcentaje entre quienes tienen estudios superiores.
+      - name: total_pct
+        description: Porcentaje en toda la población del grupo de sexo y edad.
+      - name: cociente_basico_superior
+        description: basico_pct / superior_pct (1 = sin diferencia; 2 = el doble entre los de estudios básicos).
+      - name: diferencia_pp
+        description: basico_pct - superior_pct, en puntos porcentuales.
+
+  - name: habitos_factores_ue
+    description: >
+      Factores de riesgo y salud mental en la Encuesta Europea de Salud (EHIS, Eurostat; 2014 y
+      2019) por país, sexo, edad y nivel de estudios, y serie de obesidad de los adultos
+      (sdg_02_10, 2008-, indicador obesidad_serie). Formato largo: una fila por país, año,
+      indicador, sexo, edad y estudios.
+    columns:
+      - name: cod_pais
+        description: ISO 3166-1 alfa-2 (EU27_2020 la UE-27).
+        tests: [not_null]
+      - name: pais
+        description: Nombre en castellano.
+      - name: anio
+        description: Año de la oleada.
+        tests: [not_null]
+      - name: indicador
+        description: >
+          fumadores_diarios, fumadores, obesidad, exceso_peso, alcohol_diario, alcohol_semanal,
+          actividad_aerobica, fruta_verdura_5, sintomas_depresivos, depresion_mayor,
+          depresion_cronica u obesidad_serie.
+        tests: [not_null]
+      - name: indicador_nombre
+        description: Nombre del indicador.
+      - name: sexo
+        description: Ambos sexos, Hombres o Mujeres.
+      - name: cod_edad
+        description: Código de edad de Eurostat (TOTAL = 15 o más; Y_GE18; Y15-64; Y25-64, solo 2014; Y15-24; Y_GE65).
+      - name: edad
+        description: Grupo de edad.
+      - name: nivel_estudios
+        description: Total, Básico e inferior (ISCED 0-2), Intermedio (3-4) o Superior (5-8).
+      - name: estudios_orden
+        description: Orden de los niveles de estudios.
+      - name: valor_pct
+        description: Porcentaje de la población del grupo.
+
+  - name: habitos_drogas_consumo
+    description: >
+      Prevalencia de consumo de drogas en la población de 15 a 64 años por sustancia y periodo,
+      Encuesta sobre Alcohol y Drogas en España (EDADES, OEDA), 1995-2024.
+    columns:
+      - name: anio
+        description: Año de la encuesta.
+        tests: [not_null]
+      - name: sustancia
+        description: Sustancia tal como la nombra el OEDA (Tabaco, Alcohol, Cannabis, Cocaína en polvo, Hipnosedantes con o sin receta...).
+        tests: [not_null]
+      - name: periodo
+        description: Últimos 12 meses, Últimos 30 días o A diario (en los últimos 30 días).
+        tests: [not_null]
+      - name: periodo_orden
+        description: Orden del periodo.
+      - name: tipo
+        description: Legal, Medicamento o Ilegal.
+      - name: prevalencia_pct
+        description: Porcentaje de la población de 15 a 64 años que la consumió en el periodo.
+        tests: [not_null]
+
+  - name: habitos_drogas_muertes
+    description: >
+      Defunciones por reacción aguda tras el consumo de sustancias psicoactivas en España,
+      1983-2023 (OEDA), con la tasa por 100.000 habitantes.
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: fuente
+        description: Estimación nacional (OEDA) o Registro de defunciones del INE.
+        tests: [not_null]
+      - name: defunciones
+        description: Número de defunciones.
+      - name: defunciones_por_100k_hab
+        description: Defunciones por 100.000 habitantes (población de España).
+
+  - name: habitos_drogas_admisiones
+    description: >
+      Admisiones a tratamiento por abuso o dependencia de sustancias psicoactivas según la droga
+      principal, España 2019-2023 (OEDA), con la tasa por 100.000 habitantes.
+    columns:
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: droga
+        description: Droga principal por la que se admite a tratamiento.
+        tests: [not_null]
+      - name: es_grupo
+        description: Verdadero si la fila agrupa subtipos o es un total (no sumar con sus partes).
+      - name: es_total
+        description: Verdadero para Total drogas ilegales y Total drogas ilegales y alcohol.
+      - name: admisiones
+        description: Número de admisiones a tratamiento.
+      - name: admisiones_por_100k_hab
+        description: Admisiones por 100.000 habitantes.
+
+  - name: habitos_mortalidad_ue
+    description: >
+      Tasa de mortalidad estandarizada por edad (por 100.000 habitantes) por suicidio,
+      dependencia de drogas y trastornos por alcohol, por país y sexo (Eurostat hlth_cd_asdr2,
+      2011-).
+    columns:
+      - name: cod_pais
+        description: ISO 3166-1 alfa-2 (EU27_2020 la UE-27).
+        tests: [not_null]
+      - name: pais
+        description: Nombre en castellano.
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: causa
+        description: suicidio, drogas o alcohol.
+        tests: [not_null]
+      - name: causa_nombre
+        description: Nombre de la causa.
+      - name: sexo
+        description: Ambos sexos, Hombres o Mujeres.
+        tests: [not_null]
+      - name: tasa_estandarizada_por_100k_hab
+        description: Defunciones por 100.000 habitantes, estandarizadas con la población estándar europea.
+
+  - name: habitos_salud_mental_ue
+    description: >
+      Psiquiatras y altas hospitalarias por trastornos mentales por 100.000 habitantes, por país
+      (Eurostat hlth_rs_spec y hlth_co_disch2, hasta 2021).
+    columns:
+      - name: cod_pais
+        description: ISO 3166-1 alfa-2.
+        tests: [not_null]
+      - name: pais
+        description: Nombre en castellano.
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: indicador
+        description: psiquiatras, altas_trastornos_mentales, altas_alcohol, altas_drogas, altas_esquizofrenia o altas_trastornos_animo.
+        tests: [not_null]
+      - name: indicador_nombre
+        description: Nombre del indicador.
+      - name: valor_por_100k_hab
+        description: Valor por 100.000 habitantes.
+
+  - name: habitos_vacunacion_ue
+    description: Vacunación contra la gripe de los mayores de 65 años por país (Eurostat hlth_ps_immu, 2000-).
+    columns:
+      - name: cod_pais
+        description: ISO 3166-1 alfa-2.
+        tests: [not_null]
+      - name: pais
+        description: Nombre en castellano.
+      - name: anio
+        description: Año (de la campaña que empieza en otoño).
+        tests: [not_null]
+      - name: vacunados_gripe_65_pct
+        description: Porcentaje de la población de 65 años o más vacunada contra la gripe.
+
+  - name: habitos_ive_ue
+    description: >
+      Interrupciones voluntarias del embarazo por país y tasa por 1.000 mujeres de 15 a 44 años
+      (elaboración propia a partir de Eurostat demo_fabort y demo_pjangroup), 1990-.
+    columns:
+      - name: cod_pais
+        description: ISO 3166-1 alfa-2.
+        tests: [not_null]
+      - name: pais
+        description: Nombre en castellano.
+      - name: anio
+        description: Año.
+        tests: [not_null]
+      - name: ive
+        description: Abortos legales registrados (todas las edades).
+      - name: mujeres_15_44
+        description: Mujeres de 15 a 44 años a 1 de enero.
+      - name: ive_por_1000_mujeres_15_44
+        description: IVE por cada 1.000 mujeres de 15 a 44 años.
+
+  - name: habitos_ive_ccaa
+    description: >
+      Interrupción voluntaria del embarazo en España y por comunidad autónoma de residencia
+      (Ministerio de Sanidad): tasa por 1.000 mujeres de 15 a 44 años (2014-2024), número de IVE y
+      porcentaje realizado en centros públicos (España 2014-2024; comunidades 2023-2024,
+      elaboración propia).
+    columns:
+      - name: anio
+        description: Año de la intervención.
+        tests: [not_null]
+      - name: nivel
+        description: pais o ccaa.
+        tests: [not_null]
+      - name: cod
+        description: Código INE (00 España).
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del territorio.
+      - name: ive_por_1000_mujeres_15_44
+        description: Tasa del Ministerio por 1.000 mujeres residentes de 15 a 44 años (Ceuta y Melilla no tienen tasa propia).
+      - name: ive
+        description: Número de IVE de mujeres residentes.
+      - name: ive_centro_publico
+        description: IVE realizadas en centros públicos, hospitalarios o extrahospitalarios (2023-2024).
+      - name: centro_publico_pct
+        description: Porcentaje de IVE realizadas en centros públicos.

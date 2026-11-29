@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw_primaria
+    description: "Atención primaria: indicadores clave del SNS (INCLASNS), gasto sanitario público por función (EGSP), catálogo de centros de AP, médicos colegiados (INE) e indicadores europeos (Eurostat), cargados por ingestion/primaria.py"
+    schema: raw
+    tables:
+      - name: primaria_inclasns
+        description: "Ministerio de Sanidad, INCLASNS-BD (export/data): indicadores de recursos y actividad de la atención primaria (SIAP), urgencias hospitalarias y Barómetro Sanitario por comunidad y España, anuales; una fila por indicador, área y año (sexo total, todos los niveles educativos)."
+      - name: primaria_egsp_funcional
+        description: "Ministerio de Sanidad, EGSP (egspGastoReal.xls, tablas 3.4.01-3.4.17): gasto sanitario público consolidado de cada comunidad por clasificación funcional, miles de euros, 2002-último año (provisional = dos últimos años)."
+      - name: primaria_centros
+        description: "Ministerio de Sanidad, Catálogo de Centros de Atención Primaria del SNS (XLSX del último año): centros por provincia y tipo (centro de salud, consultorio local) y zonas básicas de salud de la provincia."
+      - name: primaria_colegiados_edad
+        description: "INE, Estadística de Profesionales Sanitarios Colegiados: médicos colegiados por comunidad, provincia de colegiación, edad y sexo (tablas 75013 = 2024 y 79766 = 2025)."
+      - name: primaria_colegiados_serie
+        description: "INE, Estadística de Profesionales Sanitarios Colegiados: serie nacional de médicos (30719) y enfermeros (30726) colegiados por sexo desde 1966."
+      - name: primaria_eurostat
+        description: "Eurostat: médicos generalistas (hlth_rs_physcat GEN_PRAC), médicos y enfermeras que ejercen (hlth_rs_prs2), consultas al médico por habitante (hlth_hc_phys) y necesidades médicas no cubiertas por lista de espera (hlth_silc_08), países UE-27 y media UE cuando existe."

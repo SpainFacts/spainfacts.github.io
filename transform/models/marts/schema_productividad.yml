@@ -1,0 +1,317 @@
+version: 2
+
+models:
+  - name: stg_productividad_nacional
+    description: "Eurostat (contabilidad nacional y demografía) por país (código Eurostat) y año, en ancho; intermedio de productividad_paises."
+    columns:
+      - name: geo
+        tests: [not_null]
+      - name: anio
+        tests: [not_null]
+
+  - name: productividad_paises
+    description: >
+      Productividad, horas, empleo, inversión y salarios por país europeo (UE-27, sus miembros,
+      Noruega y Suiza) y año desde 1995 (Eurostat: nama_10_lp_ulc, nama_10_pc, nama_10_gdp,
+      nama_10_an6 y demo_pjanind). Niveles en estándares de poder de compra (PPS) e índices
+      UE-27 = 100; productividad real con 1995 = 100; salarios y costes laborales unitarios con
+      2000 = 100.
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(cod_pais as varchar) || '|' || cast(anio as varchar)"
+    columns:
+      - name: cod_pais
+        description: "País (ISO 3166-1 alfa-2; EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano (paises_iso)."
+        tests: [not_null]
+      - name: es_ue
+        description: "Verdadero en la fila del agregado UE-27."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: pib_hab_pps
+        description: "PIB por habitante en PPS corrientes (nama_10_pc, CP_PPS_EU27_2020_HAB)."
+      - name: pib_hab_indice_ue
+        description: "PIB por habitante en PPS, índice UE-27 = 100."
+      - name: productividad_hora_pps
+        description: "PIB por hora trabajada en PPS corrientes (NLPR_HW)."
+      - name: productividad_hora_indice_ue
+        description: "PIB por hora trabajada en PPS, índice UE-27 = 100."
+      - name: productividad_ocupado_pps
+        description: "PIB por ocupado en PPS corrientes (NLPR_PER)."
+      - name: productividad_ocupado_indice_ue
+        description: "PIB por ocupado en PPS, índice UE-27 = 100."
+      - name: productividad_hora_real_i1995
+        description: "Productividad real por hora trabajada (volumen encadenado), 1995 = 100."
+      - name: productividad_ocupado_real_i1995
+        description: "Productividad real por ocupado, 1995 = 100."
+      - name: horas_ocupado
+        description: "Horas trabajadas al año por ocupado (HW_EMP)."
+      - name: horas_hab
+        description: "Horas trabajadas al año por habitante (HW_HAB)."
+      - name: ocupados_hab_pct
+        description: "Ocupados (contabilidad nacional, concepto interior) por 100 habitantes (EMP_HAB)."
+      - name: poblacion_15_64_pct
+        description: "Población de 15 a 64 años en % del total a 1 de enero (100 - PC_Y0_14 - PC_Y65_MAX)."
+      - name: tasa_empleo_15_64_pct
+        description: "Ocupados de contabilidad nacional por 100 personas de 15 a 64 años (no es la tasa de empleo de la EPA)."
+      - name: fbcf_pib_pct
+        description: "Formación bruta de capital fijo en % del PIB."
+      - name: propiedad_intelectual_pib_pct
+        description: "FBCF en productos de la propiedad intelectual (I+D, software, bases de datos, originales) en % del PIB."
+      - name: clu_nominal_i2000
+        description: "Coste laboral unitario nominal (por ocupado), 2000 = 100."
+      - name: remuneracion_nominal_i2000
+        description: "Remuneración por asalariado en euros corrientes, 2000 = 100."
+      - name: remuneracion_real_i2000
+        description: "Remuneración por asalariado deflactada con el IPCA del país, 2000 = 100."
+      - name: remuneracion_deflactor_pib_i2000
+        description: "Remuneración por asalariado deflactada con el deflactor del PIB, 2000 = 100."
+      - name: productividad_ocupado_real_i2000
+        description: "Productividad real por ocupado, 2000 = 100."
+      - name: remuneracion_asalariado_eur
+        description: "Remuneración por asalariado (sueldos y cotizaciones a cargo del empleador), euros corrientes."
+      - name: remuneracion_asalariado_eur_real
+        description: "Remuneración por asalariado en euros constantes del año base (IPCA del país)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: productividad_brecha
+    description: >
+      Elaboración propia. Descomposición de la brecha de PIB por habitante en PPS de España con
+      la UE-27, Alemania, Francia, Italia y Portugal en cuatro factores multiplicativos
+      (productividad por hora, horas por ocupado, tasa de empleo 15-64 y peso de la población
+      de 15 a 64 años), año a año desde 1995. Método en docs/elaboracion-propia/productividad.md.
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(anio as varchar) || '|' || cast(cod_pais_ref as varchar) || '|' || cast(orden as varchar)"
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_pais_ref
+        description: "País o agregado con el que se compara España (ISO 3166-1 alfa-2; EU27_2020)."
+        tests: [not_null]
+      - name: pais_ref
+        description: "Nombre del país de comparación."
+        tests: [not_null]
+      - name: orden
+        description: "Orden del factor (1-4)."
+        tests: [not_null]
+      - name: factor
+        description: "Factor: Productividad por hora, Horas por ocupado, Tasa de empleo (15-64), Peso de la población 15-64."
+        tests: [not_null]
+      - name: contribucion_pp
+        description: "Aportación del factor a la brecha, en puntos porcentuales; las cuatro suman brecha_pct."
+        tests: [not_null]
+      - name: log_puntos
+        description: "100 · ln(factor de España / factor del país de referencia)."
+      - name: brecha_pct
+        description: "Diferencia de PIB por habitante de España con el país de referencia, % (negativo = por debajo)."
+      - name: brecha_oficial_pct
+        description: "La misma diferencia con el PIB por habitante en PPS publicado (nama_10_pc), para comprobar."
+
+  - name: productividad_ccaa
+    description: >
+      PIB por habitante, productividad por hora y por ocupado, horas por ocupado, tasa de empleo
+      y peso de la población en edad de trabajar por comunidad autónoma (y España) y año desde
+      2000 (Eurostat, cuentas regionales NUTS 2 y demografía regional), en PPS, en % de la media
+      española y de la UE-27.
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(cod as varchar) || '|' || cast(anio as varchar)"
+    columns:
+      - name: nivel
+        description: "pais (España) o ccaa."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pais', 'ccaa']
+      - name: cod
+        description: "Código INE (00 España, 01-19 comunidades)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio (territorios)."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: pib_hab_pps
+        description: "PIB por habitante en PPS corrientes (nama_10r_2gdp)."
+      - name: pib_hab_indice_ue
+        description: "PIB por habitante en PPS, índice UE-27 = 100 (Eurostat)."
+      - name: pib_hab_indice_espana
+        description: "PIB por habitante en PPS en % de la media de España del mismo año."
+      - name: pib_hab_eur
+        description: "PIB por habitante en euros corrientes."
+      - name: pib_hab_eur_real
+        description: "PIB por habitante en euros constantes del año base (IPC de España)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+      - name: productividad_hora_pps
+        description: "PIB en PPS por hora trabajada."
+      - name: productividad_hora_indice_espana
+        description: "PIB por hora trabajada en % de la media de España."
+      - name: productividad_ocupado_pps
+        description: "PIB en PPS por ocupado."
+      - name: productividad_ocupado_indice_espana
+        description: "PIB por ocupado en % de la media de España."
+      - name: horas_ocupado
+        description: "Horas trabajadas al año por ocupado."
+      - name: ocupados_hab_pct
+        description: "Ocupados (por lugar de trabajo) por 100 habitantes (población media)."
+      - name: poblacion_15_64_pct
+        description: "Población de 15 a 64 años en % del total a 1 de enero."
+      - name: tasa_empleo_15_64_pct
+        description: "Ocupados por 100 personas de 15 a 64 años."
+      - name: ocupados_miles
+        description: "Ocupados, miles de personas (dato secundario)."
+      - name: poblacion_media_miles
+        description: "Población media anual, miles (dato secundario)."
+
+  - name: productividad_brecha_ccaa
+    description: >
+      Elaboración propia. Descomposición de la diferencia de PIB por habitante de cada comunidad
+      autónoma con la media de España en los mismos cuatro factores que productividad_brecha,
+      año a año desde 2000.
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(anio as varchar) || '|' || cast(cod_ccaa as varchar) || '|' || cast(orden as varchar)"
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_ccaa
+        description: "Código INE de la comunidad."
+        tests: [not_null]
+      - name: ccaa
+        description: "Nombre de la comunidad."
+        tests: [not_null]
+      - name: orden
+        description: "Orden del factor (1-4)."
+        tests: [not_null]
+      - name: factor
+        description: "Factor de la descomposición."
+        tests: [not_null]
+      - name: contribucion_pp
+        description: "Aportación del factor a la diferencia con España, puntos porcentuales; las cuatro suman brecha_pct."
+        tests: [not_null]
+      - name: log_puntos
+        description: "100 · ln(factor de la comunidad / factor de España)."
+      - name: brecha_pct
+        description: "Diferencia del PIB por habitante de la comunidad con la media española, %."
+
+  - name: productividad_ocde
+    description: >
+      Productividad del trabajo en dólares a paridad de poder adquisitivo y contabilidad del
+      crecimiento de la productividad por hora (intensidad de capital y productividad total de
+      los factores) por país y año (OCDE, base de productividad), con Estados Unidos, la UE-27 y
+      la OCDE.
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(cod_pais as varchar) || '|' || cast(anio as varchar)"
+    columns:
+      - name: cod_pais
+        description: "País (ISO 3166-1 alfa-2; EU27_2020, OECD)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: pib_hora_usd_ppa
+        description: "PIB por hora trabajada, dólares PPA corrientes."
+      - name: pib_hora_pct_eeuu
+        description: "PIB por hora trabajada en % del de Estados Unidos."
+      - name: pib_ocupado_usd_ppa
+        description: "PIB por ocupado, dólares PPA corrientes."
+      - name: pib_hab_usd_ppa
+        description: "PIB por habitante, dólares PPA corrientes."
+      - name: horas_ocupado
+        description: "Horas medias trabajadas al año por ocupado (OCDE)."
+      - name: crec_vab_hora_pct
+        description: "Crecimiento real del valor añadido por hora trabajada, %."
+      - name: aporte_capital_pp
+        description: "Aportación de la intensidad de capital al crecimiento de la productividad por hora, puntos porcentuales."
+      - name: aporte_capital_tic_pp
+        description: "Parte de la aportación del capital debida a activos TIC, puntos porcentuales."
+      - name: aporte_capital_no_tic_pp
+        description: "Parte de la aportación del capital debida a activos no TIC, puntos porcentuales."
+      - name: aporte_ptf_pp
+        description: "Aportación de la productividad total de los factores, puntos porcentuales."
+
+  - name: productividad_tamano_empresa
+    description: >
+      Productividad aparente del trabajo (valor añadido por persona ocupada), empleo y valor
+      añadido por tamaño de empresa y país en la economía de mercado no financiera (Eurostat
+      sbs_sc_ovw, 2021-último).
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(cod_pais as varchar) || '|' || cast(anio as varchar) || '|' || cast(tamano as varchar)"
+    columns:
+      - name: cod_pais
+        description: "País (ISO 3166-1 alfa-2; EU27_2020)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: tamano
+        description: "Tramo de personas ocupadas: De 0 a 9, De 10 a 19, De 20 a 49, De 50 a 249, 250 o más, Total."
+        tests: [not_null]
+      - name: orden
+        description: "Orden del tramo (1-6)."
+      - name: productividad_miles_eur
+        description: "Valor añadido por persona ocupada, miles de euros corrientes."
+      - name: productividad_miles_eur_real
+        description: "Lo mismo en miles de euros constantes del año base (IPCA del país)."
+      - name: anio_base
+        description: "Año de los euros constantes."
+      - name: productividad_pct_total
+        description: "Productividad del tramo en % de la de todas las empresas del país."
+      - name: ocupados
+        description: "Personas ocupadas."
+      - name: ocupados_pct
+        description: "Peso del tramo en el empleo del país, %."
+      - name: valor_anadido_meur
+        description: "Valor añadido al coste de los factores, millones de euros corrientes."
+      - name: valor_anadido_pct
+        description: "Peso del tramo en el valor añadido del país, %."
+
+  - name: productividad_largo
+    description: >
+      PIB por habitante en dólares internacionales de 2011 desde 1850 (Maddison Project Database
+      2023) para España y países de referencia, y el de España en % del de cada país.
+    tests:
+      - unique:
+          arguments:
+            column_name: "cast(cod_pais as varchar) || '|' || cast(anio as varchar)"
+    columns:
+      - name: cod_pais
+        description: "País (ISO 3166-1 alfa-2)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país."
+        tests: [not_null]
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: pib_hab_usd2011
+        description: "PIB por habitante, dólares internacionales de 2011 (PPA, precios constantes)."
+        tests: [not_null]
+      - name: poblacion_miles
+        description: "Población, miles."
+      - name: espana_pct
+        description: "PIB por habitante de España en % del de este país el mismo año."

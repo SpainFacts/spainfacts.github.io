@@ -240,6 +240,62 @@ This flow diagram shows where general government revenue comes from and which sp
             See the Pensions report →
         </a>
     </div>
+
+    <div class="p-4 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+        <h3 class="font-bold text-rose-900 dark:text-rose-300 mb-1"><span aria-hidden="true">💳</span> Public debt</h3>
+        <p class="text-xs text-rose-700 dark:text-rose-400 mb-2">How much each inhabitant owes, who holds the debt, what interest costs and the risk premium.</p>
+        <a href="/en/cuentas-publicas/deuda" class="text-xs font-bold text-rose-700 dark:text-rose-300 hover:underline">
+            See the report →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800">
+        <h3 class="font-bold text-indigo-900 dark:text-indigo-300 mb-1"><span aria-hidden="true">🧾</span> Taxes: who pays and how much</h3>
+        <p class="text-xs text-indigo-700 dark:text-indigo-400 mb-2">Who pays income tax by decile, returns with no tax due, average rate by income, revenue by tax, tax burden and tax wedge vs the EU and the OECD.</p>
+        <a href="/en/cuentas-publicas/impuestos" class="text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:underline">
+            See the report →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+        <h3 class="font-bold text-emerald-900 dark:text-emerald-300 mb-1"><span aria-hidden="true">💶</span> Your payslip and your taxes</h3>
+        <p class="text-xs text-emerald-700 dark:text-emerald-400 mb-2">Calculator: what your salary costs your employer, what you pay in contributions, income tax and VAT, what you keep and what it funds.</p>
+        <a href="/en/cuentas-publicas/tu-nomina" class="text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:underline">
+            See the report →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+        <h3 class="font-bold text-sky-900 dark:text-sky-300 mb-1"><span aria-hidden="true">🧩</span> Regional financing</h3>
+        <p class="text-xs text-sky-700 dark:text-sky-400 mb-2">How much each region receives from the financing system per adjusted inhabitant in real euros, what each fund contributes, advance payments, fiscal balances and the case of the Basque Country and Navarre.</p>
+        <a href="/en/cuentas-publicas/financiacion-autonomica" class="text-xs font-bold text-sky-700 dark:text-sky-300 hover:underline">
+            See the report →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800">
+        <h3 class="font-bold text-orange-900 dark:text-orange-300 mb-1"><span aria-hidden="true">🛡️</span> Defence</h3>
+        <p class="text-xs text-orange-700 dark:text-orange-400 mb-2">Defence spending, NATO's 2% target, budget versus actual spending and arms exports.</p>
+        <a href="/en/cuentas-publicas/defensa" class="text-xs font-bold text-orange-700 dark:text-orange-300 hover:underline">
+            See the report →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800">
+        <h3 class="font-bold text-cyan-900 dark:text-cyan-300 mb-1"><span aria-hidden="true">🇪🇺</span> Spain and EU money</h3>
+        <p class="text-xs text-cyan-700 dark:text-cyan-400 mb-2">What Spain pays into and receives from the EU budget, Next Generation funds and absorption of cohesion funds.</p>
+        <a href="/en/cuentas-publicas/fondos-europeos" class="text-xs font-bold text-cyan-700 dark:text-cyan-300 hover:underline">
+            See the report →
+        </a>
+    </div>
+
+    <div class="p-4 rounded-lg bg-lime-50 dark:bg-lime-950/40 border border-lime-200 dark:border-lime-800">
+        <h3 class="font-bold text-lime-900 dark:text-lime-300 mb-1"><span aria-hidden="true">🧾</span> Spain's balance sheet</h3>
+        <p class="text-xs text-lime-700 dark:text-lime-400 mb-2">What the public sector owns and owes: net worth, infrastructure, net investment, guarantees, accrued pensions and the Reserve Fund, per resident.</p>
+        <a href="/en/cuentas-publicas/balance-del-estado" class="text-xs font-bold text-lime-700 dark:text-lime-300 hover:underline">
+            See the report →
+        </a>
+    </div>
 </Grid>
 
 ---

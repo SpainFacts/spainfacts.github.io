@@ -1,0 +1,45 @@
+version: 2
+
+seeds:
+  - name: residuos_objetivos_municipales
+    description: >
+      Objetivos legales de gestión de los residuos municipales (revisado a mano el 16-11-2026):
+      preparación para la reutilización y reciclado del 55 % en 2025, 60 % en 2030 y 65 % en
+      2035 (Directiva (UE) 2018/851, que modifica la Directiva 2008/98/CE; Ley 7/2022 de
+      residuos y suelos contaminados) y vertido de como máximo el 10 % de los residuos
+      municipales generados en 2035 (Directiva (UE) 2018/850; Real Decreto 646/2020).
+      Actualizar si cambia la normativa.
+    config:
+      column_types: {indicador: varchar, anio_objetivo: integer, valor_pct: double, sentido: varchar, norma: varchar}
+    columns:
+      - name: indicador
+        description: "reciclaje (preparación para la reutilización y reciclado, % de lo generado) o vertedero (% de lo generado que va a vertedero)."
+      - name: anio_objetivo
+        description: "Año en que debe alcanzarse."
+      - name: valor_pct
+        description: "Valor del objetivo en % de los residuos municipales generados."
+      - name: sentido
+        description: "minimo (hay que llegar o superar) o maximo (no hay que pasar)."
+      - name: norma
+        description: "Norma que lo fija."
+  - name: residuos_objetivos_envases
+    description: >
+      Objetivos mínimos de reciclado de residuos de envases por material para 2025 y 2030
+      (Directiva (UE) 2018/852, que modifica la Directiva 94/62/CE, art. 6; Real Decreto
+      1055/2022 de envases), revisado a mano el 16-11-2026. El metal no tiene un objetivo
+      único: la directiva fija 70 % / 80 % para metales férreos y 50 % / 60 % para el
+      aluminio, por eso va vacío. cod_material es el código de residuo de Eurostat (env_waspac).
+    config:
+      column_types: {cod_material: varchar, material: varchar, orden: integer, objetivo_2025_pct: double, objetivo_2030_pct: double}
+    columns:
+      - name: cod_material
+        description: "Código de Eurostat del material de envase (W1501 todos)."
+        tests: [not_null, unique]
+      - name: material
+        description: "Nombre del material en castellano."
+      - name: orden
+        description: "Orden de presentación."
+      - name: objetivo_2025_pct
+        description: "Objetivo mínimo de reciclado en 2025 (% del peso generado)."
+      - name: objetivo_2030_pct
+        description: "Objetivo mínimo de reciclado en 2030 (% del peso generado)."

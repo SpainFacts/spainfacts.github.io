@@ -1,0 +1,173 @@
+[
+  {
+    "tabla": "defensa_gasto_paises",
+    "usar": true,
+    "tema": "Gasto en defensa de cada aliado de la OTAN en % del PIB, por habitante, por categorías y número de militares, desde 2014",
+    "preguntas": ["¿Qué país de la OTAN gasta más en defensa sobre su PIB?", "¿Cuántos aliados llegan al 2 % del PIB en defensa?", "¿Qué parte del gasto en defensa dedica Alemania a equipamiento?", "¿Cuántos militares por habitante tiene Francia?"],
+    "medidas": [
+      { "columna": "gasto_pib_pct", "nombre": "gasto en defensa en % del PIB", "unidad": "% del PIB", "tipo": "porcentaje", "principal": true },
+      { "columna": "gasto_hab_usd", "nombre": "gasto en defensa por habitante", "unidad": "dólares de 2021", "tipo": "ratio" },
+      { "columna": "gasto_musd", "nombre": "gasto en defensa", "unidad": "millones de dólares corrientes", "tipo": "flujo" },
+      { "columna": "variacion_real_pct", "nombre": "variación real del gasto en defensa", "unidad": "%", "tipo": "tasa" },
+      { "columna": "equipo_pct", "nombre": "parte del gasto en equipamiento e I+D", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "personal_pct", "nombre": "parte del gasto en personal", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "infraestructura_pct", "nombre": "parte del gasto en infraestructura", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "otros_pct", "nombre": "parte del gasto en operaciones, mantenimiento y otros", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "militares_miles", "nombre": "efectivos militares", "unidad": "miles de personas", "tipo": "nivel" },
+      { "columna": "militares_por_1000_hab", "nombre": "militares por cada 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "ratio" },
+      { "columna": "puesto_pib", "nombre": "puesto entre los aliados por gasto sobre el PIB", "unidad": "puesto", "tipo": "indice" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Datos que cada aliado declara a la OTAN (edición más reciente del informe Defence Expenditure of NATO Countries); los dos últimos años son estimaciones (es_estimacion). Filas OTAN (total) y OTAN: Europa y Canadá son agregados (es_agregado); es_aliado indica si el país era miembro ese año."
+  },
+  {
+    "tabla": "defensa_espana_objetivo",
+    "usar": true,
+    "tema": "Gasto en defensa de España según la OTAN en euros por habitante descontada la inflación, y lo que le falta para el 2 % y el 3,5 % del PIB",
+    "preguntas": ["¿Cuánto gasta España en defensa por habitante?", "¿Cuánto le falta a España para llegar al 2 % del PIB en defensa?", "¿Cuántos militares tiene España?", "¿Cuánto dinero haría falta para llegar al 3,5 % del PIB en defensa?"],
+    "medidas": [
+      { "columna": "gasto_pib_pct", "nombre": "gasto en defensa en % del PIB", "unidad": "% del PIB", "tipo": "porcentaje", "principal": true },
+      { "columna": "gasto_meur", "nombre": "gasto en defensa", "unidad": "millones de €", "tipo": "flujo", "real": "gasto_meur_real" },
+      { "columna": "gasto_meur_real", "nombre": "gasto en defensa descontada la inflación", "unidad": "millones de € constantes", "tipo": "flujo" },
+      { "columna": "gasto_eur_hab_real", "nombre": "gasto en defensa por habitante descontada la inflación", "unidad": "€ constantes", "tipo": "ratio" },
+      { "columna": "brecha_2pct_meur_real", "nombre": "gasto que faltaba para llegar al 2 % del PIB", "unidad": "millones de € constantes", "tipo": "flujo" },
+      { "columna": "brecha_2pct_eur_hab_real", "nombre": "gasto por habitante que faltaba para llegar al 2 % del PIB", "unidad": "€ constantes", "tipo": "ratio" },
+      { "columna": "brecha_3_5pct_meur_real", "nombre": "gasto que faltaba para llegar al 3,5 % del PIB", "unidad": "millones de € constantes", "tipo": "flujo" },
+      { "columna": "brecha_3_5pct_eur_hab_real", "nombre": "gasto por habitante que faltaba para llegar al 3,5 % del PIB", "unidad": "€ constantes", "tipo": "ratio" },
+      { "columna": "equipo_eur_hab_real", "nombre": "gasto en equipamiento por habitante", "unidad": "€ constantes", "tipo": "ratio" },
+      { "columna": "personal_eur_hab_real", "nombre": "gasto en personal por habitante", "unidad": "€ constantes", "tipo": "ratio" },
+      { "columna": "militares_miles", "nombre": "efectivos militares", "unidad": "miles de personas", "tipo": "nivel" },
+      { "columna": "militares_por_1000_hab", "nombre": "militares por cada 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "ratio" },
+      { "columna": "puesto_pib", "nombre": "puesto de España entre los aliados por gasto sobre el PIB", "unidad": "puesto", "tipo": "indice" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia a partir de la OTAN, el IPC y el padrón del INE. Las brechas son negativas cuando el gasto supera el objetivo. Los dos últimos años son estimaciones de la OTAN (es_estimacion)."
+  },
+  {
+    "tabla": "defensa_cofog",
+    "usar": true,
+    "tema": "Gasto de las administraciones públicas en defensa de los países europeos (Eurostat), en % del PIB y en euros por habitante descontada la inflación",
+    "preguntas": ["¿Cuánto gasta España en defensa por habitante comparado con la UE?", "¿Qué parte del gasto público se dedica a defensa?", "¿Cómo ha evolucionado el gasto en defensa en Europa desde 1995?"],
+    "medidas": [
+      { "columna": "gasto_pib_pct", "nombre": "gasto público en defensa en % del PIB", "unidad": "% del PIB", "tipo": "porcentaje", "principal": true },
+      { "columna": "gasto_eur_hab_real", "nombre": "gasto público en defensa por habitante descontada la inflación", "unidad": "€ constantes", "tipo": "ratio" },
+      { "columna": "gasto_eur_hab", "nombre": "gasto público en defensa por habitante", "unidad": "€", "tipo": "ratio", "real": "gasto_eur_hab_real" },
+      { "columna": "gasto_meur", "nombre": "gasto público en defensa", "unidad": "millones de €", "tipo": "flujo", "real": "gasto_meur_real" },
+      { "columna": "gasto_pct_gasto_publico", "nombre": "defensa en % del gasto público total", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "defensa_militar_pib_pct", "nombre": "defensa militar en % del PIB", "unidad": "% del PIB", "tipo": "porcentaje" },
+      { "columna": "id_defensa_pib_pct", "nombre": "I+D en defensa en % del PIB", "unidad": "% del PIB", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat gov_10a_exp, función COFOG 02 Defensa del total de administraciones públicas. No incluye pensiones militares (que la OTAN sí cuenta), por eso da menos que el gasto declarado a la OTAN."
+  },
+  {
+    "tabla": "defensa_gasto_largo",
+    "usar": true,
+    "tema": "Gasto militar en % del PIB y exportaciones e importaciones de armas de todos los países desde 1960 (SIPRI vía Banco Mundial)",
+    "preguntas": ["¿Cuánto gastaba España en defensa en los años 80?", "¿Qué países exportan más armas?", "¿Qué país del mundo gasta más en defensa sobre su PIB?"],
+    "medidas": [
+      { "columna": "gasto_pib_pct", "nombre": "gasto militar en % del PIB", "unidad": "% del PIB", "tipo": "porcentaje", "principal": true },
+      { "columna": "gasto_pct_gasto_publico", "nombre": "gasto militar en % del gasto público", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "exportaciones_tiv_m", "nombre": "exportaciones de armas convencionales", "unidad": "millones de TIV", "tipo": "flujo" },
+      { "columna": "importaciones_tiv_m", "nombre": "importaciones de armas convencionales", "unidad": "millones de TIV", "tipo": "flujo" },
+      { "columna": "exportaciones_tiv_por_millon_hab", "nombre": "exportaciones de armas por millón de habitantes", "unidad": "TIV por millón de habitantes", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Datos del SIPRI publicados por el Banco Mundial (CC BY 4.0). El TIV es un valor indicador de volumen de armas, no el precio de venta. Las filas con es_agregado son regiones o grupos."
+  },
+  {
+    "tabla": "defensa_presupuesto",
+    "usar": true,
+    "tema": "Presupuesto inicial del Ministerio de Defensa frente a lo que se gasta de verdad, y sus modificaciones durante el año, desde 2008",
+    "preguntas": ["¿Cuánto se pasa el Ministerio de Defensa de su presupuesto?", "¿Cuánto se amplió el presupuesto de Defensa en 2024?", "¿Cuánto gastó el Ministerio de Defensa el año pasado?", "¿Qué parte del gasto en defensa no pasa por el Ministerio?"],
+    "medidas": [
+      { "columna": "desviacion_pct", "nombre": "diferencia entre lo gastado y lo presupuestado", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "credito_inicial_meur", "nombre": "presupuesto inicial", "unidad": "millones de €", "tipo": "flujo", "real": "credito_inicial_meur_real" },
+      { "columna": "obligaciones_meur", "nombre": "gasto realizado (obligaciones reconocidas)", "unidad": "millones de €", "tipo": "flujo", "real": "obligaciones_meur_real" },
+      { "columna": "desviacion_meur", "nombre": "diferencia entre lo gastado y lo presupuestado", "unidad": "millones de €", "tipo": "flujo", "real": "desviacion_meur_real" },
+      { "columna": "credito_inicial_meur_real", "nombre": "presupuesto inicial descontada la inflación", "unidad": "millones de € constantes", "tipo": "flujo" },
+      { "columna": "obligaciones_meur_real", "nombre": "gasto realizado descontada la inflación", "unidad": "millones de € constantes", "tipo": "flujo" },
+      { "columna": "obligaciones_eur_hab_real", "nombre": "gasto del Ministerio de Defensa por habitante descontada la inflación", "unidad": "€ constantes", "tipo": "ratio" },
+      { "columna": "ampliaciones_meur", "nombre": "ampliaciones de crédito", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "extraordinarios_suplementos_meur", "nombre": "créditos extraordinarios y suplementos", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "pct_gasto_estado", "nombre": "parte del gasto del Estado que es del Ministerio de Defensa", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "otros_gastos_otan_meur_real", "nombre": "gasto en defensa declarado a la OTAN que no pasa por el Ministerio", "unidad": "millones de € constantes", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia con la ejecución de diciembre del Presupuesto del Estado que la IGAE publica en el BOE (Sección 14 Defensa). Faltan 2017 y 2020 (el BOE los publicó como imagen). En años de presupuesto prorrogado el crédito inicial repite el anterior."
+  },
+  {
+    "tabla": "defensa_exportaciones",
+    "usar": true,
+    "tema": "Exportaciones de material de defensa de España por país de destino",
+    "preguntas": ["¿A qué países vende armas España?", "¿Cuánto material de defensa exportó España a Arabia Saudí?", "¿Qué parte de las exportaciones de armas españolas va a la UE?"],
+    "medidas": [
+      { "columna": "exportaciones_meur", "nombre": "exportaciones de material de defensa", "unidad": "millones de €", "tipo": "flujo", "real": "exportaciones_meur_real", "principal": true },
+      { "columna": "exportaciones_meur_real", "nombre": "exportaciones de material de defensa descontada la inflación", "unidad": "millones de € constantes", "tipo": "flujo" },
+      { "columna": "cuota_pct", "nombre": "parte del total exportado", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": null
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Exportaciones realizadas (no licencias) según los informes anuales de la Secretaría de Estado de Comercio. Solo los años en que el detalle por país se lee completo (2010-2016, 2019-2021, 2024); el total de todos los años está en defensa_exportaciones_anual."
+  },
+  {
+    "tabla": "defensa_exportaciones_anual",
+    "usar": true,
+    "tema": "Exportaciones de material de defensa de España por año, en euros descontada la inflación y por habitante",
+    "preguntas": ["¿Cuánto material de defensa exporta España al año?", "¿Cómo han evolucionado las exportaciones de armas de España?", "¿Qué parte de las exportaciones de armas va a países de la OTAN?"],
+    "medidas": [
+      { "columna": "exportaciones_meur", "nombre": "exportaciones de material de defensa", "unidad": "millones de €", "tipo": "flujo", "real": "exportaciones_meur_real", "principal": true },
+      { "columna": "exportaciones_meur_real", "nombre": "exportaciones de material de defensa descontada la inflación", "unidad": "millones de € constantes", "tipo": "flujo" },
+      { "columna": "exportaciones_eur_hab_real", "nombre": "exportaciones de material de defensa por habitante", "unidad": "€ constantes", "tipo": "ratio" },
+      { "columna": "destinos", "nombre": "número de países de destino", "unidad": "países", "tipo": "nivel" },
+      { "columna": "ue_pct", "nombre": "parte que va a la UE", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "otan_pct", "nombre": "parte que va a aliados de la OTAN", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Secretaría de Estado de Comercio, informes anuales desde 2005. Falta 2023 (solo se publicó el informe del primer semestre en la página del histórico). Destinos y partes UE/OTAN solo en los años con detalle por país."
+  }
+]

@@ -1,0 +1,157 @@
+[
+  {
+    "tabla": "dependencia_mensual",
+    "usar": true,
+    "tema": "Sistema de dependencia mes a mes: solicitudes, personas atendidas, lista de espera y prestaciones por comunidad",
+    "preguntas": ["¿Cuántas personas hay en la lista de espera de la dependencia?", "¿Qué comunidad atiende a más dependientes por cada 1.000 mayores?", "¿Cómo ha evolucionado la lista de espera de la dependencia en Andalucía?", "¿Cuántas prestaciones de cuidados familiares se pagan?"],
+    "medidas": [
+      { "columna": "lista_espera", "nombre": "personas con derecho a prestación que aún no la reciben (lista de espera)", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "lista_espera_por_1000_mayores", "nombre": "lista de espera por cada 1.000 personas de 65 y más", "unidad": "por cada 1.000 personas de 65 y más", "tipo": "tasa" },
+      { "columna": "con_prestacion", "nombre": "personas con prestación de dependencia", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "con_prestacion_por_1000_mayores", "nombre": "personas con prestación por cada 1.000 personas de 65 y más", "unidad": "por cada 1.000 personas de 65 y más", "tipo": "tasa" },
+      { "columna": "con_derecho", "nombre": "personas con derecho a prestación", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "solicitudes", "nombre": "solicitudes de dependencia en vigor", "unidad": "solicitudes", "tipo": "nivel" },
+      { "columna": "pendientes_valoracion", "nombre": "solicitudes pendientes de valoración", "unidad": "solicitudes", "tipo": "nivel" },
+      { "columna": "limbo", "nombre": "personas pendientes de valoración o de prestación (elaboración propia)", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "limbo_por_1000_mayores", "nombre": "personas pendientes de valoración o de prestación por cada 1.000 personas de 65 y más (elaboración propia)", "unidad": "por cada 1.000 personas de 65 y más", "tipo": "tasa" },
+      { "columna": "prestaciones", "nombre": "prestaciones de dependencia", "unidad": "prestaciones", "tipo": "nivel" },
+      { "columna": "prest_pe_cuidados_familiares", "nombre": "prestaciones económicas para cuidados familiares", "unidad": "prestaciones", "tipo": "nivel" },
+      { "columna": "prest_residencial", "nombre": "prestaciones de atención residencial", "unidad": "prestaciones", "tipo": "nivel" },
+      { "columna": "prest_ayuda_domicilio", "nombre": "prestaciones de ayuda a domicilio", "unidad": "prestaciones", "tipo": "nivel" },
+      { "columna": "prest_teleasistencia", "nombre": "prestaciones de teleasistencia", "unidad": "prestaciones", "tipo": "nivel" },
+      { "columna": "cuidados_familiares_pct", "nombre": "peso de la paga por cuidados familiares en el total de prestaciones", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "IMSERSO, estadística mensual del SAAD desde 2012, situación a fin de mes. Ceuta y Melilla solo desde 2023 (antes salían juntas). Las tasas por 1.000 mayores incluyen en el numerador a atendidos menores de 65."
+  },
+  {
+    "tabla": "dependencia_gestion",
+    "usar": true,
+    "tema": "Tiempos de espera de la dependencia: tiempo medio oficial de resolución, pendientes de más de 6 meses y espera implícita por comunidad",
+    "preguntas": ["¿Cuánto se tarda en recibir la ayuda a la dependencia?", "¿En qué comunidad se espera más por la dependencia?", "¿Cuántas personas llevan más de seis meses esperando la dependencia?"],
+    "medidas": [
+      { "columna": "dias_solicitud_pia", "nombre": "tiempo medio oficial desde la solicitud hasta la resolución de la prestación", "unidad": "días", "tipo": "media", "principal": true },
+      { "columna": "dias_solicitud_grado", "nombre": "tiempo medio oficial desde la solicitud hasta la resolución de grado", "unidad": "días", "tipo": "media" },
+      { "columna": "dias_grado_pia", "nombre": "tiempo medio oficial desde el grado hasta la prestación", "unidad": "días", "tipo": "media" },
+      { "columna": "espera_implicita_total_dias", "nombre": "tiempo de espera implícito con la cola actual (elaboración propia)", "unidad": "días", "tipo": "media" },
+      { "columna": "pendientes_6m", "nombre": "personas pendientes de grado o de prestación desde hace 6 meses o más", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "pia_sin_efectividad", "nombre": "personas con prestación aprobada que aún no la reciben", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "limbo_ampliado_por_1000_mayores", "nombre": "personas pendientes de valoración, de prestación o de que llegue, por cada 1.000 personas de 65 y más (elaboración propia)", "unidad": "por cada 1.000 personas de 65 y más", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "IMSERSO desde 2023. El tiempo oficial es la media de las resoluciones de los 12 meses anteriores; la espera implícita divide la cola por el ritmo de resolución (método en docs/elaboracion-propia/dependencia.md)."
+  },
+  {
+    "tabla": "dependencia_cuidadores",
+    "usar": true,
+    "tema": "Cuidadoras familiares de personas dependientes que cotizan a la Seguridad Social con el convenio especial",
+    "preguntas": ["¿Cuántas cuidadoras familiares cotizan a la Seguridad Social?", "¿Qué porcentaje de las cuidadoras no profesionales son mujeres?", "¿Cómo ha cambiado el número de cuidadoras con convenio especial desde 2013?"],
+    "medidas": [
+      { "columna": "convenios", "nombre": "personas cuidadoras no profesionales con convenio especial", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "convenios_por_100_pe_cuidados", "nombre": "convenios por cada 100 prestaciones de cuidados familiares", "unidad": "por cada 100 prestaciones", "tipo": "ratio" },
+      { "columna": "mujeres_pct", "nombre": "porcentaje de mujeres", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "convenios_por_1000_mayores", "nombre": "convenios por cada 1.000 personas de 65 y más", "unidad": "por cada 1.000 personas de 65 y más", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "IMSERSO con datos de la TGSS desde 2013. Desde abril de 2019 la cuota la paga el Estado; antes era voluntaria y la pagaba la cuidadora. El sexo solo para España."
+  },
+  {
+    "tabla": "dependencia_fallecidos",
+    "usar": true,
+    "tema": "Personas que mueren esperando la ayuda a la dependencia, por comunidad",
+    "preguntas": ["¿Cuántas personas murieron en la lista de espera de la dependencia?", "¿En qué comunidad mueren más personas esperando la dependencia?", "¿Cuántos murieron sin ser valorados?"],
+    "medidas": [
+      { "columna": "fallecidos_en_espera", "nombre": "personas fallecidas sin valorar o con derecho y sin prestación", "unidad": "personas", "tipo": "flujo", "principal": true },
+      { "columna": "en_espera_por_100k_mayores", "nombre": "fallecidas en espera por cada 100.000 personas de 65 y más", "unidad": "por cada 100.000 personas de 65 y más", "tipo": "tasa" },
+      { "columna": "fallecidos_sin_valorar", "nombre": "fallecidas con la solicitud sin valorar", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "fallecidos_pendientes_prestacion", "nombre": "fallecidas con derecho y pendientes de prestación", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "en_espera_pct", "nombre": "porcentaje de fallecidas en espera sobre todas las solicitantes fallecidas", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "IMSERSO desde 2024. El año en curso acumula los meses publicados (columna meses)."
+  },
+  {
+    "tabla": "dependencia_financiacion",
+    "usar": true,
+    "tema": "Quién paga la dependencia: aportación del Estado frente al gasto de cada comunidad, en euros reales",
+    "preguntas": ["¿Cuánto paga el Estado de la dependencia?", "¿Qué comunidad gasta más en dependencia por persona atendida?", "¿Ha aumentado la financiación estatal de la dependencia?"],
+    "medidas": [
+      { "columna": "age_pct", "nombre": "aportación del Estado en porcentaje del gasto en dependencia", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "gasto_por_atendida_eur_real", "nombre": "gasto en dependencia por persona atendida, en euros constantes", "unidad": "€", "tipo": "ratio" },
+      { "columna": "gasto_por_mayor_eur_real", "nombre": "gasto en dependencia por persona de 65 y más, en euros constantes", "unidad": "€", "tipo": "ratio" },
+      { "columna": "gasto_certificado_eur", "nombre": "gasto en dependencia certificado por la comunidad", "unidad": "€", "tipo": "flujo", "real": "gasto_certificado_eur_real" },
+      { "columna": "age_total_eur", "nombre": "aportación de la Administración General del Estado", "unidad": "€", "tipo": "flujo", "real": "age_total_eur_real" },
+      { "columna": "aportacion_ccaa_eur", "nombre": "aportación de la comunidad y de los usuarios", "unidad": "€", "tipo": "flujo", "real": "aportacion_ccaa_eur_real" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "IMSERSO. Gasto certificado desde 2012; el año en curso solo trae lo abonado por el Estado. Sin Ceuta y Melilla (las gestiona el IMSERSO)."
+  },
+  {
+    "tabla": "dependencia_residencias",
+    "usar": true,
+    "tema": "Residencias: plazas por cada 100 mayores, concertadas y titularidad por provincia y comunidad",
+    "preguntas": ["¿Cuántas plazas de residencia hay por cada 100 mayores?", "¿Qué provincia tiene más plazas en residencias?", "¿Cuántas residencias son privadas con ánimo de lucro?"],
+    "medidas": [
+      { "columna": "plazas_por_100_mayores", "nombre": "plazas residenciales por cada 100 personas de 65 y más", "unidad": "por cada 100 personas de 65 y más", "tipo": "tasa", "principal": true },
+      { "columna": "plazas", "nombre": "plazas residenciales", "unidad": "plazas", "tipo": "nivel" },
+      { "columna": "plazas_concertadas_pct", "nombre": "porcentaje de plazas concertadas", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "residentes_65_por_100_mayores", "nombre": "mayores que viven en residencias por cada 100 personas de 65 y más", "unidad": "por cada 100 personas de 65 y más", "tipo": "tasa" },
+      { "columna": "centros_privados_con_lucro_pct", "nombre": "porcentaje de centros privados con ánimo de lucro", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "ocupacion_pct", "nombre": "ocupación de las plazas permanentes", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "personal_por_100_plazas", "nombre": "trabajadores por cada 100 plazas", "unidad": "por cada 100 plazas", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "IMSERSO, Censo de centros residenciales 2025. Plazas y titularidad incluyen residencias de personas con discapacidad; los residentes van por edad."
+  },
+  {
+    "tabla": "dependencia_europa",
+    "usar": true,
+    "tema": "Cuidados de larga duración en Europa: gasto, camas por mayor, mayores que viven solos y cuidadores informales",
+    "preguntas": ["¿Cuántas camas de cuidados de larga duración tiene España frente a Europa?", "¿Cuántos mayores viven solos en España y en la UE?", "¿Cuánto gasta España en cuidados de larga duración comparado con otros países?"],
+    "medidas": [
+      { "columna": "camas_cld_por_1000_mayores", "nombre": "camas de cuidados de larga duración por cada 1.000 personas de 65 y más", "unidad": "por cada 1.000 personas de 65 y más", "tipo": "tasa", "principal": true },
+      { "columna": "gasto_cld_sanitario_pib_pct", "nombre": "gasto sanitario en cuidados de larga duración en % del PIB", "unidad": "% del PIB", "tipo": "porcentaje" },
+      { "columna": "mayores_viven_solos_pct", "nombre": "porcentaje de mayores de 65 que viven solos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cuidadores_informales_pct", "nombre": "porcentaje de la población que cuida a familiares o allegados", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat. El gasto HC.3 es solo la parte sanitaria de los cuidados de larga duración, no la social."
+  },
+  {
+    "tabla": "dependencia_proyeccion",
+    "usar": true,
+    "tema": "Proyección del envejecimiento hasta 2100: porcentaje de mayores de 65 y de 80 y tasa de dependencia en Europa",
+    "preguntas": ["¿Qué porcentaje de la población tendrá más de 80 años en 2050?", "¿Cuántos mayores habrá por cada persona en edad de trabajar en 2070?", "¿Envejecerá España más que la UE?"],
+    "medidas": [
+      { "columna": "poblacion_65_pct", "nombre": "porcentaje de la población con 65 años o más", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "poblacion_80_pct", "nombre": "porcentaje de la población con 80 años o más", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "dependencia_mayores", "nombre": "personas de 65 y más por cada 100 de 15 a 64", "unidad": "por cada 100 personas de 15 a 64", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat EUROPOP2023, escenario base. Son proyecciones, no datos observados."
+  }
+]

@@ -1,0 +1,79 @@
+version: 2
+
+seeds:
+  - name: cargos_gobiernos
+    description: >
+      Quién está al frente de cada órgano hoy: Presidencia del Gobierno, ministerios y Defensor
+      del Pueblo; presidencias, consejerías y defensores de las comunidades autónomas;
+      presidencias de las diputaciones provinciales y forales; presidencias de cabildos y
+      consells insulares. Arrancado el 16-11-2026 con tools/cargos/json_a_seed.py a partir del
+      cargos.json del proyecto competencias (revisado a mano por el dueño el 16-11-2026, con la
+      fuente de cada entrada). Se mantiene A MANO cada semana (BOE sección II.A, boletines
+      autonómicos y provinciales, webs de composición de cada gobierno): ver
+      docs/elaboracion-propia/cargos.md. `organo` es el nombre exacto que usa el proyecto
+      competencias para emparejar: no reescribirlo sin avisar.
+    config:
+      column_types:
+        nivel: varchar
+        cod: varchar
+        tipo: varchar
+        institucion: varchar
+        organo: varchar
+        titular: varchar
+        partido: varchar
+        desde: varchar
+        vicepresidencia: varchar
+        web: varchar
+        fuente: varchar
+        fecha_revision: date
+    columns:
+      - name: nivel
+        description: "estatal, autonomico, provincial o insular."
+      - name: cod
+        description: "00 para el Estado; código INE de la comunidad (01-19) o de la provincia (01-52); nombre de la isla para los cabildos y consells."
+      - name: tipo
+        description: "presidencia, ministerio, consejeria o defensor."
+      - name: institucion
+        description: "Gobierno de España, Junta de Andalucía, Diputación Provincial de Sevilla, Cabildo de Gran Canaria..."
+      - name: organo
+        description: "Nombre exacto del órgano (clave de emparejamiento con competencias)."
+      - name: titular
+        description: "Nombre y apellidos; vacío si está vacante o no se recoge (defensores)."
+      - name: partido
+        description: "Siglas; independiente si no tiene; vacío en los defensores."
+      - name: desde
+        description: "Fecha de nombramiento como texto: AAAA-MM-DD, AAAA-MM o AAAA según se conozca; vacío si no se conoce."
+      - name: vicepresidencia
+        description: "Vicepresidencia que acumula el titular, si la tiene."
+      - name: web
+        description: "Web del órgano."
+      - name: fuente
+        description: "URL del decreto de nombramiento o de la web oficial que lo acredita (varias separadas por « ; »)."
+      - name: fecha_revision
+        description: "Última comprobación de la fila."
+
+  - name: cargos_fuentes_dominios
+    description: >
+      Tipo de fuente de cada dominio citado en la columna `fuente` de cargos_gobiernos (sin
+      «www.»). Lista cerrada y revisada a mano el 28-11-2026: cubre todos los dominios del seed.
+      Al añadir una fila a cargos_gobiernos con un dominio nuevo, clasificarlo aquí; si no está,
+      gobiernos_cargos lo cuenta como `otra`.
+    config:
+      column_types:
+        dominio: varchar
+        fuente_tipo: varchar
+    columns:
+      - name: dominio
+        description: "Dominio en minúsculas y sin «www.» (boe.es, senado.es, elespanol.com...)."
+        tests: [not_null, unique]
+      - name: fuente_tipo
+        description: >
+          oficial (boletines y webs de administraciones, parlamentos y defensores; incluye
+          La Administración al Día del INAP), biblioteca_senado (dosieres de composición de
+          gobiernos de la Biblioteca del Senado), wikipedia, prensa (medios de comunicación,
+          también los públicos como RTVC) u otra (webs privadas no periodísticas o dudosas).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['oficial', 'biblioteca_senado', 'wikipedia', 'prensa', 'otra']

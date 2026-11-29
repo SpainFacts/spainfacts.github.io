@@ -1,0 +1,307 @@
+[
+  {
+    "tabla": "habitos_factores_ccaa",
+    "usar": true,
+    "tema": "Porcentaje de fumadores diarios y de adultos con obesidad o sobrepeso en España y en cada comunidad autónoma, según las encuestas de salud del INE desde 2006",
+    "preguntas": [
+      "¿Cuánta gente fuma a diario en España?",
+      "¿Qué comunidad tiene más obesidad?",
+      "¿Ha bajado el tabaquismo en Andalucía?",
+      "¿Cuántos adultos tienen sobrepeso?"
+    ],
+    "medidas": [
+      { "columna": "fumadores_diarios_pct", "nombre": "porcentaje de la población de 15 años o más que fuma a diario", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "obesidad_pct", "nombre": "porcentaje de adultos con obesidad", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "sobrepeso_pct", "nombre": "porcentaje de adultos con sobrepeso sin llegar a obesidad", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "exceso_peso_pct", "nombre": "porcentaje de adultos con sobrepeso u obesidad", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "ccaa"],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": { "columna": "cod", "valor": "00" }
+    },
+    "dimensiones": [
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" },
+      { "columna": "encuesta", "nombre": "encuesta", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Solo hay años de encuesta: 2006, 2009, 2011, 2014, 2017, 2020 y 2023. Peso y talla declarados por el entrevistado. Ceuta y Melilla tienen muestras pequeñas."
+  },
+  {
+    "tabla": "habitos_factores_estudios",
+    "usar": true,
+    "tema": "Fumadores diarios y obesidad en España según el nivel de estudios, el sexo y la edad",
+    "preguntas": [
+      "¿Fuman más los que tienen menos estudios?",
+      "¿Cuánta obesidad hay entre los universitarios?",
+      "¿Cómo ha cambiado el tabaquismo según el nivel de estudios?"
+    ],
+    "medidas": [
+      { "columna": "fumadores_diarios_pct", "nombre": "porcentaje que fuma a diario", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "obesidad_pct", "nombre": "porcentaje con obesidad", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "nivel_estudios", "nombre": "nivel de estudios", "total": "Total" },
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" },
+      { "columna": "edad", "nombre": "grupo de edad", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Encuestas de salud del INE 2009-2023; el grupo de 25 a 64 años solo existe desde 2011. Datos de toda España."
+  },
+  {
+    "tabla": "habitos_gradiente_social",
+    "usar": true,
+    "tema": "Cuántas veces más fuman o tienen obesidad las personas con estudios básicos que las que tienen estudios superiores en España (elaboración propia)",
+    "preguntas": [
+      "¿Cuánta diferencia social hay en el tabaquismo?",
+      "¿Ha aumentado la desigualdad por estudios en la obesidad?",
+      "¿Cuántas veces más fuman los que tienen menos estudios?"
+    ],
+    "medidas": [
+      { "columna": "cociente_basico_superior", "nombre": "cociente entre el porcentaje con estudios básicos y con estudios superiores", "unidad": "veces", "tipo": "ratio", "principal": true },
+      { "columna": "diferencia_pp", "nombre": "diferencia entre estudios básicos y superiores", "unidad": "puntos porcentuales", "tipo": "ratio" },
+      { "columna": "basico_pct", "nombre": "porcentaje entre quienes tienen estudios básicos o inferiores", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "superior_pct", "nombre": "porcentaje entre quienes tienen estudios superiores", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "total_pct", "nombre": "porcentaje en toda la población", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "indicador_nombre", "nombre": "indicador", "total": null, "defecto": "Fumadores diarios" },
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" },
+      { "columna": "edad", "nombre": "grupo de edad", "total": null, "defecto": "De 25 a 64 años" }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia de SpainFacts con las encuestas de salud del INE. Para comparar años conviene la edad de 25 a 64 años (desde 2011). Método en docs/elaboracion-propia/habitos.md."
+  },
+  {
+    "tabla": "habitos_factores_ue",
+    "usar": true,
+    "tema": "Tabaco, obesidad, alcohol, ejercicio, fruta y verdura y síntomas depresivos en los países de la UE según la Encuesta Europea de Salud",
+    "preguntas": [
+      "¿Se fuma más en España que en Europa?",
+      "¿Qué país de la UE tiene más obesidad?",
+      "¿Cuánta gente bebe alcohol a diario en España comparado con la UE?",
+      "¿Cuántos europeos tienen síntomas depresivos?"
+    ],
+    "medidas": [
+      { "columna": "valor_pct", "nombre": "porcentaje de la población", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "indicador_nombre", "nombre": "indicador", "total": null, "defecto": "Fumadores diarios" },
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" },
+      { "columna": "edad", "nombre": "grupo de edad", "total": null, "defecto": "15 años o más" },
+      { "columna": "nivel_estudios", "nombre": "nivel de estudios", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Formato largo: filtrar siempre un indicador. Oleadas 2014 y 2019; el indicador obesidad_serie (sdg_02_10, 18 años o más) tiene más años. La obesidad se mide en 18 años o más (cod_edad Y_GE18). La UE-27 es cod_pais = EU27_2020."
+  },
+  {
+    "tabla": "habitos_drogas_consumo",
+    "usar": true,
+    "tema": "Porcentaje de la población de 15 a 64 años que consume tabaco, alcohol, cannabis, cocaína, hipnosedantes y otras drogas en España desde 1995 (encuesta EDADES)",
+    "preguntas": [
+      "¿Cuánta gente consume cannabis en España?",
+      "¿Ha aumentado el consumo de cocaína?",
+      "¿Cuántos españoles toman tranquilizantes o somníferos?",
+      "¿Qué droga ilegal es la más consumida?"
+    ],
+    "medidas": [
+      { "columna": "prevalencia_pct", "nombre": "porcentaje de la población de 15 a 64 años que la consumió", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "sustancia", "nombre": "sustancia", "total": null },
+      { "columna": "periodo", "nombre": "periodo de consumo", "total": null, "defecto": "Últimos 12 meses" },
+      { "columna": "tipo", "nombre": "tipo de sustancia", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Encuesta bienal del Plan Nacional sobre Drogas (OEDA); solo años de encuesta. No sumar sustancias: una persona puede consumir varias."
+  },
+  {
+    "tabla": "habitos_drogas_muertes",
+    "usar": true,
+    "tema": "Muertes por reacción aguda tras consumir drogas en España desde 1983",
+    "preguntas": [
+      "¿Cuántas personas mueren por drogas en España?",
+      "¿Han aumentado las muertes por sobredosis?",
+      "¿Cuándo hubo más muertes por drogas?"
+    ],
+    "medidas": [
+      { "columna": "defunciones_por_100k_hab", "nombre": "muertes por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "defunciones", "nombre": "muertes", "unidad": "personas", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "fuente", "nombre": "fuente", "total": null, "defecto": "Estimación nacional (OEDA)" }
+    ],
+    "filtros": [],
+    "notas": "No sumar las dos fuentes: son dos medidas de lo mismo. La definición del OEDA cambió en 1996, 2003 y 2020."
+  },
+  {
+    "tabla": "habitos_drogas_admisiones",
+    "usar": true,
+    "tema": "Personas admitidas a tratamiento por alcohol, cocaína, cannabis, heroína y otras drogas en España",
+    "preguntas": [
+      "¿Cuántas personas empiezan tratamiento por cocaína cada año?",
+      "¿Qué droga causa más tratamientos?",
+      "¿Cuántos tratamientos por alcohol hay en España?"
+    ],
+    "medidas": [
+      { "columna": "admisiones_por_100k_hab", "nombre": "admisiones a tratamiento por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true },
+      { "columna": "admisiones", "nombre": "admisiones a tratamiento", "unidad": "admisiones", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "droga", "nombre": "droga principal", "total": "Total drogas ilegales y alcohol" }
+    ],
+    "filtros": [],
+    "notas": "Solo 2019-2023. es_grupo marca grupos y totales: no sumarlos con sus subtipos."
+  },
+  {
+    "tabla": "habitos_mortalidad_ue",
+    "usar": true,
+    "tema": "Tasa de mortalidad por suicidio, por dependencia de drogas y por alcohol en los países de la UE, ajustada por edad",
+    "preguntas": [
+      "¿Hay más suicidios en España que en Europa?",
+      "¿Qué país de la UE tiene más muertes por drogas?",
+      "¿Cómo ha evolucionado la tasa de suicidio en España?"
+    ],
+    "medidas": [
+      { "columna": "tasa_estandarizada_por_100k_hab", "nombre": "muertes por cada 100.000 habitantes, estandarizadas por edad", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "causa_nombre", "nombre": "causa de muerte", "total": null, "defecto": "Suicidio y lesiones autoinfligidas" },
+      { "columna": "sexo", "nombre": "sexo", "total": "Ambos sexos" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat hlth_cd_asdr2, desde 2011. Para el número de suicidios y la tasa bruta por comunidad usar salud_causas_muerte (codigo_causa 098)."
+  },
+  {
+    "tabla": "habitos_salud_mental_ue",
+    "usar": true,
+    "tema": "Psiquiatras y hospitalizaciones por trastornos mentales por habitante en los países de la UE",
+    "preguntas": [
+      "¿Cuántos psiquiatras hay en España por habitante?",
+      "¿Tiene España menos psiquiatras que Francia?",
+      "¿Cuántas hospitalizaciones por trastornos mentales hay?"
+    ],
+    "medidas": [
+      { "columna": "valor_por_100k_hab", "nombre": "valor por cada 100.000 habitantes", "unidad": "por cada 100.000 habitantes", "tipo": "tasa", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "indicador_nombre", "nombre": "indicador", "total": null, "defecto": "Psiquiatras" }
+    ],
+    "filtros": [],
+    "notas": "Formato largo: filtrar siempre un indicador. Hasta 2021; sin media de la UE. Cada país cuenta a los psiquiatras de una forma."
+  },
+  {
+    "tabla": "habitos_vacunacion_ue",
+    "usar": true,
+    "tema": "Porcentaje de mayores de 65 años vacunados contra la gripe en España y en los países de la UE",
+    "preguntas": [
+      "¿Cuántos mayores se vacunan de la gripe en España?",
+      "¿Se vacuna más de la gripe en España que en Europa?"
+    ],
+    "medidas": [
+      { "columna": "vacunados_gripe_65_pct", "nombre": "porcentaje de mayores de 65 años vacunados contra la gripe", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Eurostat hlth_ps_immu, desde 2000. La UE-27 es cod_pais = EU27_2020."
+  },
+  {
+    "tabla": "habitos_ive_ue",
+    "usar": true,
+    "tema": "Abortos (interrupciones voluntarias del embarazo) y tasa por 1.000 mujeres de 15 a 44 años en España y en los países de la UE desde 1990",
+    "preguntas": [
+      "¿Hay más abortos en España que en Francia?",
+      "¿Cómo ha evolucionado la tasa de aborto en España desde 1990?",
+      "¿Qué país europeo tiene la tasa de aborto más alta?"
+    ],
+    "medidas": [
+      { "columna": "ive_por_1000_mujeres_15_44", "nombre": "abortos por cada 1.000 mujeres de 15 a 44 años", "unidad": "por cada 1.000 mujeres de 15 a 44 años", "tipo": "tasa", "principal": true },
+      { "columna": "ive", "nombre": "abortos legales registrados", "unidad": "abortos", "tipo": "flujo" },
+      { "columna": "mujeres_15_44", "nombre": "mujeres de 15 a 44 años", "unidad": "personas", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Tasa de elaboración propia con Eurostat; difiere algo de la del Ministerio. Para España por comunidad usar habitos_ive_ccaa."
+  },
+  {
+    "tabla": "habitos_ive_ccaa",
+    "usar": true,
+    "tema": "Interrupciones voluntarias del embarazo en España y por comunidad autónoma: tasa por 1.000 mujeres y porcentaje hecho en centros públicos",
+    "preguntas": [
+      "¿Cuántos abortos hay en España al año?",
+      "¿Qué comunidad tiene la tasa de aborto más alta?",
+      "¿Qué porcentaje de abortos se hace en la sanidad pública en Madrid?",
+      "¿Cuántos abortos se hacen en clínicas privadas?"
+    ],
+    "medidas": [
+      { "columna": "ive_por_1000_mujeres_15_44", "nombre": "interrupciones voluntarias del embarazo por cada 1.000 mujeres de 15 a 44 años", "unidad": "por cada 1.000 mujeres de 15 a 44 años", "tipo": "tasa", "principal": true },
+      { "columna": "ive", "nombre": "interrupciones voluntarias del embarazo", "unidad": "IVE", "tipo": "flujo" },
+      { "columna": "ive_centro_publico", "nombre": "interrupciones hechas en centros públicos", "unidad": "IVE", "tipo": "flujo" },
+      { "columna": "centro_publico_pct", "nombre": "porcentaje de interrupciones hechas en centros públicos", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "ccaa"],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": { "columna": "cod", "valor": "00" }
+    },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ministerio de Sanidad. Tasa 2014-2024; número y centros públicos por comunidad solo 2023-2024 (España 2014-2024). Comunidad de residencia de la mujer. Ceuta y Melilla sin tasa propia."
+  }
+]

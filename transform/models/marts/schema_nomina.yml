@@ -1,0 +1,321 @@
+version: 2
+
+models:
+  - name: nomina_escalas
+    description: "Escalas del IRPF (base liquidable general), estatal (cod_ccaa 00) y de las 15 comunidades de régimen común, ejercicios 2022-2025 (AEAT, Manual práctico de Renta). Una fila por tramo. Las lee la calculadora de la nómina."
+    columns:
+      - name: anio
+        description: "Ejercicio del IRPF."
+        tests: [not_null]
+      - name: ambito
+        description: "estatal o autonomica."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['estatal', 'autonomica']
+      - name: cod_ccaa
+        description: "Código INE de la comunidad; 00 = escala estatal."
+        tests: [not_null]
+      - name: ccaa
+        description: "Nombre de la comunidad (España en la escala estatal)."
+        tests: [not_null]
+      - name: tramo
+        description: "Número de tramo (1 = el primero)."
+        tests: [not_null]
+      - name: base_desde_eur
+        description: "Base liquidable desde la que se aplica el tipo del tramo, euros."
+        tests: [not_null]
+      - name: base_hasta_eur
+        description: "Base liquidable hasta la que se aplica (la base desde del tramo siguiente); NULL en el último."
+      - name: tipo_pct
+        description: "Tipo marginal del tramo, %."
+        tests: [not_null]
+      - name: referencia
+        description: "Fuente legal: capítulo del Manual práctico de Renta de la AEAT."
+
+  - name: nomina_parametros
+    description: "Parámetros del IRPF y de la Seguridad Social de la calculadora de la nómina por año y ámbito (00 = estatal): mínimos personales y familiares, reducción por rendimientos del trabajo en tramos, deducción por rendimientos del trabajo de 2025 y bases mínima y máxima de cotización. Si una comunidad no tiene un mínimo propio se aplica el estatal."
+    columns:
+      - name: anio
+        description: "Ejercicio."
+        tests: [not_null]
+      - name: cod_ccaa
+        description: "Código INE de la comunidad; 00 = estatal."
+        tests: [not_null]
+      - name: ccaa
+        description: "Nombre de la comunidad (España en los estatales)."
+      - name: parametro
+        description: "Nombre del parámetro: minimo_contribuyente, minimo_contribuyente_mayor65 (solo Baleares: sustituye al general a partir de 65 años), incremento_mayor65, incremento_mayor75, minimo_descendiente_1..4, incremento_descendiente_menor3, otros_gastos_trabajo, red_trabajo_t<n>_desde/_importe/_pendiente (reducción = importe - pendiente x (rendimiento neto - desde)), red_trabajo_limite, otras_rentas_limite_reduccion, ded_smi_importe/_desde/_hasta/_pendiente, ss_base_minima_mes, ss_base_maxima_mes."
+        tests: [not_null]
+      - name: valor
+        description: "Valor del parámetro en su unidad."
+        tests: [not_null]
+      - name: unidad
+        description: "eur (euros al año), eur_mes (euros al mes) o eur_por_eur (pendiente)."
+      - name: referencia
+        description: "Fuente legal (Manual práctico de Renta de la AEAT, Orden de cotización del BOE)."
+
+  - name: nomina_tipos_cotizacion
+    description: "Tipos de cotización a la Seguridad Social del Régimen General, empresa y trabajador (% de la base), por año, concepto y contrato, 2022-2025 (Órdenes de cotización). La cotización de solidaridad (2025) se aplica por tramos del salario por encima de la base máxima."
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: concepto
+        description: "contingencias_comunes, desempleo, fogasa, formacion_profesional, at_ep, mei o solidaridad."
+        tests: [not_null]
+      - name: concepto_nombre
+        description: "Nombre del concepto en castellano."
+      - name: contrato
+        description: "todos, indefinido o temporal (el desempleo cambia según el contrato)."
+      - name: tipo_empresa_pct
+        description: "Tipo a cargo de la empresa, % de la base."
+        tests: [not_null]
+      - name: tipo_trabajador_pct
+        description: "Tipo a cargo del trabajador, % de la base."
+        tests: [not_null]
+      - name: desde_x_base_maxima
+        description: "Solo solidaridad: inicio del tramo en múltiplos de la base máxima (1 = la base máxima)."
+      - name: hasta_x_base_maxima
+        description: "Solo solidaridad: fin del tramo en múltiplos de la base máxima; NULL en el último."
+      - name: referencia
+        description: "Fuente legal."
+
+  - name: nomina_curva
+    description: "Elaboración propia: cotizaciones, IRPF y salario neto de un asalariado de 15.000 a 150.000 euros brutos al año (de 1.000 en 1.000), por comunidad de régimen común y año de la normativa (2022-2025). Supuestos: contrato indefinido, soltero, menor de 65 años, sin hijos, solo rendimientos del trabajo, sin deducciones autonómicas. Método en docs/elaboracion-propia/nomina.md. Importes en euros nominales de cada año (son niveles de salario hipotéticos)."
+    columns:
+      - name: anio
+        description: "Año de la normativa."
+        tests: [not_null]
+      - name: cod_ccaa
+        description: "Código INE de la comunidad."
+        tests: [not_null]
+      - name: ccaa
+        description: "Nombre de la comunidad."
+      - name: salario_bruto_eur
+        description: "Salario bruto anual, euros."
+        tests: [not_null]
+      - name: coste_laboral_eur
+        description: "Coste para la empresa: salario bruto más cotizaciones de la empresa, euros."
+      - name: cotizacion_empresa_eur
+        description: "Cotizaciones a cargo de la empresa (con accidentes de trabajo al 1 %), euros."
+      - name: cotizacion_trabajador_eur
+        description: "Cotizaciones a cargo del trabajador, euros."
+      - name: base_liquidable_eur
+        description: "Base liquidable general del IRPF, euros."
+      - name: irpf_estatal_eur
+        description: "Cuota íntegra estatal (escala estatal sobre la base menos escala sobre el mínimo), euros."
+      - name: irpf_autonomico_eur
+        description: "Cuota íntegra autonómica, euros."
+      - name: deduccion_smi_eur
+        description: "Deducción por obtención de rendimientos del trabajo (2025, hasta 340 euros), euros."
+      - name: irpf_eur
+        description: "IRPF a pagar (cuota líquida), euros."
+      - name: salario_neto_eur
+        description: "Salario neto anual: bruto menos cotizaciones del trabajador e IRPF, euros."
+      - name: tipo_irpf_pct
+        description: "IRPF en % del salario bruto."
+      - name: tipo_efectivo_pct
+        description: "IRPF más cotizaciones del trabajador en % del salario bruto."
+      - name: cuna_fiscal_pct
+        description: "Cuña fiscal: (coste laboral - salario neto) / coste laboral, %."
+
+  - name: nomina_ccaa_salarios_tipo
+    description: "Elaboración propia: salario neto, IRPF y cuña fiscal en cada comunidad de régimen común de tres salarios tipo (percentil 25, mediana y percentil 90 del salario bruto anual de España en la última Encuesta Anual de Estructura Salarial del INE), con la normativa del último año. Mismos supuestos que nomina_curva."
+    columns:
+      - name: anio
+        description: "Año de la normativa aplicada."
+        tests: [not_null]
+      - name: anio_salario
+        description: "Año de la Encuesta Anual de Estructura Salarial de la que sale el salario tipo."
+      - name: salario_tipo
+        description: "Percentil 25, Mediana o Percentil 90."
+        tests: [not_null]
+      - name: orden
+        description: "Orden del salario tipo (1-3)."
+      - name: cod_ccaa
+        description: "Código INE de la comunidad."
+        tests: [not_null]
+      - name: ccaa
+        description: "Nombre de la comunidad."
+      - name: salario_bruto_eur
+        description: "Salario bruto anual, euros."
+      - name: coste_laboral_eur
+        description: "Coste para la empresa, euros."
+      - name: cotizacion_trabajador_eur
+        description: "Cotizaciones del trabajador, euros."
+      - name: irpf_eur
+        description: "IRPF a pagar, euros."
+      - name: salario_neto_eur
+        description: "Salario neto anual, euros."
+      - name: diferencia_neto_media_ccaa_eur
+        description: "Diferencia del neto con la media simple de las 15 comunidades para el mismo salario, euros."
+      - name: tipo_irpf_pct
+        description: "IRPF en % del bruto."
+      - name: cuna_fiscal_pct
+        description: "Cuña fiscal, % del coste laboral."
+
+  - name: nomina_evolucion
+    description: "Elaboración propia: neto de un mismo salario real con la normativa de cada año (2022-2025), por comunidad. Los tres salarios tipo (percentiles 25, 50 y 90 de la última Encuesta Anual de Estructura Salarial) se fijan en euros constantes y se pasan a euros de cada año con el IPC; el neto resultante se vuelve a pasar a euros constantes. Mismos supuestos que nomina_curva."
+    columns:
+      - name: anio
+        description: "Año de la normativa."
+        tests: [not_null]
+      - name: cod_ccaa
+        description: "Código INE de la comunidad."
+        tests: [not_null]
+      - name: ccaa
+        description: "Nombre de la comunidad."
+      - name: salario_tipo
+        description: "Percentil 25, Mediana o Percentil 90."
+        tests: [not_null]
+      - name: orden
+        description: "Orden del salario tipo (1-3)."
+      - name: anio_salario
+        description: "Año de la encuesta de la que sale el salario tipo."
+      - name: salario_bruto_eur
+        description: "Salario bruto en euros de cada año (el mismo poder adquisitivo todos los años)."
+      - name: salario_bruto_eur_real
+        description: "Salario bruto en euros constantes de anio_base (igual todos los años)."
+      - name: salario_neto_eur
+        description: "Salario neto en euros de cada año."
+      - name: salario_neto_eur_real
+        description: "Salario neto en euros constantes de anio_base."
+      - name: irpf_eur_real
+        description: "IRPF en euros constantes."
+      - name: cotizacion_trabajador_eur_real
+        description: "Cotizaciones del trabajador en euros constantes."
+      - name: tipo_efectivo_pct
+        description: "IRPF y cotizaciones del trabajador en % del bruto."
+      - name: cuna_fiscal_pct
+        description: "Cuña fiscal, % del coste laboral."
+      - name: anio_base
+        description: "Año de los euros constantes (mother.deflactor)."
+
+  - name: nomina_salarios_distribucion
+    description: "Salario bruto anual por trabajador: media y percentiles 10, 25, 50, 75 y 90 por sexo, España y comunidades, desde 2008 (INE, Encuesta Anual de Estructura Salarial, tabla 28191), en euros corrientes y constantes."
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: nivel
+        description: "pais o ccaa."
+      - name: cod
+        description: "Código INE (00 España)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: sexo
+        description: "Ambos sexos, Hombres o Mujeres."
+        tests: [not_null]
+      - name: salario_medio_eur
+        description: "Ganancia media anual por trabajador, euros."
+      - name: percentil_10_eur
+        description: "Percentil 10, euros."
+      - name: percentil_25_eur
+        description: "Percentil 25 (cuartil inferior), euros."
+      - name: mediana_eur
+        description: "Mediana, euros."
+      - name: percentil_75_eur
+        description: "Percentil 75 (cuartil superior), euros."
+      - name: percentil_90_eur
+        description: "Percentil 90, euros."
+      - name: salario_medio_eur_real
+        description: "Media en euros constantes de anio_base."
+      - name: percentil_10_eur_real
+        description: "Percentil 10 en euros constantes."
+      - name: percentil_25_eur_real
+        description: "Percentil 25 en euros constantes."
+      - name: mediana_eur_real
+        description: "Mediana en euros constantes."
+      - name: percentil_75_eur_real
+        description: "Percentil 75 en euros constantes."
+      - name: percentil_90_eur_real
+        description: "Percentil 90 en euros constantes."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: nomina_gasto_hogares
+    description: "Gasto medio anual de los hogares por nivel de ingresos mensuales netos regulares del hogar (INE, Encuesta de Presupuestos Familiares base 2016, tabla 73795), desde 2016: por hogar, por persona y por unidad de consumo, en euros corrientes y constantes. Incluye el alquiler imputado."
+    columns:
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: tramo_ingresos
+        description: "Tramo de ingresos mensuales netos del hogar (Total = todos los hogares)."
+        tests: [not_null]
+      - name: orden
+        description: "Orden del tramo (0 = Total)."
+      - name: ingreso_mensual_desde_eur
+        description: "Límite inferior del tramo, euros al mes."
+      - name: ingreso_mensual_hasta_eur
+        description: "Límite superior del tramo (sin incluir), euros al mes; NULL en el último."
+      - name: gasto_hogar_eur
+        description: "Gasto medio por hogar, euros al año."
+      - name: gasto_persona_eur
+        description: "Gasto medio por persona, euros al año."
+      - name: gasto_uc_eur
+        description: "Gasto medio por unidad de consumo (escala OCDE modificada), euros al año."
+      - name: gasto_total_pct
+        description: "Peso del tramo en el gasto total de los hogares, %."
+      - name: gasto_hogar_eur_real
+        description: "Gasto por hogar en euros constantes."
+      - name: gasto_uc_eur_real
+        description: "Gasto por unidad de consumo en euros constantes."
+      - name: anio_base
+        description: "Año de los euros constantes."
+
+  - name: nomina_tipo_consumo
+    description: "Elaboración propia: tipo implícito de los impuestos sobre el consumo, IVA (D211) más impuestos especiales y sobre consumos (D214A) en % del gasto en consumo final de los hogares (Eurostat gov_10a_taxag y nama_10_fcs), España, Alemania, Francia, Italia, Portugal y UE-27, desde 1995. Aproximación por arriba: parte del IVA recae en vivienda nueva y compras públicas."
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país."
+      - name: es_agregado
+        description: "Verdadero en la UE-27."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: iva_meur
+        description: "Recaudación de IVA, millones de euros corrientes."
+      - name: especiales_meur
+        description: "Impuestos especiales y sobre consumos concretos (D214A), millones de euros corrientes."
+      - name: consumo_hogares_meur
+        description: "Gasto en consumo final de los hogares, millones de euros corrientes."
+      - name: iva_consumo_pct
+        description: "IVA en % del consumo de los hogares."
+      - name: tipo_implicito_pct
+        description: "IVA más impuestos especiales en % del consumo de los hogares."
+
+  - name: nomina_ocde_cuna
+    description: "Cuña fiscal del salario de un soltero sin hijos con el 67 %, 100 % y 167 % del salario medio de su país (OCDE, Taxing Wages), países de la OCDE y media OCDE, desde 2000; partes en % del salario bruto. Para España, salario medio bruto y neto de la OCDE."
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (OECD = media de la OCDE)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país."
+      - name: es_ue
+        description: "País de la UE."
+      - name: es_agregado
+        description: "Verdadero en la media de la OCDE."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: nivel_salario_pct
+        description: "Salario del trabajador en % del salario medio del país (67, 100 o 167)."
+        tests: [not_null]
+      - name: cuna_fiscal_pct
+        description: "Cuña fiscal: impuesto sobre la renta y cotizaciones (trabajador y empresa) menos prestaciones, % del coste laboral."
+      - name: irpf_pct
+        description: "Tipo medio del impuesto sobre la renta, % del salario bruto."
+      - name: cotizacion_trabajador_pct
+        description: "Cotizaciones del trabajador, % del salario bruto."
+      - name: cotizacion_empresa_pct
+        description: "Cotizaciones de la empresa, % del salario bruto."
+      - name: salario_bruto_eur
+        description: "Solo España: salario bruto anual que usa la OCDE, euros."
+      - name: salario_neto_eur
+        description: "Solo España: salario neto anual según la OCDE, euros."

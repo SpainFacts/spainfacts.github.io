@@ -378,6 +378,66 @@ ORDER BY anio ASC, sector ASC
     </a>
 </div>
 
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-rose-300 dark:hover:border-rose-700 transition-all">
+    <div>
+        <div class="w-10 h-10 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
+            🌫️
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Airearen kalitatea</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            NO₂, partikulak eta ozonoa estazioka, 2030eko eta OMEren mugen gainetiko biztanleria, egotz daitezkeen heriotzak eta isurketak.
+        </p>
+    </div>
+    <a href="/eu/energia-clima/calidad-del-aire" class="text-sm font-semibold text-rose-700 dark:text-rose-400 hover:underline inline-flex items-center">
+        Ikusi txostena →
+    </a>
+</div>
+
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
+    <div>
+        <div class="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
+            ♻️
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Hondakinak, birziklapena eta ura</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            Zaborra biztanleko eta nora doan, EBko birziklapen-helburuak eta atzerapen-urteak, gaikako bilketa erkidegoka, ontziak eta plastikoa, uraren kontsumoa eta galerak, uraren kostua eta arazketa.
+        </p>
+    </div>
+    <a href="/eu/energia-clima/residuos-y-agua" class="text-sm font-semibold text-indigo-700 dark:text-indigo-400 hover:underline inline-flex items-center">
+        Ikusi txostena →
+    </a>
+</div>
+
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-emerald-300 dark:hover:border-emerald-700 transition-all">
+    <div>
+        <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
+            🌊
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Hondamendi naturalak</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            Uholdeak, ekaitzak eta lurrikarak: Partzuergoak ordaindutako kalteak, galerak Europarekin alderatuta eta biktimak.
+        </p>
+    </div>
+    <a href="/eu/energia-clima/catastrofes-naturales" class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline inline-flex items-center">
+        Ikusi txostena →
+    </a>
+</div>
+
+<div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-sky-300 dark:hover:border-sky-700 transition-all">
+    <div>
+        <div class="w-10 h-10 rounded-lg bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
+            ⚡
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Elektrizitatearen prezioa</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+            Handizkako merkatua, zero prezioko orduak, eguzkia eta eguerdia, PVPC, zergak, Europa eta pobrezia energetikoa.
+        </p>
+    </div>
+    <a href="/eu/energia-clima/precio-de-la-luz" class="text-sm font-semibold text-sky-700 dark:text-sky-400 hover:underline inline-flex items-center">
+        Ikusi txostena →
+    </a>
+</div>
+
 </Grid>
 
 ---

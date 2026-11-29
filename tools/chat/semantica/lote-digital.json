@@ -1,0 +1,676 @@
+[
+  {
+    "tabla": "digital_cobertura_territorios",
+    "usar": true,
+    "tema": "Cobertura de banda ancha (fibra, 100 Mbps, 1 Gbps, 4G, 5G) en España, comunidades y provincias desde 2013",
+    "preguntas": [
+      "¿Qué porcentaje de viviendas tiene fibra en España?",
+      "¿Qué provincia tiene menos cobertura de fibra?",
+      "¿Cuánta cobertura 5G hay en Galicia?",
+      "¿Cómo ha crecido la cobertura de 100 Mbps desde 2013?"
+    ],
+    "medidas": [
+      {
+        "columna": "cobertura_pct",
+        "nombre": "viviendas con cobertura",
+        "unidad": "% de viviendas",
+        "tipo": "porcentaje",
+        "principal": true
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa",
+        "provincia"
+      ],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": {
+        "columna": "cod",
+        "valor": "00"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "tecnologia",
+        "nombre": "tecnología o velocidad",
+        "total": null,
+        "defecto": "ftth"
+      }
+    ],
+    "filtros": [],
+    "notas": "Ministerio para la Transformación Digital. Cobertura = se puede contratar, no contratada. Salto de método en 2021 (parcela catastral) y 2022 (velocidad en máxima demanda). Hasta 2015 diciembre, desde 2016 junio."
+  },
+  {
+    "tabla": "digital_cobertura_municipios",
+    "usar": true,
+    "tema": "Cobertura de fibra, 100 Mbps, 1 Gbps, 4G y 5G de cada municipio y habitantes sin fibra",
+    "preguntas": [
+      "¿Tiene fibra mi pueblo?",
+      "¿Qué municipios de más de 5.000 habitantes tienen menos fibra?",
+      "¿Cuánta cobertura 5G tiene Lugo?",
+      "¿Cuántos habitantes de Ourense no tienen fibra?"
+    ],
+    "medidas": [
+      {
+        "columna": "ftth_pct",
+        "nombre": "viviendas con fibra hasta el hogar",
+        "unidad": "% de viviendas",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "mbps100_pct",
+        "nombre": "viviendas con 100 Mbps o más",
+        "unidad": "% de viviendas",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "gbps1_pct",
+        "nombre": "viviendas con 1 Gbps",
+        "unidad": "% de viviendas",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "movil_5g_pct",
+        "nombre": "viviendas con 5G",
+        "unidad": "% de viviendas",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "movil_4g_pct",
+        "nombre": "viviendas con 4G",
+        "unidad": "% de viviendas",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "poblacion_sin_ftth",
+        "nombre": "habitantes sin fibra (elaboración propia)",
+        "unidad": "habitantes",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "poblacion_sin_100mbps",
+        "nombre": "habitantes sin 100 Mbps (elaboración propia)",
+        "unidad": "habitantes",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "poblacion",
+        "nombre": "habitantes",
+        "unidad": "habitantes",
+        "tipo": "nivel"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "municipio"
+      ],
+      "nivel": null,
+      "codigo": "cod_mun",
+      "nombre": "municipio",
+      "espana": null
+    },
+    "dimensiones": [
+      {
+        "columna": "provincia",
+        "nombre": "provincia",
+        "total": null
+      },
+      {
+        "columna": "tramo",
+        "nombre": "tamaño del municipio",
+        "total": null
+      }
+    ],
+    "filtros": [],
+    "notas": "Una fila por municipio con el último año (junio de 2024); ftth_inicio_pct es diciembre de 2013, con otro método."
+  },
+  {
+    "tabla": "digital_cobertura_tamano",
+    "usar": true,
+    "tema": "Brecha rural: cobertura de banda ancha según el tamaño del municipio, año a año (elaboración propia)",
+    "preguntas": [
+      "¿Tienen menos fibra los pueblos pequeños?",
+      "¿Cuánta gente de municipios de menos de 1.000 habitantes no tiene fibra?",
+      "¿Se ha cerrado la brecha digital rural?"
+    ],
+    "medidas": [
+      {
+        "columna": "cobertura_pct",
+        "nombre": "habitantes con cobertura",
+        "unidad": "% de habitantes",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "poblacion_sin_cobertura",
+        "nombre": "habitantes sin cobertura",
+        "unidad": "habitantes",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "poblacion",
+        "nombre": "habitantes del tramo",
+        "unidad": "habitantes",
+        "tipo": "nivel"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": null,
+    "dimensiones": [
+      {
+        "columna": "tramo",
+        "nombre": "tamaño del municipio",
+        "total": null
+      },
+      {
+        "columna": "tecnologia",
+        "nombre": "tecnología o velocidad",
+        "total": null,
+        "defecto": "ftth"
+      }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia: cobertura municipal ponderada por los habitantes del padrón."
+  },
+  {
+    "tabla": "digital_sin_cobertura",
+    "usar": true,
+    "tema": "Habitantes sin cobertura de fibra, 100 Mbps, 1 Gbps o 5G por provincia, comunidad y España (elaboración propia)",
+    "preguntas": [
+      "¿Cuántas personas no tienen fibra en España?",
+      "¿Qué provincia tiene más habitantes sin 100 Mbps?",
+      "¿Cuántos municipios de Castilla y León no tienen fibra?"
+    ],
+    "medidas": [
+      {
+        "columna": "poblacion_sin_cobertura",
+        "nombre": "habitantes sin cobertura",
+        "unidad": "habitantes",
+        "tipo": "nivel",
+        "principal": true
+      },
+      {
+        "columna": "sin_cobertura_pct",
+        "nombre": "habitantes sin cobertura",
+        "unidad": "% de habitantes",
+        "tipo": "porcentaje"
+      },
+      {
+        "columna": "municipios_sin_cobertura",
+        "nombre": "municipios sin ninguna cobertura",
+        "unidad": "municipios",
+        "tipo": "nivel"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa",
+        "provincia"
+      ],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": {
+        "columna": "cod",
+        "valor": "00"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "tecnologia",
+        "nombre": "tecnología o velocidad",
+        "total": null,
+        "defecto": "ftth"
+      }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia: habitantes del padrón x (1 - cobertura municipal)."
+  },
+  {
+    "tabla": "digital_uso_paises",
+    "usar": true,
+    "tema": "Uso de internet, compras en línea, competencias digitales y trámites con la administración por país de la UE y grupo de edad, estudios o zona",
+    "preguntas": [
+      "¿Qué porcentaje de españoles usa internet a diario?",
+      "¿Cuántos mayores de 75 años usan internet?",
+      "¿Tienen los españoles más competencias digitales que la media europea?",
+      "¿Cuánta gente compra por internet en Italia?"
+    ],
+    "medidas": [
+      {
+        "columna": "valor_pct",
+        "nombre": "personas",
+        "unidad": "% de las personas del grupo",
+        "tipo": "porcentaje",
+        "principal": true
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "indicador",
+        "nombre": "indicador",
+        "total": null,
+        "defecto": "uso_diario"
+      },
+      {
+        "columna": "grupo_nombre",
+        "nombre": "grupo de población",
+        "total": "Total"
+      }
+    ],
+    "filtros": [],
+    "notas": "Eurostat, encuesta TIC. Personas de 16 a 74 años salvo los grupos de 75 o más; hogares_internet en % de hogares."
+  },
+  {
+    "tabla": "digital_uso_ccaa",
+    "usar": true,
+    "tema": "Uso de internet, compras en línea y trámites por internet por comunidad autónoma",
+    "preguntas": [
+      "¿En qué comunidad se usa más internet?",
+      "¿Cuántos gallegos usan internet a diario?",
+      "¿Qué porcentaje de hogares de Extremadura tiene internet?"
+    ],
+    "medidas": [
+      {
+        "columna": "valor_pct",
+        "nombre": "personas de 16 a 74 años",
+        "unidad": "%",
+        "tipo": "porcentaje",
+        "principal": true
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais",
+        "ccaa"
+      ],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": {
+        "columna": "cod",
+        "valor": "00"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "indicador",
+        "nombre": "indicador",
+        "total": null,
+        "defecto": "uso_diario"
+      }
+    ],
+    "filtros": [],
+    "notas": "Eurostat, regiones NUTS 2. Muestras pequeñas en Ceuta y Melilla."
+  },
+  {
+    "tabla": "digital_empresas_paises",
+    "usar": true,
+    "tema": "Empresas que usan inteligencia artificial, nube o venden por internet, por tamaño y país de la UE",
+    "preguntas": [
+      "¿Cuántas empresas españolas usan inteligencia artificial?",
+      "¿Usan más la nube las empresas europeas que las españolas?",
+      "¿Qué porcentaje de pymes vende por internet?"
+    ],
+    "medidas": [
+      {
+        "columna": "valor_pct",
+        "nombre": "empresas",
+        "unidad": "% de empresas",
+        "tipo": "porcentaje",
+        "principal": true
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "indicador",
+        "nombre": "indicador",
+        "total": null,
+        "defecto": "inteligencia_artificial"
+      },
+      {
+        "columna": "tamano_nombre",
+        "nombre": "tamaño de empresa",
+        "total": "Total (10 o más)"
+      }
+    ],
+    "filtros": [],
+    "notas": "Eurostat, empresas de 10 o más personas ocupadas sin sector financiero ni primario."
+  },
+  {
+    "tabla": "digital_cobertura_ue",
+    "usar": true,
+    "tema": "Cobertura de fibra, redes de muy alta capacidad y 5G en los países de la UE, total y zonas rurales",
+    "preguntas": [
+      "¿Tiene España más fibra que el resto de Europa?",
+      "¿Cuánta cobertura 5G rural hay en la UE?",
+      "¿Qué país europeo tiene más fibra?"
+    ],
+    "medidas": [
+      {
+        "columna": "cobertura_pct",
+        "nombre": "hogares con cobertura",
+        "unidad": "% de hogares",
+        "tipo": "porcentaje",
+        "principal": true
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "indicador",
+        "nombre": "tecnología",
+        "total": null,
+        "defecto": "desi_fttp"
+      },
+      {
+        "columna": "zona",
+        "nombre": "zona",
+        "total": "Total"
+      }
+    ],
+    "filtros": [],
+    "notas": "Comisión Europea, Década Digital (DESI)."
+  },
+  {
+    "tabla": "digital_suscripciones_paises",
+    "usar": true,
+    "tema": "Líneas de banda ancha fija y móvil por 100 habitantes y peso de la fibra, España frente a la OCDE",
+    "preguntas": [
+      "¿Cuántas líneas de banda ancha hay por habitante en España?",
+      "¿Qué porcentaje de las conexiones fijas son de fibra?",
+      "¿Cómo está España frente a Alemania en banda ancha?"
+    ],
+    "medidas": [
+      {
+        "columna": "suscripciones_por_100_hab",
+        "nombre": "suscripciones por 100 habitantes",
+        "unidad": "por cada 100 habitantes",
+        "tipo": "tasa",
+        "principal": true
+      },
+      {
+        "columna": "cuota_fija_pct",
+        "nombre": "parte de la banda ancha fija",
+        "unidad": "%",
+        "tipo": "porcentaje"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "pais_extranjero"
+      ],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": {
+        "columna": "cod_pais",
+        "valor": "ES"
+      }
+    },
+    "dimensiones": [
+      {
+        "columna": "red",
+        "nombre": "red",
+        "total": null,
+        "defecto": "Fija"
+      },
+      {
+        "columna": "tecnologia_nombre",
+        "nombre": "tecnología",
+        "total": "Total"
+      }
+    ],
+    "filtros": [],
+    "notas": "OCDE, Broadband database."
+  },
+  {
+    "tabla": "digital_lineas_provincias",
+    "usar": true,
+    "tema": "Líneas de banda ancha fija por provincia y tecnología, por 100 habitantes",
+    "preguntas": [
+      "¿Cuántas líneas de fibra hay en Madrid?",
+      "¿Qué provincia tiene más conexiones a internet por habitante?",
+      "¿Cuántas líneas ADSL quedan en Teruel?"
+    ],
+    "medidas": [
+      {
+        "columna": "lineas_por_100_hab",
+        "nombre": "líneas por 100 habitantes",
+        "unidad": "por cada 100 habitantes",
+        "tipo": "tasa",
+        "principal": true
+      },
+      {
+        "columna": "lineas",
+        "nombre": "líneas",
+        "unidad": "líneas",
+        "tipo": "nivel"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": {
+      "niveles": [
+        "provincia"
+      ],
+      "nivel": null,
+      "codigo": "cod_prov",
+      "nombre": "provincia",
+      "espana": null
+    },
+    "dimensiones": [
+      {
+        "columna": "tecnologia",
+        "nombre": "tecnología",
+        "total": "Total"
+      }
+    ],
+    "filtros": [],
+    "notas": "CNMC, datos geográficos anuales."
+  },
+  {
+    "tabla": "digital_telecom_operadores",
+    "usar": true,
+    "tema": "Cuota de mercado de los operadores de banda ancha fija y telefonía móvil y portabilidades, mes a mes",
+    "preguntas": [
+      "¿Qué cuota de mercado tiene Movistar?",
+      "¿Cuántas líneas móviles tiene DIGI?",
+      "¿Qué operador gana más clientes por portabilidad?"
+    ],
+    "medidas": [
+      {
+        "columna": "cuota_pct",
+        "nombre": "cuota de mercado",
+        "unidad": "% de las líneas",
+        "tipo": "porcentaje",
+        "principal": true
+      },
+      {
+        "columna": "lineas",
+        "nombre": "líneas",
+        "unidad": "líneas",
+        "tipo": "nivel"
+      },
+      {
+        "columna": "portabilidades_entrada",
+        "nombre": "portabilidades ganadas",
+        "unidad": "líneas",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "portabilidades_salida",
+        "nombre": "portabilidades perdidas",
+        "unidad": "líneas",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "portabilidades_saldo",
+        "nombre": "saldo de portabilidades",
+        "unidad": "líneas",
+        "tipo": "flujo"
+      }
+    ],
+    "tiempo": {
+      "columna": "fecha",
+      "grano": "mensual",
+      "parcial": false
+    },
+    "territorio": null,
+    "dimensiones": [
+      {
+        "columna": "servicio",
+        "nombre": "servicio",
+        "total": null,
+        "defecto": "Banda ancha fija"
+      },
+      {
+        "columna": "operador",
+        "nombre": "operador",
+        "total": null
+      }
+    ],
+    "filtros": [],
+    "notas": "CNMC. MasOrange desde abril de 2024; móvil sin líneas M2M."
+  },
+  {
+    "tabla": "digital_telecom_anual",
+    "usar": true,
+    "tema": "Ingresos del sector de telecomunicaciones por servicio e inversión en redes, en euros reales y por habitante",
+    "preguntas": [
+      "¿Cuánto ingresan las telecos en España?",
+      "¿Ha bajado la facturación de las telecomunicaciones?",
+      "¿Cuánto invierten los operadores en redes?"
+    ],
+    "medidas": [
+      {
+        "columna": "importe_eur_hab_real",
+        "nombre": "euros por habitante descontada la inflación",
+        "unidad": "€ por habitante",
+        "tipo": "flujo",
+        "principal": true
+      },
+      {
+        "columna": "importe_meur_real",
+        "nombre": "millones de euros constantes",
+        "unidad": "millones de €",
+        "tipo": "flujo"
+      },
+      {
+        "columna": "importe_meur",
+        "nombre": "millones de euros corrientes",
+        "unidad": "millones de €",
+        "tipo": "flujo",
+        "real": "importe_meur_real"
+      }
+    ],
+    "tiempo": {
+      "columna": "anio",
+      "grano": "anual",
+      "parcial": false
+    },
+    "territorio": null,
+    "dimensiones": [
+      {
+        "columna": "concepto",
+        "nombre": "concepto",
+        "total": null,
+        "defecto": "Ingresos"
+      },
+      {
+        "columna": "servicio",
+        "nombre": "servicio",
+        "total": "Total"
+      }
+    ],
+    "filtros": [],
+    "notas": "CNMC, datos generales anuales. La inversión va con servicio «Inversión en infraestructuras»."
+  }
+]

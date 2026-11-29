@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: raw_escuela
+    description: "La escuela por dentro: EDUCAbase (Ministerio de Educación), informes españoles de PISA (INEE), Eurostat y OCDE (Education at a Glance), cargados por ingestion/escuela.py"
+    schema: raw
+    tables:
+      - name: escuela_educabase
+        description: "EDUCAbase, series por comunidad autónoma y curso en formato largo (tabla, indicador, territorio, periodo, titularidad, sexo, curso, cobertura, valor): idoneidad, repetidores, graduado en ESO, escolarización 0-2 años, alumnado por unidad, profesorado, alumnos por profesor, % de profesoras, alumnado de régimen general y gasto público no universitario y en conciertos (miles de euros corrientes)."
+      - name: escuela_profesorado_edad
+        description: "EDUCAbase, resultados detallados de cada curso: profesorado de régimen general por titularidad, comunidad y edad (ambos sexos), desde 2008-09 cuando la tabla existe."
+      - name: escuela_pisa
+        description: "INEE, informes españoles de PISA 2018 y 2022 (PDF): puntuación media por competencia y grupo (Total, Chicas, Chicos, Nativos, Inmigrantes, Pública, Privada) de comunidades, España, medias OCDE/UE y países de referencia; página del informe de la que sale cada cifra."
+      - name: escuela_eurostat
+        description: "Eurostat: educ_uoe_perp04 (alumnos por docente), educ_uoe_perp01 (docentes por edad y sexo) e ilc_caindformal (menores de 3 años en educación infantil formal por horas semanales), España, UE-27 y países de referencia."
+      - name: escuela_ocde
+        description: "OCDE Education at a Glance (SDMX): salario reglamentario del profesorado de centros públicos (dólares PPA), horas lectivas reglamentarias y alumnos por clase, España y países de referencia."

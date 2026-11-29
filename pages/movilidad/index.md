@@ -243,6 +243,14 @@ ORDER BY t.mes
         <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">La red de oleoductos de Exolum, cuánto combustible va por tubo, barco o camión, los gasoductos y regasificadoras y de dónde viene el gas.</p>
         <span class="sf-card-cta">Explorar datos →</span>
     </a>
+    <a href="/movilidad/seguridad-vial" class="sf-subtopic-card no-underline">
+        <div class="sf-icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.3 6.2a4.55 4.55 0 0 0 5.4 0"/><path d="M7.9 10.7c.9.8 2.4 1.3 4.1 1.3s3.2-.5 4.1-1.3"/><path d="M13.9 3.5a1.93 1.93 0 0 0-3.8-.1l-3 10c-.1.2-.1.4-.1.6 0 1.7 2.2 3 5 3s5-1.3 5-3c0-.2 0-.4-.1-.5Z"/><path d="m7.5 12.2-4.7 2.7c-.5.3-.8.7-.8 1.1s.3.8.8 1.1l7.6 4.5c.9.5 2.1.5 3 0l7.6-4.5c.7-.3 1-.7 1-1.1s-.3-.8-.8-1.1l-4.7-2.8"/></svg>
+        </div>
+        <p class="text-base font-bold text-slate-900 dark:text-white mt-3 mb-0">Seguridad vial</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-0">Muertos y heridos en accidentes de tráfico desde 1970: por habitante y por km, quién muere, en qué vías y a qué horas, alcohol y drogas, provincias y Europa.</p>
+        <span class="sf-card-cta">Explorar datos →</span>
+    </a>
 </div>
 
 <div class="sf-sources-footer">

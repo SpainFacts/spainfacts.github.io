@@ -1,0 +1,306 @@
+version: 2
+
+models:
+  - name: jovenes_emancipacion
+    description: >
+      Emancipación de los jóvenes por país de la UE y año (Eurostat): edad media estimada de
+      salida del hogar familiar (yth_demo_030, 2000-) y porcentaje de personas de 18 a 34 y
+      de 25 a 29 años que viven con sus padres (ilc_lvps08, EU-SILC, 2003-). Incluye la
+      media de la UE-27 (cod_pais EU27_2020).
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano"
+        tests: [not_null]
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: edad_emancipacion_anios
+        description: "Edad media estimada a la que los jóvenes dejan el hogar de sus padres, en años (ambos sexos)"
+      - name: viven_padres_18_34_pct
+        description: "% de la población de 18 a 34 años que vive con sus padres"
+      - name: viven_padres_25_29_pct
+        description: "% de la población de 25 a 29 años que vive con sus padres"
+
+  - name: jovenes_indicadores_ue
+    description: >
+      Indicadores en porcentaje por grupo de edad, país de la UE y año (Eurostat), formato
+      largo: tasa de paro (une_rt_a), temporalidad (lfsa_etpgan), parcialidad involuntaria
+      (lfsa_eppgai), sobrecualificación de titulados superiores (lfsa_eoqgan), riesgo de
+      pobreza (ilc_li02, umbral 60 % de la mediana) y sobrecarga del coste de la vivienda
+      (ilc_lvho07a). Cada indicador tiene sus propios grupos de edad; es_total marca el de
+      referencia.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano"
+      - name: anio
+        description: "Año (en las encuestas de ingresos, año de la encuesta)"
+        tests: [not_null]
+      - name: indicador
+        description: "Identificador: paro, temporalidad, parcialidad_involuntaria, sobrecualificacion, riesgo_pobreza, sobrecarga_vivienda"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['paro', 'temporalidad', 'parcialidad_involuntaria', 'sobrecualificacion', 'riesgo_pobreza', 'sobrecarga_vivienda']
+      - name: indicador_nombre
+        description: "Nombre del indicador en castellano"
+      - name: cod_edad
+        description: "Código de edad de Eurostat (Y15-24, Y_GE65, TOTAL...)"
+        tests: [not_null]
+      - name: grupo_edad
+        description: "Grupo de edad en castellano"
+      - name: edad_orden
+        description: "Orden del grupo de edad para gráficas (de más joven a más mayor; el total al final)"
+      - name: es_total
+        description: "Verdadero en el grupo de referencia del indicador (todas las edades, 15-64, 15-74 o 20-64)"
+      - name: valor_pct
+        description: "Valor del indicador en %"
+        tests: [not_null]
+
+  - name: jovenes_renta_ue
+    description: >
+      Renta neta equivalente mediana por grupo de edad, país de la UE y año (Eurostat
+      ilc_di03), en euros corrientes y constantes (IPCA de cada país) y frente a la de toda la
+      población.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano"
+      - name: anio
+        description: "Año de la encuesta (la renta es la del año anterior)"
+        tests: [not_null]
+      - name: cod_edad
+        description: "Código de edad de Eurostat"
+        tests: [not_null]
+      - name: grupo_edad
+        description: "Grupo de edad en castellano"
+      - name: edad_orden
+        description: "Orden del grupo de edad"
+      - name: renta_mediana_eur
+        description: "Renta neta equivalente mediana, euros corrientes por persona y año"
+        tests: [not_null]
+      - name: renta_mediana_eur_real
+        description: "Renta neta equivalente mediana en euros constantes del año base (IPCA del país)"
+      - name: anio_base
+        description: "Año de los euros constantes"
+      - name: renta_relativa_pct
+        description: "Renta mediana del grupo / renta mediana de toda la población del país, en % (100 = igual)"
+
+  - name: jovenes_salarios_edad
+    description: >
+      Ganancia media anual por trabajador por sexo y grupo de edad quinquenal en España
+      (INE, Encuesta anual de estructura salarial, tabla 28189, 2008-), en euros corrientes y
+      constantes, relativa a la media y al grupo de 50-54 años, e índice real frente a 2008
+      (elaboración propia).
+    columns:
+      - name: anio
+        description: "Año de referencia de los salarios"
+        tests: [not_null]
+      - name: sexo
+        description: "Ambos sexos, Hombres o Mujeres"
+        tests: [not_null]
+      - name: grupo_edad
+        description: "Grupo de edad (Todas las edades, Menos de 20 años, De 20 a 24 años...)"
+        tests: [not_null]
+      - name: edad_orden
+        description: "Edad inicial del grupo (0 = todas las edades, 1 = menos de 20)"
+      - name: salario_medio_eur
+        description: "Ganancia media anual bruta por trabajador, euros corrientes"
+        tests: [not_null]
+      - name: salario_medio_eur_real
+        description: "Ganancia media anual en euros constantes del año base (IPC del INE)"
+      - name: anio_base
+        description: "Año de los euros constantes"
+      - name: baja_fiabilidad
+        description: "Verdadero si el INE marca la celda como de poca fiabilidad por tamaño de muestra"
+      - name: salario_relativo_total_pct
+        description: "Ganancia del grupo / ganancia media de todas las edades del mismo sexo, en %"
+      - name: salario_relativo_50_54_pct
+        description: "Ganancia del grupo / ganancia del grupo de 50 a 54 años del mismo sexo, en %"
+      - name: indice_real_2008
+        description: "Elaboración propia: ganancia real del grupo frente a la del mismo grupo en 2008 (=100)"
+
+  - name: jovenes_tenencia_edad
+    description: >
+      Hogares por régimen de tenencia de la vivienda y edad de la persona de referencia en
+      España (INE, Encuesta de condiciones de vida, tabla 9994, 2004-), en % de los hogares
+      del grupo de edad.
+    columns:
+      - name: anio
+        description: "Año de la encuesta"
+        tests: [not_null]
+      - name: grupo_edad
+        description: "Edad de la persona de referencia del hogar (Total, De 16 a 29 años, De 30 a 44 años, De 45 a 64 años, 65 y más años)"
+        tests: [not_null]
+      - name: edad_orden
+        description: "Edad inicial del grupo (0 = total)"
+      - name: regimen
+        description: "Régimen de tenencia (Propiedad y su desglose con y sin hipoteca, alquiler a precio de mercado, alquiler inferior al de mercado, cesión)"
+        tests: [not_null]
+      - name: regimen_orden
+        description: "Orden del régimen para gráficas"
+      - name: es_desglose
+        description: "Verdadero en los regímenes que suman 100 (propiedad con/sin hipoteca, alquileres y cesión); falso en Propiedad, que es la suma de los dos primeros"
+      - name: hogares_pct
+        description: "% de hogares del grupo de edad en ese régimen"
+        tests: [not_null]
+
+  - name: jovenes_gasto_edad_ue
+    description: >
+      Gasto público por funciones ligadas a la edad por país de la UE y año (Eurostat
+      gov_10a_exp, COFOG): vejez, supervivientes, educación, familia y vivienda en % del PIB
+      y en millones de euros, y gasto por persona de 65 años o más (vejez) y por menor de 30
+      (educación, familia y vivienda) en euros constantes, con su cociente (elaboración propia).
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano"
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: vejez_pib_pct
+        description: "Gasto público en vejez (COFOG GF1002), % del PIB"
+      - name: supervivientes_pib_pct
+        description: "Gasto público en supervivientes (GF1003), % del PIB"
+      - name: educacion_pib_pct
+        description: "Gasto público en educación (GF09), % del PIB"
+      - name: familia_pib_pct
+        description: "Gasto público en familia e hijos (GF1004), % del PIB"
+      - name: vivienda_pib_pct
+        description: "Gasto público en vivienda dentro de protección social (GF1006), % del PIB"
+      - name: total_pib_pct
+        description: "Gasto público total, % del PIB"
+      - name: vejez_meur
+        description: "Gasto en vejez, millones de euros corrientes"
+      - name: educacion_meur
+        description: "Gasto en educación, millones de euros corrientes"
+      - name: familia_meur
+        description: "Gasto en familia e hijos, millones de euros corrientes"
+      - name: vivienda_meur
+        description: "Gasto en vivienda (protección social), millones de euros corrientes"
+      - name: poblacion_65_mas
+        description: "Población de 65 años o más a 1 de enero (demo_pjangroup)"
+      - name: poblacion_menor_30
+        description: "Población menor de 30 años a 1 de enero (demo_pjangroup)"
+      - name: gasto_mayores_eur_hab_real
+        description: "Elaboración propia: gasto en vejez por persona de 65 años o más, euros constantes"
+      - name: gasto_jovenes_eur_hab_real
+        description: "Elaboración propia: gasto en educación, familia y vivienda por menor de 30 años, euros constantes"
+      - name: gasto_mayores_jovenes_ratio
+        description: "Elaboración propia: gasto por mayor / gasto por joven (veces)"
+      - name: anio_base
+        description: "Año de los euros constantes"
+
+  - name: jovenes_migraciones
+    description: >
+      Emigración e inmigración por grupo de edad quinquenal y nacionalidad (nacionales del
+      país o todas) en España y países de comparación (Eurostat migr_emi1ctz, migr_imm1ctz,
+      migr_pop1ctz), con tasas por 1.000 habitantes de la misma edad y nacionalidad.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano"
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: nacionalidad
+        description: "Nacionales (ciudadanos del propio país) o Todas"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Nacionales', 'Todas']
+      - name: grupo_edad
+        description: "Grupo de edad (Todas las edades, 15 a 19 años... 65 años o más)"
+        tests: [not_null]
+      - name: edad_orden
+        description: "Edad inicial del grupo (0 = todas las edades)"
+      - name: emigraciones
+        description: "Emigraciones al extranjero en el año"
+      - name: inmigraciones
+        description: "Inmigraciones desde el extranjero en el año"
+      - name: saldo
+        description: "Inmigraciones menos emigraciones"
+      - name: poblacion
+        description: "Población de esa edad y nacionalidad a 1 de enero"
+      - name: emigraciones_por_1000_hab
+        description: "Emigraciones por 1.000 habitantes de la misma edad y nacionalidad"
+      - name: saldo_por_1000_hab
+        description: "Saldo migratorio por 1.000 habitantes de la misma edad y nacionalidad"
+
+  - name: jovenes_peso_electoral
+    description: >
+      Peso de cada generación entre los adultos de 20 años o más en España, a 1 de enero:
+      españoles (aproximación al censo electoral) y residentes según la Estadística continua
+      de población (INE 59585), y residentes según las Proyecciones de población del INE
+      (36643) para los años futuros.
+    columns:
+      - name: anio
+        description: "Año (población a 1 de enero)"
+        tests: [not_null]
+      - name: serie
+        description: "Españoles, Residentes o Residentes (proyección)"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Españoles', 'Residentes', 'Residentes (proyección)']
+      - name: es_proyeccion
+        description: "Verdadero en los años proyectados"
+      - name: grupo_edad
+        description: "20 a 29 años, 30 a 44 años, 45 a 64 años o 65 años o más"
+        tests: [not_null]
+      - name: edad_orden
+        description: "Orden del grupo (1 = 20 a 29)"
+      - name: poblacion
+        description: "Personas del grupo"
+      - name: cuota_pct
+        description: "% del grupo sobre la población de 20 años o más de la misma serie y año"
+        tests: [not_null]
+
+  - name: jovenes_brecha_generacional
+    description: >
+      Índice de brecha generacional (elaboración propia): por país de la UE y año, cociente
+      «ventaja de los mayores» de 65 años frente a los jóvenes en renta mediana, riesgo de
+      pobreza, sobrecarga del coste de la vivienda y gasto público por persona, y su media
+      geométrica (componente indice). Para España, además, hogares propietarios (INE ECV).
+      Método en docs/elaboracion-propia/jovenes.md.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano"
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: componente
+        description: "indice, renta_mediana, riesgo_pobreza, sobrecarga_vivienda, gasto_publico o propiedad_vivienda"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['indice', 'renta_mediana', 'riesgo_pobreza', 'sobrecarga_vivienda', 'gasto_publico', 'propiedad_vivienda']
+      - name: componente_nombre
+        description: "Nombre del componente en castellano"
+      - name: grupo_jovenes
+        description: "Grupo de edad que hace de «jóvenes» en el componente"
+      - name: valor_jovenes
+        description: "Valor del indicador en los jóvenes (euros, % o euros por persona según el componente)"
+      - name: valor_mayores
+        description: "Valor del indicador en los mayores de 65 años"
+      - name: ventaja_mayores
+        description: "Cociente en el que 1 es igualdad y más de 1 indica que los mayores están mejor"
+        tests: [not_null]

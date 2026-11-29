@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: stg_cargos_senado
+    description: >
+      Senadores de la legislatura vigente desde raw.cargos_parlamentarios_senado; vacía (mismas
+      columnas) si la ingesta no pudo cargar el Senado.
+
+  - name: parlamentarios
+    description: >
+      Diputados y senadores de la legislatura en curso, o de la última si las Cortes están
+      disueltas (XV legislatura, disuelta el 06-10-2026). Congreso: datos abiertos
+      DiputadosActivos + DiputadosDeBaja; los 350 con vigente = true son la composición al
+      disolverse; las filas con vigente = false son diputados sustituidos durante la
+      legislatura. Senado: «Senadores desde 1977» del Senado (incluye sustitutos; vigente nulo
+      porque el fichero no trae bajas). Una fila por parlamentario y alta. Contrato con el
+      proyecto competencias: no cambiar los nombres de las columnas.
+    columns:
+      - name: camara
+        description: "congreso o senado."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['congreso', 'senado']
+      - name: legislatura
+        description: "Número de la legislatura (15 = XV)."
+        tests: [not_null]
+      - name: nombre
+        description: "«Nombre Apellidos»."
+        tests: [not_null]
+      - name: procedencia
+        description: "electo (diputados y senadores elegidos en su circunscripción) o designado (senadores designados por un parlamento autonómico)."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['electo', 'designado']
+      - name: cod_prov
+        description: "Código INE de la provincia de la circunscripción (electos); en las circunscripciones insulares del Senado, la provincia de la isla."
+      - name: provincia
+        description: "Nombre de la provincia (mother.territorios)."
+      - name: isla
+        description: "Circunscripción insular del Senado («Mallorca», «Eivissa-Formentera», «Gran Canaria»...)."
+      - name: cod_ccaa
+        description: "Código INE de la comunidad que lo designa (solo senadores designados)."
+      - name: ccaa
+        description: "Nombre de la comunidad que lo designa (mother.territorios)."
+      - name: candidatura
+        description: "Formación por la que se presentó (solo Congreso; p. ej. PSOE, PP, SUMAR, JxCAT-JUNTS)."
+      - name: grupo
+        description: "Grupo parlamentario (el último, si cambió de grupo)."
+      - name: diputacion_permanente
+        description: "Miembro de la Diputación Permanente. Solo se sabe en el Congreso con las Cortes disueltas; nulo en otro caso."
+      - name: vigente
+        description: "En el escaño ahora, o al disolverse las Cortes. Nulo en el Senado (su fichero no trae bajas)."
+      - name: disolucion
+        description: "Fecha de disolución de las Cortes, si están disueltas."
+      - name: circunscripcion
+        description: "Texto original de la circunscripción (Congreso) o del lugar de procedencia (Senado)."
+      - name: fecha_alta
+        description: "Fecha de alta en el escaño (solo Congreso)."
+      - name: fecha_baja
+        description: "Fecha de baja (solo Congreso; nula si sigue activo)."
+
+  - name: gobiernos_cargos
+    description: >
+      Quién está HOY al frente de cada órgano (seed cargos_gobiernos, mantenido a mano cada
+      semana; arrancado el 16-11-2026 con el cargos.json del proyecto competencias). Presidencia
+      del Gobierno, 22 ministerios y Defensor del Pueblo; 19 presidencias autonómicas, sus
+      consejerías y sus defensores; 41 diputaciones (38 provinciales y 3 forales); 11 cabildos y
+      consells insulares. Una fila por (nivel, cod, tipo, organo). Contrato con el proyecto
+      competencias: no cambiar los nombres de las columnas ni el texto de `organo`.
+    columns:
+      - name: nivel
+        description: "estatal, autonomico, provincial o insular."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['estatal', 'autonomico', 'provincial', 'insular']
+      - name: cod
+        description: "00 para el Estado; código INE de la comunidad o de la provincia; nombre de la isla en los cabildos y consells."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio (mother.territorios; la isla en el nivel insular)."
+        tests: [not_null]
+      - name: tipo
+        description: "presidencia, ministerio, consejeria o defensor."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['presidencia', 'ministerio', 'consejeria', 'defensor']
+      - name: institucion
+        description: "«Gobierno de España», «Junta de Andalucía», «Diputación Provincial de Sevilla», «Cabildo Insular de Tenerife»..."
+        tests: [not_null]
+      - name: organo
+        description: "«Presidencia del Gobierno», «Ministerio de Sanidad», «Consejería de Salud»... (texto exacto del seed)."
+        tests: [not_null]
+      - name: titular
+        description: "Nombre y apellidos del titular; nulo si está vacante o no se recoge (defensores)."
+      - name: partido
+        description: "Siglas del partido; «independiente» si no tiene; nulo en los defensores."
+      - name: desde
+        description: "Fecha de nombramiento (solo si se conoce el día; si no, nula y el texto en desde_texto)."
+      - name: desde_texto
+        description: "Fecha de nombramiento tal como se conoce: AAAA-MM-DD, AAAA-MM o AAAA."
+      - name: anios_en_cargo
+        description: "Años en el cargo entre `desde` y `fecha_revision` (un decimal); nulo si no se conoce el día del nombramiento."
+      - name: vicepresidencia
+        description: "Vicepresidencia que acumula el titular, si la tiene."
+      - name: web
+        description: "Web del órgano."
+      - name: fuente
+        description: "URL del decreto de nombramiento o de la web oficial (varias separadas por « ; »)."
+        tests: [not_null]
+      - name: fecha_revision
+        description: "Última comprobación de la fila."
+        tests: [not_null]
+      - name: fuente_tipo
+        description: >
+          Tipo de la mejor fuente citada en `fuente`, según el dominio de cada URL (seed
+          cargos_fuentes_dominios): oficial (boletines y webs de administraciones, parlamentos y
+          defensores), biblioteca_senado (dosieres de la Biblioteca del Senado), wikipedia, prensa
+          (medios de comunicación) u otra (dominio no clasificado o web privada no periodística).
+          Con varias URL vale la mejor en este orden: oficial, biblioteca_senado, wikipedia, otra,
+          prensa; así, `prensa` significa que la fila solo cita prensa.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['oficial', 'biblioteca_senado', 'wikipedia', 'prensa', 'otra']

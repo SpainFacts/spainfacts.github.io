@@ -1,0 +1,354 @@
+version: 2
+
+models:
+  - name: stg_escuela_educabase
+    description: "EDUCAbase en formato largo y limpio (curso, año de fin de curso, avance, titularidad, sexo y curso normalizados). Intermedio de los modelos escuela_*."
+
+  - name: escuela_idoneidad
+    description: "Tasa de idoneidad (% del alumnado de cada edad que está en el curso que le corresponde) a los 8, 10, 12, 14 y 15 años, por sexo, España y comunidades, desde 1992-93. Ministerio de Educación, EDUCAbase."
+    columns:
+      - name: anio
+        description: "Año de fin del curso (2025 = curso 2024-25)"
+        tests: [not_null]
+      - name: curso
+        description: "Curso académico, «AAAA-AA»"
+      - name: es_avance
+        description: "true si el dato es un avance provisional"
+      - name: nivel
+        description: "'pais' (España) o 'ccaa'"
+      - name: cod
+        description: "Código INE: '00' España, '01'-'19' comunidades"
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio (mother.territorios)"
+      - name: edad
+        description: "Edad en años (8, 10, 12, 14 o 15)"
+      - name: sexo
+        description: "Total, Hombres o Mujeres"
+      - name: idoneidad_pct
+        description: "% del alumnado de esa edad matriculado en el curso teórico"
+        tests: [not_null]
+
+  - name: escuela_repetidores
+    description: "Tasa de alumnado repetidor (% del alumnado matriculado en el curso que lo repite) en primaria, ESO y bachillerato, por curso y titularidad/financiación, España y comunidades, desde 2007-08. Ministerio de Educación, EDUCAbase."
+    columns:
+      - name: anio
+        description: "Año de fin del curso"
+        tests: [not_null]
+      - name: curso
+        description: "Curso académico «AAAA-AA»"
+      - name: es_avance
+        description: "true si es avance provisional"
+      - name: nivel
+        description: "'pais' o 'ccaa'"
+      - name: cod
+        description: "Código INE"
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio"
+      - name: etapa
+        description: "Primaria, ESO o Bachillerato"
+      - name: curso_grado
+        description: "Todos o el curso (1.º a 6.º)"
+      - name: titularidad
+        description: "Todos, Pública, Privada, Privada concertada o Privada no concertada"
+      - name: repetidores_pct
+        description: "% de repetidores"
+        tests: [not_null]
+
+  - name: escuela_graduado_eso
+    description: "Tasa bruta de graduado en ESO (titulados por la vía ordinaria sobre la población de la edad teórica, en %), por sexo, España y comunidades, desde 1999-2000. Ministerio de Educación, EDUCAbase."
+    columns:
+      - name: anio
+        description: "Año de fin del curso"
+        tests: [not_null]
+      - name: curso
+        description: "Curso académico"
+      - name: nivel
+        description: "'pais' o 'ccaa'"
+      - name: cod
+        description: "Código INE"
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio"
+      - name: sexo
+        description: "Total, Hombres o Mujeres"
+      - name: graduado_eso_pct
+        description: "Tasa bruta de graduado en ESO (%); puede superar 100 en territorios con mucho alumnado de fuera"
+
+  - name: escuela_infantil
+    description: "Tasa neta de escolarización en el primer ciclo de infantil (menos de 1 año, 1 año, 2 años y 0-2 años), por sexo, España y comunidades, desde 1991-92. Ministerio de Educación, EDUCAbase."
+    columns:
+      - name: anio
+        description: "Año de fin del curso"
+        tests: [not_null]
+      - name: curso
+        description: "Curso académico"
+      - name: es_avance
+        description: "true si es avance provisional"
+      - name: nivel
+        description: "'pais' o 'ccaa'"
+      - name: cod
+        description: "Código INE"
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio"
+      - name: edad
+        description: "Menos de 1 año, 1 año, 2 años o 0 a 2 años"
+      - name: sexo
+        description: "Total, Hombres o Mujeres"
+      - name: escolarizacion_pct
+        description: "% de los niños de esa edad matriculados en un centro autorizado"
+
+  - name: escuela_aulas
+    description: "Número medio de alumnos por unidad (grupo) por etapa (infantil 0-2 y 3-5, primaria, ESO, bachillerato) y titularidad/financiación, España y comunidades, desde 1990-91. Ministerio de Educación, EDUCAbase."
+    columns:
+      - name: anio
+        description: "Año de fin del curso"
+        tests: [not_null]
+      - name: curso
+        description: "Curso académico"
+      - name: es_avance
+        description: "true si es avance provisional"
+      - name: nivel
+        description: "'pais' o 'ccaa'"
+      - name: cod
+        description: "Código INE"
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio"
+      - name: etapa
+        description: "Infantil 0-2, Infantil 3-5, Primaria, ESO o Bachillerato"
+      - name: titularidad
+        description: "Todos, Pública, Privada, Privada concertada o Privada no concertada"
+      - name: alumnos_por_grupo
+        description: "Alumnos por unidad (grupo de clase)"
+        tests: [not_null]
+
+  - name: escuela_profesorado
+    description: "Profesorado de enseñanzas de régimen general por titularidad, España y comunidades, desde 1990-91: profesores, alumnado, alumnos por profesor, % de mujeres y, desde 2008-09, % de 50 años o más y de menos de 30. Ministerio de Educación, EDUCAbase."
+    columns:
+      - name: anio
+        description: "Año de fin del curso"
+        tests: [not_null]
+      - name: curso
+        description: "Curso académico"
+      - name: es_avance
+        description: "true si es avance provisional"
+      - name: nivel
+        description: "'pais' o 'ccaa'"
+      - name: cod
+        description: "Código INE"
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio"
+      - name: titularidad
+        description: "Todos, Pública o Privada"
+      - name: profesores
+        description: "Profesorado (personas) de régimen general"
+      - name: alumnos
+        description: "Alumnado de régimen general"
+      - name: alumnos_por_profesor
+        description: "Número medio de alumnos por profesor (Ministerio)"
+      - name: mujeres_pct
+        description: "% de profesoras"
+      - name: mayores_50_pct
+        description: "% del profesorado con edad conocida que tiene 50 años o más"
+      - name: menores_30_pct
+        description: "% del profesorado con edad conocida que tiene menos de 30 años"
+
+  - name: escuela_pisa_ccaa
+    description: "PISA por comunidad: puntuación media de España y de cada comunidad en matemáticas (2018 y 2022), ciencias (2018) y, en 2022, matemáticas, lectura y ciencias por sexo, condición de inmigrante y titularidad. INEE, informes españoles de PISA."
+    columns:
+      - name: anio
+        description: "Edición de PISA (2018, 2022)"
+        tests: [not_null]
+      - name: nivel
+        description: "'pais' o 'ccaa'"
+      - name: cod
+        description: "Código INE"
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio"
+      - name: competencia
+        description: "Matemáticas, Lectura o Ciencias"
+      - name: grupo
+        description: "Total, Chicas, Chicos, Nativos, Inmigrantes, Pública o Privada"
+      - name: puntuacion
+        description: "Puntuación media estimada (escala PISA, media OCDE inicial 500)"
+        tests: [not_null]
+      - name: pagina_informe
+        description: "Página del informe español de la que sale la cifra"
+
+  - name: escuela_pisa_paises
+    description: "PISA de España, OCDE, UE y países de referencia según los informes españoles de PISA 2018 y 2022 (INEE)."
+    columns:
+      - name: anio
+        description: "Edición de PISA"
+        tests: [not_null]
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2; OECD = media OCDE; EU27_2020 = total UE de PISA"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano (paises_iso)"
+      - name: competencia
+        description: "Matemáticas, Lectura o Ciencias"
+      - name: grupo
+        description: "Total o grupo (solo España, OCDE y UE en 2022)"
+      - name: puntuacion
+        description: "Puntuación media"
+        tests: [not_null]
+      - name: pagina_informe
+        description: "Página del informe español"
+
+  - name: escuela_ue_profesorado
+    description: "Alumnos por docente y docentes por edad y sexo, por nivel CINE, España, UE-27 y países de referencia, desde 2013. Eurostat educ_uoe_perp04 y educ_uoe_perp01."
+    columns:
+      - name: anio
+        tests: [not_null]
+        description: "Año"
+      - name: cod_pais
+        tests: [not_null]
+        description: "ISO2 o EU27_2020"
+      - name: pais
+        description: "Nombre en castellano"
+      - name: isced11
+        description: "Nivel CINE 2011 (ED02, ED1, ED2, ED3, ED2-4)"
+      - name: nivel_educativo
+        description: "Nombre del nivel"
+      - name: alumnos_por_docente
+        description: "Alumnos por docente (equivalentes a tiempo completo)"
+      - name: docentes
+        description: "Número de docentes (personas)"
+      - name: mujeres_pct
+        description: "% de mujeres entre los docentes"
+      - name: mayores_50_pct
+        description: "% de docentes de 50 años o más"
+      - name: menores_30_pct
+        description: "% de docentes de menos de 30 años"
+
+  - name: escuela_ue_infantil
+    description: "Menores de 3 años en educación infantil formal (% de los niños de esa edad), en total y por horas semanales, España, UE-27 y países de referencia, desde 2005. Eurostat ilc_caindformal (EU-SILC)."
+    columns:
+      - name: anio
+        tests: [not_null]
+        description: "Año de la encuesta"
+      - name: cod_pais
+        tests: [not_null]
+        description: "ISO2 o EU27_2020"
+      - name: pais
+        description: "Nombre en castellano"
+      - name: en_infantil_pct
+        description: "% de menores de 3 años con alguna hora semanal en educación infantil formal"
+      - name: de_1_a_29_horas_pct
+        description: "% con 1 a 29 horas semanales"
+      - name: de_30_horas_o_mas_pct
+        description: "% con 30 horas semanales o más"
+
+  - name: escuela_ocde_docentes
+    description: "Salario reglamentario anual del profesorado de centros públicos (inicial, a los 15 años y máximo; dólares PPA) y horas lectivas reglamentarias al año, por etapa, España, media OCDE y países de referencia. OCDE, Education at a Glance."
+    columns:
+      - name: anio
+        tests: [not_null]
+        description: "Año de referencia de la OCDE"
+      - name: cod_pais
+        tests: [not_null]
+        description: "ISO2 u OECD"
+      - name: pais
+        description: "Nombre en castellano"
+      - name: isced11
+        description: "Código de nivel de la OCDE"
+      - name: nivel_educativo
+        description: "Infantil (3-5 años), Primaria, Secundaria inferior (ESO), Bachillerato"
+      - name: salario_inicial_usd_ppa
+        description: "Salario reglamentario al empezar, dólares en paridad de poder de compra"
+      - name: salario_15_anios_usd_ppa
+        description: "Salario reglamentario con 15 años de experiencia, dólares PPA"
+      - name: salario_maximo_usd_ppa
+        description: "Salario reglamentario en lo más alto de la escala, dólares PPA"
+      - name: horas_lectivas_anio
+        description: "Horas lectivas reglamentarias al año"
+
+  - name: escuela_ocde_aulas
+    description: "Alumnos por clase en primaria y ESO por tipo de centro, España, media OCDE y países de referencia, desde 2013. OCDE, Education at a Glance."
+    columns:
+      - name: anio
+        tests: [not_null]
+        description: "Año"
+      - name: cod_pais
+        tests: [not_null]
+        description: "ISO2 u OECD"
+      - name: pais
+        description: "Nombre en castellano"
+      - name: nivel_educativo
+        description: "Primaria o Secundaria inferior (ESO)"
+      - name: titularidad
+        description: "Todos, Pública, Privada, Privada concertada o Privada no concertada"
+      - name: alumnos_por_clase
+        description: "Alumnos por clase"
+        tests: [not_null]
+
+  - name: escuela_gasto_ccaa
+    description: "Elaboración propia: gasto de la consejería de educación en enseñanza pública no universitaria (gasto no universitario menos conciertos) por alumno de centros públicos, por comunidad, en euros corrientes y constantes, desde 1992. Ministerio de Educación (Estadística del Gasto Público en Educación y EDUCAbase). Método en docs/elaboracion-propia/escuela.md."
+    columns:
+      - name: anio
+        tests: [not_null]
+        description: "Año natural del gasto"
+      - name: cod_ccaa
+        tests: [not_null]
+        description: "Código INE de la comunidad"
+      - name: ccaa
+        description: "Nombre de la comunidad"
+      - name: gasto_no_universitario_meur
+        description: "Gasto de la consejería en instituciones no universitarias (millones de euros corrientes, sin capítulos financieros)"
+      - name: gasto_conciertos_meur
+        description: "Gasto de la consejería en conciertos y subvenciones a la privada (millones de euros corrientes)"
+      - name: gasto_publica_meur
+        description: "Diferencia: gasto en la enseñanza pública (millones de euros corrientes)"
+      - name: gasto_publica_meur_real
+        description: "Lo mismo en millones de euros constantes de anio_base"
+      - name: alumnos_publica
+        description: "Alumnado de régimen general en centros públicos (media de los dos cursos del año)"
+      - name: gasto_por_alumno_eur
+        description: "Euros corrientes por alumno de la pública"
+      - name: gasto_por_alumno_eur_real
+        description: "Euros constantes de anio_base por alumno de la pública (NULL sin deflactor)"
+      - name: anio_base
+        description: "Año de los euros constantes"
+
+  - name: escuela_ccaa_resumen
+    description: "Elaboración propia: una fila por comunidad (y España) con PISA 2018 y 2022, brecha privada-pública, gasto medio por alumno 2013-2022 en euros constantes, alumnos por profesor, alumnos por grupo en ESO, idoneidad a los 15 y repetidores de ESO del curso de la prueba, y la puntuación esperada por el gasto según una recta ajustada con las 17 comunidades. Descriptivo, sin causalidad. Método en docs/elaboracion-propia/escuela.md."
+    columns:
+      - name: nivel
+        description: "'pais' o 'ccaa'"
+      - name: cod
+        tests: [not_null]
+        description: "Código INE"
+      - name: nombre
+        description: "Nombre"
+      - name: pisa_matematicas_2022
+        description: "Media de matemáticas en PISA 2022"
+      - name: pisa_matematicas_2018
+        description: "Media de matemáticas en PISA 2018 (Madrid descartada por dato dudoso)"
+      - name: pisa_cambio_matematicas
+        description: "Puntos de matemáticas 2022 - 2018"
+      - name: pisa_ciencias_2018
+        description: "Media de ciencias en PISA 2018"
+      - name: pisa_brecha_privada_publica
+        description: "Puntos de matemáticas 2022 de la privada sobre la pública, sin descontar el nivel socioeconómico"
+      - name: gasto_alumno_medio_eur_real
+        description: "Media 2013-2022 del gasto por alumno de la pública (euros constantes de anio_base)"
+      - name: anio_base
+        description: "Año de los euros constantes"
+      - name: alumnos_por_profesor_publica
+        description: "Alumnos por profesor en la pública, curso 2021-22"
+      - name: alumnos_por_grupo_eso_publica
+        description: "Alumnos por grupo en ESO en la pública, curso 2021-22"
+      - name: idoneidad_15_pct
+        description: "Tasa de idoneidad a los 15 años, curso 2021-22"
+      - name: repetidores_eso_pct
+        description: "% de repetidores de ESO, curso 2021-22"
+      - name: pisa_esperada_por_gasto
+        description: "Media de matemáticas 2022 que predice la recta gasto-PISA de las 17 comunidades"
+      - name: pisa_diferencia_esperada
+        description: "Matemáticas 2022 menos la esperada por el gasto (puntos)"

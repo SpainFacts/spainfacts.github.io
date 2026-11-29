@@ -1,0 +1,296 @@
+version: 2
+
+models:
+  - name: stg_condiciones_atr
+    description: "Intermedio: accidentes de trabajo de los anuarios del Ministerio de Trabajo en formato largo, una cifra por clave (la del anuario más reciente)."
+    columns:
+      - name: dimension
+        description: "territorio o sector"
+        tests: [not_null]
+      - name: valor
+        tests: [not_null]
+
+  - name: condiciones_accidentes_territorio
+    description: >
+      Accidentes de trabajo con baja por año y territorio (España, comunidad y provincia,
+      códigos INE). Ministerio de Trabajo, Estadística de Accidentes de Trabajo (anuarios
+      2014 en adelante): cifras desde 2013 (in itinere desde 2018) e índices de incidencia
+      desde 2006. Elaboración propia: trabajadores cubiertos implícitos, mortalidad por
+      100.000 trabajadores desde 2018 e índice de riesgo de morir en el trabajo (media
+      móvil de 3 años, España = 100).
+    columns:
+      - name: nivel
+        description: "pais, ccaa o provincia"
+        tests: [not_null]
+      - name: cod
+        description: "Código INE (00 España, 01-19 comunidades, 01-52 provincias)"
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio (mother.territorios)"
+        tests: [not_null]
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: accidentes_jornada
+        description: "Accidentes con baja en jornada de trabajo (leves, graves y mortales)"
+      - name: graves_jornada
+        description: "Accidentes graves con baja en jornada"
+      - name: mortales_jornada
+        description: "Accidentes mortales en jornada"
+      - name: accidentes_itinere
+        description: "Accidentes con baja in itinere (al ir o volver del trabajo); desde 2018"
+      - name: mortales_itinere
+        description: "Accidentes mortales in itinere; desde 2018"
+      - name: incidencia_por_100k
+        description: "Índice de incidencia: accidentes con baja en jornada por 100.000 trabajadores afiliados con la contingencia cubierta (publicado por el Ministerio)"
+      - name: trabajadores_cubiertos
+        description: "Elaboración propia: población de referencia implícita = accidentes en jornada / incidencia x 100.000"
+      - name: graves_por_100k
+        description: "Elaboración propia: accidentes graves en jornada por 100.000 trabajadores cubiertos"
+      - name: mortales_por_100k
+        description: "Accidentes mortales en jornada por 100.000 trabajadores: publicado hasta 2017; desde 2018, elaboración propia con los mortales y la población implícita"
+      - name: mortalidad_publicada
+        description: "Verdadero si mortales_por_100k es la cifra publicada por el Ministerio; falso si es cálculo propio"
+      - name: mortales_por_100k_3a
+        description: "Media de 3 años (el año y los dos anteriores) de mortales_por_100k"
+      - name: indice_riesgo_mortal
+        description: "Elaboración propia: mortales_por_100k_3a del territorio / la de España x 100 (100 = media de España)"
+      - name: indice_incidencia
+        description: "Índice de incidencia del territorio frente al de España (España = 100)"
+      - name: es_avance
+        description: "Verdadero si el año sale del avance del último anuario (cifras provisionales)"
+      - name: clave
+        description: "nivel-cod-anio"
+        tests: [not_null, unique]
+
+  - name: condiciones_accidentes_sector
+    description: >
+      Accidentes de trabajo con baja por año y gran sector (Total, Agrario, Industria,
+      Construcción, Servicios). Mismas fuentes, columnas y métodos que
+      condiciones_accidentes_territorio; el índice de riesgo compara con el total (= 100).
+    columns:
+      - name: sector
+        description: "Total, Agrario, Industria, Construcción o Servicios"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Total', 'Agrario', 'Industria', 'Construcción', 'Servicios']
+      - name: orden
+        description: "Orden de presentación del sector (0 = Total)"
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: accidentes_jornada
+        description: "Accidentes con baja en jornada"
+      - name: graves_jornada
+        description: "Accidentes graves en jornada"
+      - name: mortales_jornada
+        description: "Accidentes mortales en jornada"
+      - name: accidentes_itinere
+        description: "Accidentes con baja in itinere (desde 2018)"
+      - name: mortales_itinere
+        description: "Accidentes mortales in itinere (desde 2018)"
+      - name: incidencia_por_100k
+        description: "Accidentes con baja en jornada por 100.000 trabajadores cubiertos (publicado)"
+      - name: trabajadores_cubiertos
+        description: "Elaboración propia: población de referencia implícita"
+      - name: graves_por_100k
+        description: "Elaboración propia: graves por 100.000 trabajadores"
+      - name: mortales_por_100k
+        description: "Mortales en jornada por 100.000 trabajadores (publicado hasta 2017; cálculo propio después)"
+      - name: mortalidad_publicada
+        description: "Verdadero si mortales_por_100k es la cifra publicada"
+      - name: mortales_por_100k_3a
+        description: "Media de 3 años de mortales_por_100k"
+      - name: indice_riesgo_mortal
+        description: "Elaboración propia: mortalidad media de 3 años del sector frente al total (Total = 100)"
+      - name: indice_incidencia
+        description: "Incidencia del sector frente al total (Total = 100)"
+      - name: es_avance
+        description: "Verdadero si el año sale del avance del último anuario"
+      - name: clave
+        description: "sector-anio"
+        tests: [not_null, unique]
+
+  - name: condiciones_accidentes_paises
+    description: "Accidentes de trabajo por país (Eurostat ESAW, hsw_n2_02 y hsw_n2_01): tasas de incidencia estandarizadas por 100.000 trabajadores, todas las actividades, desde 2008."
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 la UE)"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano (paises_iso)"
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: mortales_por_100k
+        description: "Accidentes mortales por 100.000 trabajadores (tasa estandarizada por estructura sectorial)"
+      - name: no_mortales_por_100k
+        description: "Accidentes no mortales con más de 3 días de baja por 100.000 trabajadores (estandarizada)"
+      - name: clave
+        tests: [not_null, unique]
+
+  - name: condiciones_tiempo_trabajo_paises
+    description: "Horas, teletrabajo y parcialidad involuntaria por país (Eurostat, EPA de la UE: lfsa_ewhan2, lfsa_ehomp, lfsa_eppgai)."
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (EU27_2020 la UE)"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano"
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: horas_semana
+        description: "Horas efectivas semanales en el empleo principal, ocupados de 15 a 64 años (desde 2008)"
+      - name: horas_semana_completa
+        description: "Horas efectivas semanales de los ocupados a tiempo completo de 15 a 64 años"
+      - name: teletrabajo_habitual_pct
+        description: "Ocupados de 15 a 64 años que trabajan habitualmente desde casa (% del empleo)"
+      - name: teletrabajo_ocasional_pct
+        description: "Ocupados de 15 a 64 años que trabajan a veces desde casa (% del empleo)"
+      - name: teletrabajo_total_pct
+        description: "Suma de habitual y ocasional (% del empleo)"
+      - name: parcial_involuntaria_pct
+        description: "Ocupados a tiempo parcial que no encuentran un empleo a tiempo completo (% del empleo a tiempo parcial, 15-64 años)"
+      - name: clave
+        tests: [not_null, unique]
+
+  - name: condiciones_huelgas
+    description: "Huelgas en España por año desde 2001 (Ministerio de Trabajo, Estadística de Huelgas y Cierres Patronales, HUE-1) y días no trabajados por 1.000 trabajadores (OIT)."
+    columns:
+      - name: anio
+        description: "Año"
+        tests: [not_null, unique]
+      - name: huelgas
+        description: "Huelgas desarrolladas"
+      - name: participantes
+        description: "Trabajadores participantes"
+      - name: jornadas_no_trabajadas
+        description: "Jornadas no trabajadas por huelga"
+      - name: jornadas_por_1000_trabajadores
+        description: "Días no trabajados por huelga por 1.000 trabajadores (OIT, ILOSTAT)"
+      - name: es_avance
+        description: "Verdadero en el año del avance del último anuario"
+
+  - name: condiciones_huelgas_paises
+    description: "Días no trabajados por huelgas y cierres patronales por 1.000 trabajadores, por país y año (OIT, ILOSTAT STR_DAYS_ECO_RT_A), desde 1969 en algunos países y 1988 en España."
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano"
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: jornadas_por_1000_trabajadores
+        description: "Días no trabajados por huelgas por 1.000 trabajadores"
+      - name: clave
+        tests: [not_null, unique]
+
+  - name: condiciones_sindicatos_paises
+    description: "Afiliación sindical y cobertura de la negociación colectiva por país (OCDE/AIAS ICTWSS)."
+    columns:
+      - name: cod_pais
+        description: "ISO 3166-1 alfa-2 (OECD la OCDE)"
+        tests: [not_null]
+      - name: pais
+        description: "Nombre en castellano"
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: afiliacion_sindical_pct
+        description: "Asalariados afiliados a un sindicato (% de asalariados)"
+      - name: cobertura_convenios_pct
+        description: "Asalariados cubiertos por convenio colectivo (% de asalariados con derecho a negociar)"
+      - name: clave
+        tests: [not_null, unique]
+
+  - name: condiciones_convenios
+    description: >
+      Convenios colectivos con efectos económicos en cada año (Ministerio de Trabajo,
+      Estadística de Convenios Colectivos, anuarios) frente al IPC medio (INE).
+      Elaboración propia: ganancia real de la subida pactada e índice de poder de compra
+      de los convenios (2008 = 100).
+    columns:
+      - name: anio
+        description: "Año de efectos económicos"
+        tests: [not_null, unique]
+      - name: convenios
+        description: "Convenios con efectos económicos registrados"
+      - name: empresas
+        description: "Empresas afectadas"
+      - name: trabajadores
+        description: "Trabajadores afectados"
+      - name: variacion_pactada_pct
+        description: "Variación salarial media pactada (%)"
+      - name: variacion_revisada_pct
+        description: "Variación salarial media revisada tras cláusulas de garantía (%)"
+      - name: variacion_salarial_pct
+        description: "La revisada o, si falta, la pactada (%)"
+      - name: ipc_variacion_pct
+        description: "Variación del IPC medio anual (%), INE; nulo en años incompletos"
+      - name: ganancia_real_pct
+        description: "Elaboración propia: (1 + subida) / (1 + IPC) - 1, en %"
+      - name: indice_poder_compra
+        description: "Elaboración propia: poder de compra acumulado de las subidas de convenio desde 2008 (2008 = 100)"
+      - name: jornada_media_horas
+        description: "Jornada media pactada (horas al año)"
+      - name: es_provisional
+        description: "Verdadero si el anuario de origen marca el año como provisional"
+
+  - name: condiciones_enfermedades
+    description: "Enfermedades profesionales por año y territorio (España y comunidades): índice de incidencia por 100.000 trabajadores desde 2012 y partes comunicados en España desde 2013 (Ministerio de Trabajo, anuarios, datos de CEPROSS)."
+    columns:
+      - name: nivel
+        description: "pais o ccaa"
+        tests: [not_null]
+      - name: cod
+        description: "Código INE"
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio"
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: incidencia_por_100k
+        description: "Partes de enfermedad profesional por 100.000 trabajadores con la contingencia cubierta"
+      - name: partes
+        description: "Partes comunicados (solo España)"
+      - name: partes_con_baja
+        description: "Partes con baja (solo España)"
+      - name: partes_sin_baja
+        description: "Partes sin baja (solo España)"
+      - name: clave
+        tests: [not_null, unique]
+
+  - name: condiciones_horas_ccaa
+    description: "Tiempo de trabajo por trabajador y mes por comunidad y España (INE, ETCL tabla 6063, ambas jornadas, industria, construcción y servicios), media anual de los trimestres desde 2008."
+    columns:
+      - name: nivel
+        description: "pais o ccaa"
+        tests: [not_null]
+      - name: cod
+        description: "Código INE"
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio"
+      - name: anio
+        description: "Año"
+        tests: [not_null]
+      - name: horas_pactadas_mes
+        description: "Horas pactadas por trabajador y mes"
+      - name: horas_efectivas_mes
+        description: "Horas efectivas (realmente trabajadas) por trabajador y mes"
+      - name: horas_no_trabajadas_mes
+        description: "Horas pagadas no trabajadas (vacaciones, festivos, incapacidad temporal, otras) por trabajador y mes"
+      - name: horas_extra_mes
+        description: "Horas extraordinarias por trabajador y mes"
+      - name: trimestres
+        description: "Trimestres con dato en el año"
+      - name: es_parcial
+        description: "Verdadero si el año tiene menos de 4 trimestres"
+      - name: clave
+        tests: [not_null, unique]

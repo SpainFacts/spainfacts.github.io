@@ -1,0 +1,235 @@
+[
+  {
+    "tabla": "costevida_precios_ipc",
+    "usar": true,
+    "tema": "Evolución mensual del precio de cada producto (aceite, huevos, pan, luz, alquiler...) según el IPC por subclases",
+    "preguntas": [
+      "¿Cuánto ha subido el aceite desde 2019?",
+      "¿Cómo ha evolucionado el precio de los huevos mes a mes?",
+      "¿Cuánto sube la electricidad en el último año?",
+      "¿Ha subido más el pan o la leche desde 2021?"
+    ],
+    "medidas": [
+      { "columna": "indice_2019", "nombre": "índice de precios con la media de 2019 = 100", "unidad": "índice (2019 = 100)", "tipo": "indice", "principal": true },
+      { "columna": "var_anual_pct", "nombre": "variación anual del precio", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "indice_2021", "nombre": "índice de precios con la media de 2021 = 100", "unidad": "índice (2021 = 100)", "tipo": "indice" },
+      { "columna": "indice", "nombre": "índice del INE base 2025", "unidad": "índice (2025 = 100)", "tipo": "indice" },
+      { "columna": "ponderacion_por_mil", "nombre": "peso en la cesta del IPC", "unidad": "por mil", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "producto", "nombre": "producto o servicio", "total": "IPC general" },
+      { "columna": "categoria", "nombre": "categoría del producto", "total": "General" }
+    ],
+    "filtros": [],
+    "notas": "Precios nacionales del INE (IPC base 2025, tabla 76128); cada producto empieza en un año distinto y el IPC no da euros, solo cuánto cambia el precio. «Aceite (de oliva y otros)» es la subclase de aceites vegetales."
+  },
+  {
+    "tabla": "costevida_productos_subida",
+    "usar": true,
+    "tema": "Ranking de productos por cuánto ha subido su precio desde 2019 y desde 2021 (último mes del IPC)",
+    "preguntas": [
+      "¿Qué producto ha subido más desde 2019?",
+      "¿Cuánto han subido los huevos desde 2021?",
+      "¿Qué se ha abaratado desde 2019?",
+      "¿Ha subido el alquiler más que el IPC?"
+    ],
+    "medidas": [
+      { "columna": "subida_2019_pct", "nombre": "subida del precio desde la media de 2019", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "subida_2021_pct", "nombre": "subida del precio desde la media de 2021", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "var_anual_pct", "nombre": "variación anual del último mes", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "dif_general_2019_pp", "nombre": "diferencia con la subida del IPC general desde 2019", "unidad": "puntos", "tipo": "ratio" },
+      { "columna": "dif_general_2021_pp", "nombre": "diferencia con la subida del IPC general desde 2021", "unidad": "puntos", "tipo": "ratio" },
+      { "columna": "ponderacion_por_mil", "nombre": "peso en la cesta del IPC", "unidad": "por mil", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "producto", "nombre": "producto o servicio", "total": "IPC general" },
+      { "columna": "categoria", "nombre": "categoría del producto", "total": "General" }
+    ],
+    "filtros": [],
+    "notas": "Una fila por subclase del IPC con el dato del último mes publicado. Los productos destacados (destacado = true) tienen nombre corto; el resto lleva el nombre del INE."
+  },
+  {
+    "tabla": "costevida_precios_euros",
+    "usar": true,
+    "tema": "Precio medio en euros que pagan los hogares por el aceite, los huevos, el pan, el café, la gasolina o la luz (Encuesta de Presupuestos Familiares)",
+    "preguntas": [
+      "¿Cuánto cuesta un litro de aceite de oliva?",
+      "¿Cuánto vale una docena de huevos en España?",
+      "¿Cuánto ha subido el café en euros desde 2016?",
+      "¿Cuánto aceite consume cada persona al año?"
+    ],
+    "medidas": [
+      { "columna": "precio_eur", "nombre": "precio medio pagado", "unidad": "€ por unidad", "tipo": "precio", "principal": true, "real": "precio_eur_real" },
+      { "columna": "precio_eur_real", "nombre": "precio medio pagado descontada la inflación", "unidad": "€ constantes por unidad", "tipo": "precio" },
+      { "columna": "cantidad_persona", "nombre": "cantidad consumida por persona y año", "unidad": "kilos, litros, docenas o kWh por persona", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "producto", "nombre": "producto", "total": null },
+      { "columna": "unidad", "nombre": "unidad del precio", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Valor unitario de la EPF del INE (gasto entre cantidad): precio medio pagado, mezcla marcas y formatos. Cada producto tiene su unidad (kilo, litro, docena, cajetilla, kWh): no sumar ni comparar precios de productos distintos."
+  },
+  {
+    "tabla": "costevida_nivel_precios_ue",
+    "usar": true,
+    "tema": "Si España es cara o barata frente a Europa: nivel de precios por grupo de consumo con la media de la UE = 100",
+    "preguntas": [
+      "¿Es España más barata que la media de la UE?",
+      "¿Son los alimentos más caros en España o en Francia?",
+      "¿Cuál es el país más caro de Europa?",
+      "¿Cómo ha cambiado el nivel de precios de España frente a la UE desde 2000?"
+    ],
+    "medidas": [
+      { "columna": "nivel_precios", "nombre": "nivel de precios frente a la media de la UE-27", "unidad": "índice (UE-27 = 100)", "tipo": "indice", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [
+      { "columna": "categoria", "nombre": "grupo de consumo", "total": null, "defecto": "Consumo de los hogares (total)" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat prc_ppp_ind. Sirve para comparar países en un mismo año, no para medir la inflación de un país. La UE-27 (EU27_2020, es_agregado = true) vale 100; para rankings de países usar es_ue = true."
+  },
+  {
+    "tabla": "costevida_salario_neto_ue",
+    "usar": true,
+    "tema": "Salario neto en poder de compra (PPS) de un soltero en cada país europeo, para comparar lo que compra un sueldo",
+    "preguntas": [
+      "¿Cuánto cobra neto un trabajador medio en España comparado con Alemania?",
+      "¿En qué país europeo compra más un sueldo medio?",
+      "¿Cómo ha evolucionado el salario neto en España en poder de compra?",
+      "¿Está el salario neto español por encima de la media de la UE?"
+    ],
+    "medidas": [
+      { "columna": "salario_neto_pps", "nombre": "salario neto anual en poder de compra", "unidad": "PPS al año", "tipo": "media", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "pais_extranjero"],
+      "nivel": null,
+      "codigo": "cod_pais",
+      "nombre": "pais",
+      "espana": { "columna": "cod_pais", "valor": "ES" }
+    },
+    "dimensiones": [],
+    "filtros": [{ "columna": "pct_salario_medio", "valor": 100 }],
+    "notas": "Eurostat earn_nt_net: soltero sin hijos; pct_salario_medio dice qué parte del salario medio de su país gana (100 = el salario medio; también 50, 67, 80, 125 y 167). PPS: moneda ficticia que compra lo mismo en todos los países."
+  },
+  {
+    "tabla": "costevida_gasto_hogares",
+    "usar": true,
+    "tema": "En qué gastan los hogares españoles (alimentos, vivienda, transporte...) y cuánto gastan por hogar y por persona, total y por quintil de gasto",
+    "preguntas": [
+      "¿Cuánto gasta de media un hogar en España al año?",
+      "¿Qué parte del gasto se va en alimentación?",
+      "¿Cuánto gastan los hogares más pobres en vivienda?",
+      "¿Ha bajado el gasto por persona descontada la inflación?"
+    ],
+    "medidas": [
+      { "columna": "gasto_persona_eur_real", "nombre": "gasto medio por persona descontada la inflación", "unidad": "€ constantes por persona y año", "tipo": "media", "principal": true },
+      { "columna": "gasto_persona_eur", "nombre": "gasto medio por persona", "unidad": "€ por persona y año", "tipo": "media", "real": "gasto_persona_eur_real" },
+      { "columna": "gasto_hogar_eur", "nombre": "gasto medio por hogar", "unidad": "€ por hogar y año", "tipo": "media", "real": "gasto_hogar_eur_real" },
+      { "columna": "gasto_hogar_eur_real", "nombre": "gasto medio por hogar descontada la inflación", "unidad": "€ constantes por hogar y año", "tipo": "media" },
+      { "columna": "peso_pct", "nombre": "peso del grupo en el gasto total", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "grupo_corto", "nombre": "grupo de gasto", "total": "Total" },
+      { "columna": "quintil", "nombre": "quintil de gasto del hogar", "total": "Total" }
+    ],
+    "filtros": [{ "columna": "base_epf", "valor": 2016 }],
+    "notas": "Encuesta de Presupuestos Familiares del INE. La base 2016 (2016-2025) incluye el alquiler imputado de las viviendas en propiedad en Vivienda; las filas base_epf = 2006 (2006-2015, solo el total) miden el gasto de otra forma y no se comparan con las de 2016."
+  },
+  {
+    "tabla": "costevida_gasto_ccaa",
+    "usar": true,
+    "tema": "Gasto medio de los hogares por comunidad autónoma, por hogar y por persona, y en qué lo gastan",
+    "preguntas": [
+      "¿En qué comunidad gastan más los hogares?",
+      "¿Cuánto gasta por persona un hogar de Andalucía?",
+      "¿Qué peso tiene la vivienda en el gasto de los madrileños?",
+      "¿Cómo ha cambiado el gasto por persona en Galicia?"
+    ],
+    "medidas": [
+      { "columna": "gasto_persona_eur_real", "nombre": "gasto medio por persona descontada la inflación", "unidad": "€ constantes por persona y año", "tipo": "media", "principal": true },
+      { "columna": "gasto_persona_eur", "nombre": "gasto medio por persona", "unidad": "€ por persona y año", "tipo": "media", "real": "gasto_persona_eur_real" },
+      { "columna": "gasto_hogar_eur", "nombre": "gasto medio por hogar", "unidad": "€ por hogar y año", "tipo": "media", "real": "gasto_hogar_eur_real" },
+      { "columna": "gasto_hogar_eur_real", "nombre": "gasto medio por hogar descontada la inflación", "unidad": "€ constantes por hogar y año", "tipo": "media" },
+      { "columna": "peso_pct", "nombre": "peso del grupo en el gasto total", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": {
+      "niveles": ["pais", "ccaa"],
+      "nivel": "nivel",
+      "codigo": "cod",
+      "nombre": "nombre",
+      "espana": { "columna": "cod", "valor": "00" }
+    },
+    "dimensiones": [
+      { "columna": "grupo_corto", "nombre": "grupo de gasto", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Encuesta de Presupuestos Familiares del INE (tabla 73991). Incluye el alquiler imputado. El gasto en euros no descuenta las diferencias de precios entre comunidades."
+  },
+  {
+    "tabla": "costevida_inflacion_ingresos",
+    "usar": true,
+    "tema": "Inflación según los ingresos del hogar: IPC recalculado con la cesta de cada tramo de ingresos (elaboración propia)",
+    "preguntas": [
+      "¿Sufren más inflación los hogares con menos ingresos?",
+      "¿Cuánto han subido los precios desde 2019 para los hogares que ganan menos de 1.000 euros?",
+      "¿Qué inflación tuvieron en 2022 los hogares ricos y los pobres?"
+    ],
+    "medidas": [
+      { "columna": "var_anual_pct", "nombre": "inflación anual de la cesta del hogar", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "indice_2019", "nombre": "nivel de precios de la cesta con la media de 2019 = 100", "unidad": "índice (2019 = 100)", "tipo": "indice" },
+      { "columna": "indice_dic2017", "nombre": "nivel de precios de la cesta con diciembre de 2017 = 100", "unidad": "índice", "tipo": "indice" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "nivel_ingresos", "nombre": "ingresos mensuales netos del hogar", "total": "Todos los hogares (cesta de la EPF)" }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia de SpainFacts con la EPF (INE 73823, sin alquiler imputado) y los índices de subgrupos del IPC (INE 76126); «IPC general (INE)» es el oficial para comparar. Método en docs/elaboracion-propia/costevida.md."
+  },
+  {
+    "tabla": "costevida_minutos_trabajo",
+    "usar": true,
+    "tema": "Cuántos minutos u horas de trabajo con el salario medio cuesta el aceite, la compra semanal, un depósito de gasolina, la luz o el alquiler (elaboración propia)",
+    "preguntas": [
+      "¿Cuántos minutos hay que trabajar para comprar un litro de aceite?",
+      "¿Cuántas horas de trabajo cuesta el alquiler de un piso?",
+      "¿Cuesta más trabajo llenar el depósito que en 2008?",
+      "¿Cuánto tiempo de trabajo cuesta la compra de una semana?"
+    ],
+    "medidas": [
+      { "columna": "minutos_trabajo", "nombre": "minutos de trabajo con el salario bruto medio por hora", "unidad": "minutos", "tipo": "media", "principal": true },
+      { "columna": "horas_trabajo", "nombre": "horas de trabajo con el salario bruto medio por hora", "unidad": "horas", "tipo": "media" },
+      { "columna": "precio_eur", "nombre": "precio", "unidad": "€", "tipo": "precio", "real": "precio_eur_real" },
+      { "columna": "precio_eur_real", "nombre": "precio descontada la inflación", "unidad": "€ constantes", "tipo": "precio" },
+      { "columna": "salario_hora_eur", "nombre": "salario bruto medio por hora", "unidad": "€ por hora", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "concepto", "nombre": "producto o servicio", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia: precio / (coste salarial total por hora efectiva de la ETCL / 60). Salario bruto con pagas extra. Cada concepto empieza en un año distinto según su fuente de precios."
+  }
+]

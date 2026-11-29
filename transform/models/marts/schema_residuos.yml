@@ -1,0 +1,334 @@
+version: 2
+
+models:
+  - name: stg_residuos_ccaa_codigos
+    description: "Nombre de comunidad de las tablas del INE de residuos y agua (en minúsculas y sin espacios alrededor del guion) y su código INE; 'españa' y 'total nacional' = '00'."
+    columns:
+      - name: nombre_ine
+        tests: [not_null, unique]
+      - name: cod_ccaa
+        tests: [not_null]
+
+  - name: residuos_municipales_paises
+    description: >
+      Residuos municipales por país y año (Eurostat env_wasmun, 1995-): kg generados por
+      habitante y destino en % de lo generado (reciclaje = de materiales + compostaje y
+      digestión, como el indicador oficial sdg_11_60 y los objetivos de la Directiva
+      2018/851; incineración con y sin valorización energética; vertedero y otras
+      eliminaciones). Los destinos no suman exactamente 100.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: generados_kg_hab
+        description: "Residuos municipales generados, kg por habitante y año (cifra de Eurostat)."
+        tests: [not_null]
+      - name: generados_kt
+        description: "Residuos municipales generados, miles de toneladas."
+      - name: reciclaje_pct
+        description: "Reciclaje (de materiales + compostaje y digestión) en % de lo generado; objetivo 55 % en 2025, 60 % en 2030 y 65 % en 2035."
+      - name: reciclaje_material_pct
+        description: "Reciclaje de materiales en % de lo generado."
+      - name: compostaje_pct
+        description: "Compostaje y digestión anaerobia en % de lo generado."
+      - name: incineracion_pct
+        description: "Incineración con y sin valorización energética (D10 + R1) en % de lo generado."
+      - name: vertedero_pct
+        description: "Depósito en vertedero y otras eliminaciones (D1-D7, D12) en % de lo generado; máximo 10 % en 2035."
+      - name: vertedero_kg_hab
+        description: "Kilos por habitante que van a vertedero (generados_kg_hab x vertedero_pct)."
+      - name: reciclaje_kg_hab
+        description: "Kilos por habitante reciclados (generados_kg_hab x reciclaje_pct)."
+
+  - name: residuos_retraso_paises
+    description: >
+      Elaboración propia, aproximación: año en que cada país alcanzaría los objetivos de
+      reciclaje de residuos municipales (55 %, 60 %, 65 %) y de vertido máximo (10 %) si
+      siguiera la recta de tendencia de sus últimos diez años con dato, y años de retraso
+      respecto al año del objetivo (2025, 2030, 2035). Una fila por país con al menos seis
+      años en la ventana. Método en docs/elaboracion-propia/residuos.md.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null, unique]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: anio_ultimo
+        description: "Último año con tasa de reciclaje."
+      - name: reciclaje_pct
+        description: "Tasa de reciclaje del último año (% de lo generado)."
+      - name: reciclaje_pend_puntos_anio
+        description: "Pendiente de la recta de tendencia de la tasa de reciclaje (puntos porcentuales al año)."
+      - name: anio_reciclaje_55
+        description: "Año en que la tendencia llegaría al 55 % (el último año si ya lo supera; nulo sin tendencia al alza)."
+      - name: anio_reciclaje_60
+        description: "Ídem para el 60 %."
+      - name: anio_reciclaje_65
+        description: "Ídem para el 65 %."
+      - name: retraso_2025_anios
+        description: "anio_reciclaje_55 - 2025 (negativo o cero: a tiempo)."
+      - name: retraso_2030_anios
+        description: "anio_reciclaje_60 - 2030."
+      - name: vertedero_pct
+        description: "Vertido del último año (% de lo generado)."
+      - name: vertedero_pend_puntos_anio
+        description: "Pendiente de la tendencia del vertido (puntos al año; negativa = baja)."
+      - name: anio_vertedero_10
+        description: "Año en que el vertido bajaría al 10 % según la tendencia (nulo si no baja)."
+      - name: retraso_vertedero_2035_anios
+        description: "anio_vertedero_10 - 2035."
+      - name: situacion_2025
+        description: "Ya cumple el de 2025, Llegaría a tiempo, Llegaría tarde, Llegaría después de 2100 o Sin tendencia al alza. Los años de cruce posteriores a 2100 se dejan nulos."
+
+  - name: residuos_ccaa
+    description: >
+      Residuos municipales recogidos por comunidad autónoma, tipo y año (INE, tabla 67547,
+      2010-), en toneladas, kg por habitante (padrón a 1 de enero) y % del total. Sin Ceuta
+      ni Melilla. España (nivel pais, cod 00) una vez.
+    columns:
+      - name: nivel
+        description: "pais (España) o ccaa."
+      - name: cod
+        description: "Código INE ('00' España, '01'-'17' comunidades)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio (mother.territorios)."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: tipo
+        description: "Total (sin residuos de construcción ni otros), Mezclados, Recogida separada, Papel y cartón, Vidrio, Envases, Orgánica u Otros de recogida separada."
+        tests: [not_null]
+      - name: orden
+        description: "Orden de presentación del tipo."
+      - name: toneladas
+        description: "Toneladas recogidas."
+      - name: kg_hab
+        description: "Kilos por habitante y año."
+      - name: cuota_pct
+        description: "% del total recogido (sin residuos de construcción ni otros)."
+
+  - name: residuos_retraso_ccaa
+    description: >
+      Elaboración propia, aproximación: recogida separada de cada comunidad (% de los
+      residuos municipales recogidos), su pendiente en los últimos diez años y el año en que
+      llegaría al 55 % a ese ritmo. El 55 % es una referencia (objetivo nacional de reciclaje
+      de 2025), no una obligación de cada comunidad: el INE no publica la tasa de reciclaje
+      por comunidad.
+    columns:
+      - name: nivel
+        description: "pais (España) o ccaa."
+      - name: cod
+        description: "Código INE."
+        tests: [not_null, unique]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: anio_ultimo
+        description: "Último año con dato."
+      - name: separada_pct
+        description: "Recogida separada en % del total recogido, último año."
+      - name: separada_pct_hace_10
+        description: "Ídem diez años antes."
+      - name: separada_kg_hab
+        description: "Kilos por habitante recogidos por separado, último año."
+      - name: pendiente_puntos_anio
+        description: "Pendiente de la recta de tendencia de la recogida separada (puntos al año)."
+      - name: anio_separada_55
+        description: "Año en que la tendencia llegaría al 55 % (nulo sin tendencia al alza o si sería después de 2100)."
+      - name: retraso_anios
+        description: "anio_separada_55 - 2025."
+      - name: situacion
+        description: "Ya supera el 55 %, Antes de 2035, Entre 2036 y 2050, Entre 2051 y 2100, Después de 2100 o Sin tendencia al alza."
+
+  - name: residuos_envases_paises
+    description: >
+      Reciclado de envases por país, material y año (Eurostat cei_wm020, método de los
+      objetivos de 2025) y envases generados por habitante (env_waspac), con los objetivos
+      de la Directiva (UE) 2018/852.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_material
+        description: "Código de Eurostat del material (W1501 todos los envases)."
+        tests: [not_null]
+      - name: material
+        description: "Todos los envases, Papel y cartón, Vidrio, Metal, Plástico o Madera."
+      - name: orden
+        description: "Orden de presentación."
+      - name: reciclado_pct
+        description: "Tasa de reciclado en % del peso de envases generados."
+      - name: generados_kg_hab
+        description: "Residuos de envases generados, kg por habitante (cifra de Eurostat)."
+      - name: reciclados_kg_hab
+        description: "Kilos por habitante reciclados (generados x tasa)."
+      - name: objetivo_2025_pct
+        description: "Objetivo mínimo de reciclado para 2025 (nulo para el metal en conjunto)."
+      - name: objetivo_2030_pct
+        description: "Objetivo mínimo de reciclado para 2030."
+
+  - name: residuos_generacion_paises
+    description: >
+      Residuos generados por actividad económica y hogares, por país y año (Eurostat
+      env_wasgen, todas las categorías, bienal desde 2004): total y peligrosos, kg por
+      habitante y toneladas.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: anio
+        description: "Año (pares)."
+        tests: [not_null]
+      - name: cod_actividad
+        description: "Código NACE de Eurostat (TOTAL_HH total, EP_HH hogares)."
+        tests: [not_null]
+      - name: actividad
+        description: "Nombre de la actividad en castellano."
+      - name: orden
+        description: "Orden de presentación."
+      - name: total_kg_hab
+        description: "Residuos generados (peligrosos y no peligrosos), kg por habitante."
+      - name: peligrosos_kg_hab
+        description: "Residuos peligrosos generados, kg por habitante."
+      - name: total_t
+        description: "Residuos generados, toneladas."
+      - name: peligrosos_t
+        description: "Residuos peligrosos generados, toneladas."
+
+  - name: residuos_indicadores_paises
+    description: >
+      Indicadores de economía circular, agua y naturaleza por país y año (Eurostat): tasa de
+      uso circular de materiales, índice de explotación hídrica WEI+, población conectada a
+      depuradora, superficie protegida, zonas de baño excelentes y nitratos en aguas
+      subterráneas. Cada indicador tiene sus propios años; los huecos son nulos.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2 (EU27_2020 la UE-27)."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: circularidad_pct
+        description: "Tasa de uso circular de materiales: % de los materiales usados que procede de residuos reciclados (env_ac_cur)."
+      - name: wei_pct
+        description: "Índice de explotación hídrica WEI+: agua consumida en % de los recursos renovables de agua dulce del año, media del país (sdg_06_60). Por encima del 20 % indica estrés hídrico."
+      - name: depuracion_pct
+        description: "Población conectada a alguna depuradora de aguas residuales, % (env_ww_con TOTAL)."
+      - name: depuracion_secundaria_pct
+        description: "Población conectada a depuradora con al menos tratamiento secundario, % (env_ww_con WWT_GE2)."
+      - name: protegida_terrestre_pct
+        description: "Superficie terrestre protegida (Natura 2000 y espacios nacionales), % del territorio (env_bio4)."
+      - name: protegida_marina_pct
+        description: "Superficie marina protegida, % de las aguas marinas (env_bio4)."
+      - name: banos_costa_excelente_pct
+        description: "Zonas de baño costeras con calidad excelente, % de las evaluadas (sdg_14_40)."
+      - name: banos_interior_excelente_pct
+        description: "Zonas de baño interiores (ríos, lagos, embalses) con calidad excelente, % (sdg_14_40)."
+      - name: nitratos_mg_l
+        description: "Concentración media de nitratos en aguas subterráneas, mg/l (sdg_06_40); 50 mg/l es el límite de agua potable."
+
+  - name: residuos_agua_captacion_paises
+    description: >
+      Captación de agua dulce por sector, país y año (Eurostat env_wat_abs): hm³, m³ por
+      habitante y % del total. España, hasta 2020.
+    columns:
+      - name: cod_pais
+        description: "Código ISO 3166-1 alfa-2."
+        tests: [not_null]
+      - name: pais
+        description: "Nombre del país en castellano."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: cod_sector
+        description: "Código de Eurostat (ABST total, ABS_AGR agricultura...)."
+        tests: [not_null]
+      - name: sector
+        description: "Total, Agricultura, Abastecimiento público, Industria, Refrigeración de centrales eléctricas o Servicios."
+      - name: orden
+        description: "Orden de presentación."
+      - name: hm3
+        description: "Hectómetros cúbicos (millones de m³) captados."
+      - name: m3_hab
+        description: "m³ captados por habitante y año (cifra de Eurostat)."
+      - name: cuota_pct
+        description: "% del total captado."
+
+  - name: residuos_agua_ccaa
+    description: >
+      Abastecimiento urbano de agua por comunidad autónoma y año (INE, Estadística sobre el
+      Suministro y Saneamiento del Agua, 2000-; bienal desde 2020): litros por habitante y
+      día, pérdidas, coste unitario en euros corrientes y constantes, volúmenes, origen del
+      agua y, de elaboración propia, las pérdidas reales en hogares equivalentes. Sin Ceuta
+      ni Melilla.
+    columns:
+      - name: nivel
+        description: "pais (España) o ccaa."
+      - name: cod
+        description: "Código INE ('00' España)."
+        tests: [not_null]
+      - name: nombre
+        description: "Nombre del territorio."
+      - name: anio
+        description: "Año."
+        tests: [not_null]
+      - name: hogares_l_hab_dia
+        description: "Agua registrada y distribuida a los hogares, litros por habitante y día (consumo de los hogares)."
+      - name: suministrada_l_hab_dia
+        description: "Agua suministrada a la red de abastecimiento público, litros por habitante y día."
+      - name: registrada_l_hab_dia
+        description: "Agua registrada por contadores (hogares, actividades y usos municipales), litros por habitante y día."
+      - name: no_registrada_l_hab_dia
+        description: "Agua no registrada (pérdidas reales + aparentes), litros por habitante y día."
+      - name: perdidas_reales_l_hab_dia
+        description: "Pérdidas reales (fugas, roturas), litros por habitante y día."
+      - name: perdidas_aparentes_l_hab_dia
+        description: "Pérdidas aparentes (errores de medida, fraudes, consumos no medidos), litros por habitante y día."
+      - name: perdidas_reales_pct
+        description: "Pérdidas reales en % del agua suministrada a la red (INE)."
+      - name: no_registrada_pct
+        description: "Agua no registrada en % del agua suministrada a la red (con los volúmenes del INE)."
+      - name: coste_eur_m3
+        description: "Coste unitario del agua (suministro + alcantarillado y depuración), € corrientes por m³ (importe facturado / volumen)."
+      - name: coste_suministro_eur_m3
+        description: "Coste unitario del suministro, € corrientes por m³."
+      - name: coste_saneamiento_eur_m3
+        description: "Coste unitario del alcantarillado y la depuración, € corrientes por m³."
+      - name: coste_eur_m3_real
+        description: "Coste unitario total en euros constantes de anio_base (IPC, ref deflactor)."
+      - name: coste_suministro_eur_m3_real
+        description: "Coste unitario del suministro en euros constantes."
+      - name: coste_saneamiento_eur_m3_real
+        description: "Coste unitario del saneamiento en euros constantes."
+      - name: anio_base
+        description: "Año de los euros constantes."
+      - name: suministrada_miles_m3
+        description: "Agua suministrada a la red, miles de m³."
+      - name: hogares_miles_m3
+        description: "Agua distribuida a los hogares, miles de m³."
+      - name: perdidas_reales_miles_m3
+        description: "Pérdidas reales, miles de m³."
+      - name: captada_miles_m3
+        description: "Agua captada para el abastecimiento, miles de m³."
+      - name: desalada_pct
+        description: "Agua desalada en % de la captada para abastecimiento."
+      - name: subterranea_pct
+        description: "Agua subterránea en % de la captada para abastecimiento."
+      - name: tamano_medio_hogar
+        description: "Tamaño medio del hogar a 1 de enero (INE, ECP; desde 2021)."
+      - name: hogares_equivalentes_perdidas
+        description: "Elaboración propia: número de hogares medios de la comunidad cuyo consumo anual igualaría las pérdidas reales del año (redondeado a centenas; desde 2021)."

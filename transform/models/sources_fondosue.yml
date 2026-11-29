@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: raw_fondosue
+    description: "España y el dinero de la UE: presupuesto de la UE por país (Comisión), MRR en contabilidad nacional (Eurostat), ejecución presupuestaria del MRR (IGAE) y pagos de la política de cohesión (Cohesion Open Data Platform), cargados por ingestion/fondosue.py"
+    schema: raw
+    tables:
+      - name: fondosue_ue_gasto
+        description: "Comisión Europea (DG BUDG), EU spending and revenue 2000-último año: gasto del presupuesto de la UE asignado a cada Estado miembro (millones de euros corrientes) en las partidas que se usan para clasificar por política (concepto: gasto_total, agricultura, desarrollo_rural, agricultura_mercados, recursos_naturales, rural_medioambiente, cohesion, competitividad, administracion; desde 2021 ngeu_total y ngeu_mrr de la tabla NextGenerationEU). cod_pais_fuente es el código de la Comisión (EL Grecia, UK Reino Unido)."
+      - name: fondosue_ue_ingresos
+        description: "Comisión Europea, EU spending and revenue: ingresos del presupuesto de la UE aportados por cada Estado miembro (millones de euros corrientes): contribución nacional (hasta 2020), recursos IVA, RNB y plástico, corrección británica, reducción bruta, saldos y ajustes, recursos propios tradicionales (aranceles netos) y total de recursos propios; y la RNB de cada país (concepto rnb)."
+      - name: fondosue_rrf
+        description: "Eurostat gov_rrf_fa (fondos del MRR recibidos, operaciones netas, F2R_F4R) y gov_rrf_use (gasto financiado con el MRR por tipo), por año, país (geo, código Eurostat), instrumento (fin_typ: GRNT subvenciones, LOAN préstamos, TOTAL) y unidad (MIO_EUR, PC_GDP, PC_ALLOC)."
+      - name: fondosue_mrr_secciones
+        description: "IGAE, estadística mensual de ejecución del presupuesto del Estado, hoja MRR 00: ejecución del Mecanismo de Recuperación y Resiliencia (servicio 50) por sección (ministerio) en miles de euros: créditos iniciales, adaptación por prórroga (2025-2026), modificaciones, créditos definitivos (total ajustado en años de prórroga), autorizaciones, compromisos, obligaciones reconocidas netas y pagos. Libro de diciembre de cada año desde 2021 y último mes del año en curso (columna mes)."
+      - name: fondosue_mrr_capitulos
+        description: "IGAE, hoja MRR 01: ejecución del MRR por capítulo económico (miles de euros), con las filas de subtotales (TOTAL OPERACIONES ...)."
+      - name: fondosue_mrr_programas
+        description: "IGAE, hojas MRR 12-33: ejecución del MRR por sección y programa presupuestario (miles de euros); componente del Plan (C01-C31) extraído del nombre del programa cuando lo lleva. Los conceptos económicos de cada programa no se guardan."
+      - name: fondosue_cohesion_paises
+        description: "Cohesion Open Data Platform (Comisión Europea): importe UE planificado y pagos netos acumulados de la UE a final de cada año por país (ms, código de la Comisión; TC = cooperación territorial), fondo y periodo de programación (2014-2020: dataset gayr-92qh; 2021-2027: pbbz-hmfu), en euros."
+      - name: fondosue_cohesion_programas_es
+        description: "Cohesion Open Data Platform: lo mismo por programa operativo de España (cci, título, fondo) y año, en euros."

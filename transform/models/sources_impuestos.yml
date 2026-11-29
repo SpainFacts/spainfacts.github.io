@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: raw_impuestos
+    description: "Impuestos: reparto del IRPF por deciles y tramos (AEAT), recaudación y tipos efectivos (Informe Anual de Recaudación Tributaria de la AEAT), presión fiscal en la UE (Eurostat gov_10a_taxag), tipos implícitos (Comisión Europea, Taxation Trends) y cuña fiscal (OCDE, Taxing Wages). Cargados por ingestion/impuestos.py."
+    schema: raw
+    tables:
+      - name: impuestos_aeat_deciles
+        description: "AEAT, DistribucionesIRPF.xlsx (hoja datos): por ejercicio (2003-), ámbito y comunidad de régimen común, deciles D01-D10 de rendimientos y cuantiles P99, P999 y P9999 (dentro de D10) y fila TOT: límite del cuantil, declarantes, rendimientos por tipo y cuota resultante de la autoliquidación, en euros corrientes."
+      - name: impuestos_aeat_indices
+        description: "AEAT, DistribucionesIRPF.xlsx (hoja índices): S80/S20, índice de Palma, Gini de los rendimientos, índice de concentración de la cuota e índice de Kakwani, por ejercicio y comunidad de régimen común."
+      - name: impuestos_aeat_tramos
+        description: "AEAT, Estadística de los declarantes del IRPF (tablas jrubik, 2007-): por tramo de rendimientos e imputaciones (miles de euros nominales), liquidaciones totales, liquidaciones con la partida e importe de las partidas cuota resultante de la autoliquidación, base imponible general y base imponible del ahorro. Territorio de régimen común."
+      - name: impuestos_aeat_recaudacion
+        description: "AEAT, Informe Anual de Recaudación Tributaria, cuadro 1.6 (ingresos tributarios totales por figura, millones de euros, 1995-) en formato largo: fila del cuadro, concepto, sangría, año y valor."
+      - name: impuestos_aeat_tipos
+        description: "AEAT, Informe Anual de Recaudación Tributaria, cuadro 1.3 (bases imponibles, tipos efectivos e impuestos devengados) en formato largo; seccion = bases / tipos / impuestos."
+      - name: impuestos_eurostat_taxag
+        description: "Eurostat gov_10a_taxag: impuestos y cotizaciones sociales por figura (na_item), % del PIB, sector S13_S212, todos los países y agregados, desde 1995."
+      - name: impuestos_taxud_perfiles
+        description: "Comisión Europea (DG TAXUD), Taxation Trends, perfiles de país (Part2_country_profiles.xlsx): indicadores por sección (estructura por figura, por nivel de gobierno, por función económica, tipos implícitos...), desde 2012."
+      - name: impuestos_ocde_cuna
+        description: "OCDE Taxing Wages (SDMX): cuña fiscal media AV_TW (% del coste laboral) por tipo de hogar y salario (tabla COMP) y su descomposición para el soltero sin hijos con el salario medio (tabla DECOMP), países de la OCDE, desde 2000."

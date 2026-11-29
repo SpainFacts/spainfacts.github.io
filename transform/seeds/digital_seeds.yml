@@ -1,0 +1,20 @@
+version: 2
+
+seeds:
+  - name: digital_nuts2_ccaa
+    description: >
+      Correspondencia entre las regiones NUTS 2 de España de Eurostat (clasificación NUTS 2021)
+      y el código INE de comunidad autónoma, para las tablas regionales de la encuesta TIC
+      (isoc_r_*). «ES» es el total de España (código 00). Fuente: Eurostat, clasificación NUTS;
+      revisado a mano el 2026-11-16. Solo cambia si Eurostat cambia la clasificación NUTS.
+    config:
+      column_types:
+        nuts2: varchar
+        cod_ccaa: varchar
+    columns:
+      - name: nuts2
+        description: "Código NUTS 2 de Eurostat (ES para España)."
+        tests: [not_null, unique]
+      - name: cod_ccaa
+        description: "Código INE de la comunidad autónoma (00 = España)."
+        tests: [not_null, unique]

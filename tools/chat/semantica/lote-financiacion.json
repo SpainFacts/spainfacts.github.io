@@ -1,0 +1,114 @@
+[
+  {
+    "tabla": "financiacion_ccaa",
+    "usar": true,
+    "tema": "Cuánto dinero recibe cada comunidad autónoma de régimen común del sistema de financiación autonómica",
+    "preguntas": ["¿Qué comunidad está peor financiada por habitante?", "¿Cuánto recibe Valencia del sistema de financiación?", "¿Cómo ha evolucionado la financiación autonómica de Madrid?", "¿Cuánto aporta el Fondo de Garantía a Andalucía?"],
+    "medidas": [
+      { "columna": "financiacion_homogenea_eur_hab_aj_real", "nombre": "financiación a competencias homogéneas por habitante ajustado, descontada la inflación", "unidad": "€ por habitante ajustado", "tipo": "media", "principal": true },
+      { "columna": "indice_hab_ajustado", "nombre": "índice de financiación por habitante ajustado (media = 100)", "unidad": "índice", "tipo": "indice" },
+      { "columna": "financiacion_total_eur_hab_real", "nombre": "financiación total por habitante, descontada la inflación", "unidad": "€ por habitante", "tipo": "media" },
+      { "columna": "financiacion_total_meur", "nombre": "financiación total del sistema", "unidad": "millones de €", "tipo": "flujo", "real": "financiacion_total_meur_real" },
+      { "columna": "capacidad_tributaria_meur", "nombre": "capacidad tributaria (tributos cedidos en términos normativos)", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "fondo_garantia_meur", "nombre": "Fondo de Garantía de Servicios Públicos Fundamentales", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "fondo_suficiencia_meur", "nombre": "Fondo de Suficiencia Global", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "fondos_convergencia_meur", "nombre": "fondos de convergencia (Competitividad y Cooperación)", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "capacidad_fiscal_eur_hab_aj_real", "nombre": "capacidad fiscal por habitante ajustado, descontada la inflación", "unidad": "€ por habitante ajustado", "tipo": "media" },
+      { "columna": "diferencia_financiacion_capacidad_eur_hab_aj_real", "nombre": "financiación recibida menos capacidad fiscal por habitante ajustado", "unidad": "€ por habitante ajustado", "tipo": "media" },
+      { "columna": "poblacion_ajustada", "nombre": "población ajustada del sistema", "unidad": "habitantes", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["ccaa"], "nivel": null, "codigo": "cod_ccaa", "nombre": "ccaa", "espana": null },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Liquidación definitiva del Ministerio de Hacienda (se publica con dos años y medio de retraso). Solo las 15 comunidades de régimen común: sin País Vasco, Navarra, Ceuta ni Melilla."
+  },
+  {
+    "tabla": "financiacion_etapas",
+    "usar": true,
+    "tema": "Cómo cambia el orden de las comunidades autónomas al sumar cada fondo del sistema de financiación (elaboración propia)",
+    "preguntas": ["¿Qué puesto ocupa Madrid antes y después de los fondos de nivelación?", "¿Qué comunidad gana más puestos con el Fondo de Suficiencia?", "¿Quién tiene más capacidad tributaria por habitante ajustado?"],
+    "medidas": [
+      { "columna": "eur_hab_aj_real", "nombre": "recursos acumulados por habitante ajustado, descontada la inflación", "unidad": "€ por habitante ajustado", "tipo": "media", "principal": true },
+      { "columna": "indice", "nombre": "índice sobre la media de las comunidades (100)", "unidad": "índice", "tipo": "indice" },
+      { "columna": "puesto", "nombre": "puesto en el ranking (1 = la mejor financiada)", "unidad": "puesto", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["ccaa"], "nivel": null, "codigo": "cod_ccaa", "nombre": "ccaa", "espana": null },
+    "dimensiones": [
+      { "columna": "etapa", "nombre": "etapa del sistema", "total": null, "defecto": "+ Fondos de convergencia" }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia de SpainFacts con la liquidación de Hacienda; las etapas son acumulativas y no se suman entre sí."
+  },
+  {
+    "tabla": "financiacion_brecha",
+    "usar": true,
+    "tema": "Diferencia cada año entre la comunidad autónoma mejor y peor financiada (elaboración propia)",
+    "preguntas": ["¿Cuánto más recibe la comunidad mejor financiada que la peor?", "¿Ha aumentado la desigualdad de la financiación autonómica?", "¿Qué comunidad es la peor financiada cada año?"],
+    "medidas": [
+      { "columna": "diferencia_eur_hab_aj_real", "nombre": "diferencia entre la mejor y la peor financiada por habitante ajustado, descontada la inflación", "unidad": "€ por habitante ajustado", "tipo": "media", "principal": true },
+      { "columna": "diferencia_pct", "nombre": "cuánto más recibe la mejor que la peor", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "dispersion_indice", "nombre": "dispersión de los índices de financiación", "unidad": "puntos", "tipo": "ratio" },
+      { "columna": "capacidad_diferencia_eur_hab_aj_real", "nombre": "diferencia de capacidad tributaria entre la primera y la última", "unidad": "€ por habitante ajustado", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia con las 15 comunidades de régimen común."
+  },
+  {
+    "tabla": "financiacion_entregas_cuenta",
+    "usar": true,
+    "tema": "Entregas a cuenta del sistema de financiación que el Estado adelanta a cada comunidad autónoma",
+    "preguntas": ["¿Cuánto recibe Cataluña en entregas a cuenta este año?", "¿Cuánto adelanta el Estado a las comunidades autónomas en 2026?", "¿Qué comunidad recibe más entregas a cuenta por habitante?"],
+    "medidas": [
+      { "columna": "total_eur_hab_real", "nombre": "entregas a cuenta por habitante, descontada la inflación", "unidad": "€ por habitante", "tipo": "media", "principal": true },
+      { "columna": "total_meur", "nombre": "entregas a cuenta totales", "unidad": "millones de €", "tipo": "flujo", "real": "total_meur_real" },
+      { "columna": "impuestos_cedidos_meur", "nombre": "entregas a cuenta de impuestos cedidos", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "fondo_garantia_meur", "nombre": "entregas a cuenta del Fondo de Garantía", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "fondo_suficiencia_meur", "nombre": "entregas a cuenta del Fondo de Suficiencia", "unidad": "millones de €", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["ccaa"], "nivel": null, "codigo": "cod_ccaa", "nombre": "ccaa", "espana": null },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Cifras anuales previstas (el año en curso con la última actualización); la liquidación definitiva llega dos años después."
+  },
+  {
+    "tabla": "financiacion_balanzas",
+    "usar": true,
+    "tema": "Balanzas fiscales oficiales: cuánto aporta y recibe cada comunidad autónoma del conjunto de las administraciones",
+    "preguntas": ["¿Cuál es el saldo fiscal de Cataluña?", "¿Qué comunidades aportan más de lo que reciben?", "¿Cuánto déficit fiscal tiene Madrid en % de su PIB?"],
+    "medidas": [
+      { "columna": "saldo_eur_hab_real", "nombre": "saldo fiscal por habitante, descontada la inflación", "unidad": "€ por habitante", "tipo": "media", "principal": true },
+      { "columna": "saldo_pct_pib", "nombre": "saldo fiscal en % del PIB regional", "unidad": "% del PIB", "tipo": "porcentaje" },
+      { "columna": "saldo_meur", "nombre": "saldo fiscal", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "saldo_ingresos_eur_hab", "nombre": "parte del saldo debida a los impuestos", "unidad": "€ por habitante", "tipo": "media" },
+      { "columna": "saldo_gasto_eur_hab", "nombre": "parte del saldo debida al gasto público", "unidad": "€ por habitante", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["ccaa"], "nivel": null, "codigo": "cod_ccaa", "nombre": "ccaa", "espana": null },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Sistema de Cuentas Públicas Territorializadas del Ministerio de Hacienda, solo 2011-2014, enfoque carga-beneficio; positivo = receptora neta frente a la media."
+  },
+  {
+    "tabla": "financiacion_homogenea_scpt",
+    "usar": true,
+    "tema": "Financiación por habitante de todas las comunidades, también País Vasco y Navarra con su cupo, según las cuentas territorializadas",
+    "preguntas": ["¿Cuánto mejor financiado está el País Vasco que el resto?", "¿Cuánto paga Navarra de aportación al Estado por habitante?", "¿Cuál es la financiación por habitante de las comunidades forales?"],
+    "medidas": [
+      { "columna": "indice_hab_ajustado_igual_esfuerzo", "nombre": "índice de financiación por habitante ajustado a igual esfuerzo fiscal (régimen común = 100)", "unidad": "índice", "tipo": "indice", "principal": true },
+      { "columna": "financiacion_igual_esfuerzo_eur_hab", "nombre": "financiación a competencias homogéneas por habitante", "unidad": "€ por habitante", "tipo": "media", "real": "financiacion_igual_esfuerzo_eur_hab_real" },
+      { "columna": "cupo_aportacion_eur_hab", "nombre": "cupo o aportación al Estado por habitante", "unidad": "€ por habitante", "tipo": "media", "real": "cupo_aportacion_eur_hab_real" },
+      { "columna": "financiacion_observada_eur_hab", "nombre": "financiación observada por habitante", "unidad": "€ por habitante", "tipo": "media", "real": "financiacion_observada_eur_hab_real" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["ccaa"], "nivel": null, "codigo": "cod_ccaa", "nombre": "ccaa", "espana": null },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "SCPT del Ministerio de Hacienda, solo 2011, 2012 y 2014; criterio de caja, no coincide exactamente con la liquidación del sistema."
+  }
+]

@@ -45,7 +45,10 @@ const ESPECIALES = {
 	'/territorios/andalucia/sevilla/': { texto: 'Sevilla' },
 	// Las etiquetas de fuente de los KPI llevan aquí: debe salir la ficha filtrada con su linaje
 	'/fuentes/?fuente=INE%20%2F%20EPA': { texto: 'Encuesta de Población Activa' },
-	'/fuentes/?id=ine_epa_65219': { texto: 'ingestion/ine.py' }
+	'/fuentes/?id=ine_epa_65219': { texto: 'ingestion/ine.py' },
+	// Se rompió al compilar: el desplegable de legislatura no cogía su valor por defecto («15.0» en vez de «15»,
+	// porque Evidence guarda los números como decimales) y cinco gráficas se quedaban en «Loading...»
+	'/sociedad/congreso/': { texto: 'XV (2023)' }
 };
 
 // Todas las páginas estáticas en castellano (pages/**.md sin corchetes ni redirecciones)

@@ -1,0 +1,219 @@
+[
+  {
+    "tabla": "proteccion_gasto_funcion",
+    "usar": true,
+    "tema": "Gasto en protección social (pensiones, sanidad, paro, familia, vivienda...) de España y los países europeos, en % del PIB y por habitante",
+    "preguntas": ["¿Cuánto gasta España en protección social sobre el PIB?", "¿Gasta España menos que Europa en ayudas a la familia?", "¿Qué país de la UE gasta más en protección social por habitante?", "¿Cómo ha evolucionado el gasto social en España desde 1990?"],
+    "medidas": [
+      { "columna": "gasto_pib_pct", "nombre": "gasto en protección social sobre el PIB", "unidad": "% del PIB", "tipo": "porcentaje", "principal": true },
+      { "columna": "gasto_pps_hab", "nombre": "gasto por habitante en estándar de poder de compra", "unidad": "PPS por habitante", "tipo": "media" },
+      { "columna": "gasto_eur_hab", "nombre": "gasto por habitante en euros", "unidad": "€ por habitante", "tipo": "media", "real": "gasto_eur_hab_real" },
+      { "columna": "gasto_eur_hab_real", "nombre": "gasto por habitante en euros constantes", "unidad": "€ por habitante", "tipo": "media" },
+      { "columna": "gasto_meur", "nombre": "gasto total", "unidad": "millones de €", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [ { "columna": "funcion_nombre", "nombre": "función (vejez, enfermedad, desempleo, familia...)", "total": "Total" } ],
+    "filtros": [],
+    "notas": "Eurostat ESSPROS (spr_exp_func). Prestaciones en dinero y en especie de todos los regímenes; Enfermedad incluye la sanidad pública. La media de la UE es la fila EU27_2020."
+  },
+  {
+    "tabla": "proteccion_condicionadas",
+    "usar": true,
+    "tema": "Parte del gasto social que depende de la renta de quien lo recibe (ayudas condicionadas a la renta) en España y Europa",
+    "preguntas": ["¿Qué parte de las ayudas sociales en España dependen de la renta?", "¿Hay más ayudas condicionadas a la renta en España que en la UE?", "¿Cuánto se gasta en ayudas para pobres en Europa?"],
+    "medidas": [
+      { "columna": "condicionadas_cuota_pct", "nombre": "porcentaje del gasto social condicionado a la renta", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "condicionadas_pib_pct", "nombre": "gasto condicionado a la renta sobre el PIB", "unidad": "% del PIB", "tipo": "porcentaje" },
+      { "columna": "gasto_pib_pct", "nombre": "gasto en protección social sobre el PIB", "unidad": "% del PIB", "tipo": "porcentaje" },
+      { "columna": "dinero_pib_pct", "nombre": "prestaciones en dinero sobre el PIB", "unidad": "% del PIB", "tipo": "porcentaje" },
+      { "columna": "condicionadas_meur", "nombre": "gasto condicionado a la renta", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "gasto_meur", "nombre": "gasto total", "unidad": "millones de €", "tipo": "flujo" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [ { "columna": "funcion_nombre", "nombre": "función (vejez, enfermedad, desempleo, familia...)", "total": "Total" } ],
+    "filtros": [],
+    "notas": "Eurostat ESSPROS por función (spr_exp_fol, fsi, fdi, fsu, ffa, fun, fho, fex). El total es la suma de las ocho funciones; solo existe si las ocho tienen dato."
+  },
+  {
+    "tabla": "proteccion_pobreza_transferencias",
+    "usar": true,
+    "tema": "Riesgo de pobreza antes y después de las pensiones y demás ayudas sociales, y cuánta pobreza quitan, en España y Europa",
+    "preguntas": ["¿Cuánta pobreza reducen las ayudas sociales en España?", "¿Cuál sería la pobreza en España sin pensiones?", "¿Reducen las ayudas la pobreza infantil menos en España que en Europa?", "¿En qué país europeo reducen más la pobreza las transferencias?"],
+    "medidas": [
+      { "columna": "reduccion_otras_pct", "nombre": "porcentaje de la pobreza que quitan las ayudas distintas de las pensiones", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "tasa_despues_pct", "nombre": "tasa de riesgo de pobreza después de transferencias", "unidad": "% de la población", "tipo": "porcentaje" },
+      { "columna": "tasa_antes_otras_pct", "nombre": "tasa de riesgo de pobreza con pensiones pero sin las demás ayudas", "unidad": "% de la población", "tipo": "porcentaje" },
+      { "columna": "tasa_antes_todas_pct", "nombre": "tasa de riesgo de pobreza sin ninguna transferencia", "unidad": "% de la población", "tipo": "porcentaje" },
+      { "columna": "reduccion_pensiones_pp", "nombre": "puntos de pobreza que quitan las pensiones", "unidad": "puntos porcentuales", "tipo": "tasa" },
+      { "columna": "reduccion_otras_pp", "nombre": "puntos de pobreza que quitan las demás ayudas", "unidad": "puntos porcentuales", "tipo": "tasa" },
+      { "columna": "reduccion_total_pp", "nombre": "puntos de pobreza que quitan todas las transferencias", "unidad": "puntos porcentuales", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [ { "columna": "edad", "nombre": "grupo de edad", "total": "Total" } ],
+    "filtros": [],
+    "notas": "Eurostat EU-SILC (ilc_li02, ilc_li09, ilc_li10), umbral del 60 % de la mediana. El año es el de la encuesta, que mide la renta del año anterior (anio_renta)."
+  },
+  {
+    "tabla": "proteccion_eficacia",
+    "usar": true,
+    "tema": "Cuántos puntos de pobreza quita cada punto de PIB gastado en ayudas distintas de las pensiones, por país de la UE (elaboración propia)",
+    "preguntas": ["¿Son eficaces las ayudas sociales de España contra la pobreza?", "¿Qué país europeo reduce más pobreza por euro gastado en ayudas?", "¿En qué puesto está España en eficacia de las ayudas contra la pobreza?"],
+    "medidas": [
+      { "columna": "pp_por_punto_pib", "nombre": "puntos de pobreza reducidos por cada punto de PIB gastado en ayudas", "unidad": "puntos por punto de PIB", "tipo": "ratio", "principal": true },
+      { "columna": "reduccion_otras_pp", "nombre": "puntos de pobreza que quitan las ayudas distintas de las pensiones", "unidad": "puntos porcentuales", "tipo": "tasa" },
+      { "columna": "gasto_otras_pib_pct", "nombre": "gasto en ayudas en dinero distintas de las pensiones", "unidad": "% del PIB", "tipo": "porcentaje" },
+      { "columna": "puesto_ue", "nombre": "puesto en la UE (1 = más eficaz)", "unidad": "puesto", "tipo": "ratio" },
+      { "columna": "tasa_despues_pct", "nombre": "tasa de riesgo de pobreza después de transferencias", "unidad": "% de la población", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia a partir de Eurostat (EU-SILC y ESSPROS). Gasto: prestaciones en dinero de enfermedad, discapacidad, familia, desempleo y exclusión más vivienda, del año de la renta (anio_renta)."
+  },
+  {
+    "tabla": "proteccion_imv_mensual",
+    "usar": true,
+    "tema": "Ingreso Mínimo Vital: hogares y personas que lo cobran cada mes por comunidad y provincia, y cuantía media",
+    "preguntas": ["¿Cuántas personas cobran el Ingreso Mínimo Vital?", "¿Qué provincia tiene más beneficiarios del IMV por habitante?", "¿Cuánto cobra de media un hogar con el IMV?", "¿Cuántos hogares cobran el complemento de ayuda para la infancia?"],
+    "medidas": [
+      { "columna": "beneficiarios", "nombre": "beneficiarios del Ingreso Mínimo Vital", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "hogares", "nombre": "hogares que cobran el Ingreso Mínimo Vital", "unidad": "hogares", "tipo": "nivel" },
+      { "columna": "beneficiarios_menores", "nombre": "beneficiarios menores de edad", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "hogares_capi", "nombre": "hogares con complemento de ayuda para la infancia", "unidad": "hogares", "tipo": "nivel" },
+      { "columna": "beneficiarios_por_1000_hab", "nombre": "beneficiarios por 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "tasa" },
+      { "columna": "hogares_por_1000_hab", "nombre": "hogares beneficiarios por 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "tasa" },
+      { "columna": "cuantia_media_hogar_eur", "nombre": "cuantía media mensual por hogar", "unidad": "€ al mes", "tipo": "media", "real": "cuantia_media_hogar_eur_real" },
+      { "columna": "cuantia_media_hogar_eur_real", "nombre": "cuantía media mensual por hogar en euros constantes", "unidad": "€ al mes", "tipo": "media" },
+      { "columna": "titulares_mujeres_pct", "nombre": "porcentaje de titulares mujeres", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "beneficiarios_por_hogar", "nombre": "personas por hogar beneficiario", "unidad": "personas", "tipo": "media" },
+      { "columna": "importe_bruto_eur", "nombre": "importe bruto de la nómina del mes", "unidad": "€", "tipo": "flujo" },
+      { "columna": "importe_eur_hab", "nombre": "importe de la nómina por habitante", "unidad": "€ por habitante", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Seguridad Social, nómina mensual del IMV desde enero de 2024 (falta julio de 2024). Las personas son las de la nómina de cada mes: no se suman entre meses."
+  },
+  {
+    "tabla": "proteccion_imv_cobertura",
+    "usar": true,
+    "tema": "Beneficiarios del Ingreso Mínimo Vital frente a la población con renta muy baja de cada provincia (elaboración propia)",
+    "preguntas": ["¿A cuántos pobres llega el Ingreso Mínimo Vital?", "¿En qué provincia llega menos el IMV a las personas con renta baja?", "¿Qué porcentaje de la población vive por debajo del 40 % de la renta mediana en mi provincia?"],
+    "medidas": [
+      { "columna": "cobertura_40_pct", "nombre": "beneficiarios del IMV por cada 100 personas bajo el 40 % de la renta mediana", "unidad": "por cada 100 personas", "tipo": "tasa", "principal": true },
+      { "columna": "cobertura_60_pct", "nombre": "beneficiarios del IMV por cada 100 personas bajo el 60 % de la renta mediana", "unidad": "por cada 100 personas", "tipo": "tasa" },
+      { "columna": "bajo_40_pct", "nombre": "porcentaje de la población bajo el 40 % de la renta mediana", "unidad": "% de la población", "tipo": "porcentaje" },
+      { "columna": "bajo_60_pct", "nombre": "porcentaje de la población bajo el 60 % de la renta mediana", "unidad": "% de la población", "tipo": "porcentaje" },
+      { "columna": "personas_bajo_40", "nombre": "personas bajo el 40 % de la renta mediana", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "personas_bajo_60", "nombre": "personas bajo el 60 % de la renta mediana", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "beneficiarios_imv", "nombre": "beneficiarios del IMV (media del año)", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "beneficiarios_imv_por_1000_hab", "nombre": "beneficiarios del IMV por 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "tasa" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Elaboración propia con la nómina del IMV (Seguridad Social) y el Atlas de Distribución de Renta del INE (tabla 53694). No es una tasa de cobertura estricta: las definiciones de renta difieren."
+  },
+  {
+    "tabla": "proteccion_desempleo_anual",
+    "usar": true,
+    "tema": "Prestaciones por desempleo en España: beneficiarios por tipo, tasa de cobertura y gasto desde 2004",
+    "preguntas": ["¿Cuántas personas cobran el paro en España?", "¿Qué tasa de cobertura tienen las prestaciones por desempleo?", "¿Cuánto se gasta en prestaciones por desempleo?", "¿Cuántos cobran el subsidio por desempleo?"],
+    "medidas": [
+      { "columna": "beneficiarios", "nombre": "beneficiarios de prestaciones por desempleo (media del año)", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "tasa_cobertura_pct", "nombre": "tasa de cobertura de las prestaciones por desempleo", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "contributiva", "nombre": "beneficiarios de la prestación contributiva", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "asistencial", "nombre": "beneficiarios de subsidios (nivel asistencial)", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "subsidio", "nombre": "beneficiarios del subsidio no agrario", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "agrarios", "nombre": "beneficiarios del subsidio y la renta agraria", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "rai", "nombre": "beneficiarios de la renta activa de inserción", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "pae", "nombre": "beneficiarios del programa de activación para el empleo", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "beneficiarios_por_1000_hab", "nombre": "beneficiarios por 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "tasa" },
+      { "columna": "gasto_meur", "nombre": "gasto en prestaciones por desempleo", "unidad": "millones de €", "tipo": "flujo", "real": "gasto_meur_real" },
+      { "columna": "gasto_meur_real", "nombre": "gasto en prestaciones por desempleo en euros constantes", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "gasto_contributivo_meur_real", "nombre": "gasto en la prestación contributiva en euros constantes", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "gasto_asistencial_meur_real", "nombre": "gasto en subsidios en euros constantes", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "gasto_rai_meur_real", "nombre": "gasto en renta activa de inserción en euros constantes", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "gasto_eur_hab_real", "nombre": "gasto por habitante en euros constantes", "unidad": "€ por habitante", "tipo": "tasa" },
+      { "columna": "gasto_por_beneficiario_eur_real", "nombre": "gasto por beneficiario en euros constantes", "unidad": "€ por beneficiario", "tipo": "media" },
+      { "columna": "cuantia_media_contributiva_eur", "nombre": "cuantía media bruta de la prestación contributiva", "unidad": "€ al mes", "tipo": "media", "real": "cuantia_media_contributiva_eur_real" },
+      { "columna": "cuantia_media_contributiva_eur_real", "nombre": "cuantía media de la prestación contributiva en euros constantes", "unidad": "€ al mes", "tipo": "media" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": true },
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ministerio de Trabajo, Estadística de Prestaciones por Desempleo (SEPE). El año en curso es la media de los meses publicados (es_parcial, meses). Gasto desde 2010; incluye las cotizaciones que paga el SEPE."
+  },
+  {
+    "tabla": "proteccion_desempleo_territorio",
+    "usar": true,
+    "tema": "Beneficiarios de prestaciones por desempleo por comunidad y provincia, y por cada 100 parados registrados",
+    "preguntas": ["¿Cuántas personas cobran el paro en Sevilla?", "¿Qué provincia tiene más beneficiarios de prestaciones por parado?", "¿Dónde hay más personas con subsidio por desempleo por habitante?"],
+    "medidas": [
+      { "columna": "beneficiarios", "nombre": "beneficiarios de prestaciones por desempleo", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "beneficiarios_por_100_parados", "nombre": "beneficiarios por cada 100 parados registrados", "unidad": "por cada 100 parados", "tipo": "tasa" },
+      { "columna": "beneficiarios_por_1000_hab", "nombre": "beneficiarios por 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "tasa" },
+      { "columna": "contributiva", "nombre": "beneficiarios de la prestación contributiva", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "asistencial", "nombre": "beneficiarios de subsidios", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "agrarios", "nombre": "beneficiarios del subsidio y la renta agraria", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "rai", "nombre": "beneficiarios de la renta activa de inserción", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "asistencial_pct", "nombre": "porcentaje de beneficiarios con subsidio", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "paro_registrado", "nombre": "parados registrados", "unidad": "personas", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "fecha", "grano": "mensual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ministerio de Trabajo, cuadro PRD-7. Solo diciembre de cada año desde 2015 y el último mes publicado (es_ultimo). Por cada 100 parados es elaboración propia y no es la tasa de cobertura oficial."
+  },
+  {
+    "tabla": "proteccion_pnc",
+    "usar": true,
+    "tema": "Pensiones no contributivas de jubilación e invalidez por comunidad y provincia: beneficiarios y pensión media",
+    "preguntas": ["¿Cuántas personas cobran una pensión no contributiva?", "¿Cuánto es la pensión no contributiva media?", "¿Qué provincia tiene más pensiones no contributivas por habitante?"],
+    "medidas": [
+      { "columna": "beneficiarios", "nombre": "beneficiarios de pensiones no contributivas (media del año)", "unidad": "personas", "tipo": "nivel", "principal": true },
+      { "columna": "beneficiarios_jubilacion", "nombre": "beneficiarios de la pensión no contributiva de jubilación", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "beneficiarios_invalidez", "nombre": "beneficiarios de la pensión no contributiva de invalidez", "unidad": "personas", "tipo": "nivel" },
+      { "columna": "beneficiarios_por_1000_hab", "nombre": "beneficiarios por 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "tasa" },
+      { "columna": "pension_media_eur", "nombre": "pensión no contributiva media", "unidad": "€ al mes", "tipo": "media", "real": "pension_media_eur_real" },
+      { "columna": "pension_media_eur_real", "nombre": "pensión no contributiva media en euros constantes", "unidad": "€ al mes", "tipo": "media" },
+      { "columna": "mujeres_pct", "nombre": "porcentaje de mujeres beneficiarias", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "importe_mensual_eur", "nombre": "importe mensual medio de la nómina", "unidad": "€", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa", "provincia"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ministerio de Trabajo, Anuario de Estadísticas (PNC-12 y PNC-15), desde 2013. Se pagan 14 mensualidades al año."
+  },
+  {
+    "tabla": "proteccion_rentas_minimas",
+    "usar": true,
+    "tema": "Rentas mínimas de inserción de las comunidades autónomas: personas atendidas, gasto y cuantía",
+    "preguntas": ["¿Cuánto gasta cada comunidad en renta mínima por habitante?", "¿Cuántas personas cobran la renta mínima autonómica?", "¿Cuánto es la renta mínima en el País Vasco?", "¿Cómo ha evolucionado el gasto en rentas mínimas desde 2003?"],
+    "medidas": [
+      { "columna": "gasto_eur_hab_real", "nombre": "gasto en renta mínima por habitante en euros constantes", "unidad": "€ por habitante", "tipo": "tasa", "principal": true },
+      { "columna": "perceptores", "nombre": "personas atendidas (titulares y miembros del hogar)", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "titulares", "nombre": "titulares de la renta mínima", "unidad": "personas", "tipo": "flujo" },
+      { "columna": "perceptores_por_1000_hab", "nombre": "personas atendidas por 1.000 habitantes", "unidad": "por cada 1.000 habitantes", "tipo": "tasa" },
+      { "columna": "gasto_eur", "nombre": "gasto en rentas mínimas", "unidad": "€", "tipo": "flujo", "real": "gasto_eur_real" },
+      { "columna": "gasto_eur_real", "nombre": "gasto en rentas mínimas en euros constantes", "unidad": "€", "tipo": "flujo" },
+      { "columna": "gasto_por_perceptor_eur_real", "nombre": "gasto por persona atendida en euros constantes", "unidad": "€ por persona", "tipo": "media" },
+      { "columna": "cuantia_basica_eur", "nombre": "cuantía básica mensual para una persona sola", "unidad": "€ al mes", "tipo": "precio", "real": "cuantia_basica_eur_real" },
+      { "columna": "cuantia_basica_eur_real", "nombre": "cuantía básica mensual en euros constantes", "unidad": "€ al mes", "tipo": "precio" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Ministerio de Derechos Sociales, Informe de Rentas Mínimas de Inserción. España desde 2003; comunidades solo 2024 y 2025. Personas atendidas a lo largo del año, no a una fecha."
+  }
+]

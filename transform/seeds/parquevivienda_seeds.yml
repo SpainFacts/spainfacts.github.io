@@ -1,0 +1,20 @@
+version: 2
+
+seeds:
+  - name: parquevivienda_provincias_litoral
+    description: >
+      Provincias con litoral marítimo (true) o sin él (false), código INE. Hecho a mano
+      el 2026-11-16 a partir del mapa provincial del IGN; Sevilla figura sin litoral
+      (la desembocadura del Guadalquivir es de Cádiz y Huelva). Sirve para definir la
+      «España interior» (provincias sin litoral salvo Madrid) en parquevivienda_deficit.
+      No cambia salvo reforma territorial.
+    config:
+      column_types:
+        cod_prov: varchar
+        provincia: varchar
+        litoral: boolean
+    columns:
+      - name: cod_prov
+        tests: [not_null, unique]
+      - name: litoral
+        tests: [not_null]

@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: raw_desahucios
+    description: "Desahucios (lanzamientos), ejecuciones hipotecarias, ocupación ilegal y personas sin hogar (CGPJ, Ministerio del Interior, INE, Eurostat), cargados por ingestion/desahucios.py"
+    schema: raw
+    tables:
+      - name: desahucios_cgpj_trimestral
+        description: "CGPJ, «Efecto de la crisis en los órganos judiciales», hoja «Resumen» del último libro trimestral: series nacionales por trimestre (serie = rótulo de la columna del CGPJ). Lanzamientos practicados (total, por ejecución hipotecaria y por la LAU) desde 2013-T1; ejecuciones hipotecarias presentadas, lanzamientos recibidos y cumplidos en los servicios comunes, despidos, monitorios y concursos desde 2007-T1."
+      - name: desahucios_cgpj_tsj
+        description: "CGPJ, libros anuales «Efecto de la crisis» (2021-último): primer bloque de las hojas por Tribunal Superior de Justicia (comunidad; Ceuta y Melilla van con Andalucía). Indicadores: lanzamientos practicados (total, EH, LAU, otros), ejecuciones hipotecarias presentadas, verbales posesorios por ocupación ilegal, lanzamientos de los servicios comunes, concursos de personas naturales no empresarias. Años 2020-último; si dos libros dan el mismo año, el más reciente."
+      - name: desahucios_cgpj_provincias
+        description: "CGPJ, hoja «Provincias» de los libros anuales: los mismos indicadores por provincia (50, sin Ceuta ni Melilla), un año por libro (2021-último), con la fila TOTAL como España."
+      - name: desahucios_ses_ocupacion
+        description: "Ministerio del Interior, Portal Estadístico de Criminalidad, tablas Datos11 11001 (comunidades) y 11002 (provincias): hechos conocidos de allanamiento de morada y usurpación de inmuebles, anual desde 2010."
+      - name: desahucios_ine_eh
+        description: "INE, Estadística sobre Ejecuciones Hipotecarias (API Tempus3): 10741 viviendas con ejecución iniciada por titular y comunidad; 49281 ejecuciones iniciadas e inscritas por tipo de finca y comunidad; 24468 viviendas habituales de personas físicas con ejecución hipotecaria, España, trimestral. fk_periodo 28 = año; 19-22 = trimestres 1-4."
+      - name: desahucios_ine_sinhogar
+        description: "INE, tablas JAXI por comunidad de la Encuesta a las personas sin hogar (2005, 2012, 2022; encuesta = 'personas') y de la Encuesta de centros y servicios de atención a personas sin hogar (2018-2024; encuesta = 'centros'): una fila por tabla, territorio y combinación de dimensiones."
+      - name: desahucios_eurostat
+        description: "Eurostat, EU-SILC: ilc_mdes06 (población con retrasos en el pago de la hipoteca o el alquiler, total y bajo el umbral de pobreza) e ilc_lvho07c (sobrecarga del coste de la vivienda por régimen de tenencia), % de la población, todos los países."

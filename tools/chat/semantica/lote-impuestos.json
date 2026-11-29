@@ -1,0 +1,211 @@
+[
+  {
+    "tabla": "impuestos_irpf_deciles",
+    "usar": true,
+    "tema": "Reparto del IRPF por deciles de renta y por el 1 % de mayor renta: qué parte de la cuota paga cada grupo y su tipo medio",
+    "preguntas": ["¿Qué parte del IRPF paga el 10 % que más gana?", "¿Cuál es el tipo medio del IRPF del decil más alto?", "¿De dónde vienen las rentas del 1 % más rico?", "¿Cuánto paga de IRPF el decil 5 en Andalucía?"],
+    "medidas": [
+      { "columna": "cuota_pct", "nombre": "parte de la cuota total del IRPF", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "rendimientos_pct", "nombre": "parte de los rendimientos declarados", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "tipo_medio_pct", "nombre": "tipo medio (cuota entre rendimientos)", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cuota_media_eur_real", "nombre": "cuota media por declaración (euros constantes)", "unidad": "€", "tipo": "media" },
+      { "columna": "rend_medio_eur_real", "nombre": "rendimientos medios por declaración (euros constantes)", "unidad": "€", "tipo": "media" },
+      { "columna": "limite_eur", "nombre": "límite de rendimientos del grupo", "unidad": "€", "tipo": "nivel" },
+      { "columna": "declarantes", "nombre": "declaraciones", "unidad": "declaraciones", "tipo": "nivel" },
+      { "columna": "cuota_meur", "nombre": "cuota del IRPF", "unidad": "millones de €", "tipo": "flujo" },
+      { "columna": "trabajo_pct", "nombre": "rentas del trabajo sobre los rendimientos del grupo", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "ganancias_pct", "nombre": "ganancias patrimoniales sobre los rendimientos del grupo", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "cuantil_nombre", "nombre": "decil o grupo de renta", "total": null, "defecto": "Decil 10" }
+    ],
+    "filtros": [],
+    "notas": "AEAT. Solo régimen común (sin País Vasco ni Navarra) y declaraciones con cuota positiva. El 1 %, 0,1 % y 0,01 % superior están dentro del decil 10: no se suman a los deciles."
+  },
+  {
+    "tabla": "impuestos_irpf_territorios",
+    "usar": true,
+    "tema": "IRPF por comunidad autónoma: cuota por habitante, tipo medio y progresividad",
+    "preguntas": ["¿Cuánto IRPF se paga por habitante en Madrid?", "¿Qué comunidad paga más IRPF por habitante?", "¿Cómo ha evolucionado el tipo medio del IRPF?", "¿Es más progresivo el IRPF que antes?"],
+    "medidas": [
+      { "columna": "cuota_eur_hab_real", "nombre": "cuota del IRPF por habitante (euros constantes)", "unidad": "€", "tipo": "media", "principal": true },
+      { "columna": "tipo_medio_pct", "nombre": "tipo medio del IRPF", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cuota_media_eur_real", "nombre": "cuota por declaración con cuota (euros constantes)", "unidad": "€", "tipo": "media" },
+      { "columna": "rend_medio_eur_real", "nombre": "rendimientos por declaración (euros constantes)", "unidad": "€", "tipo": "media" },
+      { "columna": "cuota_meur", "nombre": "cuota del IRPF", "unidad": "millones de €", "tipo": "flujo", "real": "cuota_meur_real" },
+      { "columna": "declarantes", "nombre": "declaraciones con cuota", "unidad": "declaraciones", "tipo": "nivel" },
+      { "columna": "declarantes_por_100_hab", "nombre": "declaraciones con cuota por 100 habitantes", "unidad": "por cada 100 habitantes", "tipo": "tasa" },
+      { "columna": "indice_kakwani", "nombre": "índice de Kakwani de progresividad", "unidad": "índice 0-1", "tipo": "indice" },
+      { "columna": "indice_gini", "nombre": "índice de Gini de los rendimientos declarados", "unidad": "índice 0-1", "tipo": "indice" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "AEAT, régimen común: no hay País Vasco ni Navarra (IRPF foral); la fila de España es el régimen común y su por habitante usa la población sin esas dos comunidades."
+  },
+  {
+    "tabla": "impuestos_irpf_reparto",
+    "usar": true,
+    "tema": "Qué parte del IRPF paga la mitad con menos renta, el 10 % y el 1 % con más renta (elaboración propia)",
+    "preguntas": ["¿Qué parte del IRPF paga el 1 % más rico?", "¿Cuánto IRPF paga la mitad de los declarantes con menos renta?", "¿Ha aumentado la parte del IRPF que paga el 10 % superior?"],
+    "medidas": [
+      { "columna": "cuota_pct", "nombre": "parte de la cuota del IRPF", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "rendimientos_pct", "nombre": "parte de los rendimientos declarados", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "tipo_medio_pct", "nombre": "tipo medio del grupo", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cuota_media_eur_real", "nombre": "cuota media por declaración (euros constantes)", "unidad": "€", "tipo": "media" },
+      { "columna": "declarantes", "nombre": "declaraciones", "unidad": "declaraciones", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [
+      { "columna": "grupo", "nombre": "grupo de renta", "total": null, "defecto": "10 % superior" }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia con los deciles de la AEAT; el 1 %, 0,1 % y 0,01 % están dentro del 10 % superior. Régimen común, declaraciones con cuota."
+  },
+  {
+    "tabla": "impuestos_irpf_curva",
+    "usar": false,
+    "tema": "Curva de concentración de la cuota y de los rendimientos del IRPF (elaboración propia)",
+    "preguntas": ["¿Cómo de concentrado está el pago del IRPF?", "¿Qué porcentaje del IRPF paga el 90 % de los declarantes con menos renta?"],
+    "medidas": [
+      { "columna": "cuota_acum_pct", "nombre": "porcentaje acumulado de la cuota", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "rendimientos_acum_pct", "nombre": "porcentaje acumulado de los rendimientos", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "declarantes_acum_pct", "nombre": "porcentaje acumulado de declaraciones", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais", "ccaa"], "nivel": "nivel", "codigo": "cod", "nombre": "nombre", "espana": { "columna": "cod", "valor": "00" } },
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Puntos de una curva (punto = percentil de declaraciones); sirve para la gráfica, para preguntas usar impuestos_irpf_reparto."
+  },
+  {
+    "tabla": "impuestos_irpf_tipo_renta_real",
+    "usar": true,
+    "tema": "Tipo medio del IRPF para una misma renta descontada la inflación, año a año: progresividad en frío (elaboración propia)",
+    "preguntas": ["¿Se paga más IRPF que antes con el mismo sueldo?", "¿Qué tipo medio de IRPF paga quien gana 30.000 euros?", "¿Cuánto ha subido el IRPF por la inflación?"],
+    "medidas": [
+      { "columna": "tipo_medio_pct", "nombre": "tipo medio del IRPF estimado", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "renta_eur", "nombre": "esa renta en euros de cada año", "unidad": "€", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "renta_eur_real", "nombre": "renta de referencia en euros constantes", "total": null, "defecto": "30000" }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia: interpolación entre grupos de la AEAT; recoge inflación y cambios de ley. Rendimientos antes de reducciones, régimen común."
+  },
+  {
+    "tabla": "impuestos_irpf_tramos",
+    "usar": true,
+    "tema": "Declaraciones del IRPF por tramo de rendimientos: cuántas no pagan, cuánto paga cada tramo y su tipo efectivo",
+    "preguntas": ["¿Cuántas declaraciones de la renta no pagan IRPF?", "¿Qué tipo efectivo paga quien gana entre 30.000 y 60.000 euros?", "¿Qué parte del IRPF pagan quienes ganan más de 150.000 euros?"],
+    "medidas": [
+      { "columna": "sin_cuota_pct", "nombre": "porcentaje de declaraciones sin cuota", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "liquidaciones", "nombre": "declaraciones (liquidaciones)", "unidad": "declaraciones", "tipo": "nivel" },
+      { "columna": "cuota_pct", "nombre": "parte de la cuota total", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "tipo_efectivo_pct", "nombre": "tipo efectivo sobre la base imponible", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cuota_meur", "nombre": "cuota del IRPF", "unidad": "millones de €", "tipo": "flujo", "real": "cuota_meur_real" },
+      { "columna": "cuota_media_eur_real", "nombre": "cuota por declaración (euros constantes)", "unidad": "€", "tipo": "media" },
+      { "columna": "limite_superior_eur_real", "nombre": "límite superior del tramo en euros constantes", "unidad": "€", "tipo": "nivel" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "tramo", "nombre": "tramo de rendimientos", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "AEAT, régimen común, todas las liquidaciones (también las que no pagan). Tramos en euros nominales fijos desde 2007."
+  },
+  {
+    "tabla": "impuestos_recaudacion",
+    "usar": true,
+    "tema": "Recaudación de impuestos del Estado por figura (IRPF, IVA, Sociedades, especiales) por habitante y descontada la inflación",
+    "preguntas": ["¿Cuánto se recauda de IVA por habitante?", "¿Cuánto recaudó Hacienda en 2025?", "¿Qué impuesto recauda más?", "¿Cómo ha evolucionado la recaudación del impuesto de sociedades?"],
+    "medidas": [
+      { "columna": "recaudacion_eur_hab_real", "nombre": "recaudación por habitante (euros constantes)", "unidad": "€", "tipo": "flujo", "principal": true },
+      { "columna": "recaudacion_meur", "nombre": "recaudación", "unidad": "millones de €", "tipo": "flujo", "real": "recaudacion_meur_real" },
+      { "columna": "peso_pct", "nombre": "peso en el total de ingresos tributarios", "unidad": "%", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "figura", "nombre": "impuesto", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "AEAT, Informe Anual de Recaudación (caja, neta de devoluciones, antes del reparto con comunidades y ayuntamientos; régimen común). Sin cotizaciones sociales."
+  },
+  {
+    "tabla": "impuestos_tipos_efectivos",
+    "usar": true,
+    "tema": "Tipos efectivos de los impuestos según la AEAT: IRPF sobre la renta de los hogares, IVA sobre el gasto, Sociedades sobre los beneficios",
+    "preguntas": ["¿Cuál es el tipo efectivo del IVA?", "¿Cuánto paga de verdad una empresa en el impuesto de sociedades?", "¿Qué tipo efectivo tiene el tabaco?"],
+    "medidas": [
+      { "columna": "tipo_efectivo_pct", "nombre": "tipo efectivo", "unidad": "%", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "impuesto", "nombre": "impuesto", "total": null, "defecto": "IVA" }
+    ],
+    "filtros": [],
+    "notas": "AEAT, cuadro 1.3: impuesto devengado entre su base macroeconómica; los años marcados es_provisional son provisionales."
+  },
+  {
+    "tabla": "impuestos_ue",
+    "usar": true,
+    "tema": "Presión fiscal y composición de los impuestos en % del PIB en los países de la UE",
+    "preguntas": ["¿Cuál es la presión fiscal de España frente a la UE?", "¿Qué país de Europa tiene más impuestos?", "¿Cuánto recauda Francia en IVA sobre su PIB?"],
+    "medidas": [
+      { "columna": "pct_pib", "nombre": "recaudación en % del PIB", "unidad": "% del PIB", "tipo": "porcentaje", "principal": true }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "figura", "nombre": "tipo de impuesto", "total": "Total (impuestos y cotizaciones)" }
+    ],
+    "filtros": [],
+    "notas": "Eurostat gov_10a_taxag, administraciones públicas más instituciones de la UE; las figuras no suman exactamente el total."
+  },
+  {
+    "tabla": "impuestos_ue_funcion",
+    "usar": true,
+    "tema": "Impuestos sobre el trabajo, el consumo y el capital en la UE y tipos implícitos (Comisión Europea)",
+    "preguntas": ["¿Cuál es el tipo implícito sobre el trabajo en España?", "¿Se grava más el trabajo o el consumo en España que en la UE?", "¿Cuánto recauda España sobre el capital en % del PIB?"],
+    "medidas": [
+      { "columna": "tipo_implicito_pct", "nombre": "tipo implícito", "unidad": "%", "tipo": "porcentaje", "principal": true },
+      { "columna": "pct_pib", "nombre": "impuestos sobre esa base en % del PIB", "unidad": "% del PIB", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "base", "nombre": "base gravada", "total": null, "defecto": "Trabajo" }
+    ],
+    "filtros": [],
+    "notas": "DG TAXUD, Taxation Trends, desde 2012; sin tipo implícito para el capital."
+  },
+  {
+    "tabla": "impuestos_cuna_fiscal",
+    "usar": true,
+    "tema": "Cuña fiscal sobre el salario (impuestos y cotizaciones en % del coste laboral) en los países de la OCDE",
+    "preguntas": ["¿Qué parte del sueldo se lleva Hacienda en España?", "¿Cuál es la cuña fiscal en España frente a la OCDE?", "¿En qué país de la OCDE pagan más impuestos los asalariados?"],
+    "medidas": [
+      { "columna": "cuna_fiscal_pct", "nombre": "cuña fiscal", "unidad": "% del coste laboral", "tipo": "porcentaje", "principal": true },
+      { "columna": "cotizacion_empresa_pct", "nombre": "cotizaciones de la empresa", "unidad": "% del coste laboral", "tipo": "porcentaje" },
+      { "columna": "cotizacion_trabajador_pct", "nombre": "cotizaciones del trabajador", "unidad": "% del coste laboral", "tipo": "porcentaje" },
+      { "columna": "irpf_estatal_pct", "nombre": "impuesto sobre la renta estatal", "unidad": "% del coste laboral", "tipo": "porcentaje" },
+      { "columna": "irpf_regional_local_pct", "nombre": "impuesto sobre la renta regional o local", "unidad": "% del coste laboral", "tipo": "porcentaje" }
+    ],
+    "tiempo": { "columna": "anio", "grano": "anual", "parcial": false },
+    "territorio": { "niveles": ["pais_extranjero"], "nivel": null, "codigo": "cod_pais", "nombre": "pais", "espana": { "columna": "cod_pais", "valor": "ES" } },
+    "dimensiones": [
+      { "columna": "hogar", "nombre": "tipo de hogar y salario", "total": null, "defecto": "Soltero sin hijos, salario medio" }
+    ],
+    "filtros": [],
+    "notas": "OCDE Taxing Wages; la descomposición solo está en el hogar de referencia (soltero sin hijos con el salario medio)."
+  }
+]

@@ -180,6 +180,54 @@ Nola bizi garen Espainian: segurtasuna, osasuna, kanpotik datorren biztanleria, 
         <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🗳️</span> Hauteskundeak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Hauteskunde orokorrak 1977tik, europarrak eta udal-hauteskundeak: parte-hartzea, botoa alderdi eta blokearen arabera, zatiketa, eserlekuko botoak eta irabazlea probintzia eta udalerri bakoitzean.</p>
     </a>
+    <a href="/eu/sociedad/justicia-y-prisiones" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Justizia, polizia eta espetxeak</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Epaitegietan sartzen eta zain geratzen diren gaiak, jurisdikzio eta erkidego bakoitzeko itxaron-hilabeteak, biztanleko epaile eta poliziak, 100.000 biztanleko presoak eta ordena publikoko gastua, Europarekin alderatuta.</p>
+    </a>
+    <a href="/eu/sociedad/proteccion-social" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🤝</span> Gizarte babesa: laguntzak eta prestazioak</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Bizitzeko Gutxieneko Diru-sarrera, erkidegoetako gutxieneko errentak, langabezia-prestazioak eta kotizazio gabeko pentsioak erkidegoka eta probintziaka, gizarte-gastua EBren aldean eta transferentziek zenbat pobrezia murrizten duten.</p>
+    </a>
+    <a href="/eu/sociedad/dependencia-y-cuidados" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🧓</span> Mendekotasuna eta adinekoen zainketa</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Artatutako pertsonak eta itxaron-zerrendan daudenak 1.000 adineko bakoitzeko, benetako itxaronaldia, egoitzak eta nork ordaintzen duen.</p>
+    </a>
+    <a href="/eu/sociedad/igualdad-de-genero" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Emakumeak eta gizonak: enplegua, soldatak eta boterea</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Orduko eta urteko soldata-arrakala, enplegua eta zaintza, pentsioak, emakumeak parlamentuetan, kontseiluetan eta alkatetzetan, eta EIGEren berdintasun-indizea.</p>
+    </a>
+    <a href="/eu/sociedad/violencia-de-genero" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🟣</span> Genero-indarkeria</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">2003tik hildako emakumeak erkidegoka eta probintziaka, salaketak, ukatutako babes-aginduak, VioGén, eskumuturrekoak, 016 eta Europako alderaketa.</p>
+    </a>
+    <a href="/eu/sociedad/jovenes" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🧑‍🎓</span> Gazteak: belaunaldien arteko arrakala</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Emantzipazioa, langabezia, soldatak adinaren arabera, errenta, etxebizitza eta belaunaldien arteko arrakala.</p>
+    </a>
+    <a href="/eu/sociedad/habitos-y-salud-mental" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚭</span> Bizi-ohiturak, drogak eta osasun mentala</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Tabakoa, obesitatea, alkohola, drogak, depresioa, suizidioa, abortua eta txertaketa erkidegoka, ikasketa-mailaren arabera eta Europarekin alderatuta.</p>
+    </a>
+    <a href="/eu/sociedad/universidad" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🎓</span> Unibertsitatea</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Ikasleak 1985etik, zer ikasten den, matrikularen prezioa erkidegoka, bekak, karrera bakoitzaren enplegua eta kotizazio-oinarria, uztea, finantzaketa eta irakasleak.</p>
+    </a>
+    <a href="/eu/sociedad/escuela-y-profesorado" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏫</span> Eskola barrutik</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">PISA erkidegoka, errepikapena, ikasleak gelako eta irakasleko, irakasleen soldata, 0-2 haur-eskola eta ikasleko gastua.</p>
+    </a>
+    <a href="/eu/sociedad/atencion-primaria" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏥</span> Lehen mailako arreta</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Familia-medikuarekin hitzordua, medikuak eta erizainak, kontsultak medikuko, larrialdiak, gastua eta medikuen txandakatzea.</p>
+    </a>
+    <a href="/eu/sociedad/internet-y-banda-ancha" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🌐</span> Internet, banda zabala eta arrakala digitala</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Zuntz optikoaren eta 5Garen estaldura udalerrika, konexio azkarrik gabeko biztanleak, landa-arrakala, internetaren erabilera adinaren arabera, operadoreak eta AA enpresetan.</p>
+    </a>
+    <a href="/eu/sociedad/congreso" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏛️</span> Kongresua datuetan</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Nor esertzen den Kongresuan, zer bozkatzen duen, norekin irabazten duen Gobernuak, zenbat lege onartzen dituen eta galderak garaiz erantzuten diren.</p>
+    </a>
 </div>
 
 <LastRefreshed prefix="Datuak eguneratuta" />
