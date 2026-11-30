@@ -73,7 +73,7 @@ og:
     const signo = (v) => (v > 0 ? '+' : '');
     // Cambio en el periodo: diferencia (indicadores 'absoluta') o variación en % ('relativa')
     const cambioValor = (d) => (d?.variacion === 'relativa' ? d?.var_pct : d?.dif);
-    const cambioUnidad = (d) => (d?.variacion === 'relativa' ? '%' : d?.unidad?.startsWith('%') ? PUNTOS : '');
+    const cambioUnidad = (d) => (d?.variacion === 'relativa' ? '%' : d?.unidad?.startsWith('%') ? PUNTOS : d?.unidad?.startsWith('euros constantes') ? '€' : '');
     const cambioTexto = (d) => {
         const v = cambioValor(d);
         if (v === null || v === undefined) return '-';
@@ -123,7 +123,7 @@ og:
             .sort((x, y) => (y.intensidad ?? 0) - (x.intensidad ?? 0))[0];
         let t = `Este bloque reúne ${plural(r.indicadores, 'indicador', 'indicadores')}. `;
         if (r.valorables > 0) {
-            t += `De los ${r.valorables} que se valoran, ${r.mejoran} mejoran, ${r.empeoran} empeoran y ${r.estables} se mantienen estables`;
+            t += `De los ${r.valorables} que se valoran, ${plural(r.mejoran, 'mejora', 'mejoran')}, ${plural(r.empeoran, 'empeora', 'empeoran')} y ${plural(r.estables, 'se mantiene estable', 'se mantienen estables')}`;
             t += r.neutros > 0 ? `; ${plural(r.neutros, 'no se valora', 'no se valoran')}.` : '.';
         } else {
             t += 'Ninguno se valora: que suban o bajen no es en sí mejor ni peor.';
@@ -139,6 +139,41 @@ og:
         }
         return t;
     };
+
+    // Filtros y ordenación de la tabla maestra
+    let filtroResultado = 'todos';
+    let busquedaTabla = '';
+    let ordenCol = 'orden';
+    let ordenDir = 1;
+    const alternarOrden = (col) => {
+        if (ordenCol === col) {
+            ordenDir = -ordenDir;
+        } else {
+            ordenCol = col;
+            ordenDir = col === 'cambio' ? -1 : 1;
+        }
+    };
+    const indicadorOrden = (col) => (ordenCol === col ? (ordenDir === 1 ? ' ↑' : ' ↓') : '');
+    const normalizar = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    $: filasFiltradas = filas
+        .filter((d) => {
+            if (filtroResultado !== 'todos' && d.evolucion !== filtroResultado) return false;
+            if (!busquedaTabla.trim()) return true;
+            const q = normalizar(busquedaTabla);
+            return normalizar(nombre(d, textoDe)).includes(q) || normalizar(textoDe[d.indicador_id]?.tema ?? d.tema).includes(q);
+        })
+        .sort((a, b) => {
+            if (ordenCol === 'orden') return (a.orden - b.orden) * ordenDir;
+            if (ordenCol === 'nombre') return nombre(a, textoDe).localeCompare(nombre(b, textoDe), IDIOMA) * ordenDir;
+            if (ordenCol === 'resultado') return String(a.evolucion ?? '').localeCompare(String(b.evolucion ?? ''), IDIOMA) * ordenDir;
+            if (ordenCol === 'cambio') {
+                const va = Math.abs(cambioValor(a) ?? -Infinity);
+                const vb = Math.abs(cambioValor(b) ?? -Infinity);
+                return (va - vb) * ordenDir;
+            }
+            if (ordenCol === 'ue') return String(a.comparacion_ue ?? 'zzz').localeCompare(String(b.comparacion_ue ?? 'zzz'), IDIOMA) * ordenDir;
+            return 0;
+        });
 </script>
 
 ```sql fichas
@@ -219,6 +254,8 @@ FROM v
     <a href="/analisis" class="text-blue-600 dark:text-blue-400 hover:underline no-underline">← Análisis en datos</a>
     <span>·</span>
     <span class="rounded-full bg-sky-100 dark:bg-sky-950/60 px-2.5 py-0.5 text-sky-800 dark:text-sky-300">Balance de un mandato</span>
+    <span>·</span>
+    <span>Datos cerrados hasta {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}</span>
     <span>·</span>
     <a href="/analisis/espana-en-cifras" class="hover:underline text-gray-600 dark:text-gray-400 no-underline">España en cifras: los últimos diez años →</a>
 </div>
@@ -310,7 +347,7 @@ En las tarjetas, la etiqueta de color es el cambio en el periodo (verde si mejor
     />
 </Grid>
 
-De los {total.indicadores} indicadores, **{total.valorables} se valoran** y tienen dato al principio y al final del periodo: **{total.mejoran} mejoran, {total.empeoran} empeoran y {total.estables} se mantienen estables**. Otros {total.neutros} no se valoran y en {total.sin_dato} no hay dato anterior a 2018. En {total.dato_corto} indicadores el último dato publicado es anterior a {total.anio_fin_max}, así que no cubre todo el periodo: la tarjeta lo indica con «dato hasta».
+De los {total.indicadores} indicadores, **{total.valorables} se valoran** y tienen dato al principio y al final del periodo: **{total.mejoran} mejoran, {total.empeoran} empeoran y {total.estables} se mantienen estables**. Cada indicador cuenta igual: es un recuento, no una nota ponderada. Otros {total.neutros} no se valoran y en {total.sin_dato} no hay dato anterior a 2018. En {total.dato_corto} indicadores el último dato publicado es anterior a {total.anio_fin_max}, así que no cubre todo el periodo: la tarjeta lo indica con «dato hasta».
 
 **Frente a la Unión Europea.** En {total.ue_valorables} de los indicadores que se valoran hay un dato europeo comparable para los mismos años. España mejoró más (o empeoró menos) que la media de la UE en **{total.ue_mejor}**, menos en **{total.ue_peor}** y de forma parecida en {total.ue_similar}.
 
@@ -389,6 +426,8 @@ La tasa de paro, el paro juvenil y la temporalidad son trimestrales (EPA) y la a
 {/each}
 </Grid>
 
+Las competencias de vivienda y suelo están en gran parte en manos de comunidades autónomas y ayuntamientos; las diferencias por territorio se pueden consultar en [Vivienda](/vivienda) y [Territorios](/territorios).
+
 ## 5. Cuentas públicas
 
 {parrafoTema(5, porTema, filas, textoDe)}
@@ -409,6 +448,8 @@ La tasa de paro, el paro juvenil y la temporalidad son trimestrales (EPA) y la a
 {/each}
 </Grid>
 
+La gestión sanitaria, las listas de espera y los recursos de atención primaria dependen de cada comunidad autónoma; el desglose autonómico está en [Salud](/sociedad/salud) y [Atención primaria](/sociedad/atencion-primaria).
+
 ## 7. Educación
 
 {parrafoTema(7, porTema, filas, textoDe)}
@@ -419,7 +460,7 @@ La tasa de paro, el paro juvenil y la temporalidad son trimestrales (EPA) y la a
 {/each}
 </Grid>
 
-PISA se hace cada tres años: el punto de partida es la edición de 2015 y el último dato, la de 2022.
+PISA se hace cada tres años: el punto de partida es la edición de 2015 y el último dato, la de 2022. La gestión educativa y del profesorado es competencia autonómica; las diferencias por comunidad están en [Educación](/sociedad/educacion).
 
 ## 8. Seguridad y justicia
 
@@ -477,7 +518,7 @@ La participación compara las elecciones generales de 2016 con las de 2023; las 
 
 ## España y la Unión Europea en el mismo periodo
 
-Para {total.con_ue} indicadores hay una serie europea comparable (Eurostat y, en corrupción percibida, Transparency International). La tabla compara el cambio de España con el de la media de la UE-27 entre los mismos años, con la cifra de la fuente europea, que puede diferir algo de la nacional de las tarjetas. «Similar» quiere decir que la diferencia entre los dos cambios es menor que lo que suele moverse el dato de España de un año a otro. El puesto 1 es el mejor dato de la UE según el sentido del indicador; en los que no se valoran, el valor más alto.
+Para {total.con_ue} indicadores hay una serie europea comparable (Eurostat y, en corrupción percibida, Transparency International). La tabla compara el cambio de España con el de la media de la UE-27 entre los mismos años, con la cifra de la fuente europea, para comparar igual con igual. **Por eso algunos cambios de España aquí difieren de los de las tarjetas:** en unos casos la serie europea cierra un año antes que la nacional (por ejemplo, PIB por habitante o gasto en defensa, hasta 2024 frente a 2025) y en otros usa valores nominales sin deflactar (como el precio de la electricidad de Eurostat frente a la tarifa en euros constantes de la tarjeta). «Similar» quiere decir que la diferencia entre los dos cambios es menor que lo que suele moverse el dato de España de un año a otro. El puesto 1 es el mejor dato de la UE según el sentido del indicador; en los que no se valoran, el valor más alto.
 
 <div class="not-prose overflow-x-auto my-4">
 <table class="w-full text-sm tabular-nums">
@@ -512,33 +553,60 @@ La tabla reúne todas las columnas del balance: sentido, punto de partida, últi
 
 <DownloadCsvButton data={fichas} filename="gobierno_sanchez_en_cifras" />
 
-<div class="not-prose overflow-x-auto my-4">
-<table class="w-full text-sm tabular-nums">
+<div class="not-prose my-3 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por resultado">
+        {#each [
+            { id: 'todos', etiqueta: `Todos (${filas.length})` },
+            { id: 'Mejora', etiqueta: `Mejoran (${total.mejoran ?? 0})` },
+            { id: 'Empeora', etiqueta: `Empeoran (${total.empeoran ?? 0})` },
+            { id: 'Estable', etiqueta: `Estables (${total.estables ?? 0})` },
+            { id: 'Sin valoración', etiqueta: `Sin valoración (${total.neutros ?? 0})` }
+        ] as opcion}
+            <button
+                type="button"
+                on:click={() => (filtroResultado = opcion.id)}
+                class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors {filtroResultado === opcion.id
+                    ? 'border-[var(--sf-accent)] bg-[var(--sf-accent)] text-white'
+                    : 'border-[var(--sf-border)] bg-[var(--sf-bg-subtle)] text-gray-700 hover:border-[var(--sf-accent)] dark:text-gray-300'}"
+            >{opcion.etiqueta}</button>
+        {/each}
+    </div>
+    <input
+        type="search"
+        bind:value={busquedaTabla}
+        placeholder="Buscar indicador o tema…"
+        aria-label="Buscar indicador o tema"
+        class="w-full rounded-lg border border-[var(--sf-border)] bg-[var(--sf-bg-card)] px-3 py-1.5 text-xs text-gray-900 placeholder:text-gray-400 focus:border-[var(--sf-accent)] focus:outline-none dark:text-gray-100 sm:w-56"
+    />
+</div>
+
+<div class="not-prose overflow-x-auto my-3">
+<table class="w-full text-xs tabular-nums">
     <thead>
-        <tr class="border-b border-[var(--sf-border)] text-left text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
-            <th class="py-2 pr-3">Indicador</th>
-            <th class="py-2 px-2">Sentido</th>
-            <th class="py-2 px-2 text-right">Partida</th>
-            <th class="py-2 px-2 text-right">Último dato</th>
-            <th class="py-2 px-2 text-right">Cambio</th>
-            <th class="py-2 px-2">Resultado</th>
-            <th class="py-2 px-2 text-right">Antes de 2018</th>
-            <th class="py-2 px-2 text-right">UE</th>
-            <th class="py-2 pl-2 text-right">2019 · 2020 · 2021</th>
+        <tr class="border-b border-[var(--sf-border)] text-left text-[11px] uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            <th class="py-2 pr-2"><button type="button" on:click={() => alternarOrden('nombre')} class="font-semibold uppercase hover:text-[var(--sf-accent)]">Indicador{indicadorOrden('nombre')}</button></th>
+            <th class="py-2 px-1.5">Sentido</th>
+            <th class="py-2 px-1.5 text-right">Partida</th>
+            <th class="py-2 px-1.5 text-right">Último</th>
+            <th class="py-2 px-1.5 text-right"><button type="button" on:click={() => alternarOrden('cambio')} class="font-semibold uppercase hover:text-[var(--sf-accent)]">Cambio{indicadorOrden('cambio')}</button></th>
+            <th class="py-2 px-1.5"><button type="button" on:click={() => alternarOrden('resultado')} class="font-semibold uppercase hover:text-[var(--sf-accent)]">Resultado{indicadorOrden('resultado')}</button></th>
+            <th class="py-2 px-1.5 text-right">Antes de 2018</th>
+            <th class="py-2 px-1.5 text-right"><button type="button" on:click={() => alternarOrden('ue')} class="font-semibold uppercase hover:text-[var(--sf-accent)]">UE{indicadorOrden('ue')}</button></th>
+            <th class="py-2 pl-1.5 text-right">2019 · 20 · 21</th>
         </tr>
     </thead>
     <tbody>
-        {#each filas as d}
+        {#each filasFiltradas as d}
             <tr class="border-b border-[var(--sf-border)] align-top">
-                <td class="py-2 pr-3"><span class="text-xs text-gray-500 dark:text-gray-400">{textoDe[d.indicador_id]?.tema ?? d.tema}</span><br/><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidad(d, textoDe)}</span></td>
-                <td class="py-2 px-2 whitespace-nowrap text-xs">{SENTIDO[d.sentido]}</td>
-                <td class="py-2 px-2 text-right whitespace-nowrap">{cifra(d.valor_partida, d)}<br/><span class="text-xs text-gray-500 dark:text-gray-400">{periodo(d.periodo_partida)}</span></td>
-                <td class="py-2 px-2 text-right whitespace-nowrap font-semibold">{cifra(d.valor_ultimo, d)}<br/><span class="text-xs font-normal text-gray-500 dark:text-gray-400">{periodo(d.periodo_ultimo)}</span></td>
-                <td class="py-2 px-2 text-right whitespace-nowrap">{cambioTexto(d)}</td>
-                <td class="py-2 px-2 {colorEvolucion(d.evolucion)}">{EVOLUCION[d.evolucion] ?? d.evolucion}</td>
-                <td class="py-2 px-2 text-right whitespace-nowrap">{previaTexto(d)}<br/><span class="text-xs {colorEvolucion(d.evolucion_previa)}">{d.anio_previo_inicio ? `${d.anio_previo_inicio}-${d.anio_previo_fin} · ` : ''}{PREVIA[d.evolucion_previa] ?? d.evolucion_previa}</span></td>
-                <td class="py-2 px-2 text-right whitespace-nowrap">{d.comparacion_ue ? `${ueCambio(d.cambio_es_ue, d)} / ${ueCambio(d.cambio_ue, d)}` : '-'}<br/><span class="text-xs {colorEvolucion(d.comparacion_ue)}">{d.comparacion_ue ? UE[d.comparacion_ue] : T.sinUe}</span></td>
-                <td class="py-2 pl-2 text-right whitespace-nowrap">{cifra(d.valor_2019, d)} · {cifra(d.valor_2020, d)} · {cifra(d.valor_2021, d)}</td>
+                <td class="py-2 pr-2 max-w-[210px]"><span class="text-[11px] text-gray-500 dark:text-gray-400">{textoDe[d.indicador_id]?.tema ?? d.tema}</span><br/><a href={ruta(d.pagina)} class="text-sm font-medium text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-[11px] text-gray-500 dark:text-gray-400">{unidad(d, textoDe)}</span></td>
+                <td class="py-2 px-1.5 whitespace-nowrap">{SENTIDO[d.sentido]}</td>
+                <td class="py-2 px-1.5 text-right whitespace-nowrap">{cifra(d.valor_partida, d)}<br/><span class="text-[11px] text-gray-500 dark:text-gray-400">{periodo(d.periodo_partida)}</span></td>
+                <td class="py-2 px-1.5 text-right whitespace-nowrap font-semibold">{cifra(d.valor_ultimo, d)}<br/><span class="text-[11px] font-normal text-gray-500 dark:text-gray-400">{periodo(d.periodo_ultimo)}</span></td>
+                <td class="py-2 px-1.5 text-right whitespace-nowrap">{cambioTexto(d)}</td>
+                <td class="py-2 px-1.5 {colorEvolucion(d.evolucion)}">{EVOLUCION[d.evolucion] ?? d.evolucion}</td>
+                <td class="py-2 px-1.5 text-right whitespace-nowrap">{previaTexto(d)}<br/><span class="text-[11px] {colorEvolucion(d.evolucion_previa)}">{d.anio_previo_inicio ? `${d.anio_previo_inicio}-${d.anio_previo_fin} · ` : ''}{PREVIA[d.evolucion_previa] ?? d.evolucion_previa}</span></td>
+                <td class="py-2 px-1.5 text-right whitespace-nowrap">{d.comparacion_ue ? `${ueCambio(d.cambio_es_ue, d)} / ${ueCambio(d.cambio_ue, d)}` : '-'}<br/><span class="text-[11px] {colorEvolucion(d.comparacion_ue)}">{d.comparacion_ue ? UE[d.comparacion_ue] : T.sinUe}</span></td>
+                <td class="py-2 pl-1.5 text-right text-[11px] leading-snug">{cifra(d.valor_2019, d)}<br/>{cifra(d.valor_2020, d)} · {cifra(d.valor_2021, d)}</td>
             </tr>
         {/each}
     </tbody>

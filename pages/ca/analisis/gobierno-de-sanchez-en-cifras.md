@@ -75,7 +75,7 @@ og:
     const signo = (v) => (v > 0 ? '+' : '');
     // Canvi en el període: diferència (indicadors 'absoluta') o variació en % ('relativa')
     const cambioValor = (d) => (d?.variacion === 'relativa' ? d?.var_pct : d?.dif);
-    const cambioUnidad = (d) => (d?.variacion === 'relativa' ? '%' : d?.unidad?.startsWith('%') ? PUNTOS : '');
+    const cambioUnidad = (d) => (d?.variacion === 'relativa' ? '%' : d?.unidad?.startsWith('%') ? PUNTOS : d?.unidad?.startsWith('euros constantes') ? '€' : '');
     const cambioTexto = (d) => {
         const v = cambioValor(d);
         if (v === null || v === undefined) return '-';
@@ -125,7 +125,7 @@ og:
             .sort((x, y) => (y.intensidad ?? 0) - (x.intensidad ?? 0))[0];
         let t = `Aquest bloc reuneix ${plural(r.indicadores, 'indicador', 'indicadors')}. `;
         if (r.valorables > 0) {
-            t += `Dels ${r.valorables} que es valoren, ${r.mejoran} milloren, ${r.empeoran} empitjoren i ${r.estables} es mantenen estables`;
+            t += `Dels ${r.valorables} que es valoren, ${plural(r.mejoran, 'millora', 'milloren')}, ${plural(r.empeoran, 'empitjora', 'empitjoren')} i ${plural(r.estables, 'es manté estable', 'es mantenen estables')}`;
             t += r.neutros > 0 ? `; ${plural(r.neutros, 'no es valora', 'no es valoren')}.` : '.';
         } else {
             t += 'Cap no es valora: que pugin o baixin no és en si millor ni pitjor.';

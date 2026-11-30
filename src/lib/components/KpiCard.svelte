@@ -81,9 +81,12 @@
     // Compute change sign & number
     $: numChange = typeof change === "number" ? change : parseFloat(change);
     $: isChangeValid = !isNaN(numChange) && change !== null && change !== undefined;
-    // Texto del cambio con coma decimal y como mucho un decimal (evita 4.714090167984009)
+    // Texto del cambio con coma decimal: 2 decimales si es muy pequeño (evita redondear +0,02 a +0)
     $: cambioTexto = isChangeValid
-        ? numChange.toLocaleString(localeActual(), { maximumFractionDigits: Math.abs(numChange) >= 100 ? 0 : 1 })
+        ? numChange.toLocaleString(localeActual(), {
+              maximumFractionDigits: Math.abs(numChange) >= 100 ? 0 : Math.abs(numChange) > 0 && Math.abs(numChange) < 0.1 ? 2 : 1,
+              useGrouping: "always"
+          })
         : "";
     $: isPositiveChange = numChange > 0;
     $: isZeroChange = numChange === 0;
@@ -183,10 +186,11 @@
         if (!match) return null;
         const locale = localeActual();
         const decimal = new Intl.NumberFormat(locale).formatToParts(1.1).find((p) => p.type === "decimal")?.value ?? ".";
-        const group = new Intl.NumberFormat(locale).formatToParts(1000).find((p) => p.type === "group")?.value ?? ",";
-        const normalized = match[0]
-            .trim()
-            .split(group).join("")
+        // En es-ES 1000 no lleva separador de miles; usar 10000 con useGrouping:'always' evita caer en ',' (que es el decimal)
+        const groupRaw = new Intl.NumberFormat(locale, { useGrouping: "always" }).formatToParts(10000).find((p) => p.type === "group")?.value ?? "";
+        const group = groupRaw && groupRaw !== decimal ? groupRaw : "";
+        const trimmed = match[0].trim();
+        const normalized = (group ? trimmed.split(group).join("") : trimmed)
             .replace(/[’'\u00a0\u202f ]/g, "")
             .replace(decimal, ".");
         const n = Number(normalized);
@@ -269,11 +273,14 @@
     $: sparklineDisponible = !!sparklineGeometry;
 
     // Marca vertical: el primer punto de la serie en la fecha de la marca o después
+    // (solo si la serie ya había empezado en la fecha de la marca)
     $: marcaGrafica = (() => {
         if (marca === null || marca === undefined || marca === "" || valoresGrafica.length < 2) return null;
         const objetivo = descomponerFecha(marca);
         if (!objetivo) return null;
         const clave = (f) => f.anio * 12 + f.mes;
+        const primera = descomponerFecha(datosSparkline[0]?.fecha);
+        if (!primera || clave(primera) > clave(objetivo)) return null;
         const i = datosSparkline.findIndex((d) => {
             const f = descomponerFecha(d.fecha);
             return f && clave(f) >= clave(objetivo);
@@ -347,7 +354,7 @@
         </div>
 
         <!-- Variation / Change Badge & Comparison Text -->
-        <div class="mt-2 flex min-w-0 items-center gap-2 tabular-nums">
+        <div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
             {#if isChangeValid}
                 <span class="inline-flex shrink-0 items-center gap-0.5 rounded-md px-2 py-0.5 text-xs font-semibold {changeColorClass}">
                     <span class="sr-only">{t('kpi.variacion', lang)}:</span>
@@ -364,7 +371,7 @@
                 </span>
             {/if}
             {#if periodoTexto}
-                <span class="min-w-0 text-sm text-gray-500 dark:text-gray-400" class:truncate={sparklineDisponible} title={periodoTexto}>
+                <span class="min-w-0 text-sm leading-snug text-gray-500 dark:text-gray-400" title={periodoTexto}>
                     {periodoTexto}
                 </span>
             {/if}
@@ -378,7 +385,7 @@
         <div class="mt-3 border-t border-[var(--sf-border)] pt-3">
             <p class="mb-2 text-xs text-gray-500 dark:text-gray-400">{tituloGrafica}</p>
             <div class="grid w-full min-w-0 grid-cols-[max-content_minmax(0,1fr)] items-stretch gap-2 tabular-nums">
-                <div class="flex shrink-0 flex-col justify-between py-0.5 text-right text-[10px] leading-tight text-gray-500 dark:text-gray-400">
+                <div class="flex shrink-0 flex-col justify-between py-1 text-right text-[10px] leading-none text-gray-500 dark:text-gray-400">
                     <span class="whitespace-nowrap" title="{t('kpi.maximo', lang)}: {maximoCompleto}">{maximoTexto}</span>
                     <span class="whitespace-nowrap" title="{t('kpi.minimo', lang)}: {minimoCompleto}">{minimoTexto}</span>
                 </div>

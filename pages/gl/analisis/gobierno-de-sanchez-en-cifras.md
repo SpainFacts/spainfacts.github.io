@@ -74,7 +74,7 @@ og:
     const signo = (v) => (v > 0 ? '+' : '');
     // Cambio no período: diferenza (indicadores 'absoluta') ou variación en % ('relativa')
     const cambioValor = (d) => (d?.variacion === 'relativa' ? d?.var_pct : d?.dif);
-    const cambioUnidad = (d) => (d?.variacion === 'relativa' ? '%' : d?.unidad?.startsWith('%') ? PUNTOS : '');
+    const cambioUnidad = (d) => (d?.variacion === 'relativa' ? '%' : d?.unidad?.startsWith('%') ? PUNTOS : d?.unidad?.startsWith('euros constantes') ? '€' : '');
     const cambioTexto = (d) => {
         const v = cambioValor(d);
         if (v === null || v === undefined) return '-';
@@ -124,7 +124,7 @@ og:
             .sort((x, y) => (y.intensidad ?? 0) - (x.intensidad ?? 0))[0];
         let t = `Este bloque reúne ${plural(r.indicadores, 'indicador', 'indicadores')}. `;
         if (r.valorables > 0) {
-            t += `Dos ${r.valorables} que se valoran, ${r.mejoran} melloran, ${r.empeoran} empeoran e ${r.estables} mantéñense estables`;
+            t += `Dos ${r.valorables} que se valoran, ${plural(r.mejoran, 'mellora', 'melloran')}, ${plural(r.empeoran, 'empeora', 'empeoran')} e ${plural(r.estables, 'mantense estable', 'mantéñense estables')}`;
             t += r.neutros > 0 ? `; ${plural(r.neutros, 'non se valora', 'non se valoran')}.` : '.';
         } else {
             t += 'Ningún se valora: que suban ou baixen non é en si mellor nin peor.';

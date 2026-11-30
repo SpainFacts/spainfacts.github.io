@@ -71,7 +71,7 @@ og:
     const signo = (v) => (v > 0 ? '+' : '');
     // Aldiko aldaketa: aldea ('absoluta' adierazleak) edo aldakuntza-ehunekoa ('relativa')
     const cambioValor = (d) => (d?.variacion === 'relativa' ? d?.var_pct : d?.dif);
-    const cambioUnidad = (d) => (d?.variacion === 'relativa' ? '%' : d?.unidad?.startsWith('%') ? PUNTOS : '');
+    const cambioUnidad = (d) => (d?.variacion === 'relativa' ? '%' : d?.unidad?.startsWith('%') ? PUNTOS : d?.unidad?.startsWith('euros constantes') ? '€' : '');
     const cambioTexto = (d) => {
         const v = cambioValor(d);
         if (v === null || v === undefined) return '-';
