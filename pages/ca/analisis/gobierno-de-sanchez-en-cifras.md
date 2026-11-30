@@ -1,7 +1,7 @@
 ---
 title: "El Govern de Sánchez en xifres (2018-2026)"
 description: "Balanç en dades del període de Pedro Sánchez, de la presa de possessió del 2 de juny de 2018 a les eleccions del 29 de novembre de 2026: 74 indicadors oficials per habitant i en euros constants, el seu punt de partida i la seva última dada, el canvi de la UE en el mateix període, la tendència prèvia i la pandèmia."
-i18n_origen: e216dcd408e0
+i18n_origen: 9eff9495132c
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -57,10 +57,19 @@ og:
     // Dates i períodes (amb apòstrof davant de vocal: «d'abril», «d'octubre»)
     const deMes = (m) => (/^[aeiou]/.test(MESES[m - 1] ?? '') ? "d'" : 'de ') + (MESES[m - 1] ?? '');
     const fecha = (d, m, a) => (a ? `${d} ${deMes(m)} de ${a}` : '');
+    // Etiquetas de periodo de sanchez_indicadores: 'AAAA', 'AAAA-MM', 'AAAA-TN', 'AAAA-SN',
+    // 'AAAA-M01-MMM' (de enero a MMM) y '12M-AAAA-MM' (doce meses hasta AAAA-MM)
+    const SEMESTRES = ['1r sem.', '2n sem.'];
     const periodo = (p) => {
         const s = String(p ?? '');
         let r = s.match(/^(\d{4})-T(\d)$/);
         if (r) return `${r[2]}T ${r[1]}`;
+        r = s.match(/^(\d{4})-S(\d)$/);
+        if (r) return `${SEMESTRES[Number(r[2]) - 1]} ${r[1]}`;
+        r = s.match(/^(\d{4})-M(\d{2})-M(\d{2})$/);
+        if (r) return `${r[1]} (${MESES_CORTOS[Number(r[2]) - 1]}-${MESES_CORTOS[Number(r[3]) - 1]})`;
+        r = s.match(/^12M-(\d{4})-(\d{2})$/);
+        if (r) return `12 mesos fins a ${MESES_CORTOS[Number(r[2]) - 1]} ${r[1]}`;
         r = s.match(/^(\d{4})-(\d{2})$/);
         if (r) return `${MESES_CORTOS[Number(r[2]) - 1]} ${r[1]}`;
         return s;
@@ -146,7 +155,7 @@ og:
 ```sql fichas
 SELECT
     indicador_id, tema, CAST(orden_tema AS INTEGER) AS orden_tema, orden, nombre, unidad, decimales, sentido, variacion,
-    frecuencia, sin_estacionalidad,
+    frecuencia, modo, sin_estacionalidad,
     periodo_partida, valor_partida, periodo_ultimo, valor_ultimo,
     CAST(CAST(anio_base AS INTEGER) AS VARCHAR) AS anio_base,
     CAST(CAST(dato_hasta AS INTEGER) AS VARCHAR) AS dato_hasta,
@@ -229,7 +238,7 @@ FROM v
 
 Aquesta pàgina mesura com han canviat **{total.indicadores} indicadors oficials** d'Espanya entre la presa de possessió de {total.presidente}, el {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)}, i les eleccions generals del {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. Són els mateixos indicadors d'[Espanya en xifres](/ca/analisis/espana-en-cifras) i {total.indicadores - 50} més d'afegits, de {total.fuentes} fonts: ocupació, preus i salaris, habitatge, comptes públics, salut, educació, seguretat i justícia, energia i medi ambient, mobilitat, institucions, protecció social i igualtat. Totes les xifres van **per habitant, en percentatge o en taxa**, i els imports en **euros de {total.anio_base}, descomptada la inflació**.
 
-Per a cada indicador es dona el **punt de partida** (l'última dada tancada abans de juny de 2018: l'any {total.anio_partida}, o maig o el primer trimestre de 2018 en les sèries mensuals i trimestrals), l'**última dada publicada** i el canvi entre totes dues, amb tres comparacions per posar-lo en context: el que va canviar la **Unió Europea** en els mateixos anys, la **tendència prèvia** (quant es movia el mateix indicador en un període igual de llarg abans del 2018) i els anys de la **pandèmia**.
+Per a cada indicador es dona el **punt de partida** (l'última dada tancada abans de juny de 2018: l'any {total.anio_partida}, o maig o el primer trimestre de 2018 en les sèries mensuals i trimestrals), l'**última dada publicada**, també del 2026 si ja n'hi ha, i el canvi entre totes dues, amb tres comparacions per posar-lo en context: el que va canviar la **Unió Europea** en els mateixos anys, la **tendència prèvia** (quant es movia el mateix indicador en un període igual de llarg abans del 2018) i els anys de la **pandèmia**.
 
 Abans de llegir les xifres, tres avisos:
 
@@ -250,6 +259,8 @@ Cada indicador porta una d'aquestes tres etiquetes de **sentit**:
 **Qui decideix el sentit?** No el decideix SpainFacts segons les seves preferències: es pren de l'**objectiu declarat de les polítiques públiques** (la Constitució, una llei, una estratègia nacional o europea amb una meta concreta) o del **consens de l'organisme que publica la dada** (Eurostat, l'OCDE, l'OMS...). Quan no hi ha un objectiu clar, o el mateix canvi és bo per a uns i dolent per a uns altres, l'indicador queda **sense valoració**. La taula de sota dona el motiu de cadascun.
 
 **Què vol dir «millora», «empitjora» o «estable»?** Es compara l'última dada amb la de partida. Si el canvi és menor que el que aquest indicador **sol moure's d'un any a l'altre** (la mediana dels seus canvis anuals en tota la sèrie), es considera **estable**. Si és més gran, és **millora** o **empitjora** segons el seu sentit. L'etiqueta només descriu cap a on s'ha mogut la dada: **no diu per què va canviar ni de qui és el mèrit o la culpa**.
+
+**De quan és l'última dada?** Del període més recent publicat, també del 2026: l'últim mes o trimestre en les taxes, els preus i els saldos («oct. 2026», «2T 2026»); els dotze últims mesos en el que se suma al llarg de l'any, com els delictes o els viatges («12 mesos fins a juny 2026»); i de gener a l'últim mes, comparat amb els mateixos mesos del {total.anio_partida}, en les quotes que canvien molt d'un mes a l'altre, com la de cotxes elèctrics («2026 (gen.-set.)»). El que només es publica un cop l'any es queda en l'últim any publicat, i la targeta ho avisa amb «dada fins al».
 
 <details class="my-4">
 <summary class="cursor-pointer font-semibold">Tots els indicadors, agrupats pel seu sentit, amb el motiu de cadascun</summary>
@@ -369,7 +380,7 @@ Cada llista va ordenada de més a menys canvi respecte a la variació habitual d
 {/each}
 </Grid>
 
-La taxa d'atur, l'atur juvenil i la temporalitat són trimestrals (EPA) i l'afiliació és mensual: el punt de partida és el primer trimestre o el maig de 2018 i l'última dada és l'últim trimestre o mes publicat. Com que aquestes sèries no estan desestacionalitzades, la descàrrega en CSV de la taula final dona també el canvi respecte al mateix trimestre o mes de l'últim any.
+La taxa d'atur, l'atur juvenil i la temporalitat són trimestrals (EPA) i l'afiliació és mensual: el punt de partida és el primer trimestre o el maig de 2018 i l'última dada és l'últim trimestre o mes publicat. Com que aquestes sèries no estan desestacionalitzades, la descàrrega en CSV de la taula final dona també el canvi respecte al mateix trimestre o mes de l'últim any. El PIB per habitant és el dels quatre últims trimestres publicats (respecte als quatre que acaben el primer trimestre de 2018).
 
 ## 3. Preus, salaris i renda
 
@@ -465,7 +476,7 @@ Els ciberdelictes es compten a part des del 2019, de manera que no tenen punt de
 {/each}
 </Grid>
 
-La participació compara les eleccions generals del 2016 amb les del 2023; les del {fecha(total.dia_fin, total.mes_fin, total.anio_fin)} encara no són a la sèrie. Els decrets llei i la pròrroga dels Pressupostos s'analitzen Govern a Govern a [Decrets llei](/ca/transparencia/decretos-ley) i [Pressupostos](/ca/transparencia/presupuestos).
+La participació compara les eleccions generals del 2016 amb les del 2023; les del {fecha(total.dia_fin, total.mes_fin, total.anio_fin)} encara no tenen resultats oficials publicats a la font (els fitxers de resultats del Ministeri de l'Interior, que solen trigar unes quantes setmanes), així que encara no entren a la sèrie. Els decrets llei i la pròrroga dels Pressupostos s'analitzen Govern a Govern a [Decrets llei](/ca/transparencia/decretos-ley) i [Pressupostos](/ca/transparencia/presupuestos).
 
 ## 12. Protecció social i igualtat
 
@@ -554,7 +565,7 @@ A la columna UE, el primer número és el canvi d'Espanya i el segon, el de la U
 **Mètode, fonts i notes**
 
 - **Elaboració pròpia** a partir de taules que SpainFacts ja publica amb dades oficials: INE, Eurostat, Banc d'Espanya, IGAE, Seguretat Social, IMSERSO, Consell General del Poder Judicial, ministeris de Treball, Habitatge, Sanitat, Educació, Interior, Transició Ecològica i Transformació Digital, Red Eléctrica, AEMET, DGT, BOE, OTAN, Consell d'Europa, Agència Europea de Medi Ambient i Transparency International. Cada targeta enllaça a la pàgina amb la sèrie completa i, des de la seva etiqueta de font, a la fitxa de la font oficial.
-- **Període:** del {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)} al {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. **Punt de partida:** l'últim període tancat abans de la presa de possessió ({total.anio_partida} en les sèries anuals; maig de 2018 en les mensuals; primer trimestre de 2018 en les trimestrals; l'última dada dels tres anys anteriors en les que no són anuals, com PISA o les eleccions). **Última dada:** l'últim període acabat abans del final del període; en les sèries anuals, només anys complets.
+- **Període:** del {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)} al {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. **Punt de partida:** l'últim període tancat abans de la presa de possessió ({total.anio_partida} en les sèries anuals; maig de 2018 en les mensuals; primer trimestre de 2018 en les trimestrals; l'última dada dels tres anys anteriors en les que no són anuals, com PISA o les eleccions). **Última dada:** la més recent publicada abans del final del període, també del 2026: l'últim mes, trimestre o semestre en taxes, preus i saldos; els dotze últims mesos en els fluxos que se sumen per any (respecte als dotze mesos que acaben abans de juny de 2018, o l'any {total.anio_partida}); de gener a l'últim mes en les quotes mensuals estacionals (respecte als mateixos mesos del {total.anio_partida}); en el que només es publica per anys, l'últim any complet. Les minigràfiques només tenen anys complets.
 - **Ajustos:** per habitant (població resident de l'INE), en percentatge o en taxa; els euros, en euros constants de {total.anio_base} amb l'IPC.
 - **Millora, empitjora, estable:** segons el sentit de cada indicador i si el canvi supera la mediana dels seus canvis d'un any al següent. Els recomptes són només recomptes: no se sumen ni es ponderen els indicadors en una nota.
 - **Tendència prèvia:** el canvi de l'indicador en un període de la mateixa durada que acaba el {total.anio_partida} (o el més semblant que permeti la sèrie, d'almenys tres anys). Es dona com a context, no per atribuir el canvi.

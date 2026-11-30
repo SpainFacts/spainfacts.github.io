@@ -19,7 +19,7 @@
       { "columna": "cambio_es_ue", "nombre": "cambio de España en los mismos años con la fuente europea", "unidad": "la de la columna unidad_europa", "tipo": "ratio" },
       { "columna": "dif_previa", "nombre": "cambio en un periodo igual de largo antes de 2018", "unidad": "la de la columna unidad", "tipo": "ratio" }
     ],
-    "tiempo": { "columna": "anio_ultimo", "grano": "anual", "parcial": false },
+    "tiempo": { "columna": "anio_ultimo", "grano": "anual", "parcial": true },
     "territorio": null,
     "dimensiones": [
       { "columna": "nombre", "nombre": "indicador", "total": null },
@@ -27,10 +27,11 @@
       { "columna": "sentido", "nombre": "si subir es mejor (positivo), bajar es mejor (negativo) o no se valora (neutro)", "total": null },
       { "columna": "evolucion", "nombre": "resultado en el periodo (mejora, empeora, estable, sin valoración)", "total": null },
       { "columna": "comparacion_ue", "nombre": "comparación con el cambio de la UE en los mismos años", "total": null },
-      { "columna": "evolucion_previa", "nombre": "tendencia en un periodo igual de largo antes de 2018", "total": null }
+      { "columna": "evolucion_previa", "nombre": "tendencia en un periodo igual de largo antes de 2018", "total": null },
+      { "columna": "modo", "nombre": "cómo se toma el último dato (anual, ultimo, doce_meses, acumulado)", "total": null }
     ],
     "filtros": [],
-    "notas": "Elaboración propia de SpainFacts sobre tablas oficiales ya publicadas: una fila por indicador con unidades distintas (ver columna unidad); nunca sumar valores entre filas. Punto de partida: último año, mes o trimestre cerrado antes del 2 de junio de 2018 (columna periodo_partida); último dato en periodo_ultimo (dato_hasta avisa si no cubre todo el periodo). Que un indicador mejore o empeore durante un Gobierno no quiere decir que lo haya causado el Gobierno: no atribuir causas. No decir nada sobre el resultado de las elecciones de 2026."
+    "notas": "Elaboración propia de SpainFacts sobre tablas oficiales ya publicadas: una fila por indicador con unidades distintas (ver columna unidad); nunca sumar valores entre filas. Punto de partida: último año, mes, trimestre o ventana de doce meses cerrado antes del 2 de junio de 2018, o los mismos meses de 2017 (columna periodo_partida); último dato: lo más reciente publicado, también de 2026 (periodo_ultimo: 'AAAA', 'AAAA-MM' mes, 'AAAA-TN' trimestre, 'AAAA-SN' semestre, 'AAAA-M01-MMM' de enero al mes MMM, '12M-AAAA-MM' doce meses hasta ese mes; la columna modo dice cuál de los tres criterios se usa). dato_hasta avisa si no cubre todo el periodo. Que un indicador mejore o empeore durante un Gobierno no quiere decir que lo haya causado el Gobierno: no atribuir causas. No decir nada sobre el resultado de las elecciones de 2026."
   },
   {
     "tabla": "sanchez_balance",

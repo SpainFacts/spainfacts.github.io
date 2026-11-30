@@ -42,8 +42,10 @@ models:
 
   - name: sanchez_indicadores
     description: >
-      Una fila por indicador con el balance del periodo: punto de partida (último año, mes o
-      trimestre cerrado antes de la toma de posesión) y periodo, último dato y periodo (con
+      Una fila por indicador con el balance del periodo: punto de partida (último año, mes,
+      trimestre o ventana de doce meses cerrado antes de la toma de posesión, o el mismo tramo de
+      meses del año de partida) y periodo, último dato (lo más reciente publicado, también del año
+      en curso: último mes o trimestre, doce últimos meses o de enero al último mes) y periodo (con
       dato_hasta si es anterior al año anterior al fin del periodo), diferencia y variación,
       variación típica de un año, resultado (evolucion), comparación con el mismo mes o
       trimestre, tendencia en un periodo igual de largo antes del mandato, valores de 2019, 2020
@@ -59,10 +61,20 @@ models:
           - accepted_values:
               arguments:
                 values: ['positivo', 'negativo', 'neutro']
+      - name: modo
+        description: "'anual' (serie anual completa) o el modo de sanchez_subanual: 'ultimo', 'doce_meses' o 'acumulado'."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['anual', 'ultimo', 'doce_meses', 'acumulado']
       - name: periodo_partida
-        description: Periodo del punto de partida ('2017', '2018-05', '2018-T1').
+        description: >
+          Periodo del punto de partida. Códigos que traduce la página: 'AAAA' (año), 'AAAA-MM'
+          (mes), 'AAAA-TN' (trimestre), 'AAAA-SN' (semestre), 'AAAA-M01-MMM' (de enero al mes MMM)
+          y '12M-AAAA-MM' (doce meses hasta ese mes).
       - name: periodo_ultimo
-        description: Periodo del último dato.
+        description: Periodo del último dato (mismos códigos que periodo_partida).
         tests: [not_null]
       - name: evolucion
         description: "'Mejora', 'Empeora', 'Estable' (cambio menor que la variación típica de un año), 'Sin valoración' (neutro) o 'Sin dato' (sin punto de partida)."

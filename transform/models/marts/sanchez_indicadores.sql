@@ -6,15 +6,21 @@
 -- Las fechas del mandato están en un único sitio, el seed sanchez_mandato (fecha_inicio,
 -- fecha_fin). Para hacer el mismo balance de otro presidente basta con cambiar esa fila.
 --
+-- Último dato: lo más reciente que exista, como mucho hasta el final del mandato.
+--   * Series anuales (catálogo): el último año completo (como en cifras_indicadores).
+--   * Indicadores del seed sanchez_subanual (stg_sanchez_periodos), según su modo:
+--       ultimo      el último mes, trimestre o semestre publicado (tasas, precios, stocks); en
+--                   los anuales con dato del año en curso ya fijado (salario mínimo), ese año.
+--       doce_meses  los doce meses que acaban en el último mes o trimestre publicado (flujos).
+--       acumulado   de enero al último mes publicado del año (tasas mensuales estacionales).
 -- Punto de partida: el último periodo CERRADO antes de la toma de posesión.
 --   * Series anuales: el año anterior a la toma de posesión (2017). Si la serie no es anual
 --     (PISA, elecciones, Encuesta Financiera de las Familias), el último dato de los tres años
 --     anteriores (columna periodo_partida).
---   * Series mensuales o trimestrales (seed sanchez_subanual): el último mes o trimestre que
---     terminó antes de la toma de posesión (mayo de 2018, primer trimestre de 2018).
--- Último dato: el último periodo que terminó, como mucho, el día del final del mandato. En las
---   anuales, solo años completos (como en cifras_indicadores). cubre_mandato = false si el último
---   año con dato es anterior al año previo al final (dato_hasta lo dice).
+--   * ultimo y doce_meses: el último mes, trimestre o ventana de doce meses que terminó antes de
+--     la toma de posesión (mayo de 2018, primer trimestre de 2018, doce meses hasta mayo de 2018).
+--   * acumulado: el mismo tramo de meses del año de partida (p. ej. enero-septiembre de 2017).
+-- cubre_mandato = false si el último dato es anterior al año previo al final (dato_hasta lo dice).
 -- evolucion: 'Sin valoración' (neutro), 'Estable' (el cambio es menor que el cambio típico de un
 --   año al siguiente: mediana de |valor(t) − valor(t−1)| de toda la serie anual), 'Mejora' o
 --   'Empeora' según el sentido. 'Sin dato' si falta el punto de partida o el último dato.
@@ -22,8 +28,8 @@
 --   mandato (último año − año de partida) que acaba en el año de partida; si no hay dato justo en
 --   el año de inicio, el más cercano a esa longitud (al menos tres años). Mismo umbral.
 -- Pandemia: valores anuales de 2019 (último año previo), 2020 y 2021.
--- Mismo mes o trimestre: en las series mensuales y trimestrales, el último dato del mismo mes o
---   trimestre del año que el de partida, para ver el cambio sin el efecto de la estación.
+-- Mismo mes o trimestre: en las series del modo ultimo con estación (mensuales, trimestrales,
+--   semestrales), el último dato del mismo mes o trimestre que el de partida.
 with mandato as (
     select
         presidente,
@@ -39,7 +45,7 @@ catalogo as (
 ),
 
 subanual as (
-    select indicador_id, frecuencia, sin_estacionalidad from {{ ref('sanchez_subanual') }}
+    select indicador_id, modo, frecuencia, sin_estacionalidad from {{ ref('sanchez_subanual') }}
 ),
 
 serie as (
@@ -71,36 +77,45 @@ ultimo_anual as (
     qualify row_number() over (partition by s.indicador_id order by s.anio desc) = 1
 ),
 
--- Series mensuales o trimestrales
+-- Indicadores con dato más reciente que el último año completo (stg_sanchez_periodos)
 periodos as (
     select p.*
     from {{ ref('stg_sanchez_periodos') }} p
     where p.valor is not null and isfinite(p.valor)
 ),
 
-partida_sub as (
-    select p.indicador_id, p.fecha, p.valor
+ultimo_sub as (
+    select p.*
     from periodos p, mandato m
-    where p.fin_periodo <= m.fecha_inicio
-    qualify row_number() over (partition by p.indicador_id order by p.fecha desc) = 1
+    where p.fecha_hasta > m.fecha_inicio
+      and (p.fecha_hasta <= m.fecha_fin + interval 1 day or (p.frecuencia = 'anual' and p.fecha_desde <= m.fecha_fin))
+    qualify row_number() over (partition by p.indicador_id order by p.fecha_hasta desc, p.fecha_desde) = 1
 ),
 
-ultimo_sub as (
-    select p.indicador_id, p.fecha, p.valor
+partida_sub as (
+    select p.*
     from periodos p
-    join partida_sub ps using (indicador_id)
     cross join mandato m
-    where p.fecha > ps.fecha and p.fin_periodo <= m.fecha_fin + interval 1 day
-    qualify row_number() over (partition by p.indicador_id order by p.fecha desc) = 1
+    left join ultimo_sub u using (indicador_id)
+    where case
+        when p.modo = 'acumulado'
+            then year(p.fecha) = m.anio_partida
+             and p.fecha_desde = make_date(m.anio_partida, 1, 1)
+             and month(p.fecha) = month(u.fecha)
+        else p.fecha_hasta <= m.fecha_inicio
+    end
+    qualify row_number() over (partition by p.indicador_id order by p.fecha_hasta desc, p.fecha_desde) = 1
 ),
 
 mismo_sub as (
-    select p.indicador_id, p.fecha, p.valor
+    select p.*
     from periodos p
     join partida_sub ps using (indicador_id)
     cross join mandato m
-    where p.fecha > ps.fecha
-      and p.fin_periodo <= m.fecha_fin + interval 1 day
+    where p.modo = 'ultimo'
+      and p.frecuencia in ('mensual', 'trimestral', 'semestral')
+      and p.fecha > ps.fecha
+      and p.fecha_hasta <= m.fecha_fin + interval 1 day
       and month(p.fecha) = month(ps.fecha)
     qualify row_number() over (partition by p.indicador_id order by p.fecha desc) = 1
 ),
@@ -134,34 +149,21 @@ juntos as (
     select
         c.*,
         coalesce(sa.frecuencia, 'anual') as frecuencia,
+        coalesce(sa.modo, 'anual') as modo,
         coalesce(sa.sin_estacionalidad, true) as sin_estacionalidad,
         -- partida
         case when sa.indicador_id is not null then year(ps.fecha) else pa.anio end as anio_partida,
-        case
-            when sa.frecuencia = 'mensual' then strftime(ps.fecha, '%Y-%m')
-            when sa.frecuencia = 'trimestral'
-                then strftime(ps.fecha, '%Y') || '-T' || cast(quarter(ps.fecha) as varchar)
-            else cast(pa.anio as varchar)
-        end as periodo_partida,
+        case when sa.indicador_id is not null then ps.periodo else cast(pa.anio as varchar) end as periodo_partida,
         case when sa.indicador_id is not null then ps.fecha else make_date(pa.anio, 1, 1) end as fecha_partida,
         case when sa.indicador_id is not null then ps.valor else pa.valor end as valor_partida,
         -- último dato
-        case when sa.indicador_id is not null then year(us.fecha) else ua.anio end as anio_ultimo,
-        case
-            when sa.frecuencia = 'mensual' then strftime(us.fecha, '%Y-%m')
-            when sa.frecuencia = 'trimestral'
-                then strftime(us.fecha, '%Y') || '-T' || cast(quarter(us.fecha) as varchar)
-            else cast(ua.anio as varchar)
-        end as periodo_ultimo,
+        case when sa.indicador_id is not null then us.anio else ua.anio end as anio_ultimo,
+        case when sa.indicador_id is not null then us.periodo else cast(ua.anio as varchar) end as periodo_ultimo,
         case when sa.indicador_id is not null then us.fecha else make_date(ua.anio, 1, 1) end as fecha_ultimo,
         case when sa.indicador_id is not null then us.valor else ua.valor end as valor_ultimo,
         ua.anio_base,
         -- mismo mes o trimestre
-        case
-            when sa.frecuencia = 'mensual' then strftime(ms.fecha, '%Y-%m')
-            when sa.frecuencia = 'trimestral'
-                then strftime(ms.fecha, '%Y') || '-T' || cast(quarter(ms.fecha) as varchar)
-        end as periodo_mismo,
+        ms.periodo as periodo_mismo,
         ms.valor as valor_mismo,
         -- tendencia previa (anual)
         pa.anio as anio_previo_fin,
@@ -214,6 +216,7 @@ select
     k.variacion,
     k.catalogo,
     k.frecuencia,
+    k.modo,
     k.sin_estacionalidad,
     k.anio_partida,
     k.periodo_partida,

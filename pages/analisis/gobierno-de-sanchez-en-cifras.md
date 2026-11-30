@@ -55,10 +55,19 @@ og:
 
     // Fechas y periodos
     const fecha = (d, m, a) => (a ? `${d} de ${MESES[m - 1]} de ${a}` : '');
+    // Etiquetas de periodo de sanchez_indicadores: 'AAAA', 'AAAA-MM', 'AAAA-TN', 'AAAA-SN',
+    // 'AAAA-M01-MMM' (de enero a MMM) y '12M-AAAA-MM' (doce meses hasta AAAA-MM)
+    const SEMESTRES = ['1.er sem.', '2.º sem.'];
     const periodo = (p) => {
         const s = String(p ?? '');
         let r = s.match(/^(\d{4})-T(\d)$/);
         if (r) return `${r[2]}T ${r[1]}`;
+        r = s.match(/^(\d{4})-S(\d)$/);
+        if (r) return `${SEMESTRES[Number(r[2]) - 1]} ${r[1]}`;
+        r = s.match(/^(\d{4})-M(\d{2})-M(\d{2})$/);
+        if (r) return `${r[1]} (${MESES_CORTOS[Number(r[2]) - 1]}-${MESES_CORTOS[Number(r[3]) - 1]})`;
+        r = s.match(/^12M-(\d{4})-(\d{2})$/);
+        if (r) return `12 meses hasta ${MESES_CORTOS[Number(r[2]) - 1]} ${r[1]}`;
         r = s.match(/^(\d{4})-(\d{2})$/);
         if (r) return `${MESES_CORTOS[Number(r[2]) - 1]} ${r[1]}`;
         return s;
@@ -179,7 +188,7 @@ og:
 ```sql fichas
 SELECT
     indicador_id, tema, CAST(orden_tema AS INTEGER) AS orden_tema, orden, nombre, unidad, decimales, sentido, variacion,
-    frecuencia, sin_estacionalidad,
+    frecuencia, modo, sin_estacionalidad,
     periodo_partida, valor_partida, periodo_ultimo, valor_ultimo,
     CAST(CAST(anio_base AS INTEGER) AS VARCHAR) AS anio_base,
     CAST(CAST(dato_hasta AS INTEGER) AS VARCHAR) AS dato_hasta,
@@ -264,7 +273,7 @@ FROM v
 
 Esta página mide cómo han cambiado **{total.indicadores} indicadores oficiales** de España entre la toma de posesión de {total.presidente}, el {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)}, y las elecciones generales del {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. Son los mismos indicadores de [España en cifras](/analisis/espana-en-cifras) y otros {total.indicadores - 50} añadidos, de {total.fuentes} fuentes: empleo, precios y salarios, vivienda, cuentas públicas, salud, educación, seguridad y justicia, energía y medio ambiente, movilidad, instituciones, protección social e igualdad. Todas las cifras van **por habitante, en porcentaje o en tasa**, y los importes en **euros de {total.anio_base}, descontada la inflación**.
 
-Para cada indicador se da el **punto de partida** (el último dato cerrado antes de junio de 2018: el año {total.anio_partida}, o mayo o el primer trimestre de 2018 en las series mensuales y trimestrales), el **último dato publicado** y el cambio entre los dos, con tres comparaciones para ponerlo en contexto: lo que cambió la **Unión Europea** en los mismos años, la **tendencia previa** (cuánto se movía el mismo indicador en un periodo igual de largo antes de 2018) y los años de la **pandemia**.
+Para cada indicador se da el **punto de partida** (el último dato cerrado antes de junio de 2018: el año {total.anio_partida}, o mayo o el primer trimestre de 2018 en las series mensuales y trimestrales), el **último dato publicado**, también de 2026 si ya lo hay, y el cambio entre los dos, con tres comparaciones para ponerlo en contexto: lo que cambió la **Unión Europea** en los mismos años, la **tendencia previa** (cuánto se movía el mismo indicador en un periodo igual de largo antes de 2018) y los años de la **pandemia**.
 
 Antes de leer las cifras, tres avisos:
 
@@ -285,6 +294,8 @@ Cada indicador lleva una de estas tres etiquetas de **sentido**:
 **¿Quién decide el sentido?** No lo decide SpainFacts según sus preferencias: se toma del **objetivo declarado de las políticas públicas** (la Constitución, una ley, una estrategia nacional o europea con una meta concreta) o del **consenso del organismo que publica el dato** (Eurostat, la OCDE, la OMS...). Cuando no hay un objetivo claro, o el mismo cambio es bueno para unos y malo para otros, el indicador queda **sin valoración**. La tabla de abajo da el motivo de cada uno.
 
 **¿Qué quiere decir «mejora», «empeora» o «estable»?** Se compara el último dato con el de partida. Si el cambio es menor que lo que ese indicador **suele moverse de un año a otro** (la mediana de sus cambios anuales en toda la serie), se considera **estable**. Si es mayor, es **mejora** o **empeora** según su sentido. La etiqueta solo describe hacia dónde se ha movido el dato: **no dice por qué cambió ni de quién es el mérito o la culpa**.
+
+**¿De cuándo es el último dato?** Del periodo más reciente publicado, también de 2026: el último mes o trimestre en las tasas, los precios y los saldos («oct. 2026», «2T 2026»); los doce últimos meses en lo que se suma a lo largo del año, como los delitos o los viajes («12 meses hasta jun. 2026»); y de enero al último mes, comparado con los mismos meses de {total.anio_partida}, en las cuotas que cambian mucho de un mes a otro, como la de coches eléctricos («2026 (ene.-sept.)»). Lo que solo se publica una vez al año se queda en el último año publicado, y la tarjeta lo avisa con «dato hasta».
 
 <details class="my-4">
 <summary class="cursor-pointer font-semibold">Todos los indicadores, agrupados por su sentido, con el motivo de cada uno</summary>
@@ -404,7 +415,7 @@ Cada lista va ordenada de mayor a menor cambio respecto a la variación habitual
 {/each}
 </Grid>
 
-La tasa de paro, el paro juvenil y la temporalidad son trimestrales (EPA) y la afiliación es mensual: el punto de partida es el primer trimestre o mayo de 2018 y el último dato es el último trimestre o mes publicado. Como estas series no están desestacionalizadas, la descarga en CSV de la tabla final da también el cambio frente al mismo trimestre o mes del último año.
+La tasa de paro, el paro juvenil y la temporalidad son trimestrales (EPA) y la afiliación es mensual: el punto de partida es el primer trimestre o mayo de 2018 y el último dato es el último trimestre o mes publicado. Como estas series no están desestacionalizadas, la descarga en CSV de la tabla final da también el cambio frente al mismo trimestre o mes del último año. El PIB por habitante es el de los cuatro últimos trimestres publicados (frente a los cuatro que acaban en el primer trimestre de 2018).
 
 ## 3. Precios, salarios y renta
 
@@ -504,7 +515,7 @@ Los ciberdelitos se cuentan aparte desde 2019, así que no tienen punto de parti
 {/each}
 </Grid>
 
-La participación compara las elecciones generales de 2016 con las de 2023; las del {fecha(total.dia_fin, total.mes_fin, total.anio_fin)} aún no están en la serie. Los decretos-ley y la prórroga de los Presupuestos se analizan Gobierno a Gobierno en [Decretos-ley](/transparencia/decretos-ley) y [Presupuestos](/transparencia/presupuestos).
+La participación compara las elecciones generales de 2016 con las de 2023: las del {fecha(total.dia_fin, total.mes_fin, total.anio_fin)} aún no tienen resultados oficiales publicados en la fuente (los ficheros de resultados del Ministerio del Interior, que suelen tardar varias semanas), así que todavía no entran en la serie. Los decretos-ley y la prórroga de los Presupuestos se analizan Gobierno a Gobierno en [Decretos-ley](/transparencia/decretos-ley) y [Presupuestos](/transparencia/presupuestos).
 
 ## 12. Protección social e igualdad
 
@@ -620,7 +631,7 @@ En la columna UE, el primer número es el cambio de España y el segundo, el de 
 **Método, fuentes y notas**
 
 - **Elaboración propia** a partir de tablas que SpainFacts ya publica con datos oficiales: INE, Eurostat, Banco de España, IGAE, Seguridad Social, IMSERSO, Consejo General del Poder Judicial, ministerios de Trabajo, Vivienda, Sanidad, Educación, Interior, Transición Ecológica y Transformación Digital, Red Eléctrica, AEMET, DGT, BOE, OTAN, Consejo de Europa, Agencia Europea de Medio Ambiente y Transparency International. Cada tarjeta enlaza a la página con la serie completa y, desde su etiqueta de fuente, a la ficha de la fuente oficial.
-- **Periodo:** del {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)} al {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. **Punto de partida:** el último periodo cerrado antes de la toma de posesión ({total.anio_partida} en las series anuales; mayo de 2018 en las mensuales; primer trimestre de 2018 en las trimestrales; el último dato de los tres años anteriores en las que no son anuales, como PISA o las elecciones). **Último dato:** el último periodo terminado antes del final del periodo; en las series anuales, solo años completos.
+- **Periodo:** del {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)} al {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. **Punto de partida:** el último periodo cerrado antes de la toma de posesión ({total.anio_partida} en las series anuales; mayo de 2018 en las mensuales; primer trimestre de 2018 en las trimestrales; el último dato de los tres años anteriores en las que no son anuales, como PISA o las elecciones). **Último dato:** el más reciente publicado antes del final del periodo, también de 2026: el último mes, trimestre o semestre en tasas, precios y saldos; los doce últimos meses en los flujos que se suman por año (frente a los doce meses que acaban antes de junio de 2018, o el año {total.anio_partida}); de enero al último mes en las cuotas mensuales estacionales (frente a los mismos meses de {total.anio_partida}); en lo que solo se publica por años, el último año completo. Las mini-gráficas solo tienen años completos.
 - **Ajustes:** por habitante (población residente del INE), en porcentaje o en tasa; los euros, en euros constantes de {total.anio_base} con el IPC.
 - **Mejora, empeora, estable:** según el sentido de cada indicador y si el cambio supera la mediana de sus cambios de un año al siguiente. Los recuentos son solo recuentos: no se suman ni se ponderan los indicadores en una nota.
 - **Tendencia previa:** el cambio del indicador en un periodo de la misma duración que acaba en {total.anio_partida} (o el más parecido que permita la serie, de al menos tres años). Se da como contexto, no para atribuir el cambio.

@@ -1,7 +1,7 @@
 ---
 title: "The Sánchez Government in figures (2018-2026)"
 description: "A data review of Pedro Sánchez's time in office, from taking office on 2 June 2018 to the general election of 29 November 2026: 74 official indicators per person and in constant euros, their starting point and latest figure, the EU's change over the same period, the prior trend and the pandemic."
-i18n_origen: e216dcd408e0
+i18n_origen: 9eff9495132c
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -56,10 +56,19 @@ og:
 
     // Dates and periods
     const fecha = (d, m, a) => (a ? `${d} ${MESES[m - 1]} ${a}` : '');
+    // Etiquetas de periodo de sanchez_indicadores: 'AAAA', 'AAAA-MM', 'AAAA-TN', 'AAAA-SN',
+    // 'AAAA-M01-MMM' (de enero a MMM) y '12M-AAAA-MM' (doce meses hasta AAAA-MM)
+    const SEMESTRES = ['H1', 'H2'];
     const periodo = (p) => {
         const s = String(p ?? '');
         let r = s.match(/^(\d{4})-T(\d)$/);
         if (r) return `Q${r[2]} ${r[1]}`;
+        r = s.match(/^(\d{4})-S(\d)$/);
+        if (r) return `${SEMESTRES[Number(r[2]) - 1]} ${r[1]}`;
+        r = s.match(/^(\d{4})-M(\d{2})-M(\d{2})$/);
+        if (r) return `${r[1]} (${MESES_CORTOS[Number(r[2]) - 1]}-${MESES_CORTOS[Number(r[3]) - 1]})`;
+        r = s.match(/^12M-(\d{4})-(\d{2})$/);
+        if (r) return `12 months to ${MESES_CORTOS[Number(r[2]) - 1]} ${r[1]}`;
         r = s.match(/^(\d{4})-(\d{2})$/);
         if (r) return `${MESES_CORTOS[Number(r[2]) - 1]} ${r[1]}`;
         return s;
@@ -145,7 +154,7 @@ og:
 ```sql fichas
 SELECT
     indicador_id, tema, CAST(orden_tema AS INTEGER) AS orden_tema, orden, nombre, unidad, decimales, sentido, variacion,
-    frecuencia, sin_estacionalidad,
+    frecuencia, modo, sin_estacionalidad,
     periodo_partida, valor_partida, periodo_ultimo, valor_ultimo,
     CAST(CAST(anio_base AS INTEGER) AS VARCHAR) AS anio_base,
     CAST(CAST(dato_hasta AS INTEGER) AS VARCHAR) AS dato_hasta,
@@ -228,7 +237,7 @@ FROM v
 
 This page measures how **{total.indicadores} official indicators** for Spain changed between {total.presidente} taking office on {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)} and the general election of {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. They are the same indicators as in [Spain in figures](/en/analisis/espana-en-cifras) plus {total.indicadores - 50} more, from {total.fuentes} sources: employment, prices and wages, housing, public finances, health, education, crime and justice, energy and the environment, mobility, institutions, social protection and equality. All figures are given **per person, as a percentage or as a rate**, and amounts in **{total.anio_base} euros, adjusted for inflation**.
 
-For each indicator the page gives the **starting point** (the last complete figure before June 2018: the year {total.anio_partida}, or May or the first quarter of 2018 for monthly and quarterly series), the **latest published figure** and the change between the two, with three comparisons to put it in context: how much the **European Union** changed over the same years, the **prior trend** (how much the same indicator moved over a period of equal length before 2018) and the **pandemic** years.
+For each indicator the page gives the **starting point** (the last complete figure before June 2018: the year {total.anio_partida}, or May or the first quarter of 2018 for monthly and quarterly series), the **latest published figure**, including 2026 where it already exists, and the change between the two, with three comparisons to put it in context: how much the **European Union** changed over the same years, the **prior trend** (how much the same indicator moved over a period of equal length before 2018) and the **pandemic** years.
 
 Before reading the figures, three caveats:
 
@@ -249,6 +258,8 @@ Each indicator carries one of these three **direction** labels:
 **Who decides the direction?** SpainFacts does not decide it according to its own preferences: it is taken from the **declared objective of public policy** (the Constitution, a law, a national or European strategy with a specific target) or from the **consensus of the body that publishes the data** (Eurostat, the OECD, the WHO...). When there is no clear objective, or the same change is good for some and bad for others, the indicator is **not assessed**. The table below gives the reason for each one.
 
 **What do “improved”, “worsened” and “stable” mean?** The latest figure is compared with the starting point. If the change is smaller than what that indicator **usually moves from one year to the next** (the median of its annual changes over the whole series), it is considered **stable**. If it is larger, it is **improved** or **worsened** depending on its direction. The label only describes which way the figure has moved: **it does not say why it changed, nor who deserves the credit or the blame**.
+
+**How recent is the latest figure?** It is the most recent period published, including 2026: the latest month or quarter for rates, prices and stocks (“Oct 2026”, “Q2 2026”); the last twelve months for what adds up over the year, such as crimes or journeys (“12 months to Jun 2026”); and January to the latest month, compared with the same months of {total.anio_partida}, for shares that change a lot from one month to the next, such as electric cars (“2026 (Jan-Sep)”). What is only published once a year stays at the latest year published, and the card flags it with “data up to”.
 
 <details class="my-4">
 <summary class="cursor-pointer font-semibold">All indicators, grouped by direction, with the reason for each one</summary>
@@ -368,7 +379,7 @@ Each list is sorted from the largest to the smallest change relative to the indi
 {/each}
 </Grid>
 
-The unemployment rate, youth unemployment and temporary employment are quarterly (Labour Force Survey) and Social Security affiliation is monthly: the starting point is the first quarter or May 2018 and the latest figure is the latest quarter or month published. As these series are not seasonally adjusted, the CSV download of the final table also gives the change compared with the same quarter or month of the latest year.
+The unemployment rate, youth unemployment and temporary employment are quarterly (Labour Force Survey) and Social Security affiliation is monthly: the starting point is the first quarter or May 2018 and the latest figure is the latest quarter or month published. As these series are not seasonally adjusted, the CSV download of the final table also gives the change compared with the same quarter or month of the latest year. GDP per head is that of the latest four quarters published (compared with the four ending in the first quarter of 2018).
 
 ## 3. Prices, wages and income
 
@@ -464,7 +475,7 @@ Cybercrime has been counted separately since 2019, so it has no starting point i
 {/each}
 </Grid>
 
-Turnout compares the 2016 and 2023 general elections; the election of {fecha(total.dia_fin, total.mes_fin, total.anio_fin)} is not yet in the series. Decree-laws and the extension of the Budget are analysed government by government in [Decree-laws](/en/transparencia/decretos-ley) and [Budgets](/en/transparencia/presupuestos).
+Turnout compares the 2016 and 2023 general elections: the election of {fecha(total.dia_fin, total.mes_fin, total.anio_fin)} has no official results published in the source yet (the Ministry of the Interior's results files, which usually take several weeks), so it is not yet in the series. Decree-laws and the extension of the Budget are analysed government by government in [Decree-laws](/en/transparencia/decretos-ley) and [Budgets](/en/transparencia/presupuestos).
 
 ## 12. Social protection and equality
 
@@ -553,7 +564,7 @@ In the EU column, the first number is Spain's change and the second the EU-27's,
 **Method, sources and notes**
 
 - **SpainFacts' own analysis** based on tables that SpainFacts already publishes with official data: INE, Eurostat, Bank of Spain, IGAE, Social Security, IMSERSO, General Council of the Judiciary, the ministries of Labour, Housing, Health, Education, the Interior, Ecological Transition and Digital Transformation, Red Eléctrica, AEMET, DGT, BOE, NATO, Council of Europe, European Environment Agency and Transparency International. Each card links to the page with the full series and, through its source label, to the official source's profile.
-- **Period:** from {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)} to {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. **Starting point:** the last complete period before taking office ({total.anio_partida} for annual series; May 2018 for monthly ones; the first quarter of 2018 for quarterly ones; the latest figure from the previous three years for series that are not annual, such as PISA or elections). **Latest figure:** the last period ended before the end of the period; for annual series, complete years only.
+- **Period:** from {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)} to {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. **Starting point:** the last complete period before taking office ({total.anio_partida} for annual series; May 2018 for monthly ones; the first quarter of 2018 for quarterly ones; the latest figure from the previous three years for series that are not annual, such as PISA or elections). **Latest figure:** the most recent published before the end of the period, including 2026: the latest month, quarter or half-year for rates, prices and stocks; the last twelve months for flows that add up over the year (compared with the twelve months ending before June 2018, or the year {total.anio_partida}); January to the latest month for seasonal monthly shares (compared with the same months of {total.anio_partida}); for what is only published by year, the latest complete year. The small charts show complete years only.
 - **Adjustments:** per person (INE resident population), as a percentage or as a rate; euro amounts in constant {total.anio_base} euros using the CPI.
 - **Improved, worsened, stable:** according to each indicator's direction and whether the change exceeds the median of its year-to-year changes. The counts are just counts: indicators are not added up or weighted into a score.
 - **Prior trend:** the change in the indicator over a period of the same length ending in {total.anio_partida} (or the closest the series allows, of at least three years). It is given as context, not to attribute the change.

@@ -1,7 +1,22 @@
-indicador_id,frecuencia,tabla,fecha_expr,valor_expr,filtro,por_habitantes,sin_estacionalidad
-emp_tasa_paro,trimestral,mercado_paro_trimestral,CAST(trimestre AS DATE),avg(tasa_paro),,,false
-emp_paro_juvenil,trimestral,mercado_paro_trimestral,CAST(trimestre AS DATE),avg(tasa_paro_menor25),,,false
-emp_temporalidad,trimestral,mercado_paro_trimestral,CAST(trimestre AS DATE),avg(tasa_temporalidad),,,false
-pre_inflacion,mensual,mercado_ipc_mensual,CAST(mes AS DATE),avg(var_anual),,,true
-emp_afiliacion,mensual,afiliacion_mensual,CAST(fecha AS DATE),avg(afiliados_por_100_16_64),sector = 'Total',,false
-pso_dependencia_espera,mensual,dependencia_mensual,CAST(fecha AS DATE),sum(lista_espera),nivel = 'pais',100000,false
+indicador_id,modo,frecuencia,tabla,fecha_expr,desde_expr,valor_expr,peso_expr,filtro,condicion,denominador,por_habitantes,deflactar,sin_estacionalidad
+emp_tasa_paro,ultimo,trimestral,mercado_paro_trimestral,CAST(trimestre AS DATE),,avg(tasa_paro),,,,,,false,false
+emp_paro_juvenil,ultimo,trimestral,mercado_paro_trimestral,CAST(trimestre AS DATE),,avg(tasa_paro_menor25),,,,,,false,false
+emp_temporalidad,ultimo,trimestral,mercado_paro_trimestral,CAST(trimestre AS DATE),,avg(tasa_temporalidad),,,,,,false,false
+emp_afiliacion,ultimo,mensual,afiliacion_mensual,CAST(fecha AS DATE),,avg(afiliados_por_100_16_64),,sector = 'Total',,,,false,false
+eco_pib_hab,doce_meses,trimestral,economia_pib_trimestral,CAST(trimestre AS DATE),,sum(por_habitante_real),count(por_habitante_real),componente = 'B1GQ',,,,false,true
+pre_inflacion,ultimo,mensual,mercado_ipc_mensual,CAST(mes AS DATE),,avg(var_anual),,,,,,false,true
+pre_salario_real,doce_meses,trimestral,economia_salarios,CAST(trimestre AS DATE),,12 * sum(salario_total_real),count(salario_total_real),jornada = 'Todas' AND sector = 'Total',,,,false,true
+pre_pension_real,ultimo,mensual,pensiones_mensual,CAST(fecha AS DATE),,avg(pension_media_jubilacion_real),,pension_media_jubilacion_real IS NOT NULL,,,,false,false
+pre_smi_real,ultimo,anual,afiliacion_smi,"make_date(CAST(anio AS INTEGER), 1, 1)",,avg(smi_mes_medio_real),,smi_mes_medio_real IS NOT NULL,,,,false,true
+viv_precio_real,ultimo,trimestral,vivienda_ipv,CAST(fecha AS DATE),,avg(indice_real),,nivel = 'pais' AND tipo = 'General' AND indice_real IS NOT NULL,,,,false,false
+viv_lanzamientos,doce_meses,trimestral,desahucios_lanzamientos_trimestral,CAST(fecha AS DATE),,sum(lanzamientos),,lanzamientos IS NOT NULL,,hogares,1000,false,true
+cp_deuda_pib,ultimo,trimestral,stg_sanchez_cruces,fecha,,avg(valor),,clave = 'cp_deuda_pib',,,,false,false
+cp_deuda_hab,ultimo,mensual,deuda_mensual,CAST(fecha AS DATE),,avg(deuda_eur_hab_real),,sector = 'Total AAPP',,,,false,false
+seg_infracciones,doce_meses,mensual,stg_sanchez_cruces,fecha,desde,sum(valor),,clave = 'seg_infracciones',,poblacion,1000,false,true
+seg_homicidios,doce_meses,mensual,stg_sanchez_cruces,fecha,desde,sum(valor),,clave = 'seg_homicidios',,poblacion,100000,false,true
+ene_renovable_electricidad,acumulado,mensual,electricidad_diaria,"CAST(date_trunc('month', fecha) AS DATE)",,100.0 * sum(renovable_mwh),sum(generacion_total_mwh),"sistema IN ('peninsula', 'canarias')",count(*) = 2 * day(last_day(min(fecha))),,,false,true
+ene_anomalia_temperatura,acumulado,mensual,calor_espana_diario,"CAST(date_trunc('month', fecha) AS DATE)",,sum(anomalia_tmed_media),count(anomalia_tmed_media),,count(anomalia_tmed_media) = day(last_day(min(fecha))),,,false,true
+ene_precio_luz,ultimo,semestral,luz_europa_precios,CAST(fecha AS DATE),,avg(eur_kwh),,cod_pais = 'ES' AND consumidor = 'Hogares' AND banda = 'KWH2500-4999' AND impuestos = 'Con todos los impuestos',,,,true,false
+mov_enchufables,acumulado,mensual,movilidad_matriculaciones_mensual,CAST(mes AS DATE),,"100.0 * sum(matriculaciones) FILTER (WHERE energia IN ('bev', 'phev'))",sum(matriculaciones),grupo = 'turismo' AND nuevo_usado = 'N',,,,false,true
+mov_transporte_publico,doce_meses,mensual,movilidad_transporte_modos,CAST(mes AS DATE),,sum(viajeros),,clave = 'total',,poblacion,1,false,true
+pso_dependencia_espera,ultimo,mensual,dependencia_mensual,CAST(fecha AS DATE),,sum(lista_espera),,nivel = 'pais',,poblacion,100000,false,false

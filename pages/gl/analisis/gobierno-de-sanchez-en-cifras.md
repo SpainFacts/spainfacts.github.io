@@ -1,7 +1,7 @@
 ---
 title: "O Goberno de Sánchez en cifras (2018-2026)"
 description: "Balance en datos do período de Pedro Sánchez, da toma de posesión do 2 de xuño de 2018 ás eleccións do 29 de novembro de 2026: 74 indicadores oficiais por habitante e en euros constantes, o seu punto de partida e o seu último dato, o cambio da UE no mesmo período, a tendencia previa e a pandemia."
-i18n_origen: e216dcd408e0
+i18n_origen: 9eff9495132c
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -56,10 +56,19 @@ og:
 
     // Datas e períodos
     const fecha = (d, m, a) => (a ? `${d} de ${MESES[m - 1]} de ${a}` : '');
+    // Etiquetas de periodo de sanchez_indicadores: 'AAAA', 'AAAA-MM', 'AAAA-TN', 'AAAA-SN',
+    // 'AAAA-M01-MMM' (de enero a MMM) y '12M-AAAA-MM' (doce meses hasta AAAA-MM)
+    const SEMESTRES = ['1.º sem.', '2.º sem.'];
     const periodo = (p) => {
         const s = String(p ?? '');
         let r = s.match(/^(\d{4})-T(\d)$/);
         if (r) return `${r[2]}T ${r[1]}`;
+        r = s.match(/^(\d{4})-S(\d)$/);
+        if (r) return `${SEMESTRES[Number(r[2]) - 1]} ${r[1]}`;
+        r = s.match(/^(\d{4})-M(\d{2})-M(\d{2})$/);
+        if (r) return `${r[1]} (${MESES_CORTOS[Number(r[2]) - 1]}-${MESES_CORTOS[Number(r[3]) - 1]})`;
+        r = s.match(/^12M-(\d{4})-(\d{2})$/);
+        if (r) return `12 meses ata ${MESES_CORTOS[Number(r[2]) - 1]} ${r[1]}`;
         r = s.match(/^(\d{4})-(\d{2})$/);
         if (r) return `${MESES_CORTOS[Number(r[2]) - 1]} ${r[1]}`;
         return s;
@@ -145,7 +154,7 @@ og:
 ```sql fichas
 SELECT
     indicador_id, tema, CAST(orden_tema AS INTEGER) AS orden_tema, orden, nombre, unidad, decimales, sentido, variacion,
-    frecuencia, sin_estacionalidad,
+    frecuencia, modo, sin_estacionalidad,
     periodo_partida, valor_partida, periodo_ultimo, valor_ultimo,
     CAST(CAST(anio_base AS INTEGER) AS VARCHAR) AS anio_base,
     CAST(CAST(dato_hasta AS INTEGER) AS VARCHAR) AS dato_hasta,
@@ -228,7 +237,7 @@ FROM v
 
 Esta páxina mide como cambiaron **{total.indicadores} indicadores oficiais** de España entre a toma de posesión de {total.presidente}, o {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)}, e as eleccións xerais do {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. Son os mesmos indicadores de [España en cifras](/gl/analisis/espana-en-cifras) e outros {total.indicadores - 50} engadidos, de {total.fuentes} fontes: emprego, prezos e salarios, vivenda, contas públicas, saúde, educación, seguridade e xustiza, enerxía e medio ambiente, mobilidade, institucións, protección social e igualdade. Todas as cifras van **por habitante, en porcentaxe ou en taxa**, e os importes en **euros de {total.anio_base}, descontada a inflación**.
 
-Para cada indicador dáse o **punto de partida** (o último dato pechado antes de xuño de 2018: o ano {total.anio_partida}, ou maio ou o primeiro trimestre de 2018 nas series mensuais e trimestrais), o **último dato publicado** e o cambio entre os dous, con tres comparacións para poñelo en contexto: o que cambiou a **Unión Europea** nos mesmos anos, a **tendencia previa** (canto se movía o mesmo indicador nun período igual de longo antes de 2018) e os anos da **pandemia**.
+Para cada indicador dáse o **punto de partida** (o último dato pechado antes de xuño de 2018: o ano {total.anio_partida}, ou maio ou o primeiro trimestre de 2018 nas series mensuais e trimestrais), o **último dato publicado**, tamén de 2026 se xa o hai, e o cambio entre os dous, con tres comparacións para poñelo en contexto: o que cambiou a **Unión Europea** nos mesmos anos, a **tendencia previa** (canto se movía o mesmo indicador nun período igual de longo antes de 2018) e os anos da **pandemia**.
 
 Antes de ler as cifras, tres avisos:
 
@@ -249,6 +258,8 @@ Cada indicador leva unha destas tres etiquetas de **sentido**:
 **Quen decide o sentido?** Non o decide SpainFacts segundo as súas preferencias: tómase do **obxectivo declarado das políticas públicas** (a Constitución, unha lei, unha estratexia nacional ou europea cunha meta concreta) ou do **consenso do organismo que publica o dato** (Eurostat, a OCDE, a OMS...). Cando non hai un obxectivo claro, ou o mesmo cambio é bo para uns e malo para outros, o indicador queda **sen valoración**. A táboa de embaixo dá o motivo de cada un.
 
 **Que quere dicir «mellora», «empeora» ou «estable»?** Compárase o último dato co de partida. Se o cambio é menor do que ese indicador **adoita moverse dun ano a outro** (a mediana dos seus cambios anuais en toda a serie), considérase **estable**. Se é maior, é **mellora** ou **empeora** segundo o seu sentido. A etiqueta só describe cara a onde se moveu o dato: **non di por que cambiou nin de quen é o mérito ou a culpa**.
+
+**De cando é o último dato?** Do período máis recente publicado, tamén de 2026: o último mes ou trimestre nas taxas, os prezos e os saldos («out. 2026», «2T 2026»); os doce últimos meses no que se suma ao longo do ano, como os delitos ou as viaxes («12 meses ata xuño 2026»); e de xaneiro ao último mes, comparado cos mesmos meses de {total.anio_partida}, nas cotas que cambian moito dun mes a outro, como a de coches eléctricos («2026 (xan.-set.)»). O que só se publica unha vez ao ano queda no último ano publicado, e a tarxeta avísao con «dato ata».
 
 <details class="my-4">
 <summary class="cursor-pointer font-semibold">Todos os indicadores, agrupados polo seu sentido, co motivo de cada un</summary>
@@ -368,7 +379,7 @@ Cada lista vai ordenada de maior a menor cambio respecto á variación habitual 
 {/each}
 </Grid>
 
-A taxa de paro, o paro xuvenil e a temporalidade son trimestrais (EPA) e a afiliación é mensual: o punto de partida é o primeiro trimestre ou maio de 2018 e o último dato é o último trimestre ou mes publicado. Como estas series non están desestacionalizadas, a descarga en CSV da táboa final dá tamén o cambio fronte ao mesmo trimestre ou mes do último ano.
+A taxa de paro, o paro xuvenil e a temporalidade son trimestrais (EPA) e a afiliación é mensual: o punto de partida é o primeiro trimestre ou maio de 2018 e o último dato é o último trimestre ou mes publicado. Como estas series non están desestacionalizadas, a descarga en CSV da táboa final dá tamén o cambio fronte ao mesmo trimestre ou mes do último ano. O PIB por habitante é o dos catro últimos trimestres publicados (fronte aos catro que rematan no primeiro trimestre de 2018).
 
 ## 3. Prezos, salarios e renda
 
@@ -464,7 +475,7 @@ Os ciberdelitos cóntanse á parte desde 2019, así que non teñen punto de part
 {/each}
 </Grid>
 
-A participación compara as eleccións xerais de 2016 coas de 2023; as do {fecha(total.dia_fin, total.mes_fin, total.anio_fin)} aínda non están na serie. Os decretos lei e a prórroga dos Orzamentos analízanse Goberno a Goberno en [Decretos lei](/gl/transparencia/decretos-ley) e [Orzamentos](/gl/transparencia/presupuestos).
+A participación compara as eleccións xerais de 2016 coas de 2023; as do {fecha(total.dia_fin, total.mes_fin, total.anio_fin)} aínda non teñen resultados oficiais publicados na fonte (os ficheiros de resultados do Ministerio do Interior, que adoitan tardar varias semanas), así que aínda non entran na serie. Os decretos lei e a prórroga dos Orzamentos analízanse Goberno a Goberno en [Decretos lei](/gl/transparencia/decretos-ley) e [Orzamentos](/gl/transparencia/presupuestos).
 
 ## 12. Protección social e igualdade
 
@@ -553,7 +564,7 @@ Na columna UE, o primeiro número é o cambio de España e o segundo, o da UE-27
 **Método, fontes e notas**
 
 - **Elaboración propia** a partir de táboas que SpainFacts xa publica con datos oficiais: INE, Eurostat, Banco de España, IGAE, Seguridade Social, IMSERSO, Consello Xeral do Poder Xudicial, ministerios de Traballo, Vivenda, Sanidade, Educación, Interior, Transición Ecolóxica e Transformación Dixital, Red Eléctrica, AEMET, DGT, BOE, OTAN, Consello de Europa, Axencia Europea de Medio Ambiente e Transparency International. Cada tarxeta liga á páxina coa serie completa e, desde a súa etiqueta de fonte, á ficha da fonte oficial.
-- **Período:** do {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)} ao {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. **Punto de partida:** o último período pechado antes da toma de posesión ({total.anio_partida} nas series anuais; maio de 2018 nas mensuais; primeiro trimestre de 2018 nas trimestrais; o último dato dos tres anos anteriores nas que non son anuais, como PISA ou as eleccións). **Último dato:** o último período rematado antes do final do período; nas series anuais, só anos completos.
+- **Período:** do {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)} ao {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. **Punto de partida:** o último período pechado antes da toma de posesión ({total.anio_partida} nas series anuais; maio de 2018 nas mensuais; primeiro trimestre de 2018 nas trimestrais; o último dato dos tres anos anteriores nas que non son anuais, como PISA ou as eleccións). **Último dato:** o máis recente publicado antes do final do período, tamén de 2026: o último mes, trimestre ou semestre en taxas, prezos e saldos; os doce últimos meses nos fluxos que se suman por ano (fronte aos doce meses que rematan antes de xuño de 2018, ou o ano {total.anio_partida}); de xaneiro ao último mes nas cotas mensuais estacionais (fronte aos mesmos meses de {total.anio_partida}); no que só se publica por anos, o último ano completo. As minigráficas só teñen anos completos.
 - **Axustes:** por habitante (poboación residente do INE), en porcentaxe ou en taxa; os euros, en euros constantes de {total.anio_base} co IPC.
 - **Mellora, empeora, estable:** segundo o sentido de cada indicador e se o cambio supera a mediana dos seus cambios dun ano ao seguinte. As contas son só contas: os indicadores non se suman nin se ponderan nunha nota.
 - **Tendencia previa:** o cambio do indicador nun período da mesma duración que remata en {total.anio_partida} (ou o máis parecido que permita a serie, de polo menos tres anos). Dáse como contexto, non para atribuír o cambio.

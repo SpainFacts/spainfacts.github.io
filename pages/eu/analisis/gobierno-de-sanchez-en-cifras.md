@@ -1,7 +1,7 @@
 ---
 title: "Sánchezen Gobernua zifretan (2018-2026)"
 description: "Pedro Sánchezen aldiaren balantzea datuetan, 2018ko ekainaren 2ko kargu-hartzetik 2026ko azaroaren 29ko hauteskundeetara: 74 adierazle ofizial biztanleko eta euro konstanteetan, haien abiapuntua eta azken datua, EBren aldaketa aldi berean, aurreko joera eta pandemia."
-i18n_origen: e216dcd408e0
+i18n_origen: 9eff9495132c
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -53,10 +53,19 @@ og:
 
     // Datak eta aldiak («2018ko ekainaren 2a»)
     const fecha = (d, m, a) => (a ? `${a}ko ${MESES[m - 1].slice(0, -1)}aren ${d}a` : '');
+    // Etiquetas de periodo de sanchez_indicadores: 'AAAA', 'AAAA-MM', 'AAAA-TN', 'AAAA-SN',
+    // 'AAAA-M01-MMM' (de enero a MMM) y '12M-AAAA-MM' (doce meses hasta AAAA-MM)
+    const SEMESTRES = ['1. seihilekoa', '2. seihilekoa'];
     const periodo = (p) => {
         const s = String(p ?? '');
         let r = s.match(/^(\d{4})-T(\d)$/);
         if (r) return `${r[1]}ko ${r[2]}. hiruhilekoa`;
+        r = s.match(/^(\d{4})-S(\d)$/);
+        if (r) return `${r[1]}ko ${SEMESTRES[Number(r[2]) - 1]}`;
+        r = s.match(/^(\d{4})-M(\d{2})-M(\d{2})$/);
+        if (r) return `${r[1]} (${MESES[Number(r[2]) - 1]}-${MESES[Number(r[3]) - 1]})`;
+        r = s.match(/^12M-(\d{4})-(\d{2})$/);
+        if (r) return `12 hilabete (${r[1]}ko ${MESES[Number(r[2]) - 1]} arte)`;
         r = s.match(/^(\d{4})-(\d{2})$/);
         if (r) return `${r[1]}ko ${MESES[Number(r[2]) - 1]}`;
         return s;
@@ -141,7 +150,7 @@ og:
 ```sql fichas
 SELECT
     indicador_id, tema, CAST(orden_tema AS INTEGER) AS orden_tema, orden, nombre, unidad, decimales, sentido, variacion,
-    frecuencia, sin_estacionalidad,
+    frecuencia, modo, sin_estacionalidad,
     periodo_partida, valor_partida, periodo_ultimo, valor_ultimo,
     CAST(CAST(anio_base AS INTEGER) AS VARCHAR) AS anio_base,
     CAST(CAST(dato_hasta AS INTEGER) AS VARCHAR) AS dato_hasta,
@@ -224,7 +233,7 @@ FROM v
 
 Orri honek neurtzen du nola aldatu diren Espainiako **{total.indicadores} adierazle ofizial** bi data hauen artean: {total.presidente} kargu hartu zuen eguna ({fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)}) eta hauteskunde orokorrak ({fecha(total.dia_fin, total.mes_fin, total.anio_fin)}). [Espainia zifretan](/eu/analisis/espana-en-cifras) orriko adierazle berberak dira, gehi beste {total.indicadores - 50}, eta guztira {total.fuentes} iturritakoak: enplegua, prezioak eta soldatak, etxebizitza, kontu publikoak, osasuna, hezkuntza, segurtasuna eta justizia, energia eta ingurumena, mugikortasuna, erakundeak, gizarte-babesa eta berdintasuna. Zifra guztiak **biztanleko, ehunekotan edo tasatan** daude, eta zenbatekoak **{total.anio_base}ko eurotan, inflazioa kenduta**.
 
-Adierazle bakoitzerako ematen dira **abiapuntua** (2018ko ekaina baino lehen itxitako azken datua: urteko serieetan, {total.anio_partida}. urtea; hileko eta hiruhileko serieetan, 2018ko maiatza edo lehen hiruhilekoa), **argitaratutako azken datua** eta bien arteko aldaketa, testuinguruan jartzeko hiru konparaziorekin: **Europar Batasunak** urte berberetan izandako aldaketa, **aurreko joera** (adierazle bera nola mugitzen zen 2018 aurreko iraupen bereko aldi batean) eta **pandemiako** urteak.
+Adierazle bakoitzerako ematen dira **abiapuntua** (2018ko ekaina baino lehen itxitako azken datua: urteko serieetan, {total.anio_partida}. urtea; hileko eta hiruhileko serieetan, 2018ko maiatza edo lehen hiruhilekoa), **argitaratutako azken datua** (2026koa ere bai, baldin badago) eta bien arteko aldaketa, testuinguruan jartzeko hiru konparaziorekin: **Europar Batasunak** urte berberetan izandako aldaketa, **aurreko joera** (adierazle bera nola mugitzen zen 2018 aurreko iraupen bereko aldi batean) eta **pandemiako** urteak.
 
 Zifrak irakurri aurretik, hiru ohar:
 
@@ -245,6 +254,8 @@ Adierazle bakoitzak **noranzko** etiketa hauetako bat du:
 **Nork erabakitzen du noranzkoa?** SpainFactsek ez du bere lehentasunen arabera erabakitzen: **politika publikoen helburu adierazitik** (Konstituzioa, lege bat, helburu zehatza duen estrategia nazional edo europar bat) edo **datua argitaratzen duen erakundearen adostasunetik** (Eurostat, ELGA, OME...) hartzen da. Helburu argirik ez dagoenean, edo aldaketa bera batzuentzat ona eta besteentzat txarra denean, adierazlea **balorazio gabe** geratzen da. Beheko taulak bakoitzaren arrazoia ematen du.
 
 **Zer esan nahi dute «hobera», «okerrera» eta «egonkor» hitzek?** Azken datua abiapuntukoarekin alderatzen da. Aldaketa adierazle horrek **urte batetik bestera mugitu ohi dena** baino txikiagoa bada (serie osoko urteko aldaketen mediana), **egonkortzat** hartzen da. Handiagoa bada, **hobera** edo **okerrera** da, noranzkoaren arabera. Etiketak datua nora mugitu den bakarrik deskribatzen du: **ez du esaten zergatik aldatu den, ezta merezimendua edo errua norena den ere**.
+
+**Noizkoa da azken datua?** Argitaratutako aldirik berriena, 2026koa ere bai: tasetan, prezioetan eta saldoetan, azken hilabetea edo hiruhilekoa («2026ko urria», «2026ko 2. hiruhilekoa»); urtean zehar batzen direnetan, delituetan edo bidaietan kasu, azken hamabi hilabeteak («12 hilabete (2026ko ekaina arte)»); eta hilabete batetik bestera asko aldatzen diren kuotetan, auto elektrikoena kasu, urtarriletik azken hilabetera, {total.anio_partida}ko hilabete berberekin alderatuta («2026 (urtarrila-iraila)»). Urtean behin bakarrik argitaratzen dena argitaratutako azken urtean geratzen da, eta txartelak «azken datua» jartzen du.
 
 <details class="my-4">
 <summary class="cursor-pointer font-semibold">Adierazle guztiak, noranzkoaren arabera multzokatuta, bakoitzaren arrazoiarekin</summary>
@@ -364,7 +375,7 @@ Zerrenda bakoitza adierazlearen ohiko aldaketarekiko aldaketarik handienetik txi
 {/each}
 </Grid>
 
-Langabezia-tasa, gazteen langabezia eta behin-behinekotasuna hiruhilekokoak dira (BAI), eta afiliazioa hilekoa: abiapuntua 2018ko lehen hiruhilekoa edo maiatza da, eta azken datua argitaratutako azken hiruhilekoa edo hilabetea. Serie hauek desestazionalizatu gabe daudenez, azken urteko hiruhileko edo hilabete berarekiko aldaketa ere ematen da (deskargatzeko CSVan).
+Langabezia-tasa, gazteen langabezia eta behin-behinekotasuna hiruhilekokoak dira (BAI), eta afiliazioa hilekoa: abiapuntua 2018ko lehen hiruhilekoa edo maiatza da, eta azken datua argitaratutako azken hiruhilekoa edo hilabetea. Serie hauek desestazionalizatu gabe daudenez, azken urteko hiruhileko edo hilabete berarekiko aldaketa ere ematen da (deskargatzeko CSVan). Biztanleko BPGa argitaratutako azken lau hiruhilekoena da (2018ko lehen hiruhilekoan amaitzen diren lauekin alderatuta).
 
 ## 3. Prezioak, soldatak eta errenta
 
@@ -460,7 +471,7 @@ Ziberdelituak 2019tik aurrera zenbatzen dira aparte; beraz, ez dute abiapunturik
 {/each}
 </Grid>
 
-Parte-hartzeak 2016ko eta 2023ko hauteskunde orokorrak alderatzen ditu; hauteskunde hauek ({fecha(total.dia_fin, total.mes_fin, total.anio_fin)}) ez daude oraindik seriean. Lege-dekretuak eta Aurrekontuen luzapena Gobernuz Gobernu aztertzen dira [Lege-dekretuak](/eu/transparencia/decretos-ley) eta [Luzatutako aurrekontuak](/eu/transparencia/presupuestos) orrietan.
+Parte-hartzeak 2016ko eta 2023ko hauteskunde orokorrak alderatzen ditu; hauteskunde hauek ({fecha(total.dia_fin, total.mes_fin, total.anio_fin)}) ez dute oraindik emaitza ofizialik argitaratuta iturrian (Barne Ministerioaren emaitza-fitxategiak, normalean zenbait aste behar izaten dituztenak), eta, beraz, ez daude oraindik seriean. Lege-dekretuak eta Aurrekontuen luzapena Gobernuz Gobernu aztertzen dira [Lege-dekretuak](/eu/transparencia/decretos-ley) eta [Luzatutako aurrekontuak](/eu/transparencia/presupuestos) orrietan.
 
 ## 12. Gizarte-babesa eta berdintasuna
 
@@ -549,7 +560,7 @@ EB zutabean, lehen zenbakia Espainiaren aldaketa da eta bigarrena EB-27rena, bia
 **Metodoa, iturriak eta oharrak**
 
 - **SpainFactsen lan propioa**, SpainFactsek datu ofizialekin dagoeneko argitaratzen dituen tauletan oinarrituta: INE, Eurostat, Espainiako Bankua, IGAE, Gizarte Segurantza, IMSERSO, Botere Judizialaren Kontseilu Nagusia, Lan, Etxebizitza, Osasun, Hezkuntza, Barne, Trantsizio Ekologiko eta Eraldaketa Digitaleko ministerioak, Red Eléctrica, AEMET, DGT, BOE, NATO, Europako Kontseilua, Ingurumenaren Europako Agentzia eta Transparency International. Txartel bakoitzak serie osoa duen orrira darama, eta iturriaren etiketatik, iturri ofizialaren fitxara.
-- **Aldia:** {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)} - {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. **Abiapuntua:** kargu-hartzearen aurretik itxitako azken aldia (urteko serieetan, {total.anio_partida}; hilekoetan, 2018ko maiatza; hiruhilekoetan, 2018ko lehen hiruhilekoa; urtekoak ez diren serieetan, PISA edo hauteskundeak kasu, aurreko hiru urteetako azken datua). **Azken datua:** aldia amaitu aurretik bukatutako azken aldia; urteko serieetan, urte osoak bakarrik.
+- **Aldia:** {fecha(total.dia_inicio, total.mes_inicio, total.anio_inicio)} - {fecha(total.dia_fin, total.mes_fin, total.anio_fin)}. **Abiapuntua:** kargu-hartzearen aurretik itxitako azken aldia (urteko serieetan, {total.anio_partida}; hilekoetan, 2018ko maiatza; hiruhilekoetan, 2018ko lehen hiruhilekoa; urtekoak ez diren serieetan, PISA edo hauteskundeak kasu, aurreko hiru urteetako azken datua). **Azken datua:** aldia amaitu aurretik argitaratutako berriena, 2026koa ere bai: tasetan, prezioetan eta saldoetan, azken hilabetea, hiruhilekoa edo seihilekoa; urtean batzen diren fluxuetan, azken hamabi hilabeteak (2018ko ekaina baino lehen amaitzen diren hamabi hilabeteekin edo {total.anio_partida}. urtearekin alderatuta); hileko kuota sasoikoetan, urtarriletik azken hilabetera ({total.anio_partida}ko hilabete berberekin alderatuta); urtero bakarrik argitaratzen denean, azken urte osoa. Grafiko txikiek urte osoak bakarrik dituzte.
 - **Doikuntzak:** biztanleko (INEren biztanleria egoiliarra), ehunekotan edo tasatan; euroak, {total.anio_base}ko euro konstanteetan KPIarekin.
 - **Hobera, okerrera, egonkor:** adierazle bakoitzaren noranzkoaren arabera eta aldaketak urte batetik hurrengorako aldaketen mediana gainditzen duen ala ez. Zenbaketak zenbaketak besterik ez dira: adierazleak ez dira batzen ezta haztatzen ere nota bakar batean.
 - **Aurreko joera:** adierazlearen aldaketa {total.anio_partida}. urtean amaitzen den iraupen bereko aldi batean (edo serieak ahalbidetzen duen antzekoenean, gutxienez hiru urtekoa). Testuinguru gisa ematen da, ez aldaketa inori egozteko.
