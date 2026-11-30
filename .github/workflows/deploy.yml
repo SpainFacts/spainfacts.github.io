@@ -164,7 +164,12 @@ jobs:
           mkdir -p "$SPAINFACTS_CACHE_CONSULTAS"
           echo "Consultas en caché: $(find "$SPAINFACTS_CACHE_CONSULTAS" -name '*.arrow' | wc -l)"
           touch "$RUNNER_TEMP/inicio-build"
+          # Registro de memoria cada 2 minutos mientras dura el build: el empaquetado va justo de RAM
+          # (el 30-11-2026 el ejecutor dejó de responder) y así se sabe cuánto necesita de verdad
+          ( while true; do echo "[memoria $(date +%H:%M)] $(free -m | awk '/Mem:/{printf "RAM usada %d MB, libre %d MB", $3, $7} /Swap:/{printf "; intercambio usado %d MB", $3}'); node mayor: $(ps -eo rss,comm --sort=-rss | awk '$2=="node"{printf "%d MB", $1/1024; exit}')"; sleep 120; done ) &
+          MEMORIA=$!
           npm run build:strict
+          kill $MEMORIA 2>/dev/null || true
           # Fuera los resultados que este build no ha usado (cada acierto renueva la fecha del fichero)
           find "$SPAINFACTS_CACHE_CONSULTAS" -name '*.arrow' ! -newer "$RUNNER_TEMP/inicio-build" -delete
           echo "Consultas guardadas para el próximo deploy: $(find "$SPAINFACTS_CACHE_CONSULTAS" -name '*.arrow' | wc -l)"
