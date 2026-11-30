@@ -87,6 +87,25 @@ While SpainFacts' core topic hubs keep Spain's structural series permanently vis
 ## Featured · New deep dives
 
 <div class="not-prose grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+    <a href="/en/analisis/gobierno-de-sanchez-en-cifras" class="group flex flex-col justify-between rounded-2xl border border-sky-200 dark:border-sky-800/80 bg-gradient-to-br from-sky-50/70 via-white to-white dark:from-sky-950/30 dark:via-gray-900 dark:to-gray-900 p-6 hover:border-sky-400 hover:shadow-lg transition no-underline">
+        <div>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+                <span>🏛️ Term in review</span>
+                <span>·</span>
+                <span>Data special</span>
+            </div>
+            <h3 class="mt-3 text-xl font-extrabold text-gray-900 dark:text-white group-hover:text-sky-700 dark:group-hover:text-sky-400">
+                The Sánchez Government in figures (2018-2026)
+            </h3>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                74 official indicators from June 2018 to the November 2026 election: starting point, latest figure, the EU's change over the same years and the prior trend.
+            </p>
+        </div>
+        <span class="mt-5 inline-flex items-center text-sm font-bold text-sky-700 dark:text-sky-400">
+            Read the full analysis →
+        </span>
+    </a>
+
     <a href="/en/analisis/espana-en-cifras" class="group flex flex-col justify-between rounded-2xl border border-rose-200 dark:border-rose-800/80 bg-gradient-to-br from-rose-50/70 via-white to-white dark:from-rose-950/30 dark:via-gray-900 dark:to-gray-900 p-6 hover:border-rose-400 hover:shadow-lg transition no-underline">
         <div>
             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">

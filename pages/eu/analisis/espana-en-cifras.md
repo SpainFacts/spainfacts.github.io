@@ -1,7 +1,7 @@
 ---
 title: "Espainia zifretan: herrialdearen egoera 50 datutan"
 description: "SpainFactsen urteko txostena: biztanleria, ekonomia, prezioak eta soldatak, etxebizitza, kontu publikoak, osasuna, hezkuntza, segurtasuna, energia, mugikortasuna eta erakundeei buruzko 50 adierazle, biztanleko eta euro konstanteetan, 1, 5 eta 10 urteko bilakaerarekin eta Espainiak EBn duen postuarekin."
-i18n_origen: 7aec699138f1
+i18n_origen: b0ba5041b61e
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -20,6 +20,7 @@ og:
         'Sin serie de diez años': 'Hamar urteko seriarik gabe'
     };
     const PUNTOS = 'p.p.';
+    const SENTIDO = { positivo: '↑ Igotzea hobea da', negativo: '↓ Jaistea hobea da', neutro: '○ Balorazio gabe' };
 
     $: filas = Array.from(fichas ?? []);
     $: porId = Object.fromEntries(filas.map((d) => [d.indicador_id, d]));
@@ -44,6 +45,9 @@ og:
         d?.valor_10 !== null && d?.valor_10 !== undefined
             ? `10 urtean (${d.anio_10}tik) · urte batean: ${cambioTexto(d, 1)}`
             : `urte batean`;
+    const motivo = (d, tx) => tx[d?.indicador_id]?.motivo_sentido ?? '';
+    // Noranzkoa eta hamar urteko emaitza, txartel bakoitzeko aldaketaren azpian
+    const etiquetaTarjeta = (d) => `${SENTIDO[d?.sentido] ?? ''} · ${EVOLUCION[d?.evolucion_10] ?? d?.evolucion_10 ?? ''}`;
     const serieDe = (id, s) => Array.from(s ?? []).filter((x) => x.indicador_id === id).map((x) => ({ ...x, y: x.valor }));
     const puesto = (d) => (d?.puesto_ue ? `${d.puesto_ue}/${d.n_paises_ue}` : '-');
     const unidadUE = (d) => (d?.indicador_id === 'eco_pib_hab' ? 'indizea, EB-27 = 100 (erosahalmen-parekotasuna)' : unidad(d, textoDe));
@@ -81,7 +85,7 @@ ORDER BY orden, anio
 ```
 
 ```sql textos
-SELECT indicador_id, idioma, tema, nombre, unidad
+SELECT indicador_id, idioma, tema, nombre, unidad, motivo_sentido
 FROM mother.cifras_textos
 ```
 
@@ -140,6 +144,45 @@ ORDER BY orden
 
 Txosten honek Espainiaren egoera laburtzen du {resumen[0]?.temas} gaitako **{resumen[0]?.indicadores} adierazlerekin**, SpainFactsek dagoeneko argitaratzen dituen taula ofizialetatik ateraak. Azken datuak {resumen[0]?.anio_min} eta {resumen[0]?.anio_max} artekoak dira, iturri bakoitzak noiz argitaratzen duen, eta guztiak aurreko urtearekin, duela bost urterekin eta duela hamar urterekin alderatzen dira. Zifrak **biztanleko, ehunekotan edo tasatan** daude, eta zenbatekoak **{resumen[0]?.anio_base}ko eurotan, inflazioa kenduta**. SpainFactsen lan propioa da: metodoa orriaren amaieran dago.
 
+## Nola irakurri orri hau
+
+Adierazle bakoitzak **noranzko** etiketa hauetako bat du:
+
+- **↑ Igotzea hobea da**: adibidez, enplegu-tasa, bizi-itxaropena edo elektrizitate berriztagarria.
+- **↓ Jaistea hobea da**: adibidez, langabezia, zor publikoa edo isuriak.
+- **○ Balorazio gabe**: igotzea edo jaistea ez da berez hobea edo txarragoa, edo norentzat den araberakoa da (inflazioa, etxebizitzaren prezioa, gastu publikoa, zerga-presioa...).
+
+**Nork erabakitzen du noranzkoa?** SpainFactsek ez du bere lehentasunen arabera erabakitzen: **politika publikoen helburu adierazitik** (Konstituzioa, lege bat, helburu zehatza duen estrategia nazional edo europar bat) edo **datua argitaratzen duen erakundearen adostasunetik** (Eurostat, ELGA, OME...) hartzen da. Helburu argirik ez dagoenean, edo aldaketa bera batzuentzat ona eta besteentzat txarra denean, adierazlea **balorazio gabe** geratzen da. Beheko taulak bakoitzaren arrazoia ematen du.
+
+**Zer esan nahi dute «hobera», «okerrera» eta «egonkor» hitzek?** Azken datua duela hamar urtekoarekin alderatzen da. Aldaketa adierazle horrek **urte batetik bestera mugitu ohi dena** baino txikiagoa bada (serie osoko urteko aldaketen mediana), **egonkortzat** hartzen da (aldaketa argirik gabe). Handiagoa bada, **hobera** edo **okerrera** da, noranzkoaren arabera. Etiketak datua nora mugitu den bakarrik deskribatzen du: **ez du esaten zergatik aldatu den, ezta merezimendua edo errua norena den ere**; nazioarteko egoerarena, pandemiarena, Europar Batasunarena, autonomia-erkidegoena edo urte batzuk lehenago hartutako erabakiena izan daiteke.
+
+<details class="my-4">
+<summary class="cursor-pointer font-semibold">Adierazle guztiak, noranzkoaren arabera multzokatuta, bakoitzaren arrazoiarekin</summary>
+<div class="not-prose overflow-x-auto my-3">
+<table class="w-full text-sm">
+    <thead>
+        <tr class="border-b border-[var(--sf-border)] text-left text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            <th class="py-2 pr-3">Adierazlea</th>
+            <th class="py-2 pl-2">Zergatik du noranzko hori</th>
+        </tr>
+    </thead>
+    <tbody>
+        {#each ['positivo', 'negativo', 'neutro'] as s}
+            <tr class="border-b border-[var(--sf-border)] bg-[var(--sf-bg-subtle)]">
+                <td colspan="2" class="py-2 pr-3 font-bold text-gray-800 dark:text-gray-200">{SENTIDO[s]} ({filas.filter((d) => d.sentido === s).length})</td>
+            </tr>
+            {#each filas.filter((d) => d.sentido === s) as d}
+                <tr class="border-b border-[var(--sf-border)] align-top">
+                    <td class="py-1.5 pr-3"><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a></td>
+                    <td class="py-1.5 pl-2 text-gray-600 dark:text-gray-400">{motivo(d, textoDe)}</td>
+                </tr>
+            {/each}
+        {/each}
+    </tbody>
+</table>
+</div>
+</details>
+
 <Grid cols=4>
     <KpiCard
         title="Hobera egin dute hamar urtean"
@@ -170,7 +213,7 @@ Txosten honek Espainiaren egoera laburtzen du {resumen[0]?.temas} gaitako **{res
     />
 </Grid>
 
-Txartel bakoitzak azken datua, haren unitatea eta urtea ematen ditu; koloreko etiketa hamar urteko aldaketa da (berdea hobera badoa, gorria okerrera badoa, urdina adierazlea baloratzen ez bada) eta ondoan urte bateko aldaketa dago. Ehunekoen aldaketak puntutan (p.p.) daude, eta euroetako edo biztanleko zifrenak aldakuntza-ehunekotan. Grafiko txikia serie osoa da, eta estekak xehetasunak dituen orrira darama.
+Txartel bakoitzak azken datua, haren unitatea eta urtea ematen ditu; koloreko etiketa hamar urteko aldaketa da (berdea hobera badoa, gorria okerrera badoa, urdina adierazlea baloratzen ez bada) eta ondoan urte bateko aldaketa dago; azpian, adierazlearen noranzkoa eta hamar urteko emaitza. Ehunekoen aldaketak puntutan (p.p.) daude, eta euroetako edo biztanleko zifrenak aldakuntza-ehunekotan. Grafiko txikia serie osoa da, eta estekak xehetasunak dituen orrira darama.
 
 ## 1. Biztanleria
 
@@ -187,6 +230,7 @@ Urtea: {a('pob_mayores_65', porId)}. Espainiako egoiliarren {x('pob_mayores_65',
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -209,6 +253,7 @@ Biztanleko BPGa, inflazioa kenduta, {x('eco_pib_hab', porId)} izan zen {a('eco_p
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -231,6 +276,7 @@ Batez besteko soldata gordina {x('pre_salario_real', porId)} izan zen urtean {a(
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -253,6 +299,7 @@ Batez besteko soldata gordina {x('pre_salario_real', porId)} izan zen urtean {a(
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -275,6 +322,7 @@ Zor publikoa BPGaren {x('cp_deuda_pib', porId)} izan zen {a('cp_deuda_pib', porI
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -297,6 +345,7 @@ Jaiotzako bizi-itxaropena {x('sal_esperanza_vida', porId)} urtekoa izan zen {a('
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -319,6 +368,7 @@ Urtea: {a('edu_abandono', porId)}. 18 eta 24 urte bitarteko gazteen {x('edu_aban
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -341,6 +391,7 @@ Segurtasun-indarrek {x('seg_infracciones', porId)} arau-hauste penal ezagutu zit
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -363,6 +414,7 @@ Biztanle bakoitzak {x('ene_gei_hab', porId)} tona berotegi-efektuko gas isuri zi
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -385,6 +437,7 @@ Urtea: {a('mov_enchufables', porId)}. Matrikulatutako auto berrien {x('mov_enchu
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -407,6 +460,7 @@ Urtea: {a('ins_decretos_ley', porId)}. Lege-maila duten arauen {x('ins_decretos_
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -467,7 +521,7 @@ Adierazleetatik {resumen[0]?.con_ue}etan EBko 27 herrialdeen datu konparagarria 
     <tbody>
         {#each Array.from(europa ?? []) as d}
             <tr class="border-b border-[var(--sf-border)]">
-                <td class="py-2 pr-3"><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidadUE(d)}</span></td>
+                <td class="py-2 pr-3"><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidadUE(d)} · {SENTIDO[d.sentido]}</span></td>
                 <td class="py-2 px-2">{d.anio_ue}</td>
                 <td class="py-2 px-2 text-right font-semibold">{formatNumber(d.valor_espana_ue, d.decimales)}</td>
                 <td class="py-2 px-2 text-right">{formatNumber(d.valor_ue27, d.decimales)}</td>
@@ -491,6 +545,7 @@ Hona hemen {resumen[0]?.indicadores} adierazleak, azken datuarekin eta duela bat
     <thead>
         <tr class="border-b border-[var(--sf-border)] text-left text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
             <th class="py-2 pr-3">Adierazlea</th>
+            <th class="py-2 px-2">Noranzkoa</th>
             <th class="py-2 px-2 text-right">Azken datua</th>
             <th class="py-2 px-2">Urtea</th>
             <th class="py-2 px-2 text-right">Urte 1</th>
@@ -504,6 +559,7 @@ Hona hemen {resumen[0]?.indicadores} adierazleak, azken datuarekin eta duela bat
         {#each filas as d}
             <tr class="border-b border-[var(--sf-border)]">
                 <td class="py-2 pr-3"><span class="text-xs text-gray-500 dark:text-gray-400">{textoDe[d.indicador_id]?.tema ?? d.tema}</span><br/><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidad(d, textoDe)}</span></td>
+                <td class="py-2 px-2 whitespace-nowrap text-xs">{SENTIDO[d.sentido]}</td>
                 <td class="py-2 px-2 text-right font-semibold">{cifra(d.valor, d)}</td>
                 <td class="py-2 px-2">{d.anio}</td>
                 <td class="py-2 px-2 text-right">{cambioTexto(d, 1)}</td>
@@ -525,6 +581,6 @@ Hona hemen {resumen[0]?.indicadores} adierazleak, azken datuarekin eta duela bat
 - **Hautaketa:** {resumen[0]?.indicadores} adierazle {resumen[0]?.temas} gaitan banatuta, arlo bakoitzeko erreferentziazko neurriak direlako eta serie ofiziala dutelako aukeratuak, hobera ala okerrera doazen begiratu gabe. Zabaldu daiteke: katalogoa eskuz mantentzen den fitxategi bat da.
 - **Doikuntzak:** zifrak biztanleko (INEren biztanleria egoiliarra), ehunekotan edo tasatan daude, eta euroak {resumen[0]?.anio_base}ko euro konstanteetan KPIarekin (biztanleko BPGa, bere deflatorearekin). Urte osoak bakarrik erabiltzen dira: aurtengo urtea ez da sartzen.
 - **Aldaketak:** «Urte 1» aurreko urtearekiko aldea da; «5 urte» eta «10 urte», epe horretan eskuragarri dagoen azken datuarekikoa (urtekoak ez diren serieetan bi urteko tartearekin, PISA edo hauteskundeak kasu).
-- **Hobera eta okerrera:** adierazle bakoitzak noranzko bat du (igotzea ona, txarra edo neutroa da). Aldaketa bat hobekuntza edo okertzea da soilik adierazlearen datu batetik hurrengorako aldaketa tipikoa baino handiagoa bada (serie osoko aldaketa horien mediana); bestela, «aldaketa argirik gabe» gisa sailkatzen da.
+- **Hobera eta okerrera:** adierazle bakoitzak noranzko bat du (igotzea hobea da, jaistea hobea da edo balorazio gabe), politika publiko baten helburu adierazitik edo datua argitaratzen duen erakundearen adostasunetik hartua; bakoitzaren arrazoia «Nola irakurri orri hau» atalean dago. Aldaketa bat hobekuntza edo okertzea da soilik adierazlearen datu batetik hurrengorako aldaketa tipikoa baino handiagoa bada (serie osoko aldaketa horien mediana); bestela, «aldaketa argirik gabe» gisa sailkatzen da.
 - **Europako konparazioa:** EBko herrialdeen arteko postua, gutxienez 20 herrialdek datua duten azken urtean (Eurostat; Transparency International ustelkerian).
 - Metodo osoa, urrats bakoitzeko formularekin, salbuespenekin eta mugekin, [SpainFactsen biltegian](https://github.com/SpainFacts/spainfacts.github.io/blob/main/docs/elaboracion-propia/cifras.md) dago (gaztelaniaz). Gai bakoitzaren xehetasunetarako, ikus [Adierazleak](/eu/varios/indicadores) eta [Espainia Europan](/eu/varios/espana-en-europa).

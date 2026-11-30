@@ -9,7 +9,7 @@ Todo el cálculo es código abierto y se puede repetir:
 | Pieza | Fichero |
 |---|---|
 | Catálogo de indicadores (a mano) | `transform/seeds/cifras_catalogo.csv` |
-| Nombres en en, ca, gl, eu (a mano) | `transform/seeds/cifras_traducciones.csv` |
+| Nombres y motivo del sentido en en, ca, gl, eu (a mano) | `transform/seeds/cifras_traducciones.csv` |
 | Extracción de cada indicador | macro `transform/macros/cifras_extraer.sql` → `transform/models/staging/stg_cifras_valores.sql` |
 | Serie ajustada y variaciones | `transform/models/marts/cifras_indicadores.sql` |
 | Puesto en la UE | `transform/models/marts/cifras_europa.sql` |
@@ -76,9 +76,21 @@ Cada indicador tiene un sentido fijo en el catálogo:
 
 - **positivo**: subir es mejor (empleo, esperanza de vida, renta real, renovables...).
 - **negativo**: subir es peor (paro, pobreza, deuda, emisiones, esperas, homicidios, decretos-ley...).
-- **neutro**: subir o bajar no es en sí mejor ni peor, o depende de la situación: población, fecundidad, envejecimiento, población nacida fuera, inflación (lo deseable es estable en torno al 2 %), precio real de la vivienda (bueno para quien tiene casa, malo para quien la busca), gasto público por habitante, presión fiscal, población reclusa y número de turismos.
+- **neutro**: subir o bajar no es en sí mejor ni peor, o depende de la situación: población, fecundidad, envejecimiento, población nacida fuera, inflación (lo deseable es estable en torno al 2 %), precio real de la vivienda (bueno para quien tiene casa, malo para quien la busca), gasto público por habitante, presión fiscal, población reclusa, número de turismos y temperatura media frente a la normal.
 
-El criterio es el objetivo declarado de las políticas públicas o el consenso de los organismos que publican el dato (por ejemplo, la Estrategia Europea de Educación para el abandono escolar, los objetivos climáticos para emisiones y renovables, la OCDE y Eurostat para empleo y pobreza). Los casos discutibles se marcan como neutros.
+En la página se enseñan como «↑ Subir es mejor», «↓ Bajar es mejor» y «○ Sin valoración», junto al resultado de cada tarjeta y en las tablas, y la sección «Cómo leer esta página» (justo después de la introducción, antes de cualquier cifra) explica quién decide el sentido y qué quieren decir mejora, empeora y estable.
+
+**Quién decide el sentido.** No es una preferencia de SpainFacts. El criterio es, por este orden:
+
+1. el **objetivo declarado de una política pública**: la Constitución, una ley o una estrategia nacional o europea con una meta concreta (por ejemplo, la Estrategia Europea de Educación para el abandono escolar, la Ley de cambio climático y el PNIEC para emisiones y renovables, el artículo 135 de la Constitución y las reglas fiscales de la UE para la deuda);
+2. si no lo hay, el **consenso del organismo que publica el dato** (Eurostat y la OCDE para el PIB por habitante o la pobreza; Transparency International para la corrupción percibida; la OMS para el gasto sanitario público);
+3. si no hay ninguno de los dos, o si el mismo cambio es bueno para unos y malo para otros, **neutro**. Los casos discutibles se marcan como neutros.
+
+**`motivo_sentido`** (columna del catálogo, añadida el 2026-11-30). Cada indicador lleva en una frase por qué tiene su sentido: la referencia del criterio para los que se valoran y por qué no se valoran para los neutros. Es obligatoria (prueba `not_null`) y se traduce en `cifras_traducciones.csv`. La página la enseña en la tabla de «Cómo leer esta página». Al añadir un indicador o cambiar un sentido hay que escribir o revisar su motivo.
+
+**Cambios de sentido** (se anotan aquí con fecha y motivo):
+
+- 2026-11-30: `ene_anomalia_temperatura` (temperatura media frente a la normal) pasa de **negativo** a **neutro**. La temperatura de un año depende del clima mundial y del tiempo que haga ese año; no mide el resultado de ninguna política (las políticas climáticas se miden con las emisiones y las renovables, que siguen valorándose). Con el cambio, el recuento de España en cifras tiene un indicador valorable menos.
 
 ### 6. Mejora, empeora o sin cambio claro (`evolucion_10`)
 
@@ -92,6 +104,10 @@ en otro caso                                   → «Empeora»
 ```
 
 El umbral de «Estable» se adapta a cada indicador: un cambio de un punto es mucho en la esperanza de vida y poco en el paro juvenil. Si en diez años el indicador se ha movido menos de lo que suele moverse de un año al siguiente, no se cuenta ni como mejora ni como empeoramiento.
+
+La etiqueta describe solo hacia dónde se ha movido el dato: no dice por qué cambió ni de quién es el mérito o la culpa (coyuntura internacional, pandemia, Unión Europea, comunidades autónomas, decisiones de años anteriores). La página lo dice en «Cómo leer esta página».
+
+El mismo catálogo, con el mismo sentido y el mismo umbral, se usa en el balance de un mandato: [gobierno-sanchez.md](gobierno-sanchez.md).
 
 ### 7. Puesto en la UE (`cifras_europa`)
 

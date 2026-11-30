@@ -34,6 +34,27 @@ export const ARTICULOS_ANALISIS = [
 		claves: 'blog analisis reportajes investigaciones articulos actualidad especiales'
 	},
 	{
+		href: '/analisis/gobierno-de-sanchez-en-cifras',
+		icono: '🏛️',
+		fecha: '2026-11',
+		etiqueta: { es: 'Balance de un mandato', en: 'Term in review', ca: "Balanç d'un mandat", gl: 'Balance dun mandato', eu: 'Agintaldi baten balantzea' },
+		titulo: {
+			es: 'El Gobierno de Sánchez en cifras (2018-2026)',
+			en: 'The Sánchez Government in figures (2018-2026)',
+			ca: 'El Govern de Sánchez en xifres (2018-2026)',
+			gl: 'O Goberno de Sánchez en cifras (2018-2026)',
+			eu: 'Sánchezen Gobernua zifretan (2018-2026)'
+		},
+		desc: {
+			es: '74 indicadores oficiales de junio de 2018 a las elecciones de noviembre de 2026: punto de partida, último dato, cambio de la UE y tendencia previa.',
+			en: '74 official indicators from June 2018 to the November 2026 election: starting point, latest data, EU change and prior trend.',
+			ca: "74 indicadors oficials de juny de 2018 a les eleccions de novembre de 2026: punt de partida, última dada, canvi de la UE i tendència prèvia.",
+			gl: '74 indicadores oficiais de xuño de 2018 ás eleccións de novembro de 2026: punto de partida, último dato, cambio da UE e tendencia previa.',
+			eu: '74 adierazle ofizial, 2018ko ekainetik 2026ko azaroko hauteskundeetara: abiapuntua, azken datua, EBren aldaketa eta aurreko joera.'
+		},
+		claves: 'pedro sanchez gobierno mandato legislatura balance presidente 2018 2026 indicadores elecciones government term record review indicators govern goberno gobernua'
+	},
+	{
 		href: '/analisis/espana-en-cifras',
 		icono: '🇪🇸',
 		fecha: '2026-11',

@@ -1,7 +1,7 @@
 ---
 title: "Spain in figures: the state of the country in 50 data points"
 description: "SpainFacts annual report: 50 indicators on population, the economy, prices and wages, housing, public finances, health, education, crime, energy, mobility and institutions, per person and in constant euros, with their change over 1, 5 and 10 years and Spain's position in the EU."
-i18n_origen: 7aec699138f1
+i18n_origen: b0ba5041b61e
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -20,6 +20,7 @@ og:
         'Sin serie de diez años': 'No ten-year series'
     };
     const PUNTOS = 'pp';
+    const SENTIDO = { positivo: '↑ Higher is better', negativo: '↓ Lower is better', neutro: '○ Not assessed' };
 
     $: filas = Array.from(fichas ?? []);
     $: porId = Object.fromEntries(filas.map((d) => [d.indicador_id, d]));
@@ -44,6 +45,9 @@ og:
         d?.valor_10 !== null && d?.valor_10 !== undefined
             ? `over 10 years (since ${d.anio_10}) · over one year: ${cambioTexto(d, 1)}`
             : `over one year`;
+    const motivo = (d, tx) => tx[d?.indicador_id]?.motivo_sentido ?? '';
+    // Direction and ten-year result, below the change on each card
+    const etiquetaTarjeta = (d) => `${SENTIDO[d?.sentido] ?? ''} · ${EVOLUCION[d?.evolucion_10] ?? d?.evolucion_10 ?? ''}`;
     const serieDe = (id, s) => Array.from(s ?? []).filter((x) => x.indicador_id === id).map((x) => ({ ...x, y: x.valor }));
     const puesto = (d) => (d?.puesto_ue ? `${d.puesto_ue} of ${d.n_paises_ue}` : '-');
     const unidadUE = (d) => (d?.indicador_id === 'eco_pib_hab' ? 'index, EU-27 = 100 (PPS)' : unidad(d, textoDe));
@@ -81,7 +85,7 @@ ORDER BY orden, anio
 ```
 
 ```sql textos
-SELECT indicador_id, idioma, tema, nombre, unidad
+SELECT indicador_id, idioma, tema, nombre, unidad, motivo_sentido
 FROM mother.cifras_textos
 ```
 
@@ -140,6 +144,45 @@ ORDER BY orden
 
 This report sums up the state of Spain with **{resumen[0]?.indicadores} indicators** across {resumen[0]?.temas} topics, taken from the official tables that SpainFacts already publishes. The latest data run from {resumen[0]?.anio_min} to {resumen[0]?.anio_max}, depending on when each source publishes, and every figure is compared with the previous year, five years earlier and ten years earlier. Figures are given **per person, as a percentage or as a rate**, and amounts in **{resumen[0]?.anio_base} euros, adjusted for inflation**. This is SpainFacts' own analysis: the method is at the end of the page.
 
+## How to read this page
+
+Each indicator carries one of these three **direction** labels:
+
+- **↑ Higher is better**: for example, the employment rate, life expectancy or renewable electricity.
+- **↓ Lower is better**: for example, unemployment, public debt or emissions.
+- **○ Not assessed**: a rise or a fall is not in itself better or worse, or it depends on who you are (inflation, house prices, public spending, the tax burden...).
+
+**Who decides the direction?** SpainFacts does not decide it according to its own preferences: it is taken from the **declared objective of public policy** (the Constitution, a law, a national or European strategy with a specific target) or from the **consensus of the body that publishes the data** (Eurostat, the OECD, the WHO...). When there is no clear objective, or the same change is good for some and bad for others, the indicator is **not assessed**. The table below gives the reason for each one.
+
+**What do “improved”, “worsened” and “stable” mean?** The latest figure is compared with the one from ten years earlier. If the change is smaller than what that indicator **usually moves from one year to the next** (the median of its annual changes over the whole series), it is considered **stable** (no clear change). If it is larger, it is **improved** or **worsened** depending on its direction. The label only describes which way the figure has moved: **it does not say why it changed, nor who deserves the credit or the blame**, which may lie with the international situation, the pandemic, the European Union, the autonomous communities or decisions taken years earlier.
+
+<details class="my-4">
+<summary class="cursor-pointer font-semibold">All indicators, grouped by direction, with the reason for each one</summary>
+<div class="not-prose overflow-x-auto my-3">
+<table class="w-full text-sm">
+    <thead>
+        <tr class="border-b border-[var(--sf-border)] text-left text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            <th class="py-2 pr-3">Indicator</th>
+            <th class="py-2 pl-2">Why it has this direction</th>
+        </tr>
+    </thead>
+    <tbody>
+        {#each ['positivo', 'negativo', 'neutro'] as s}
+            <tr class="border-b border-[var(--sf-border)] bg-[var(--sf-bg-subtle)]">
+                <td colspan="2" class="py-2 pr-3 font-bold text-gray-800 dark:text-gray-200">{SENTIDO[s]} ({filas.filter((d) => d.sentido === s).length})</td>
+            </tr>
+            {#each filas.filter((d) => d.sentido === s) as d}
+                <tr class="border-b border-[var(--sf-border)] align-top">
+                    <td class="py-1.5 pr-3"><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a></td>
+                    <td class="py-1.5 pl-2 text-gray-600 dark:text-gray-400">{motivo(d, textoDe)}</td>
+                </tr>
+            {/each}
+        {/each}
+    </tbody>
+</table>
+</div>
+</details>
+
 <Grid cols=4>
     <KpiCard
         title="Improved over ten years"
@@ -170,7 +213,7 @@ This report sums up the state of Spain with **{resumen[0]?.indicadores} indicato
     />
 </Grid>
 
-Each card shows the latest figure, its unit and its year; the coloured badge is the change over ten years (green if it improved, red if it worsened, blue if the indicator is not assessed), followed by the change over one year. Changes in percentages are given in percentage points (pp) and changes in euro or per-person figures in % change. The mini chart shows the full series and the link leads to the page with the details.
+Each card shows the latest figure, its unit and its year; the coloured badge is the change over ten years (green if it improved, red if it worsened, blue if the indicator is not assessed), followed by the change over one year; below it are the indicator's direction and its ten-year result. Changes in percentages are given in percentage points (pp) and changes in euro or per-person figures in % change. The mini chart shows the full series and the link leads to the page with the details.
 
 ## 1. Population
 
@@ -187,6 +230,7 @@ In {a('pob_mayores_65', porId)}, {x('pob_mayores_65', porId)} of Spain's residen
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -209,6 +253,7 @@ GDP per person, adjusted for inflation, was {x('eco_pib_hab', porId)} in {a('eco
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -231,6 +276,7 @@ The average gross wage was {x('pre_salario_real', porId)} a year in {a('pre_sala
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -253,6 +299,7 @@ Buying a 90 m² flat cost {x('viv_anios_salario', porId)} years of the average g
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -275,6 +322,7 @@ Public debt stood at {x('cp_deuda_pib', porId)} of GDP in {a('cp_deuda_pib', por
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -297,6 +345,7 @@ Life expectancy at birth was {x('sal_esperanza_vida', porId)} years in {a('sal_e
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -319,6 +368,7 @@ In {a('edu_abandono', porId)}, {x('edu_abandono', porId)} of young people aged 1
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -341,6 +391,7 @@ The police recorded {x('seg_infracciones', porId)} criminal offences per 1,000 i
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -363,6 +414,7 @@ Each inhabitant emitted {x('ene_gei_hab', porId)} tonnes of greenhouse gases in 
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -385,6 +437,7 @@ In {a('mov_enchufables', porId)}, {x('mov_enchufables', porId)} of new cars regi
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -407,6 +460,7 @@ In {a('ins_decretos_ley', porId)}, {x('ins_decretos_ley', porId)} of the rules w
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -467,7 +521,7 @@ For {resumen[0]?.con_ue} of the indicators there is a comparable figure for the 
     <tbody>
         {#each Array.from(europa ?? []) as d}
             <tr class="border-b border-[var(--sf-border)]">
-                <td class="py-2 pr-3"><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidadUE(d)}</span></td>
+                <td class="py-2 pr-3"><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidadUE(d)} · {SENTIDO[d.sentido]}</span></td>
                 <td class="py-2 px-2">{d.anio_ue}</td>
                 <td class="py-2 px-2 text-right font-semibold">{formatNumber(d.valor_espana_ue, d.decimales)}</td>
                 <td class="py-2 px-2 text-right">{formatNumber(d.valor_ue27, d.decimales)}</td>
@@ -491,6 +545,7 @@ The {resumen[0]?.indicadores} indicators with their latest figure and the change
     <thead>
         <tr class="border-b border-[var(--sf-border)] text-left text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
             <th class="py-2 pr-3">Indicator</th>
+            <th class="py-2 px-2">Direction</th>
             <th class="py-2 px-2 text-right">Latest figure</th>
             <th class="py-2 px-2">Year</th>
             <th class="py-2 px-2 text-right">1 year</th>
@@ -504,6 +559,7 @@ The {resumen[0]?.indicadores} indicators with their latest figure and the change
         {#each filas as d}
             <tr class="border-b border-[var(--sf-border)]">
                 <td class="py-2 pr-3"><span class="text-xs text-gray-500 dark:text-gray-400">{textoDe[d.indicador_id]?.tema ?? d.tema}</span><br/><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidad(d, textoDe)}</span></td>
+                <td class="py-2 px-2 whitespace-nowrap text-xs">{SENTIDO[d.sentido]}</td>
                 <td class="py-2 px-2 text-right font-semibold">{cifra(d.valor, d)}</td>
                 <td class="py-2 px-2">{d.anio}</td>
                 <td class="py-2 px-2 text-right">{cambioTexto(d, 1)}</td>
@@ -525,6 +581,6 @@ The {resumen[0]?.indicadores} indicators with their latest figure and the change
 - **Selection:** {resumen[0]?.indicadores} indicators across {resumen[0]?.temas} topics, chosen because they are the reference measures in each area and have an official series, without looking at whether they improve or worsen. The list can be extended: the catalogue is a file maintained by hand.
 - **Adjustments:** figures are per person (INE resident population), percentages or rates, and euro amounts are in constant {resumen[0]?.anio_base} euros using the CPI (GDP per person uses its own deflator). Only complete years are used: the current year is left out.
 - **Changes:** “1 year” is the difference from the previous year; “5 years” and “10 years”, from the latest figure available at that distance (with up to two years of leeway for series that are not annual, such as PISA or general elections).
-- **Improved and worsened:** each indicator has a direction (a rise is good, bad or neutral). A change counts as an improvement or a deterioration only if it is larger than the indicator's typical change from one figure to the next (the median of those changes over the whole series); otherwise it is classified as “no clear change”.
+- **Improved and worsened:** each indicator has a direction (higher is better, lower is better or not assessed), taken from the declared objective of a public policy or from the consensus of the body that publishes the data; the reason for each one is in “How to read this page”. A change counts as an improvement or a deterioration only if it is larger than the indicator's typical change from one figure to the next (the median of those changes over the whole series); otherwise it is classified as “no clear change”.
 - **EU comparison:** rank among EU countries with data in the latest year for which at least 20 of them have data (Eurostat; Transparency International for corruption).
 - The full method, with the formula for each step, exclusions and limitations, is in the [SpainFacts repository](https://github.com/SpainFacts/spainfacts.github.io/blob/main/docs/elaboracion-propia/cifras.md) (in Spanish). For details on each topic, see [Indicators](/en/varios/indicadores) and [Spain in Europe](/en/varios/espana-en-europa).

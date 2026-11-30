@@ -87,6 +87,25 @@ Mentres que as seccións principais de SpainFacts manteñen sempre visibles as s
 ## En foco · Novas análises
 
 <div class="not-prose grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+    <a href="/gl/analisis/gobierno-de-sanchez-en-cifras" class="group flex flex-col justify-between rounded-2xl border border-rose-200 dark:border-rose-800/80 bg-gradient-to-br from-rose-50/70 via-white to-white dark:from-rose-950/30 dark:via-gray-900 dark:to-gray-900 p-6 hover:border-rose-400 hover:shadow-lg transition no-underline">
+        <div>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">
+                <span>🏛️ Balance dun mandato</span>
+                <span>·</span>
+                <span>Especial en datos</span>
+            </div>
+            <h3 class="mt-3 text-xl font-extrabold text-gray-900 dark:text-white group-hover:text-rose-700 dark:group-hover:text-rose-400">
+                O Goberno de Sánchez en cifras (2018-2026)
+            </h3>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                74 indicadores oficiais de xuño de 2018 ás eleccións de novembro de 2026: punto de partida, último dato, cambio da UE nos mesmos anos e tendencia previa.
+            </p>
+        </div>
+        <span class="mt-5 inline-flex items-center text-sm font-bold text-rose-700 dark:text-rose-400">
+            Ler a análise completa →
+        </span>
+    </a>
+
     <a href="/gl/analisis/espana-en-cifras" class="group flex flex-col justify-between rounded-2xl border border-rose-200 dark:border-rose-800/80 bg-gradient-to-br from-rose-50/70 via-white to-white dark:from-rose-950/30 dark:via-gray-900 dark:to-gray-900 p-6 hover:border-rose-400 hover:shadow-lg transition no-underline">
         <div>
             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">

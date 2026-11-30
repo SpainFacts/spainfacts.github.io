@@ -256,8 +256,9 @@ models:
 
   - name: cifras_textos
     description: >
-      España en cifras: tema, nombre y unidad de cada indicador en castellano (es) y traducidos
-      (en, ca, gl, eu), para las páginas traducidas.
+      España en cifras: tema, nombre, unidad y motivo del sentido de cada indicador en castellano
+      (es) y traducidos (en, ca, gl, eu), para las páginas traducidas y la sección «Cómo leer
+      esta página».
     columns:
       - name: indicador_id
         description: Indicador del catálogo.
@@ -277,4 +278,7 @@ models:
         tests: [not_null]
       - name: unidad
         description: Unidad en ese idioma.
+        tests: [not_null]
+      - name: motivo_sentido
+        description: Por qué el indicador tiene su sentido (subir es mejor, bajar es mejor o sin valoración), en ese idioma.
         tests: [not_null]

@@ -1,0 +1,7 @@
+indicador_id,frecuencia,tabla,fecha_expr,valor_expr,filtro,por_habitantes,sin_estacionalidad
+emp_tasa_paro,trimestral,mercado_paro_trimestral,CAST(trimestre AS DATE),avg(tasa_paro),,,false
+emp_paro_juvenil,trimestral,mercado_paro_trimestral,CAST(trimestre AS DATE),avg(tasa_paro_menor25),,,false
+emp_temporalidad,trimestral,mercado_paro_trimestral,CAST(trimestre AS DATE),avg(tasa_temporalidad),,,false
+pre_inflacion,mensual,mercado_ipc_mensual,CAST(mes AS DATE),avg(var_anual),,,true
+emp_afiliacion,mensual,afiliacion_mensual,CAST(fecha AS DATE),avg(afiliados_por_100_16_64),sector = 'Total',,false
+pso_dependencia_espera,mensual,dependencia_mensual,CAST(fecha AS DATE),sum(lista_espera),nivel = 'pais',100000,false

@@ -1,0 +1,61 @@
+orden_tema,idioma,tema
+1,es,Población
+1,en,Population
+1,ca,Població
+1,gl,Poboación
+1,eu,Biztanleria
+2,es,Economía y empleo
+2,en,Economy and jobs
+2,ca,Economia i ocupació
+2,gl,Economía e emprego
+2,eu,Ekonomia eta enplegua
+3,es,"Precios, salarios y renta"
+3,en,"Prices, wages and income"
+3,ca,"Preus, salaris i renda"
+3,gl,"Prezos, salarios e renda"
+3,eu,"Prezioak, soldatak eta errenta"
+4,es,Vivienda
+4,en,Housing
+4,ca,Habitatge
+4,gl,Vivenda
+4,eu,Etxebizitza
+5,es,Cuentas públicas
+5,en,Public finances
+5,ca,Comptes públics
+5,gl,Contas públicas
+5,eu,Kontu publikoak
+6,es,Salud
+6,en,Health
+6,ca,Salut
+6,gl,Saúde
+6,eu,Osasuna
+7,es,Educación
+7,en,Education
+7,ca,Educació
+7,gl,Educación
+7,eu,Hezkuntza
+8,es,Seguridad y justicia
+8,en,Crime and justice
+8,ca,Seguretat i justícia
+8,gl,Seguridade e xustiza
+8,eu,Segurtasuna eta justizia
+9,es,"Energía, clima y medio ambiente"
+9,en,"Energy, climate and environment"
+9,ca,"Energia, clima i medi ambient"
+9,gl,"Enerxía, clima e medio ambiente"
+9,eu,"Energia, klima eta ingurumena"
+10,es,Movilidad y conectividad
+10,en,Mobility and connectivity
+10,ca,Mobilitat i connectivitat
+10,gl,Mobilidade e conectividade
+10,eu,Mugikortasuna eta konektibitatea
+11,es,Instituciones y transparencia
+11,en,Institutions and transparency
+11,ca,Institucions i transparència
+11,gl,Institucións e transparencia
+11,eu,Erakundeak eta gardentasuna
+12,es,Protección social e igualdad
+12,en,Social protection and equality
+12,ca,Protecció social i igualtat
+12,gl,Protección social e igualdade
+12,eu,Gizarte-babesa eta berdintasuna

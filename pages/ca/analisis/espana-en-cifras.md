@@ -1,7 +1,7 @@
 ---
 title: "Espanya en xifres: l'estat del país en 50 dades"
 description: "Informe anual de SpainFacts: 50 indicadors de població, economia, preus i salaris, habitatge, comptes públics, salut, educació, seguretat, energia, mobilitat i institucions, per habitant i en euros constants, amb la seva evolució a 1, 5 i 10 anys i la posició d'Espanya a la UE."
-i18n_origen: 7aec699138f1
+i18n_origen: b0ba5041b61e
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -20,6 +20,7 @@ og:
         'Sin serie de diez años': 'Sense sèrie de deu anys'
     };
     const PUNTOS = 'p.p.';
+    const SENTIDO = { positivo: '↑ Pujar és millor', negativo: '↓ Baixar és millor', neutro: '○ Sense valoració' };
 
     $: filas = Array.from(fichas ?? []);
     $: porId = Object.fromEntries(filas.map((d) => [d.indicador_id, d]));
@@ -44,6 +45,9 @@ og:
         d?.valor_10 !== null && d?.valor_10 !== undefined
             ? `en 10 anys (des de ${d.anio_10}) · en un any: ${cambioTexto(d, 1)}`
             : `en un any`;
+    const motivo = (d, tx) => tx[d?.indicador_id]?.motivo_sentido ?? '';
+    // Sentit i resultat en deu anys, a sota del canvi de cada targeta
+    const etiquetaTarjeta = (d) => `${SENTIDO[d?.sentido] ?? ''} · ${EVOLUCION[d?.evolucion_10] ?? d?.evolucion_10 ?? ''}`;
     const serieDe = (id, s) => Array.from(s ?? []).filter((x) => x.indicador_id === id).map((x) => ({ ...x, y: x.valor }));
     const puesto = (d) => (d?.puesto_ue ? `${d.puesto_ue} de ${d.n_paises_ue}` : '-');
     const unidadUE = (d) => (d?.indicador_id === 'eco_pib_hab' ? 'índex, UE-27 = 100 (paritat de poder adquisitiu)' : unidad(d, textoDe));
@@ -81,7 +85,7 @@ ORDER BY orden, anio
 ```
 
 ```sql textos
-SELECT indicador_id, idioma, tema, nombre, unidad
+SELECT indicador_id, idioma, tema, nombre, unidad, motivo_sentido
 FROM mother.cifras_textos
 ```
 
@@ -140,6 +144,45 @@ ORDER BY orden
 
 Aquest informe resumeix com està Espanya amb **{resumen[0]?.indicadores} indicadors** de {resumen[0]?.temas} temes, extrets de les taules oficials que SpainFacts ja publica. Les últimes dades són de {resumen[0]?.anio_min} a {resumen[0]?.anio_max}, segons quan publica cada font, i totes es comparen amb l'any anterior, amb fa cinc anys i amb fa deu. Les xifres van **per habitant, en percentatge o en taxa**, i els imports en **euros de {resumen[0]?.anio_base}, descomptada la inflació**. És una elaboració pròpia: el mètode és al final de la pàgina.
 
+## Com llegir aquesta pàgina
+
+Cada indicador porta una d'aquestes tres etiquetes de **sentit**:
+
+- **↑ Pujar és millor**: per exemple, la taxa d'ocupació, l'esperança de vida o l'electricitat renovable.
+- **↓ Baixar és millor**: per exemple, l'atur, el deute públic o les emissions.
+- **○ Sense valoració**: que pugi o baixi no és en si millor ni pitjor, o depèn de per a qui (la inflació, el preu de l'habitatge, la despesa pública, la pressió fiscal...).
+
+**Qui decideix el sentit?** No el decideix SpainFacts segons les seves preferències: es pren de l'**objectiu declarat de les polítiques públiques** (la Constitució, una llei, una estratègia nacional o europea amb una meta concreta) o del **consens de l'organisme que publica la dada** (Eurostat, l'OCDE, l'OMS...). Quan no hi ha un objectiu clar, o el mateix canvi és bo per a uns i dolent per a uns altres, l'indicador queda **sense valoració**. La taula de sota dona el motiu de cadascun.
+
+**Què vol dir «millora», «empitjora» o «estable»?** Es compara l'última dada amb la de fa deu anys. Si el canvi és menor que el que aquest indicador **sol moure's d'un any a l'altre** (la mediana dels seus canvis anuals en tota la sèrie), es considera **estable** (sense canvi clar). Si és més gran, és **millora** o **empitjora** segons el seu sentit. L'etiqueta només descriu cap a on s'ha mogut la dada: **no diu per què va canviar ni de qui és el mèrit o la culpa**, que pot ser de la conjuntura internacional, de la pandèmia, de la Unió Europea, de les comunitats autònomes o de decisions preses anys abans.
+
+<details class="my-4">
+<summary class="cursor-pointer font-semibold">Tots els indicadors, agrupats pel seu sentit, amb el motiu de cadascun</summary>
+<div class="not-prose overflow-x-auto my-3">
+<table class="w-full text-sm">
+    <thead>
+        <tr class="border-b border-[var(--sf-border)] text-left text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            <th class="py-2 pr-3">Indicador</th>
+            <th class="py-2 pl-2">Per què té aquest sentit</th>
+        </tr>
+    </thead>
+    <tbody>
+        {#each ['positivo', 'negativo', 'neutro'] as s}
+            <tr class="border-b border-[var(--sf-border)] bg-[var(--sf-bg-subtle)]">
+                <td colspan="2" class="py-2 pr-3 font-bold text-gray-800 dark:text-gray-200">{SENTIDO[s]} ({filas.filter((d) => d.sentido === s).length})</td>
+            </tr>
+            {#each filas.filter((d) => d.sentido === s) as d}
+                <tr class="border-b border-[var(--sf-border)] align-top">
+                    <td class="py-1.5 pr-3"><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a></td>
+                    <td class="py-1.5 pl-2 text-gray-600 dark:text-gray-400">{motivo(d, textoDe)}</td>
+                </tr>
+            {/each}
+        {/each}
+    </tbody>
+</table>
+</div>
+</details>
+
 <Grid cols=4>
     <KpiCard
         title="Han millorat en deu anys"
@@ -170,7 +213,7 @@ Aquest informe resumeix com està Espanya amb **{resumen[0]?.indicadores} indica
     />
 </Grid>
 
-Cada targeta dona l'última dada, la seva unitat i el seu any; l'etiqueta de color és el canvi en deu anys (verd si millora, vermell si empitjora, blau si l'indicador no es valora) i al costat hi ha el canvi en un any. Els canvis dels percentatges van en punts (p.p.) i els de les xifres en euros o per habitant, en % de variació. La minigràfica és la sèrie completa i l'enllaç porta a la pàgina amb el detall.
+Cada targeta dona l'última dada, la seva unitat i el seu any; l'etiqueta de color és el canvi en deu anys (verd si millora, vermell si empitjora, blau si l'indicador no es valora) i al costat hi ha el canvi en un any; a sota, el sentit de l'indicador i el seu resultat en deu anys. Els canvis dels percentatges van en punts (p.p.) i els de les xifres en euros o per habitant, en % de variació. La minigràfica és la sèrie completa i l'enllaç porta a la pàgina amb el detall.
 
 ## 1. Població
 
@@ -187,6 +230,7 @@ L'any {a('pob_mayores_65', porId)}, el {x('pob_mayores_65', porId)} dels residen
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -209,6 +253,7 @@ El PIB per habitant, descomptada la inflació, va ser de {x('eco_pib_hab', porId
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -231,6 +276,7 @@ El salari brut mitjà va ser de {x('pre_salario_real', porId)} l'any el {a('pre_
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -253,6 +299,7 @@ Comprar un pis de 90 m² costava {x('viv_anios_salario', porId)} anys de salari 
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -275,6 +322,7 @@ El deute públic va ser del {x('cp_deuda_pib', porId)} del PIB el {a('cp_deuda_p
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -297,6 +345,7 @@ L'esperança de vida en néixer va ser de {x('sal_esperanza_vida', porId)} anys 
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -319,6 +368,7 @@ El {x('edu_abandono', porId)} dels joves de 18 a 24 anys havia deixat d'estudiar
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -341,6 +391,7 @@ Les forces de seguretat van conèixer {x('seg_infracciones', porId)} infraccions
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -363,6 +414,7 @@ Cada habitant va emetre {x('ene_gei_hab', porId)} tones de gasos d'efecte d'hive
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -385,6 +437,7 @@ El {x('mov_enchufables', porId)} dels cotxes nous matriculats el {a('mov_enchufa
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -407,6 +460,7 @@ L'any {a('ins_decretos_ley', porId)}, el {x('ins_decretos_ley', porId)} de les n
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -467,7 +521,7 @@ En {resumen[0]?.con_ue} dels indicadors hi ha una dada comparable dels 27 païso
     <tbody>
         {#each Array.from(europa ?? []) as d}
             <tr class="border-b border-[var(--sf-border)]">
-                <td class="py-2 pr-3"><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidadUE(d)}</span></td>
+                <td class="py-2 pr-3"><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidadUE(d)} · {SENTIDO[d.sentido]}</span></td>
                 <td class="py-2 px-2">{d.anio_ue}</td>
                 <td class="py-2 px-2 text-right font-semibold">{formatNumber(d.valor_espana_ue, d.decimales)}</td>
                 <td class="py-2 px-2 text-right">{formatNumber(d.valor_ue27, d.decimales)}</td>
@@ -491,6 +545,7 @@ Els {resumen[0]?.indicadores} indicadors amb la seva última dada i el canvi res
     <thead>
         <tr class="border-b border-[var(--sf-border)] text-left text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
             <th class="py-2 pr-3">Indicador</th>
+            <th class="py-2 px-2">Sentit</th>
             <th class="py-2 px-2 text-right">Última dada</th>
             <th class="py-2 px-2">Any</th>
             <th class="py-2 px-2 text-right">1 any</th>
@@ -504,6 +559,7 @@ Els {resumen[0]?.indicadores} indicadors amb la seva última dada i el canvi res
         {#each filas as d}
             <tr class="border-b border-[var(--sf-border)]">
                 <td class="py-2 pr-3"><span class="text-xs text-gray-500 dark:text-gray-400">{textoDe[d.indicador_id]?.tema ?? d.tema}</span><br/><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidad(d, textoDe)}</span></td>
+                <td class="py-2 px-2 whitespace-nowrap text-xs">{SENTIDO[d.sentido]}</td>
                 <td class="py-2 px-2 text-right font-semibold">{cifra(d.valor, d)}</td>
                 <td class="py-2 px-2">{d.anio}</td>
                 <td class="py-2 px-2 text-right">{cambioTexto(d, 1)}</td>
@@ -525,6 +581,6 @@ Els {resumen[0]?.indicadores} indicadors amb la seva última dada i el canvi res
 - **Selecció:** {resumen[0]?.indicadores} indicadors repartits entre {resumen[0]?.temas} temes, triats perquè són les mesures de referència de cada àrea i tenen sèrie oficial, sense mirar si milloren o empitjoren. Es pot ampliar: el catàleg és un fitxer que es manté a mà.
 - **Ajustos:** les xifres van per habitant (població resident de l'INE), en percentatge o en taxa, i els euros, en euros constants de {resumen[0]?.anio_base} amb l'IPC (el PIB per habitant, amb el seu propi deflactor). Només s'usen anys complets: l'any en curs no hi entra.
 - **Canvis:** «1 any» és la diferència amb l'any anterior; «5 anys» i «10 anys», amb l'última dada disponible en aquest termini (amb fins a dos anys de marge en sèries que no són anuals, com PISA o les eleccions).
-- **Millora i empitjora:** cada indicador té un sentit (pujar és bo, dolent o neutre). Un canvi compta com a millora o empitjorament només si és més gran que la variació típica de l'indicador d'una dada a la següent (mediana d'aquestes variacions en tota la sèrie); si no, es classifica com a «sense canvi clar».
+- **Millora i empitjora:** cada indicador té un sentit (pujar és millor, baixar és millor o sense valoració), pres de l'objectiu declarat d'una política pública o del consens de l'organisme que publica la dada; el motiu de cadascun és a «Com llegir aquesta pàgina». Un canvi compta com a millora o empitjorament només si és més gran que la variació típica de l'indicador d'una dada a la següent (mediana d'aquestes variacions en tota la sèrie); si no, es classifica com a «sense canvi clar».
 - **Comparació europea:** posició entre els països de la UE amb dada l'últim any en què n'hi ha almenys 20 (Eurostat; Transparency International en corrupció).
 - El mètode complet, amb la fórmula de cada pas, les exclusions i les limitacions, és al [repositori de SpainFacts](https://github.com/SpainFacts/spainfacts.github.io/blob/main/docs/elaboracion-propia/cifras.md) (en castellà). Per al detall de cada tema, consulta [Indicadors](/ca/varios/indicadores) i [Espanya a Europa](/ca/varios/espana-en-europa).

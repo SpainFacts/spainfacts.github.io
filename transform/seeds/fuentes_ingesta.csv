@@ -332,6 +332,7 @@ eurostat_doctorados,ingestion/ciencia.py,raw.ciencia_doctorados
 eurostat_cis,ingestion/ciencia.py,raw.ciencia_innovacion
 bm_articulos_cientificos,ingestion/ciencia.py,raw.ciencia_publicaciones
 spainfacts_espana_en_cifras,transform/seeds/cifras_catalogo.csv;transform/seeds/cifras_traducciones.csv,seed.cifras_catalogo;seed.cifras_traducciones
+spainfacts_gobierno_sanchez_en_cifras,transform/seeds/sanchez_mandato.csv;transform/seeds/sanchez_catalogo.csv;transform/seeds/sanchez_subanual.csv;transform/seeds/sanchez_europa_fuentes.csv;transform/seeds/sanchez_temas.csv;transform/seeds/sanchez_traducciones.csv,seed.sanchez_mandato;seed.sanchez_catalogo;seed.sanchez_subanual;seed.sanchez_europa_fuentes;seed.sanchez_temas;seed.sanchez_traducciones
 mites_accidentes_trabajo,ingestion/condiciones.py,raw.condiciones_anuario_atr
 mites_enfermedades_profesionales,ingestion/condiciones.py,raw.condiciones_anuario_epr
 mites_convenios_colectivos,ingestion/condiciones.py,raw.condiciones_anuario_cct

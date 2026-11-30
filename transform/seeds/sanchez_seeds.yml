@@ -1,0 +1,244 @@
+version: 2
+
+# El Gobierno de Sánchez en cifras (pages/analisis/gobierno-de-sanchez-en-cifras.md): balance del
+# mandato con los indicadores de España en cifras y otros 24 añadidos. Método en
+# docs/elaboracion-propia/gobierno-sanchez.md. Revisado el 2026-11-30.
+
+seeds:
+  - name: sanchez_mandato
+    description: >
+      Fechas del periodo analizado, en un único sitio: una sola fila con el presidente, el día de
+      la toma de posesión (fecha_inicio) y el último día del periodo (fecha_fin). Todos los
+      modelos sanchez_* calculan con esta fila el punto de partida (último año, mes o trimestre
+      cerrado antes de fecha_inicio) y el último dato (último periodo terminado, como mucho, en
+      fecha_fin). Para hacer el balance de otro presidente basta con cambiar esta fila (y los
+      textos de la página). Pedro Sánchez tomó posesión el 2 de junio de 2018 tras la moción de
+      censura; el periodo acaba con las elecciones generales del 29 de noviembre de 2026.
+    config:
+      column_types:
+        presidente: varchar
+        fecha_inicio: date
+        fecha_fin: date
+        motivo_inicio: varchar
+        motivo_fin: varchar
+    columns:
+      - name: presidente
+        description: Presidente del Gobierno del periodo analizado.
+        tests: [not_null, unique]
+      - name: fecha_inicio
+        description: Día de la toma de posesión.
+        tests: [not_null]
+      - name: fecha_fin
+        description: Último día del periodo analizado (las elecciones generales).
+        tests: [not_null]
+      - name: motivo_inicio
+        description: Qué pasó en fecha_inicio.
+      - name: motivo_fin
+        description: Qué pasó en fecha_fin.
+
+  - name: sanchez_catalogo
+    description: >
+      Indicadores añadidos al catálogo de España en cifras (cifras_catalogo) para el balance del
+      mandato, sacados de tablas publicadas en la ronda de huecos de 2026-11 (afiliación, ciencia,
+      condiciones de trabajo, riqueza, desahucios, jóvenes, defensa, balance del Estado, atención
+      primaria, escuela, justicia, luz, aire, residuos, banda ancha, protección social,
+      dependencia y género) y de internacional_europa. Mismas columnas que cifras_catalogo (se
+      calculan con la misma macro cifras_extraer): solo se añaden indicadores con dato anterior a
+      2018 y dato reciente. europa_id con prefijo 'x:' = tabla del seed sanchez_europa_fuentes.
+      Para añadir un indicador de una tabla nueva hay que declarar esa tabla en
+      transform/models/staging/stg_sanchez_valores.sql (depends_on) y añadir sus cuatro
+      traducciones en sanchez_traducciones.
+    config:
+      column_types:
+        indicador_id: varchar
+        orden: integer
+        tema: varchar
+        orden_tema: integer
+        nombre: varchar
+        unidad: varchar
+        decimales: integer
+        sentido: varchar
+        variacion: varchar
+        tabla: varchar
+        origen: varchar
+        anio_expr: varchar
+        valor_expr: varchar
+        filtro: varchar
+        condicion_anio: varchar
+        por_habitantes: double
+        deflactar: boolean
+        europa_id: varchar
+        fuente: varchar
+        url_fuente: varchar
+        pagina: varchar
+        motivo_sentido: varchar
+    columns:
+      - name: indicador_id
+        description: Identificador del indicador (no puede repetir uno de cifras_catalogo).
+        tests: [not_null, unique]
+      - name: orden
+        description: Orden de presentación (centenas = tema).
+        tests: [not_null, unique]
+      - name: orden_tema
+        description: Bloque temático (sanchez_temas).
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del indicador en castellano.
+        tests: [not_null]
+      - name: unidad
+        description: Unidad del valor ya ajustado.
+        tests: [not_null]
+      - name: sentido
+        description: "'positivo' (subir es mejor), 'negativo' (bajar es mejor) o 'neutro' (sin valoración)."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['positivo', 'negativo', 'neutro']
+      - name: variacion
+        description: "'absoluta' (diferencia en la unidad) o 'relativa' (% de cambio)."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['absoluta', 'relativa']
+      - name: tabla
+        description: Tabla publicada de la que sale el indicador.
+        tests: [not_null]
+      - name: valor_expr
+        description: Expresión SQL de agregado del valor bruto.
+        tests: [not_null]
+      - name: motivo_sentido
+        description: >
+          Por qué se valora así: para los indicadores con sentido, la referencia del criterio
+          (objetivo declarado de una política pública o consenso del organismo que publica el
+          dato); para los neutros, por qué no se valoran.
+        tests: [not_null]
+
+  - name: sanchez_subanual
+    description: >
+      Indicadores del balance que tienen dato mensual o trimestral, para tomar como punto de
+      partida el último mes o trimestre cerrado antes de la toma de posesión (mayo de 2018 o
+      primer trimestre de 2018) y como último dato el último mes o trimestre publicado. La serie
+      anual del mismo indicador (catálogo) se sigue usando para la tendencia previa, la UE y la
+      pandemia. sin_estacionalidad = true si el dato no tiene efecto de la estación (tasa
+      interanual); si es false, conviene mirar también la comparación con el mismo mes o
+      trimestre (sanchez_indicadores.periodo_mismo).
+    config:
+      column_types:
+        indicador_id: varchar
+        frecuencia: varchar
+        tabla: varchar
+        fecha_expr: varchar
+        valor_expr: varchar
+        filtro: varchar
+        por_habitantes: double
+        sin_estacionalidad: boolean
+    columns:
+      - name: indicador_id
+        description: Indicador del catálogo (cifras_catalogo o sanchez_catalogo).
+        tests: [not_null, unique]
+      - name: frecuencia
+        description: "'mensual' o 'trimestral'."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['mensual', 'trimestral']
+      - name: tabla
+        description: Tabla publicada de la que sale el dato.
+        tests: [not_null]
+      - name: fecha_expr
+        description: Expresión SQL del primer día del periodo.
+        tests: [not_null]
+      - name: valor_expr
+        description: Expresión SQL de agregado del valor bruto del periodo.
+        tests: [not_null]
+      - name: filtro
+        description: Condición WHERE sobre la tabla de origen.
+      - name: por_habitantes
+        description: Si tiene valor, se divide por la población de España del año y se multiplica por esta cifra.
+      - name: sin_estacionalidad
+        description: true si el dato no tiene efecto estacional (tasa interanual).
+
+  - name: sanchez_europa_fuentes
+    description: >
+      Tablas europeas por país (con cod_pais) que no están en internacional_europa y que sirven
+      para comparar el cambio de España con el de la UE-27 en el mismo periodo. Una fila por
+      indicador europeo (europa_id con prefijo 'x:'), con la expresión del valor y su filtro.
+    config:
+      column_types:
+        europa_id: varchar
+        tabla: varchar
+        anio_expr: varchar
+        valor_expr: varchar
+        filtro: varchar
+        nombre: varchar
+        unidad: varchar
+        fuente: varchar
+    columns:
+      - name: europa_id
+        description: Identificador del indicador europeo (prefijo 'x:').
+        tests: [not_null, unique]
+      - name: tabla
+        description: Tabla publicada con una fila por país y año.
+        tests: [not_null]
+      - name: valor_expr
+        description: Expresión SQL de agregado del valor.
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del indicador europeo.
+      - name: unidad
+        description: Unidad del indicador europeo.
+      - name: fuente
+        description: Organismo y operación estadística.
+
+  - name: sanchez_temas
+    description: >
+      Bloques temáticos de la página del balance en los cinco idiomas. Se parecen a los de
+      España en cifras, con un bloque más (Protección social e igualdad) y algunos nombres más
+      amplios (Seguridad y justicia; Energía, clima y medio ambiente; Movilidad y conectividad).
+    config:
+      column_types: {orden_tema: integer, idioma: varchar, tema: varchar}
+    columns:
+      - name: orden_tema
+        description: Número del bloque (orden_tema de los catálogos).
+        tests: [not_null]
+      - name: idioma
+        description: Código del idioma.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['es', 'en', 'ca', 'gl', 'eu']
+      - name: tema
+        description: Nombre del bloque.
+        tests: [not_null]
+
+  - name: sanchez_traducciones
+    description: >
+      Nombre, unidad y motivo del sentido de los indicadores de sanchez_catalogo traducidos al
+      inglés (en), catalán (ca), gallego (gl) y euskera (eu). Una fila por indicador e idioma. Al
+      añadir un indicador al catálogo hay que añadir sus cuatro filas aquí.
+    config:
+      column_types: {indicador_id: varchar, idioma: varchar, nombre: varchar, unidad: varchar, motivo_sentido: varchar}
+    columns:
+      - name: indicador_id
+        description: Indicador de sanchez_catalogo.
+        tests: [not_null]
+      - name: idioma
+        description: Código del idioma (en, ca, gl, eu).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['en', 'ca', 'gl', 'eu']
+      - name: nombre
+        description: Nombre traducido.
+        tests: [not_null]
+      - name: unidad
+        description: Unidad traducida.
+        tests: [not_null]
+      - name: motivo_sentido
+        description: Motivo del sentido traducido.
+        tests: [not_null]

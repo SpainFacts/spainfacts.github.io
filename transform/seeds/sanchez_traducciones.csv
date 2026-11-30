@@ -1,0 +1,97 @@
+indicador_id,idioma,nombre,unidad,motivo_sentido
+emp_afiliacion,en,Social Security affiliates,per 100 people aged 16 to 64,Article 40 of the Constitution: full employment; more people of working age in registered employment.
+emp_afiliacion,ca,Afiliats a la Seguretat Social,per cada 100 persones de 16 a 64 anys,Article 40 de la Constitució: plena ocupació; més persones en edat de treballar amb una feina donada d'alta.
+emp_afiliacion,gl,Afiliados á Seguridade Social,por cada 100 persoas de 16 a 64 anos,Artigo 40 da Constitución: pleno emprego; máis persoas en idade de traballar cun emprego dado de alta.
+emp_afiliacion,eu,Gizarte Segurantzako afiliatuak,16 eta 64 urte bitarteko 100 pertsonako,Konstituzioaren 40. artikulua: enplegu osoa; lan egiteko adinean dauden pertsona gehiagok alta emandako enplegua izatea.
+eco_id_pib,en,R&D spending,% of GDP,"Spanish Science, Technology and Innovation Strategy: 2.12 % of GDP by 2027 (the EU target is 3 %)."
+eco_id_pib,ca,Despesa en R+D,% del PIB,"Estratègia Espanyola de Ciència, Tecnologia i Innovació: 2,12 % del PIB el 2027 (l'objectiu europeu és el 3 %)."
+eco_id_pib,gl,Gasto en I+D,% do PIB,"Estratexia Española de Ciencia, Tecnoloxía e Innovación: 2,12 % do PIB en 2027 (o obxectivo europeo é o 3 %)."
+eco_id_pib,eu,I+Gko gastua,BPGren %,"Zientzia, Teknologia eta Berrikuntzarako Espainiako Estrategia: BPGren % 2,12 2027an (Europako helburua % 3 da)."
+emp_accidentes_mortales,en,Deaths in workplace accidents (during working hours),"per 100,000 workers covered",Spanish Occupational Safety and Health Strategy 2023-2027: reduce fatal accidents.
+emp_accidentes_mortales,ca,Morts en accidents de treball (en la jornada),per 100.000 treballadors amb la contingència coberta,Estratègia Espanyola de Seguretat i Salut en el Treball 2023-2027: reduir els accidents mortals.
+emp_accidentes_mortales,gl,Mortes en accidentes de traballo (na xornada),por 100.000 traballadores coa continxencia cuberta,Estratexia Española de Seguridade e Saúde no Traballo 2023-2027: reducir os accidentes mortais.
+emp_accidentes_mortales,eu,Lan-istripuetako heriotzak (lanaldian),kontingentzia estalita duten 100.000 langileko,Laneko Segurtasun eta Osasunerako Espainiako Estrategia 2023-2027: istripu hilgarriak murriztea.
+pre_smi_real,en,Minimum wage,constant euros per month (14 payments),"The European Social Charter recommends a minimum of 60 % of the average wage, but a higher minimum wage may also reduce low-skilled employment: not assessed."
+pre_smi_real,ca,Salari mínim interprofessional,euros constants al mes (14 pagues),"La Carta Social Europea recomana un mínim del 60 % del salari mitjà, però un salari mínim més alt també pot reduir l'ocupació de menys qualificació: no es valora."
+pre_smi_real,gl,Salario mínimo interprofesional,euros constantes ao mes (14 pagas),"A Carta Social Europea recomenda un mínimo do 60 % do salario medio, pero un salario mínimo máis alto pode tamén reducir o emprego de menor cualificación: non se valora."
+pre_smi_real,eu,Lanbide arteko gutxieneko soldata,euro konstanteak hilean (14 ordainsari),"Europako Gizarte Gutunak batez besteko soldataren % 60ko gutxienekoa gomendatzen du, baina gutxieneko soldata handiagoak kualifikazio txikiko enplegua ere murriztu dezake: ez da baloratzen."
+pre_riqueza_mediana,en,Median household net wealth,constant euros per household,"It depends mainly on house prices, which are good for those who own a home and bad for those looking for one: not assessed."
+pre_riqueza_mediana,ca,Riquesa neta mediana de les llars,euros constants per llar,"Depèn sobretot del preu de l'habitatge, que és bo per a qui el té i dolent per a qui en busca: no es valora."
+pre_riqueza_mediana,gl,Riqueza neta mediana dos fogares,euros constantes por fogar,"Depende sobre todo do prezo da vivenda, que é bo para quen a ten e malo para quen a busca: non se valora."
+pre_riqueza_mediana,eu,Etxeen aberastasun garbi mediana,euro konstanteak etxeko,"Batez ere etxebizitzaren prezioaren araberakoa da, ona baita etxea duenarentzat eta txarra etxe bila dabilenarentzat: ez da baloratzen."
+viv_lanzamientos,en,Evictions carried out,"per 1,000 households",Article 47 of the Constitution and Law 12/2023 on the right to housing: avoid evictions without alternative housing.
+viv_lanzamientos,ca,Desnonaments practicats (llançaments),per 1.000 llars,Article 47 de la Constitució i Llei 12/2023 pel dret a l'habitatge: evitar els desnonaments sense alternativa d'habitatge.
+viv_lanzamientos,gl,Desafiuzamentos practicados (lanzamentos),por 1.000 fogares,Artigo 47 da Constitución e Lei 12/2023 polo dereito á vivenda: evitar os desafiuzamentos sen alternativa de vivenda.
+viv_lanzamientos,eu,Egindako etxe-kanporatzeak (botatzeak),1.000 etxeko,"Konstituzioaren 47. artikulua eta 12/2023 Legea, etxebizitzarako eskubideari buruzkoa: etxebizitza-alternatibarik gabeko kanporatzeak saihestea."
+viv_emancipacion,en,Average age at which young people leave the parental home,years,Youth Rent Bonus and state housing plans: make it easier for young people to leave home.
+viv_emancipacion,ca,Edat mitjana a la qual els joves deixen la casa dels pares,anys,Bo Lloguer Jove i plans estatals d'habitatge: facilitar l'emancipació dels joves.
+viv_emancipacion,gl,Idade media á que os mozos deixan a casa dos seus pais,anos,Bono Aluguer Mozo e plans estatais de vivenda: facilitar a emancipación dos mozos.
+viv_emancipacion,eu,Gazteek gurasoen etxea uzten duten batez besteko adina,urte,Gazteentzako Alokairu Bonua eta Estatuko etxebizitza-planak: gazteen emantzipazioa erraztea.
+cp_defensa,en,Defence spending,% of GDP,"Spain has committed to NATO to spend at least 2 % of GDP, but more defence spending is not in itself better or worse: not assessed."
+cp_defensa,ca,Despesa en defensa,% del PIB,"Espanya s'ha compromès amb l'OTAN a gastar almenys el 2 % del PIB, però més despesa en defensa no és en si millor ni pitjor: no es valora."
+cp_defensa,gl,Gasto en defensa,% do PIB,"España comprometeuse coa OTAN a gastar polo menos o 2 % do PIB, pero máis gasto en defensa non é en si mellor nin peor: non se valora."
+cp_defensa,eu,Defentsako gastua,BPGren %,"Espainiak NATOrekin konpromisoa hartu du BPGren % 2 gutxienez gastatzeko, baina defentsako gastu handiagoa ez da berez hobea edo txarragoa: ez da baloratzen."
+cp_patrimonio_neto,en,General government net worth,constant euros per person,"What general government owns (buildings, infrastructure and financial assets) minus what it owes: higher net worth is a stronger position (same criterion as debt)."
+cp_patrimonio_neto,ca,Patrimoni net de les administracions públiques,euros constants per habitant,"El que tenen les administracions (edificis, infraestructures i actius financers) menys el que deuen: més patrimoni net és una posició més sòlida (mateix criteri que el deute)."
+cp_patrimonio_neto,gl,Patrimonio neto das administracións públicas,euros constantes por habitante,"O que teñen as administracións (edificios, infraestruturas e activos financeiros) menos o que deben: máis patrimonio neto é unha posición máis sólida (mesmo criterio que a débeda)."
+cp_patrimonio_neto,eu,Administrazio publikoen ondare garbia,euro konstanteak biztanleko,"Administrazioek dutena (eraikinak, azpiegiturak eta finantza-aktiboak) ken zor dutena: ondare garbi handiagoa egoera sendoagoa da (zorraren irizpide bera)."
+sal_medicos_primaria,en,Family doctors and paediatricians in primary care,"per 1,000 people with a health card",Primary and Community Care Action Plan 2022-2023: strengthen health centre staffing.
+sal_medicos_primaria,ca,Metges de família i pediatres d'atenció primària,per 1.000 persones amb targeta sanitària,Pla d'Acció d'Atenció Primària i Comunitària 2022-2023: reforçar les plantilles dels centres de salut.
+sal_medicos_primaria,gl,Médicos de familia e pediatras de atención primaria,por 1.000 persoas con tarxeta sanitaria,Plan de Acción de Atención Primaria e Comunitaria 2022-2023: reforzar os cadros de persoal dos centros de saúde.
+sal_medicos_primaria,eu,Lehen mailako arretako familia-medikuak eta pediatrak,osasun-txartela duten 1.000 pertsonako,Lehen Mailako eta Komunitateko Arretarako Ekintza Plana 2022-2023: osasun-zentroetako plantillak indartzea.
+edu_nini,en,Young people neither in employment nor in education,% of people aged 15 to 29,EU target for 2030: below 9 %.
+edu_nini,ca,Joves que ni estudien ni treballen,% dels joves de 15 a 29 anys,Objectiu europeu per al 2030: baixar del 9 %.
+edu_nini,gl,Mozos que nin estudan nin traballan,% dos mozos de 15 a 29 anos,Obxectivo europeo para 2030: baixar do 9 %.
+edu_nini,eu,Ez ikasten ez lanean ari ez diren gazteak,15-29 urteko gazteen %,2030erako Europako helburua: % 9tik behera jaistea.
+edu_repetidores,en,Pupils repeating a year in lower secondary (ESO),% of ESO pupils,LOMLOE education law (2020): repeating a year should be an exceptional measure.
+edu_repetidores,ca,Alumnes que repeteixen curs a l'ESO,% dels alumnes de l'ESO,LOMLOE (2020): la repetició de curs ha de ser una mesura excepcional.
+edu_repetidores,gl,Alumnos que repiten curso na ESO,% dos alumnos da ESO,LOMLOE (2020): a repetición de curso debe ser unha medida excepcional.
+edu_repetidores,eu,DBHn kurtsoa errepikatzen duten ikasleak,DBHko ikasleen %,LOMLOE (2020): kurtsoa errepikatzea salbuespenezko neurria izan behar da.
+seg_justicia_pendientes,en,Court cases pending at the end of the year,"per 1,000 inhabitants",Council of Europe (CEPEJ): fewer pending cases means a faster justice system.
+seg_justicia_pendientes,ca,Assumptes judicials sense resoldre al final de l'any,per 1.000 habitants,Consell d'Europa (CEPEJ): menys assumptes pendents és una justícia més àgil.
+seg_justicia_pendientes,gl,Asuntos xudiciais sen resolver ao final do ano,por 1.000 habitantes,Consello de Europa (CEPEJ): menos asuntos pendentes é unha xustiza máis áxil.
+seg_justicia_pendientes,eu,Urte amaieran ebatzi gabeko auzi judizialak,1.000 biztanleko,Europako Kontseilua (CEPEJ): auzi zain gutxiago justizia arinagoa da.
+ene_precio_luz,en,Household electricity price (taxes included),constant euros per kWh,National Strategy against Energy Poverty: affordable energy prices for households.
+ene_precio_luz,ca,Preu de l'electricitat per a les llars (amb impostos),euros constants per kWh,Estratègia Nacional contra la Pobresa Energètica: preus de l'energia assequibles per a les llars.
+ene_precio_luz,gl,Prezo da electricidade para os fogares (con impostos),euros constantes por kWh,Estratexia Nacional contra a Pobreza Enerxética: prezos da enerxía asequibles para os fogares.
+ene_precio_luz,eu,Etxeentzako elektrizitatearen prezioa (zergekin),euro konstanteak kWh-ko,Pobrezia Energetikoaren aurkako Estrategia Nazionala: etxeentzako energia-prezio eskuragarriak.
+ene_no2,en,Nitrogen dioxide (NO₂) pollution,"µg/m³, annual mean at monitoring stations",EU Ambient Air Quality Directive and WHO guidelines: reduce NO₂ concentrations.
+ene_no2,ca,Contaminació per diòxid de nitrogen (NO₂),µg/m³ de mitjana anual a les estacions de mesura,Directiva europea de qualitat de l'aire i guies de l'OMS: reduir la concentració de NO₂.
+ene_no2,gl,Contaminación por dióxido de nitróxeno (NO₂),µg/m³ de media anual nas estacións de medición,Directiva europea de calidade do aire e guías da OMS: reducir a concentración de NO₂.
+ene_no2,eu,Nitrogeno dioxidoaren (NO₂) kutsadura,µg/m³-ko urteko batez bestekoa neurketa-estazioetan,Airearen kalitateari buruzko Europako zuzentaraua eta OMEren gidak: NO₂ kontzentrazioa murriztea.
+ene_residuos,en,Municipal waste generated,kg per person,Law 7/2022 on waste: generate 13 % less by 2025 and 15 % less by 2030 than in 2010.
+ene_residuos,ca,Residus municipals generats,kg per habitant,Llei 7/2022 de residus: generar un 13 % menys el 2025 i un 15 % menys el 2030 que el 2010.
+ene_residuos,gl,Residuos municipais xerados,kg por habitante,Lei 7/2022 de residuos: xerar un 13 % menos en 2025 e un 15 % menos en 2030 ca en 2010.
+ene_residuos,eu,Sortutako udal-hondakinak,kg biztanleko,Hondakinei buruzko 7/2022 Legea: 2010ean baino % 13 gutxiago sortzea 2025ean eta % 15 gutxiago 2030ean.
+ene_reciclaje,en,Recycling of municipal waste,% of municipal waste,EU Waste Framework Directive: recycle 55 % by 2025 and 60 % by 2030.
+ene_reciclaje,ca,Reciclatge dels residus municipals,% dels residus municipals,Directiva marc de residus de la UE: reciclar el 55 % el 2025 i el 60 % el 2030.
+ene_reciclaje,gl,Reciclaxe dos residuos municipais,% dos residuos municipais,Directiva marco de residuos da UE: reciclar o 55 % en 2025 e o 60 % en 2030.
+ene_reciclaje,eu,Udal-hondakinen birziklapena,udal-hondakinen %,EBren hondakinei buruzko esparru-zuzentaraua: % 55 birziklatzea 2025ean eta % 60 2030ean.
+mov_fibra,en,Households covered by fibre to the home,% of households,Digital Spain 2025 agenda: fast broadband for the whole population.
+mov_fibra,ca,Llars amb cobertura de fibra òptica fins a la llar,% de les llars,Agenda Espanya Digital 2025: banda ampla ràpida per a tota la població.
+mov_fibra,gl,Fogares con cobertura de fibra óptica ata o fogar,% dos fogares,Axenda España Dixital 2025: banda larga rápida para toda a poboación.
+mov_fibra,eu,Etxeraino zuntz optikoaren estaldura duten etxeak,etxeen %,Espainia Digitala 2025 Agenda: banda zabal azkarra biztanleria osoarentzat.
+pso_reduccion_pobreza,en,Poverty prevented by social benefits (excluding pensions),points of the at-risk-of-poverty rate,European Pillar of Social Rights: social benefits should lift more people out of poverty.
+pso_reduccion_pobreza,ca,Pobresa que eviten les prestacions socials (sense comptar les pensions),punts de taxa de risc de pobresa,Pilar Europeu de Drets Socials: que les prestacions treguin de la pobresa més persones.
+pso_reduccion_pobreza,gl,Pobreza que evitan as prestacións sociais (sen contar as pensións),puntos de taxa de risco de pobreza,Piar Europeo de Dereitos Sociais: que as prestacións saquen da pobreza a máis persoas.
+pso_reduccion_pobreza,eu,Gizarte-prestazioek saihesten duten pobrezia (pentsioak kontuan hartu gabe),pobrezia-arrisku tasaren puntuak,Gizarte Eskubideen Europako Zutabea: prestazioek pertsona gehiago ateratzea pobreziatik.
+pso_dependencia_espera,en,People entitled to long-term care support who are not yet receiving it,"per 100,000 inhabitants",Law 39/2006 on long-term care: decide and start providing support within a maximum of six months.
+pso_dependencia_espera,ca,Persones amb dret a ajuda per dependència que encara no la reben,per 100.000 habitants,Llei 39/2006 de dependència: resoldre i començar a donar l'ajuda en un termini màxim de sis mesos.
+pso_dependencia_espera,gl,Persoas con dereito a axuda por dependencia que aínda non a reciben,por 100.000 habitantes,Lei 39/2006 de dependencia: resolver e comezar a dar a axuda nun prazo máximo de seis meses.
+pso_dependencia_espera,eu,Mendekotasun-laguntzarako eskubidea izan arren oraindik jasotzen ez duten pertsonak,100.000 biztanleko,Mendekotasunari buruzko 39/2006 Legea: gehienez sei hilabeteko epean ebaztea eta laguntza ematen hastea.
+pso_pobreza_energetica,en,People unable to keep their home adequately warm,% of the population,National Strategy against Energy Poverty 2019-2024: reduce it by at least 25 % by 2025.
+pso_pobreza_energetica,ca,Persones que no poden mantenir la casa a una temperatura adequada,% de la població,Estratègia Nacional contra la Pobresa Energètica 2019-2024: reduir-la almenys un 25 % el 2025.
+pso_pobreza_energetica,gl,Persoas que non poden manter a súa casa a unha temperatura axeitada,% da poboación,Estratexia Nacional contra a Pobreza Enerxética 2019-2024: reducila polo menos un 25 % en 2025.
+pso_pobreza_energetica,eu,Etxea tenperatura egokian mantendu ezin duten pertsonak,biztanleriaren %,Pobrezia Energetikoaren aurkako Estrategia Nazionala 2019-2024: 2025erako gutxienez % 25 murriztea.
+igu_brecha_salarial,en,Unadjusted gender pay gap,% of men's hourly earnings,2007 Equality Act and EU Pay Transparency Directive: equal pay for work of equal value.
+igu_brecha_salarial,ca,Bretxa salarial de gènere sense ajustar,% del salari per hora dels homes,Llei d'igualtat del 2007 i Directiva europea de transparència salarial: igual salari per un treball d'igual valor.
+igu_brecha_salarial,gl,Fenda salarial de xénero sen axustar,% do salario por hora dos homes,Lei de igualdade de 2007 e Directiva europea de transparencia salarial: igual salario por un traballo de igual valor.
+igu_brecha_salarial,eu,Genero-soldata arraila doitu gabea,gizonen orduko soldataren %,2007ko berdintasun-legea eta soldata-gardentasunari buruzko Europako zuzentaraua: balio bereko lanagatik soldata berdina.
+igu_empleo_mujeres,en,Employment rate of women aged 20 to 64,% of women aged 20 to 64,EU target for 2030: halve the gender employment gap.
+igu_empleo_mujeres,ca,Taxa d'ocupació de les dones de 20 a 64 anys,% de les dones de 20 a 64 anys,Objectiu europeu per al 2030: reduir a la meitat la diferència d'ocupació entre homes i dones.
+igu_empleo_mujeres,gl,Taxa de emprego das mulleres de 20 a 64 anos,% das mulleres de 20 a 64 anos,Obxectivo europeo para 2030: reducir á metade a diferenza de emprego entre homes e mulleres.
+igu_empleo_mujeres,eu,20 eta 64 urte bitarteko emakumeen enplegu-tasa,20-64 urteko emakumeen %,2030erako Europako helburua: gizonen eta emakumeen arteko enplegu-aldea erdira murriztea.
+igu_feminicidios,en,Women killed by their partner or former partner,per million women aged 15 or over,State Pact against Gender Violence (2017): end gender-based murders.
+igu_feminicidios,ca,Dones assassinades per la parella o exparella,per milió de dones de 15 anys o més,Pacte d'Estat contra la Violència de Gènere (2017): acabar amb els assassinats masclistes.
+igu_feminicidios,gl,Mulleres asasinadas pola súa parella ou expárella,por millón de mulleres de 15 anos ou máis,Pacto de Estado contra a Violencia de Xénero (2017): acabar cos asasinatos machistas.
+igu_feminicidios,eu,Bikotekideak edo bikotekide ohiak hildako emakumeak,15 urte edo gehiagoko milioi emakumeko,Genero Indarkeriaren aurkako Estatu Ituna (2017): hilketa matxistekin amaitzea.

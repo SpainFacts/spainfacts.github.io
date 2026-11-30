@@ -27,6 +27,11 @@
     export let sparklineData = []; // Array of numbers or objects { x, y }
     export let chartUnit = "";
     export let chartMultiplier = null;
+    // Opcionales: una etiqueta corta bajo el cambio (p. ej. «↓ bajar es mejor») y una marca
+    // vertical en la mini-gráfica en una fecha (p. ej. 2018 o "2018-06"), con su texto.
+    export let etiqueta = "";
+    export let marca = null;
+    export let marcaTexto = "";
 
     // Texto que se comparte en redes: el dato con su título y periodo
     $: textoCompartir = `${title}: ${formattedValue || value}${period ? ` (${period})` : ""} · SpainFacts`;
@@ -263,6 +268,21 @@
 
     $: sparklineDisponible = !!sparklineGeometry;
 
+    // Marca vertical: el primer punto de la serie en la fecha de la marca o después
+    $: marcaGrafica = (() => {
+        if (marca === null || marca === undefined || marca === "" || valoresGrafica.length < 2) return null;
+        const objetivo = descomponerFecha(marca);
+        if (!objetivo) return null;
+        const clave = (f) => f.anio * 12 + f.mes;
+        const i = datosSparkline.findIndex((d) => {
+            const f = descomponerFecha(d.fecha);
+            return f && clave(f) >= clave(objetivo);
+        });
+        if (i < 0) return null;
+        const fraccion = i / (valoresGrafica.length - 1);
+        return { x: fraccion * 320, izquierda: fraccion * 100 };
+    })();
+
     // Punto bajo el ratón (o el dedo): el más cercano en horizontal, con su fecha y su valor
     let indiceActivo = null;
     function moverPuntero(evento) {
@@ -349,6 +369,9 @@
                 </span>
             {/if}
         </div>
+        {#if etiqueta}
+            <p class="mt-1.5 text-xs font-medium text-gray-600 dark:text-gray-300">{etiqueta}</p>
+        {/if}
     </div>
 
     {#if sparklineDisponible}
@@ -386,11 +409,20 @@
                             stroke-linejoin="round"
                             points={sparklineGeometry.points}
                         />
+                        {#if marcaGrafica}
+                            <line x1={marcaGrafica.x} x2={marcaGrafica.x} y1="0" y2="80" class="stroke-gray-500 dark:stroke-gray-400" stroke-width="1.5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" />
+                        {/if}
                         <circle cx={sparklineGeometry.last.x} cy={sparklineGeometry.last.y} r="3.5" fill="currentColor" class="stroke-white dark:stroke-gray-900" stroke-width="2" />
                         {#if puntoActivo}
                             <line x1={puntoActivo.x} x2={puntoActivo.x} y1="0" y2="80" class="stroke-gray-400 dark:stroke-gray-500" stroke-width="1" vector-effect="non-scaling-stroke" />
                         {/if}
                     </svg>
+                    {#if marcaGrafica && marcaTexto}
+                        <span
+                            class="pointer-events-none absolute top-0 whitespace-nowrap rounded bg-[var(--sf-bg-card)] px-0.5 text-[10px] leading-tight text-gray-600 dark:text-gray-300"
+                            style={marcaGrafica.izquierda > 60 ? `right: calc(${100 - marcaGrafica.izquierda}% + 3px);` : `left: calc(${marcaGrafica.izquierda}% + 3px);`}
+                        >{marcaTexto}</span>
+                    {/if}
                     {#if puntoActivo}
                         <!-- Punto y etiqueta en HTML: el SVG se estira (preserveAspectRatio="none") y deformaría un círculo -->
                         <span

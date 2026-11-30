@@ -1,0 +1,95 @@
+[
+  {
+    "tabla": "sanchez_indicadores",
+    "usar": true,
+    "tema": "El Gobierno de Sánchez en cifras: 74 indicadores del país entre la toma de posesión de Pedro Sánchez (2 de junio de 2018) y las elecciones del 29 de noviembre de 2026, con su punto de partida, su último dato, si mejoran o empeoran, el cambio de la UE en los mismos años y la tendencia previa",
+    "preguntas": [
+      "¿Qué ha mejorado y qué ha empeorado en España con el Gobierno de Pedro Sánchez?",
+      "¿Cuánto ha bajado el paro desde 2018?",
+      "¿Ha mejorado España más o menos que la UE desde 2018?",
+      "¿Qué indicadores ya venían mejorando antes de 2018?",
+      "¿Cómo estaba la deuda pública cuando llegó Sánchez y cómo está ahora?"
+    ],
+    "medidas": [
+      { "columna": "valor_ultimo", "nombre": "último dato del indicador (cada fila en su unidad)", "unidad": "la de la columna unidad", "tipo": "ratio", "principal": true },
+      { "columna": "valor_partida", "nombre": "dato del punto de partida, antes de la toma de posesión (periodo en periodo_partida)", "unidad": "la de la columna unidad", "tipo": "ratio" },
+      { "columna": "dif", "nombre": "cambio entre el punto de partida y el último dato, en la unidad del indicador", "unidad": "la de la columna unidad", "tipo": "ratio" },
+      { "columna": "var_pct", "nombre": "variación entre el punto de partida y el último dato", "unidad": "%", "tipo": "porcentaje" },
+      { "columna": "cambio_ue", "nombre": "cambio de la media de la UE-27 en los mismos años (fuente europea)", "unidad": "la de la columna unidad_europa", "tipo": "ratio" },
+      { "columna": "cambio_es_ue", "nombre": "cambio de España en los mismos años con la fuente europea", "unidad": "la de la columna unidad_europa", "tipo": "ratio" },
+      { "columna": "dif_previa", "nombre": "cambio en un periodo igual de largo antes de 2018", "unidad": "la de la columna unidad", "tipo": "ratio" }
+    ],
+    "tiempo": { "columna": "anio_ultimo", "grano": "anual", "parcial": false },
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "nombre", "nombre": "indicador", "total": null },
+      { "columna": "tema", "nombre": "tema", "total": null },
+      { "columna": "sentido", "nombre": "si subir es mejor (positivo), bajar es mejor (negativo) o no se valora (neutro)", "total": null },
+      { "columna": "evolucion", "nombre": "resultado en el periodo (mejora, empeora, estable, sin valoración)", "total": null },
+      { "columna": "comparacion_ue", "nombre": "comparación con el cambio de la UE en los mismos años", "total": null },
+      { "columna": "evolucion_previa", "nombre": "tendencia en un periodo igual de largo antes de 2018", "total": null }
+    ],
+    "filtros": [],
+    "notas": "Elaboración propia de SpainFacts sobre tablas oficiales ya publicadas: una fila por indicador con unidades distintas (ver columna unidad); nunca sumar valores entre filas. Punto de partida: último año, mes o trimestre cerrado antes del 2 de junio de 2018 (columna periodo_partida); último dato en periodo_ultimo (dato_hasta avisa si no cubre todo el periodo). Que un indicador mejore o empeore durante un Gobierno no quiere decir que lo haya causado el Gobierno: no atribuir causas. No decir nada sobre el resultado de las elecciones de 2026."
+  },
+  {
+    "tabla": "sanchez_balance",
+    "usar": true,
+    "tema": "El Gobierno de Sánchez en cifras: cuántos indicadores mejoran, empeoran o están estables entre junio de 2018 y noviembre de 2026, por tema y en total, y cuántos lo hacen mejor o peor que la UE",
+    "preguntas": [
+      "¿Cuántos indicadores han mejorado con el Gobierno de Sánchez?",
+      "¿En cuántos indicadores ha ido España mejor que la UE desde 2018?"
+    ],
+    "medidas": [
+      { "columna": "mejoran", "nombre": "indicadores que mejoran", "unidad": "indicadores", "tipo": "nivel", "principal": true },
+      { "columna": "empeoran", "nombre": "indicadores que empeoran", "unidad": "indicadores", "tipo": "nivel" },
+      { "columna": "estables", "nombre": "indicadores estables", "unidad": "indicadores", "tipo": "nivel" },
+      { "columna": "valorables", "nombre": "indicadores que se valoran y tienen dato al principio y al final", "unidad": "indicadores", "tipo": "nivel" },
+      { "columna": "ue_mejor", "nombre": "indicadores con un cambio mejor que el de la UE", "unidad": "indicadores", "tipo": "nivel" },
+      { "columna": "ue_peor", "nombre": "indicadores con un cambio peor que el de la UE", "unidad": "indicadores", "tipo": "nivel" }
+    ],
+    "tiempo": null,
+    "territorio": null,
+    "dimensiones": [
+      { "columna": "tema", "nombre": "tema (Total = todos)", "total": "Total" }
+    ],
+    "filtros": [],
+    "notas": "Recuentos de sanchez_indicadores: la fila con tema 'Total' (orden_tema 0) suma todos los temas; no sumar las filas de los temas con la del total. Son solo recuentos: no se ponderan los indicadores ni se atribuyen los cambios al Gobierno."
+  },
+  {
+    "tabla": "sanchez_series",
+    "usar": false,
+    "tema": "El Gobierno de Sánchez en cifras: serie anual de los 74 indicadores del balance",
+    "preguntas": [],
+    "medidas": [],
+    "tiempo": null,
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Auxiliar de la página: mezcla 74 indicadores con unidades distintas en una columna valor; cada uno tiene su tabla temática de origen, que es mejor para responder."
+  },
+  {
+    "tabla": "sanchez_europa",
+    "usar": false,
+    "tema": "El Gobierno de Sánchez en cifras: cambio de España y de la UE-27 en los mismos años y puesto de España al principio y al final",
+    "preguntas": [],
+    "medidas": [],
+    "tiempo": null,
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Auxiliar: el resumen está también en sanchez_indicadores (columnas cambio_ue, comparacion_ue, puesto_ue_partida y puesto_ue_fin)."
+  },
+  {
+    "tabla": "sanchez_textos",
+    "usar": false,
+    "tema": "Nombres, unidades y motivo del sentido de los indicadores de El Gobierno de Sánchez en cifras en cinco idiomas",
+    "preguntas": [],
+    "medidas": [],
+    "tiempo": null,
+    "territorio": null,
+    "dimensiones": [],
+    "filtros": [],
+    "notas": "Auxiliar de las traducciones de la página; no contiene datos."
+  }
+]

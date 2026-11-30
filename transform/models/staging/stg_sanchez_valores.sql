@@ -1,0 +1,29 @@
+-- El Gobierno de Sánchez en cifras: valor anual bruto de los indicadores añadidos al catálogo de
+-- España en cifras (seed sanchez_catalogo), antes de ajustarlo por población o inflación. Los
+-- otros 50 salen de stg_cifras_valores. La consulta la genera la macro cifras_extraer.
+--
+-- Tablas de origen (una línea por tabla que use sanchez_catalogo; dbt las necesita para el orden):
+-- depends_on: {{ ref('afiliacion_mensual') }}
+-- depends_on: {{ ref('afiliacion_smi') }}
+-- depends_on: {{ ref('aire_espana_anual') }}
+-- depends_on: {{ ref('balance_resumen') }}
+-- depends_on: {{ ref('ciencia_financiacion_paises') }}
+-- depends_on: {{ ref('condiciones_accidentes_territorio') }}
+-- depends_on: {{ ref('defensa_gasto_largo') }}
+-- depends_on: {{ ref('dependencia_mensual') }}
+-- depends_on: {{ ref('desahucios_lanzamientos_anual') }}
+-- depends_on: {{ ref('digital_cobertura_territorios') }}
+-- depends_on: {{ ref('escuela_repetidores') }}
+-- depends_on: {{ ref('genero_brecha_salarial_paises') }}
+-- depends_on: {{ ref('genero_vg_feminicidios_anual') }}
+-- depends_on: {{ ref('internacional_europa') }}
+-- depends_on: {{ ref('jovenes_emancipacion') }}
+-- depends_on: {{ ref('justicia_asuntos') }}
+-- depends_on: {{ ref('luz_europa_precios') }}
+-- depends_on: {{ ref('luz_pobreza_energetica') }}
+-- depends_on: {{ ref('primaria_ccaa') }}
+-- depends_on: {{ ref('proteccion_eficacia') }}
+-- depends_on: {{ ref('residuos_municipales_paises') }}
+-- depends_on: {{ ref('riqueza_eff_hogares') }}
+
+{{ cifras_extraer(ref('sanchez_catalogo')) }}

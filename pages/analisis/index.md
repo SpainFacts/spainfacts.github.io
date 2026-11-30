@@ -106,6 +106,25 @@ ORDER BY anio
 ## En foco · Nuevos análisis
 
 <div class="not-prose grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+    <a href="/analisis/gobierno-de-sanchez-en-cifras" data-tema="analisis" class="sf-subtopic-card no-underline">
+        <div>
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style="color: var(--sf-topic-color)">
+                <span>Balance de un mandato</span>
+                <span>·</span>
+                <span>Especial en datos</span>
+            </div>
+            <h3 class="font-editorial mt-3 text-xl font-bold text-slate-900 dark:text-white leading-snug">
+                El Gobierno de Sánchez en cifras (2018-2026)
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                74 indicadores oficiales de junio de 2018 a las elecciones de noviembre de 2026: punto de partida, último dato, cambio de la UE en los mismos años y tendencia previa.
+            </p>
+        </div>
+        <span class="sf-card-cta">
+            Leer el análisis completo →
+        </span>
+    </a>
+
     <a href="/analisis/espana-en-cifras" data-tema="analisis" class="sf-subtopic-card no-underline">
         <div>
             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style="color: var(--sf-topic-color)">

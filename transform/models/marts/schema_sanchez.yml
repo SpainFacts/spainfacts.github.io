@@ -1,0 +1,123 @@
+version: 2
+
+# El Gobierno de Sánchez en cifras (pages/analisis/gobierno-de-sanchez-en-cifras.md). Método en
+# docs/elaboracion-propia/gobierno-sanchez.md. Las fechas del periodo salen del seed
+# sanchez_mandato: cambiándolas, los mismos modelos hacen el balance de otro presidente.
+
+models:
+  - name: sanchez_series
+    description: >
+      Serie anual ya ajustada (por habitante, en porcentaje o en euros constantes) de los
+      indicadores del balance: los 50 de España en cifras (mismo cálculo que cifras_indicadores)
+      y los añadidos en sanchez_catalogo. Una fila por indicador y año.
+    columns:
+      - name: indicador_id
+        description: Indicador (cifras_catalogo o sanchez_catalogo).
+        tests: [not_null]
+      - name: anio
+        description: Año del dato.
+        tests: [not_null]
+      - name: valor
+        description: Valor ajustado en la unidad del catálogo.
+      - name: en_mandato
+        description: true si el año cae dentro del periodo de sanchez_mandato.
+
+  - name: sanchez_europa
+    description: >
+      Comparación con la UE-27 en el mismo periodo: para cada indicador con serie europea, valor
+      de España y de la UE (agregado EU27_2020 o, si la fuente no lo da, media simple de al menos
+      20 Estados miembros) en el año de partida (último con dato hasta el año anterior a la toma
+      de posesión) y en el último año completo del periodo; cambio de los dos, diferencia y puesto
+      de España entre los países de la UE con dato al principio y al final.
+    columns:
+      - name: indicador_id
+        description: Indicador del balance.
+        tests: [not_null, unique]
+      - name: comparacion_ue
+        description: "'Mejor que la UE', 'Peor que la UE', 'Similar a la UE' (diferencia de cambios menor que la variación anual típica de España) o 'Sin valoración' (indicador neutro)."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Mejor que la UE', 'Peor que la UE', 'Similar a la UE', 'Sin valoración']
+
+  - name: sanchez_indicadores
+    description: >
+      Una fila por indicador con el balance del periodo: punto de partida (último año, mes o
+      trimestre cerrado antes de la toma de posesión) y periodo, último dato y periodo (con
+      dato_hasta si es anterior al año anterior al fin del periodo), diferencia y variación,
+      variación típica de un año, resultado (evolucion), comparación con el mismo mes o
+      trimestre, tendencia en un periodo igual de largo antes del mandato, valores de 2019, 2020
+      y 2021, y la comparación con la UE de sanchez_europa.
+    columns:
+      - name: indicador_id
+        description: Indicador del balance.
+        tests: [not_null, unique]
+      - name: sentido
+        description: "'positivo' (subir es mejor), 'negativo' (bajar es mejor) o 'neutro' (sin valoración)."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['positivo', 'negativo', 'neutro']
+      - name: periodo_partida
+        description: Periodo del punto de partida ('2017', '2018-05', '2018-T1').
+      - name: periodo_ultimo
+        description: Periodo del último dato.
+        tests: [not_null]
+      - name: evolucion
+        description: "'Mejora', 'Empeora', 'Estable' (cambio menor que la variación típica de un año), 'Sin valoración' (neutro) o 'Sin dato' (sin punto de partida)."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Mejora', 'Empeora', 'Estable', 'Sin valoración', 'Sin dato']
+      - name: evolucion_previa
+        description: "'Mejoraba', 'Empeoraba', 'Estable', 'Sin valoración' o 'Sin serie previa': resultado del mismo cálculo en un periodo igual de largo antes del mandato."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Mejoraba', 'Empeoraba', 'Estable', 'Sin valoración', 'Sin serie previa']
+      - name: cubre_mandato
+        description: false si el último dato es anterior al último año completo del periodo.
+      - name: dato_hasta
+        description: Año del último dato cuando no cubre el periodo entero (para el aviso «dato hasta»).
+
+  - name: sanchez_balance
+    description: >
+      Recuentos del balance por bloque temático y en total (orden_tema 0): indicadores que
+      mejoran, empeoran o están estables entre los que se valoran, neutros, sin dato, con dato
+      corto, comparación con la UE, tendencia previa y su cruce con el resultado; con las fechas
+      del periodo.
+    columns:
+      - name: orden_tema
+        description: Bloque temático (0 = total).
+        tests: [not_null, unique]
+      - name: indicadores
+        description: Número de indicadores.
+        tests: [not_null]
+
+  - name: sanchez_textos
+    description: >
+      Tema, nombre, unidad y motivo del sentido de cada indicador en los cinco idiomas de la web,
+      para la página y sus traducciones.
+    columns:
+      - name: indicador_id
+        description: Indicador del balance.
+        tests: [not_null]
+      - name: idioma
+        description: Código del idioma.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['es', 'en', 'ca', 'gl', 'eu']
+      - name: tema
+        description: Bloque temático en ese idioma (sanchez_temas).
+        tests: [not_null]
+      - name: nombre
+        description: Nombre del indicador.
+        tests: [not_null]
+      - name: motivo_sentido
+        description: Por qué el indicador tiene su sentido.
+        tests: [not_null]

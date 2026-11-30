@@ -19,6 +19,7 @@ og:
         'Sin serie de diez años': 'Sin serie de diez años'
     };
     const PUNTOS = 'p.p.';
+    const SENTIDO = { positivo: '↑ Subir es mejor', negativo: '↓ Bajar es mejor', neutro: '○ Sin valoración' };
 
     $: filas = Array.from(fichas ?? []);
     $: porId = Object.fromEntries(filas.map((d) => [d.indicador_id, d]));
@@ -45,6 +46,9 @@ og:
         d?.valor_10 !== null && d?.valor_10 !== undefined
             ? `en 10 años (desde ${d.anio_10}) · en un año: ${cambioTexto(d, 1)}`
             : `en un año`;
+    const motivo = (d, tx) => tx[d?.indicador_id]?.motivo_sentido ?? '';
+    // Sentido y resultado en diez años, debajo del cambio de cada tarjeta
+    const etiquetaTarjeta = (d) => `${SENTIDO[d?.sentido] ?? ''} · ${EVOLUCION[d?.evolucion_10] ?? d?.evolucion_10 ?? ''}`;
     const serieDe = (id, s) => Array.from(s ?? []).filter((x) => x.indicador_id === id).map((x) => ({ ...x, y: x.valor }));
     const puesto = (d) => (d?.puesto_ue ? `${d.puesto_ue} de ${d.n_paises_ue}` : '-');
     const unidadUE = (d) => d?.unidad_europa ?? '';
@@ -83,7 +87,7 @@ ORDER BY orden, anio
 ```
 
 ```sql textos
-SELECT indicador_id, idioma, tema, nombre, unidad
+SELECT indicador_id, idioma, tema, nombre, unidad, motivo_sentido
 FROM mother.cifras_textos
 ```
 
@@ -142,6 +146,45 @@ ORDER BY orden
 
 Este informe resume cómo está España con **{resumen[0]?.indicadores} indicadores** de {resumen[0]?.temas} temas, sacados de las tablas oficiales que SpainFacts ya publica. Los últimos datos son de {resumen[0]?.anio_min} a {resumen[0]?.anio_max}, según cuándo publica cada fuente, y todos se comparan con el año anterior, con hace cinco años y con hace diez. Las cifras van **por habitante, en porcentaje o en tasa**, y los importes en **euros de {resumen[0]?.anio_base}, descontada la inflación**. Es una elaboración propia: el método está al final de la página.
 
+## Cómo leer esta página
+
+Cada indicador lleva una de estas tres etiquetas de **sentido**:
+
+- **↑ Subir es mejor**: por ejemplo, la tasa de empleo, la esperanza de vida o la electricidad renovable.
+- **↓ Bajar es mejor**: por ejemplo, el paro, la deuda pública o las emisiones.
+- **○ Sin valoración**: que suba o baje no es en sí mejor ni peor, o depende de para quién (la inflación, el precio de la vivienda, el gasto público, la presión fiscal...).
+
+**¿Quién decide el sentido?** No lo decide SpainFacts según sus preferencias: se toma del **objetivo declarado de las políticas públicas** (la Constitución, una ley, una estrategia nacional o europea con una meta concreta) o del **consenso del organismo que publica el dato** (Eurostat, la OCDE, la OMS...). Cuando no hay un objetivo claro, o el mismo cambio es bueno para unos y malo para otros, el indicador queda **sin valoración**. La tabla de abajo da el motivo de cada uno.
+
+**¿Qué quiere decir «mejora», «empeora» o «estable»?** Se compara el último dato con el de hace diez años. Si el cambio es menor que lo que ese indicador **suele moverse de un año a otro** (la mediana de sus cambios anuales en toda la serie), se considera **estable** (sin cambio claro). Si es mayor, es **mejora** o **empeora** según su sentido. La etiqueta solo describe hacia dónde se ha movido el dato: **no dice por qué cambió ni de quién es el mérito o la culpa**, que puede ser de la coyuntura internacional, de la pandemia, de la Unión Europea, de las comunidades autónomas o de decisiones tomadas años antes.
+
+<details class="my-4">
+<summary class="cursor-pointer font-semibold">Todos los indicadores, agrupados por su sentido, con el motivo de cada uno</summary>
+<div class="not-prose overflow-x-auto my-3">
+<table class="w-full text-sm">
+    <thead>
+        <tr class="border-b border-[var(--sf-border)] text-left text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+            <th class="py-2 pr-3">Indicador</th>
+            <th class="py-2 pl-2">Por qué tiene este sentido</th>
+        </tr>
+    </thead>
+    <tbody>
+        {#each ['positivo', 'negativo', 'neutro'] as s}
+            <tr class="border-b border-[var(--sf-border)] bg-[var(--sf-bg-subtle)]">
+                <td colspan="2" class="py-2 pr-3 font-bold text-gray-800 dark:text-gray-200">{SENTIDO[s]} ({filas.filter((d) => d.sentido === s).length})</td>
+            </tr>
+            {#each filas.filter((d) => d.sentido === s) as d}
+                <tr class="border-b border-[var(--sf-border)] align-top">
+                    <td class="py-1.5 pr-3"><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a></td>
+                    <td class="py-1.5 pl-2 text-gray-600 dark:text-gray-400">{motivo(d, textoDe)}</td>
+                </tr>
+            {/each}
+        {/each}
+    </tbody>
+</table>
+</div>
+</details>
+
 <Grid cols=4>
     <KpiCard
         title="Han mejorado en diez años"
@@ -172,7 +215,7 @@ Este informe resume cómo está España con **{resumen[0]?.indicadores} indicado
     />
 </Grid>
 
-Cada tarjeta da el último dato, su unidad y su año; la etiqueta de color es el cambio en diez años (verde si mejora, rojo si empeora, azul si el indicador no se valora) y al lado va el cambio en un año. Los cambios de los porcentajes van en puntos (p.p.) y los de las cifras en euros o por habitante, en % de variación. La mini-gráfica es la serie completa y el enlace lleva a la página con el detalle.
+Cada tarjeta da el último dato, su unidad y su año; la etiqueta de color es el cambio en diez años (verde si mejora, rojo si empeora, azul si el indicador no se valora) y al lado va el cambio en un año; debajo, el sentido del indicador y su resultado en diez años. Los cambios de los porcentajes van en puntos (p.p.) y los de las cifras en euros o por habitante, en % de variación. La mini-gráfica es la serie completa y el enlace lleva a la página con el detalle.
 
 ## 1. Población
 
@@ -189,6 +232,7 @@ En {a('pob_mayores_65', porId)}, el {x('pob_mayores_65', porId)} de los resident
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -211,6 +255,7 @@ El PIB por habitante, descontada la inflación, fue de {x('eco_pib_hab', porId)}
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -233,6 +278,7 @@ El salario bruto medio fue de {x('pre_salario_real', porId)} al año en {a('pre_
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -255,6 +301,7 @@ Comprar un piso de 90 m² costaba {x('viv_anios_salario', porId)} años de salar
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -277,6 +324,7 @@ La deuda pública fue del {x('cp_deuda_pib', porId)} del PIB en {a('cp_deuda_pib
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -299,6 +347,7 @@ La esperanza de vida al nacer fue de {x('sal_esperanza_vida', porId)} años en {
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -321,6 +370,7 @@ El {x('edu_abandono', porId)} de los jóvenes de 18 a 24 años había dejado de 
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -343,6 +393,7 @@ Las fuerzas de seguridad conocieron {x('seg_infracciones', porId)} infracciones 
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -365,6 +416,7 @@ Cada habitante emitió {x('ene_gei_hab', porId)} toneladas de gases de efecto in
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -387,6 +439,7 @@ El {x('mov_enchufables', porId)} de los coches nuevos matriculados en {a('mov_en
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -409,6 +462,7 @@ En {a('ins_decretos_ley', porId)}, el {x('ins_decretos_ley', porId)} de las norm
         changeUnit={cambioUnidad(d)}
         changePeriod={etiquetaCambio(d)}
         direction={direccion(d)}
+        etiqueta={etiquetaTarjeta(d)}
         source={d.fuente}
         href={d.pagina}
         sparklineData={serieDe(d.indicador_id, serie)}
@@ -469,7 +523,7 @@ En {resumen[0]?.con_ue} de los indicadores hay un dato comparable de los 27 paí
     <tbody>
         {#each Array.from(europa ?? []) as d}
             <tr class="border-b border-[var(--sf-border)]">
-                <td class="py-2 pr-3"><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidadUE(d)}</span></td>
+                <td class="py-2 pr-3"><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidadUE(d)} · {SENTIDO[d.sentido]}</span></td>
                 <td class="py-2 px-2">{d.anio_ue}</td>
                 <td class="py-2 px-2 text-right font-semibold">{formatNumber(d.valor_espana_ue, d.decimales)}</td>
                 <td class="py-2 px-2 text-right">{formatNumber(d.valor_ue27, d.decimales)}</td>
@@ -493,6 +547,7 @@ Los {resumen[0]?.indicadores} indicadores con su último dato y el cambio frente
     <thead>
         <tr class="border-b border-[var(--sf-border)] text-left text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
             <th class="py-2 pr-3">Indicador</th>
+            <th class="py-2 px-2">Sentido</th>
             <th class="py-2 px-2 text-right">Último dato</th>
             <th class="py-2 px-2">Año</th>
             <th class="py-2 px-2 text-right">1 año</th>
@@ -506,6 +561,7 @@ Los {resumen[0]?.indicadores} indicadores con su último dato y el cambio frente
         {#each filas as d}
             <tr class="border-b border-[var(--sf-border)]">
                 <td class="py-2 pr-3"><span class="text-xs text-gray-500 dark:text-gray-400">{textoDe[d.indicador_id]?.tema ?? d.tema}</span><br/><a href={ruta(d.pagina)} class="text-gray-800 dark:text-gray-200 hover:underline">{nombre(d, textoDe)}</a><br/><span class="text-xs text-gray-500 dark:text-gray-400">{unidad(d, textoDe)}</span></td>
+                <td class="py-2 px-2 whitespace-nowrap text-xs">{SENTIDO[d.sentido]}</td>
                 <td class="py-2 px-2 text-right font-semibold">{cifra(d.valor, d)}</td>
                 <td class="py-2 px-2">{d.anio}</td>
                 <td class="py-2 px-2 text-right">{cambioTexto(d, 1)}</td>
@@ -527,6 +583,6 @@ Los {resumen[0]?.indicadores} indicadores con su último dato y el cambio frente
 - **Selección:** {resumen[0]?.indicadores} indicadores repartidos entre {resumen[0]?.temas} temas, elegidos por ser las medidas de referencia de cada área y tener serie oficial, sin mirar si mejoran o empeoran. Se puede ampliar: el catálogo es un fichero que se mantiene a mano.
 - **Ajustes:** las cifras van por habitante (población residente del INE), en porcentaje o en tasa, y los euros, en euros constantes de {resumen[0]?.anio_base} con el IPC (el PIB por habitante, con su propio deflactor). Solo se usan años completos: el año en curso no entra.
 - **Cambios:** «1 año» es la diferencia con el año anterior; «5 años» y «10 años», con el último dato disponible en ese plazo (con hasta dos años de margen en series que no son anuales, como PISA o las elecciones).
-- **Mejora y empeora:** cada indicador tiene un sentido (subir es bueno, malo o neutro). Un cambio cuenta como mejora o empeoramiento solo si es mayor que la variación típica del indicador de un dato al siguiente (mediana de esas variaciones en toda la serie); si no, se clasifica como «sin cambio claro».
+- **Mejora y empeora:** cada indicador tiene un sentido (subir es mejor, bajar es mejor o sin valoración), tomado del objetivo declarado de una política pública o del consenso del organismo que publica el dato; el motivo de cada uno está en «Cómo leer esta página». Un cambio cuenta como mejora o empeoramiento solo si es mayor que la variación típica del indicador de un dato al siguiente (mediana de esas variaciones en toda la serie); si no, se clasifica como «sin cambio claro».
 - **Comparación europea:** puesto entre los países de la UE con dato en el último año en que hay al menos 20 (Eurostat; Transparency International en corrupción).
 - El método completo, con la fórmula de cada paso, las exclusiones y las limitaciones, está en el [repositorio de SpainFacts](https://github.com/SpainFacts/spainfacts.github.io/blob/main/docs/elaboracion-propia/cifras.md). Para el detalle de cada tema, consulta [Indicadores](/varios/indicadores) y [España en Europa](/varios/espana-en-europa).

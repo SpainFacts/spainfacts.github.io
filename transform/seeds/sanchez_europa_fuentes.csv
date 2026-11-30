@@ -1,0 +1,5 @@
+europa_id,tabla,anio_expr,valor_expr,filtro,nombre,unidad,fuente
+x:accidentes_mortales,condiciones_accidentes_paises,anio,avg(mortales_por_100k),,Accidentes de trabajo mortales (tasa estandarizada de Eurostat),por 100.000 ocupados,Eurostat (ESAW)
+x:reduccion_pobreza,proteccion_eficacia,anio,avg(reduccion_otras_pp),,Reducción de la tasa de riesgo de pobreza por las transferencias sociales (sin pensiones),puntos porcentuales,Eurostat (EU-SILC)
+x:no_calienta,luz_pobreza_energetica,anio,avg(no_calienta_pct),poblacion = 'Total',Personas que no pueden mantener su casa a una temperatura adecuada,% de la población,Eurostat (EU-SILC)
+x:brecha_salarial,genero_brecha_salarial_paises,anio,avg(brecha_pct),desglose = 'Total',Brecha salarial de género sin ajustar,% del salario por hora de los hombres,Eurostat (SES)
