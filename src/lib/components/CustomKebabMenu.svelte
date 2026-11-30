@@ -1,6 +1,5 @@
 <script>
     import { page } from "$app/stores";
-    import { goto } from "$app/navigation";
     import { idiomaDeRuta, IDIOMAS, rutaEnIdioma, t } from "../i18n.js";
     $: lang = idiomaDeRuta($page.url.pathname);
     import Button from "./ui/button/button.svelte";
@@ -49,7 +48,9 @@
         } catch {
             /* sin almacenamiento: no pasa nada */
         }
-        goto(rutaEnIdioma($page.url.pathname, nuevo) + (typeof location !== "undefined" ? location.search : ""));
+        // Carga completa, no goto(): cada idioma se compila como una app de SvelteKit aparte
+        // (tools/build-idioma.mjs) y el router de esta no conoce las rutas de los otros idiomas
+        window.location.assign(rutaEnIdioma($page.url.pathname, nuevo) + location.search);
     }
 
     $: themeLabel = t(`tema.${$selectedAppearance}`, lang);

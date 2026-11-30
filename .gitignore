@@ -81,3 +81,10 @@ data/
 
 # Teselas del explorador de mapas: las genera tools/geo/teselas_mapas.sh (también en el despliegue)
 static-extra/geo/espana.pmtiles*
+
+# tools/build-idioma.mjs deja aquí el build de cada idioma (tools/fusionar-builds.mjs los junta en build/)
+/build-es/
+/build-en/
+/build-ca/
+/build-gl/
+/build-eu/

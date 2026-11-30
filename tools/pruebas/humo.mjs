@@ -6,6 +6,8 @@
 //   - «undefined» o «NaN» visibles, o «Loading...» que no termina
 //   - gráficas sin pintar o páginas sin título h1
 //   - comprobaciones específicas (p. ej. municipios con ?m= muestra ese municipio)
+//   - navegación desde una página abierta: el cambio de idioma (menú o enlace) carga la página del
+//     otro idioma entera, con sus gráficas, y dentro de un idioma navega el router (NAVEGACIONES)
 //
 //   node tools/pruebas/humo.mjs                      -> sirve build/ en un puerto local y lo prueba
 //   node tools/pruebas/humo.mjs --base https://spainfacts.org   -> prueba la web publicada
@@ -13,10 +15,12 @@
 //   node tools/pruebas/humo.mjs --rapido             -> solo castellano y menos páginas
 //   node tools/pruebas/humo.mjs --disponibles        -> solo las páginas que existan en build/
 //                                                       (útil tras un build parcial)
+//   node tools/pruebas/humo.mjs --solo / --navegacion  -> con --solo, hace también las navegaciones
 import { createReadStream, existsSync, readdirSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, relative, sep } from 'node:path';
 import { chromium } from 'playwright';
+import { idiomaDeRuta, t } from '../../src/lib/i18n.js';
 
 const args = process.argv.slice(2);
 const valor = (n, def) => {
@@ -95,6 +99,24 @@ const existeEnBuild = (ruta) => {
 };
 if (DISPONIBLES) rutas = rutas.filter(existeEnBuild);
 
+// Navegaciones desde una página ya abierta. Cada idioma es una app de SvelteKit distinta
+// (tools/build-idioma.mjs): al pasar a otro idioma debe haber carga completa con sus gráficas, no un
+// 404 del router; dentro del mismo idioma, navegación del router sin recargar.
+// Con --solo no se hacen salvo que se pida --navegacion; las que no estén en build/ se saltan.
+const NAVEGACIONES = [
+	{ desde: '/economia/paro/', menu: 'en', hasta: '/en/economia/paro/', recarga: true },
+	{ desde: '/en/economia/paro/', menu: 'es', hasta: '/economia/paro/', recarga: true },
+	{ desde: '/vivienda/precios/', enlace: '/ca/vivienda/precios/', hasta: '/ca/vivienda/precios/', recarga: true },
+	{ desde: '/eu/vivienda/', enlace: '/gl/vivienda/', hasta: '/gl/vivienda/', recarga: true },
+	{ desde: '/economia/paro/', enlace: '/vivienda/precios/', hasta: '/vivienda/precios/', recarga: false },
+	{ desde: '/en/economia/paro/', enlace: '/en/vivienda/precios/', hasta: '/en/vivienda/precios/', recarga: false },
+	// Enlace normal (sin data-sveltekit-reload) a otro idioma dentro del texto: el router no lo conoce,
+	// avisa en la consola («Error in client-side routing ... Not found») y hace la carga completa
+	{ desde: '/en/vivienda/precios/', enlace: '/vivienda/precios/', inyectar: true, hasta: '/vivienda/precios/', recarga: true }
+];
+let navegaciones = RAPIDO || (todos('--solo').length && !args.includes('--navegacion')) ? [] : NAVEGACIONES;
+if (!valor('--base')) navegaciones = navegaciones.filter((n) => existeEnBuild(n.desde) && existeEnBuild(n.hasta));
+
 // ---------------------------------------------------------------------------
 // Servidor estático para build/ (si no se pasa --base)
 // ---------------------------------------------------------------------------
@@ -135,61 +157,76 @@ function servir(dir) {
 // Mensajes de consola que no indican un fallo de la web
 const RUIDO = [/favicon/i, /fall back to full HTTP read/i, /\[ECharts\]/i, /was created (with unknown|without expected) prop/i, /service ?worker/i, /Download the React DevTools/i];
 
-async function probar(navegador, base, ruta) {
-	const pagina = await navegador.newPage({ viewport: { width: 1280, height: 900 } });
-	const errores = [];
-	const avisos = [];
-	pagina.on('pageerror', (e) => errores.push(`JS: ${e.message.split('\n')[0]}`));
-	pagina.on('console', (m) => {
-		if (m.type() !== 'error') return;
-		const t = m.text();
-		if (RUIDO.some((r) => r.test(t))) return;
-		// El Worker de datos en directo solo acepta el origen spainfacts.org: probando build/
-		// en local (o en GitHub) el navegador lo bloquea por CORS y la página dice «No en directo»
-		if (!base.includes('spainfacts.org') && /workers\.dev/.test(t) && /CORS|ERR_FAILED/.test(t)) return;
-		// los 404 de recursos se anotan (se comprueban aparte en la prueba estática)
-		if (/Failed to load resource/.test(t)) return avisos.push(t);
-		errores.push(`consola: ${t.slice(0, 200)}`);
+// Espera a que la página termine de cargar (sin «Loading...» y con la red en calma)
+async function esperarCarga(pagina) {
+	const inicio = Date.now();
+	await pagina.waitForLoadState('networkidle', { timeout: ESPERA_MAX }).catch(() => {});
+	// hace falta un rato SIN «Loading...»: los inputs leídos de la URL relanzan consultas
+	// justo después de la primera carga, y entonces vuelve a aparecer
+	let quieto = 0;
+	while (Date.now() - inicio < ESPERA_MAX && quieto < 3) {
+		// data-municipio-pendiente: la ficha de municipio tapa los datos (y sus «Loading...») hasta tener los de la URL
+		const cargando = await pagina.evaluate(
+			() => document.documentElement.hasAttribute('data-municipio-pendiente') || /Loading\.\.\./.test(document.querySelector('main')?.innerText ?? '')
+		);
+		quieto = cargando ? 0 : quieto + 1;
+		await pagina.waitForTimeout(1000);
+	}
+	await pagina.waitForTimeout(1500); // margen para consultas reactivas (inputs desde la URL)
+}
+
+// Errores visibles en la página ya cargada (los mismos para todas las comprobaciones)
+async function revisar(pagina, errores) {
+	const r = await pagina.evaluate(() => {
+		const main = document.querySelector('main');
+		const texto = main?.innerText ?? '';
+		const graficas = [...document.querySelectorAll('.chart[role=img]')];
+		return {
+			h1: document.querySelector('main h1')?.innerText?.trim() ?? '',
+			h2: document.querySelector('main h2')?.innerText?.trim() ?? '',
+			texto,
+			cargando: /Loading\.\.\./.test(texto),
+			erroresEvidence: [...document.querySelectorAll('[class*="bg-negative/10"]')].map((e) => e.innerText.trim().slice(0, 160)),
+			undef: (texto.match(/[^\n]{0,40}\b(undefined|NaN)\b[^\n]{0,40}/g) ?? []).slice(0, 3),
+			graficasSinPintar: graficas.filter((g) => g.offsetParent && !g.querySelector('canvas, svg')).length,
+			graficas: graficas.length
+		};
 	});
+	if (!r.h1) errores.push('sin h1');
+	if (r.cargando) errores.push('se queda en «Loading...»');
+	for (const e of r.erroresEvidence) errores.push(`error de Evidence: ${e.replace(/\s+/g, ' ')}`);
+	for (const u of r.undef) errores.push(`texto con undefined/NaN: «${u.trim()}»`);
+	if (r.graficasSinPintar) errores.push(`${r.graficasSinPintar} de ${r.graficas} gráficas sin pintar`);
+	return r;
+}
+
+function abrir(navegador, base) {
+	return navegador.newPage({ viewport: { width: 1280, height: 900 } }).then((pagina) => {
+		const errores = [];
+		const avisos = [];
+		pagina.on('pageerror', (e) => errores.push(`JS: ${e.message.split('\n')[0]}`));
+		pagina.on('console', (m) => {
+			if (m.type() !== 'error') return;
+			const t = m.text();
+			if (RUIDO.some((r) => r.test(t))) return;
+			// El Worker de datos en directo solo acepta el origen spainfacts.org: probando build/
+			// en local (o en GitHub) el navegador lo bloquea por CORS y la página dice «No en directo»
+			if (!base.includes('spainfacts.org') && /workers\.dev/.test(t) && /CORS|ERR_FAILED/.test(t)) return;
+			// los 404 de recursos se anotan (se comprueban aparte en la prueba estática)
+			if (/Failed to load resource/.test(t)) return avisos.push(t);
+			errores.push(`consola: ${t.slice(0, 200)}`);
+		});
+		return { pagina, errores, avisos };
+	});
+}
+
+async function probar(navegador, base, ruta) {
+	const { pagina, errores, avisos } = await abrir(navegador, base);
 	try {
 		const resp = await pagina.goto(base + ruta, { waitUntil: 'load', timeout: 60000 });
 		if (!resp || resp.status() !== 200) errores.push(`HTTP ${resp?.status()}`);
-		// espera a que termine de cargar (sin «Loading...» y con la red en calma)
-		const inicio = Date.now();
-		await pagina.waitForLoadState('networkidle', { timeout: ESPERA_MAX }).catch(() => {});
-		// hace falta un rato SIN «Loading...»: los inputs leídos de la URL relanzan consultas
-		// justo después de la primera carga, y entonces vuelve a aparecer
-		let quieto = 0;
-		while (Date.now() - inicio < ESPERA_MAX && quieto < 3) {
-			// data-municipio-pendiente: la ficha de municipio tapa los datos (y sus «Loading...») hasta tener los de la URL
-			const cargando = await pagina.evaluate(
-				() => document.documentElement.hasAttribute('data-municipio-pendiente') || /Loading\.\.\./.test(document.querySelector('main')?.innerText ?? '')
-			);
-			quieto = cargando ? 0 : quieto + 1;
-			await pagina.waitForTimeout(1000);
-		}
-		await pagina.waitForTimeout(1500); // margen para consultas reactivas (inputs desde la URL)
-
-		const r = await pagina.evaluate(() => {
-			const main = document.querySelector('main');
-			const texto = main?.innerText ?? '';
-			const graficas = [...document.querySelectorAll('.chart[role=img]')];
-			return {
-				h1: document.querySelector('main h1')?.innerText?.trim() ?? '',
-				h2: document.querySelector('main h2')?.innerText?.trim() ?? '',
-				texto,
-				cargando: /Loading\.\.\./.test(texto),
-				erroresEvidence: [...document.querySelectorAll('[class*="bg-negative/10"]')].map((e) => e.innerText.trim().slice(0, 160)),
-				undef: (texto.match(/[^\n]{0,40}\b(undefined|NaN)\b[^\n]{0,40}/g) ?? []).slice(0, 3),
-				graficasSinPintar: graficas.filter((g) => g.offsetParent && !g.querySelector('canvas, svg')).length,
-				graficas: graficas.length
-			};
-		});
-		if (!r.h1) errores.push('sin h1');
-		if (r.cargando) errores.push('se queda en «Loading...»');
-		for (const e of r.erroresEvidence) errores.push(`error de Evidence: ${e.replace(/\s+/g, ' ')}`);
-		for (const u of r.undef) errores.push(`texto con undefined/NaN: «${u.trim()}»`);
-		if (r.graficasSinPintar) errores.push(`${r.graficasSinPintar} de ${r.graficas} gráficas sin pintar`);
+		await esperarCarga(pagina);
+		const r = await revisar(pagina, errores);
 		const esp = ESPECIALES[ruta];
 		if (esp?.h1 && r.h1 !== esp.h1) errores.push(`h1 «${r.h1}», se esperaba «${esp.h1}»`);
 		if (esp?.h2 && r.h2 !== esp.h2) errores.push(`primer h2 «${r.h2}», se esperaba «${esp.h2}»`);
@@ -200,6 +237,61 @@ async function probar(navegador, base, ruta) {
 		await pagina.close();
 	}
 	return { ruta, errores, avisos };
+}
+
+// ---------------------------------------------------------------------------
+// Navegación entre páginas ya abiertas (no carga directa)
+// ---------------------------------------------------------------------------
+// Cada idioma se compila como una app de SvelteKit distinta (tools/build-idioma.mjs): el router de
+// una no conoce las rutas de otra y SvelteKit debe abrirlas con una carga completa, no con un 404.
+// Se prueba con el menú de idioma (goto) y con un enlace normal, y que dentro de un mismo idioma la
+// navegación siga siendo del router (sin recargar).
+//   menu: idioma del menú «Más opciones»; enlace: href del <a> que se pulsa; recarga: si debe haber carga completa
+async function navegar(navegador, base, { desde, menu, enlace, inyectar, hasta, recarga }) {
+	const nombre = `${desde} → ${hasta} (${menu ? `menú ${menu}` : inyectar ? 'enlace en el texto' : 'enlace'})`;
+	const { pagina, errores, avisos } = await abrir(navegador, base);
+	const desdeRuta = `Not found: ${hasta.split('?')[0]}`;
+	try {
+		await pagina.goto(base + desde, { waitUntil: 'load', timeout: 60000 });
+		await esperarCarga(pagina);
+		await pagina.evaluate(() => (window.__humoSinRecarga = true));
+		if (menu) {
+			// Menú «Más opciones» de la cabecera (CustomKebabMenu) → idioma
+			await pagina.click(`header button[aria-label="${t('opc.mas', idiomaDeRuta(desde))}"]`);
+			await pagina.locator(`[role=menuitem]:has(span[lang="${menu}"])`).first().click();
+		} else {
+			// Un enlace de la página con ese destino (p. ej. los idiomas del pie); si no lo hay, uno
+			// añadido dentro de <main>, donde el router de SvelteKit intercepta los clics
+			const existente = pagina.locator(`a[href="${enlace}"]`).first();
+			if (!inyectar && (await existente.count())) await existente.click();
+			else {
+				await pagina.evaluate((href) => {
+					const a = document.createElement('a');
+					a.href = href;
+					a.id = 'humo-enlace';
+					a.textContent = 'enlace de prueba';
+					document.querySelector('main').prepend(a);
+				}, enlace);
+				await pagina.click('#humo-enlace');
+			}
+		}
+		await pagina.waitForURL((u) => u.pathname === hasta.split('?')[0], { timeout: 30000 });
+		await pagina.waitForLoadState('load');
+		await esperarCarga(pagina);
+		// El aviso del router de la página de origen ante un enlace a otro idioma es lo esperado
+		if (inyectar) for (let i = errores.length - 1; i >= 0; i--) if (errores[i].includes('Error in client-side routing') && errores[i].includes(desdeRuta)) errores.splice(i, 1);
+		const sinRecarga = await pagina.evaluate(() => window.__humoSinRecarga === true);
+		if (recarga && sinRecarga) errores.push('se quedó en la app del otro idioma (sin carga completa)');
+		if (!recarga && !sinRecarga) errores.push('recargó la página entera dentro del mismo idioma');
+		const texto = await pagina.evaluate(() => document.querySelector('main')?.innerText ?? '');
+		if (/\b404\b|Not found|Page not found/i.test(texto.slice(0, 300))) errores.push('página de error 404 del router');
+		await revisar(pagina, errores);
+	} catch (e) {
+		errores.push(`no se pudo navegar: ${e.message.split('\n')[0]}`);
+	} finally {
+		await pagina.close();
+	}
+	return { ruta: nombre, errores, avisos };
 }
 
 // ---------------------------------------------------------------------------
@@ -220,18 +312,17 @@ if (args.includes('--servir')) {
 	console.log(`Sirviendo build/ en ${base} (Ctrl+C para parar)`);
 	await new Promise(() => {});
 }
-console.log(`Prueba de humo: ${rutas.length} páginas en ${base} (concurrencia ${CONCURRENCIA})`);
+console.log(`Prueba de humo: ${rutas.length} páginas y ${navegaciones.length} navegaciones en ${base} (concurrencia ${CONCURRENCIA})`);
 
 const navegador = await chromium.launch();
 const resultados = [];
-const cola = [...rutas];
+const cola = [...rutas.map((ruta) => () => probar(navegador, base, ruta)), ...navegaciones.map((n) => () => navegar(navegador, base, n))];
 await Promise.all(
 	Array.from({ length: CONCURRENCIA }, async () => {
 		while (cola.length) {
-			const ruta = cola.shift();
-			const r = await probar(navegador, base, ruta);
+			const r = await cola.shift()();
 			resultados.push(r);
-			console.log(`${r.errores.length ? '✗' : '✓'} ${ruta}${r.errores.length ? '\n    ' + r.errores.join('\n    ') : ''}`);
+			console.log(`${r.errores.length ? '✗' : '✓'} ${r.ruta}${r.errores.length ? '\n    ' + r.errores.join('\n    ') : ''}`);
 		}
 	})
 );

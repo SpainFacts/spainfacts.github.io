@@ -1,0 +1,26 @@
+diff --git a/node_modules/@evidence-dev/evidence/template/src/hooks.server.js b/node_modules/@evidence-dev/evidence/template/src/hooks.server.js
+index 7169ae3..e6d7a93 100644
+--- a/node_modules/@evidence-dev/evidence/template/src/hooks.server.js
++++ b/node_modules/@evidence-dev/evidence/template/src/hooks.server.js
+@@ -1,4 +1,4 @@
+-import { dev } from '$app/environment';
++import { building, dev } from '$app/environment';
+ import { log } from '@evidence-dev/sdk/logger';
+ 
+ /** @param {Error | unknown} e  */
+@@ -27,6 +27,15 @@ export const handleError = (e) => {
+ 
+ /** @type {import('@sveltejs/kit').Handle} */
+ export function handle({ event, resolve }) {
++	// SpainFacts (patch-package): en los builds por idioma o parciales (tools/build-idioma.mjs y
++	// tools/build-parcial.mjs ponen SPAINFACTS_404_RAPIDO=1) faltan a propósito muchas rutas (los otros
++	// idiomas, a los que enlaza el pie de cada página). Sin esto, el prerender pinta para cada una la
++	// página de error completa (layout, consultas, autollamada de Evidence) y luego rastrea sus enlaces:
++	// cientos de 404 que costaban minutos. Un 404 en texto plano no se pinta ni se rastrea, y SvelteKit
++	// lo sigue avisando (handleHttpError: 'warn' en svelte.config.js).
++	if (building && event.route.id === null && process.env.SPAINFACTS_404_RAPIDO === '1') {
++		return new Response('No está en este build', { status: 404, headers: { 'content-type': 'text/plain' } });
++	}
+ 	const loading = dev
+ 		? `
+ 	setTimeout(() => {

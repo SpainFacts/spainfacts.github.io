@@ -70,8 +70,10 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5" aria-label={t("menu.idioma", lang)}>
                 {#each Object.entries(IDIOMAS) as [cod, info]}
+                    <!-- data-sveltekit-reload: cada idioma es una app de SvelteKit aparte (tools/build-idioma.mjs) -->
                     <a
                         href={rutaEnIdioma($page.url.pathname, cod)}
+                        data-sveltekit-reload
                         class="rounded-md px-2.5 py-1 text-xs font-semibold no-underline transition-colors {cod === lang
                             ? 'bg-blue-600 text-white shadow-sm'
                             : 'bg-gray-200/80 text-gray-700 hover:bg-gray-300 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700'}"

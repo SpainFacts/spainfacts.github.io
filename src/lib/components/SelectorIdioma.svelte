@@ -1,7 +1,6 @@
 <script>
     // Selector de idioma de la cabecera: lleva a la misma página en el idioma elegido
     // (cambia solo el prefijo de la ruta: /economia/paro/ <-> /en/economia/paro/).
-    import { goto } from "$app/navigation";
     import { IDIOMAS, rutaEnIdioma, t } from "../i18n.js";
 
     export let lang = "es";
@@ -15,7 +14,9 @@
         } catch {
             /* sin almacenamiento: no pasa nada */
         }
-        goto(rutaEnIdioma(ruta, nuevo) + (typeof location !== "undefined" ? location.search : ""));
+        // Carga completa, no goto(): cada idioma se compila como una app de SvelteKit aparte
+        // (tools/build-idioma.mjs) y el router de esta no conoce las rutas de los otros idiomas
+        window.location.assign(rutaEnIdioma(ruta, nuevo) + location.search);
     }
 </script>
 

@@ -13,12 +13,8 @@
 // conservan siempre. Si un build anterior se cortó de golpe, este script restaura primero
 // lo que quedó en .pages-apartadas/.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, sep } from 'node:path';
-
-const PAGES = 'pages';
-const APARTADAS = '.pages-apartadas';
-const IDIOMAS = ['en', 'ca', 'gl', 'eu'];
+import { rmSync } from 'node:fs';
+import { apartar, idiomaDe, prepararApartado, restaurar, todas } from './lib/paginas-apartadas.mjs';
 
 const args = process.argv.slice(2);
 const opcion = (n) => args.includes(n);
@@ -35,91 +31,20 @@ if (!soloEs && !pedidas.length) {
 	process.exit(1);
 }
 
-// Devuelve a pages/ todo lo apartado (y limpia carpetas vacías)
-function restaurar() {
-	if (!existsSync(APARTADAS)) return;
-	const mover = (dir) => {
-		for (const n of readdirSync(dir)) {
-			const origen = join(dir, n);
-			const destino = join(PAGES, relative(APARTADAS, origen));
-			if (statSync(origen).isDirectory()) mover(origen);
-			else {
-				mkdirSync(dirname(destino), { recursive: true });
-				renameSync(origen, destino);
-			}
-		}
-	};
-	mover(APARTADAS);
-	rmSync(APARTADAS, { recursive: true, force: true });
-	console.log('Páginas restauradas.');
-}
-
-function todas(dir = PAGES, out = []) {
-	for (const n of readdirSync(dir)) {
-		const r = join(dir, n);
-		if (statSync(r).isDirectory()) todas(r, out);
-		else if (n.endsWith('.md')) out.push(relative(PAGES, r).split(sep).join('/'));
-	}
-	return out;
-}
-
 // ¿Se conserva esta página? (ruta relativa a pages/, con .md)
 function seQueda(rel) {
 	if (rel === 'index.md') return true;
-	const partes = rel.split('/');
-	const lang = IDIOMAS.includes(partes[0]) ? partes[0] : 'es';
-	const sinIdioma = (lang === 'es' ? partes : partes.slice(1)).join('/').replace(/\.md$/, '');
+	const { lang, sinIdioma } = idiomaDe(rel);
 	if (lang !== 'es' && !idiomasPedidos.includes(lang)) return false;
 	if (lang !== 'es' && sinIdioma === 'index') return true; // portada del idioma
 	if (soloEs && lang === 'es' && !pedidas.length) return true;
 	return pedidas.some((p) => sinIdioma === p || sinIdioma === `${p}/index` || sinIdioma.startsWith(`${p}/`));
 }
 
-// Cerrojo: dos builds parciales a la vez se pisarían las páginas apartadas. Si hay otro
-// en marcha (su proceso sigue vivo), se espera; si el cerrojo es de un proceso muerto, se ignora.
-const CERROJO = '.build-parcial.lock';
-const vivo = (pid) => {
-	try {
-		process.kill(pid, 0);
-		return true;
-	} catch {
-		return false;
-	}
-};
-const esperar = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
-for (;;) {
-	try {
-		writeFileSync(CERROJO, String(process.pid), { flag: 'wx' });
-		break;
-	} catch {
-		const otro = Number(readFileSync(CERROJO, 'utf8'));
-		if (!vivo(otro)) {
-			rmSync(CERROJO, { force: true });
-			continue;
-		}
-		console.log(`Otro build parcial en marcha (pid ${otro}); esperando…`);
-		esperar(20000);
-	}
-}
-const soltar = () => rmSync(CERROJO, { force: true });
-process.on('exit', soltar);
+prepararApartado(); // cerrojo + restaurar lo que quedara de una ejecución cortada
 
-restaurar(); // por si quedó algo de una ejecución cortada
-for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP'])
-	process.on(s, () => {
-		restaurar();
-		process.exit(130);
-	});
-
-let apartadas = 0;
 try {
-	for (const rel of todas()) {
-		if (seQueda(rel)) continue;
-		const destino = join(APARTADAS, rel);
-		mkdirSync(dirname(destino), { recursive: true });
-		renameSync(join(PAGES, rel), destino);
-		apartadas++;
-	}
+	const apartadas = apartar(seQueda);
 	const quedan = todas();
 	console.log(`Compilando ${quedan.length} páginas (${apartadas} apartadas):\n  ${quedan.join('\n  ')}`);
 	const script = opcion('--estricto') ? 'build:strict' : 'build';
@@ -131,7 +56,7 @@ try {
 	} catch (e) {
 		console.warn(`No se pudo borrar build/ (${e.code}); quedarán páginas de builds anteriores.`);
 	}
-	const r = spawnSync('npm', ['run', script], { stdio: 'inherit', shell: true, env: { ...process.env, BUILD_PARCIAL: '1' } });
+	const r = spawnSync('npm', ['run', script], { stdio: 'inherit', shell: true, env: { ...process.env, BUILD_PARCIAL: '1', SPAINFACTS_404_RAPIDO: '1' } });
 	process.exitCode = r.status ?? 1;
 } finally {
 	restaurar();
