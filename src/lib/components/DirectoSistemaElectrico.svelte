@@ -386,14 +386,16 @@
     <!-- Cabecera: estado del dato y selector de color -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div class="flex items-center gap-2 text-sm">
-            {#if datos.modo === 'directo'}
+            {#if datos.modo === 'directo' && retrasoMin !== null && retrasoMin >= 0 && retrasoMin <= 30}
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-green-100 dark:bg-green-950/60 text-green-800 dark:text-green-300 px-2.5 py-0.5 font-semibold">
                     <span class="relative flex h-2 w-2" aria-hidden="true"><span class="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75 animate-ping"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-green-600"></span></span>
                     {t('directo.envivo', lang)}
                 </span>
                 <span class="text-gray-600 dark:text-gray-400">
-                    {t('directo.datos.pre', lang)} <b>{hora(datos.actualizado)}</b> {t('directo.datos.hora', lang)}{#if retrasoMin !== null && retrasoMin > 30}&nbsp;· {tf('directo.retraso', lang, { n: retrasoMin })}{/if}
+                    {t('directo.datos.pre', lang)} <b>{hora(datos.actualizado)}</b> {t('directo.datos.hora', lang)}
                 </span>
+            {:else if datos.modo === 'directo'}
+                <span class="text-amber-700 dark:text-amber-300">{t('directo.noDirecto',lang)} · {fechaHora(datos.actualizado)}</span>
             {:else if datos.modo === 'build'}
                 <span class="inline-flex items-center rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 px-2.5 py-0.5 font-semibold">{t('directo.noDirecto', lang)}</span>
                 <span class="text-gray-600 dark:text-gray-400">{t('directo.datos.pre', lang)} <b>{fechaHora(datos.actualizado)}</b> {t('directo.datos.build', lang)}</span>

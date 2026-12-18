@@ -1,12 +1,13 @@
 ---
 title: Demografia
 description: "Població d'Espanya amb dades oficials de l'INE: creixement, natalitat i fecunditat, envelliment, repartiment territorial, homes i dones i llars, per comunitat i província."
-i18n_origen: 40f356804380
+i18n_origen: 680dbbbc2811
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
 </script>
@@ -43,7 +44,7 @@ LIMIT 1
 SELECT min(anio) AS anio FROM ${anual} WHERE anio > (SELECT max(anio) FROM ${anual} WHERE vegetativo_1000 >= 0)
 ```
 
-# 👪 Demografia
+<TopicHeader tema="demografia" lang="ca" titulo="Demografia" />
 
 Quants som, quants neixen i moren, quant creix la població i per què, com envelleix i com es reparteix pel territori. Totes les xifres són oficials de l'INE i es donen per habitant o en percentatge per poder comparar anys i territoris.
 
@@ -129,28 +130,28 @@ El {crecimiento_ultimo[0]?.anio} la població va créixer {formatNumber(crecimie
 ## Explora
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/ca/demografia/evolucion-poblacion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">📈</span> Evolució de la població</p>
+    <a href="/ca/demografia/evolucion-poblacion" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Evolució de la població</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Població des de 1971, creixement anual per 1.000 habitants i quant hi aporten els naixements, les defuncions i la migració a cada comunitat.</p>
     </a>
-    <a href="/ca/demografia/natalidad" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-pink-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">👶</span> Natalitat i fecunditat</p>
+    <a href="/ca/demografia/natalidad" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Natalitat i fecunditat</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Naixements i defuncions per 1.000 habitants, fills per dona, edat de les mares i naixements de mare estrangera, per comunitat i província.</p>
     </a>
-    <a href="/ca/demografia/estructura-edades" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-rose-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔺</span> Edats i envelliment</p>
+    <a href="/ca/demografia/estructura-edades" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Edats i envelliment</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Piràmides de població d'Espanya, de cada comunitat i de cada província; més grans de 65 i de 80 anys, dependència i edat mitjana.</p>
     </a>
-    <a href="/ca/demografia/distribucion-territorial" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-emerald-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🗺️</span> Repartiment territorial</p>
+    <a href="/ca/demografia/distribucion-territorial" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Repartiment territorial</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Quines províncies guanyen i perden població, el pes de cada comunitat i el percentatge de nascuts a l'estranger a cada província.</p>
     </a>
-    <a href="/ca/demografia/poblacion-sexo" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-purple-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Homes i dones</p>
+    <a href="/ca/demografia/poblacion-sexo" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Homes i dones</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Homes per cada 100 dones segons l'edat, al llarg del temps i a cada província.</p>
     </a>
-    <a href="/ca/demografia/hogares" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏠</span> Llars</p>
+    <a href="/ca/demografia/hogares" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Llars</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Mida mitjana de la llar i llars d'una sola persona, per comunitat i província.</p>
     </a>
     <a href="/ca/demografia/familias" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-pink-400 no-underline">

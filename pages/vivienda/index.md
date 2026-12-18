@@ -6,6 +6,7 @@ og:
 ---
 
 <script>
+    import TopicHeader from '../../../../../src/lib/components/TopicHeader.svelte';
     import MapaEspana from '../../../../../src/lib/components/MapaEspana.svelte';
     import KpiCard from '../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../src/lib/utils.js';
@@ -93,29 +94,7 @@ FROM mother.vivienda_precio_tasado
 WHERE nivel = 'pais' AND euros_m2_real IS NOT NULL
 ```
 
-<div class="sf-topic-banner not-prose">
-    <div class="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-        <a href="/" class="hover:underline text-slate-500 dark:text-slate-400 no-underline">Inicio</a>
-        <span>/</span>
-        <span class="font-semibold" style="color: var(--sf-topic-color)">Vivienda</span>
-    </div>
-    <div class="flex items-start gap-3.5">
-        <div class="sf-icon-box mt-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        </div>
-        <div>
-            <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white m-0">Vivienda</h1>
-            <p class="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed m-0">
-                Cuánto cuesta comprar o alquilar una casa en España, cuántas se venden y cuántas se construyen. Los precios se muestran <strong>descontada la inflación</strong> (en euros de {precio.slice(-1)[0]?.anio_base}) y las operaciones <strong>por cada 1.000 habitantes</strong>, para poder comparar años y territorios.
-            </p>
-        </div>
-    </div>
-    <div class="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">Por 1.000 habitantes</span>
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">Euros constantes ({precio.slice(-1)[0]?.anio_base})</span>
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">MIVAU · SERPAVI · INE</span>
-    </div>
-</div>
+<TopicHeader tema="vivienda" lang="es" titulo="Vivienda" />
 
 <Grid cols=4>
     <KpiCard

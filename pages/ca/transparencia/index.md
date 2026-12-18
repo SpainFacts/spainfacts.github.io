@@ -1,17 +1,18 @@
 ---
 title: Transparència
 description: "Com reten comptes les administracions espanyoles: obligacions d'informació dels ajuntaments, portals de transparència, decrets llei, indults, pressupostos prorrogats i la posició d'Espanya en els índexs internacionals d'integritat, per Govern i per partit."
-i18n_origen: f0c00f57bf0b
+i18n_origen: a83b841006ee
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber } from '../../../../../../src/lib/utils.js';
 </script>
 
-# <span aria-hidden="true">🔍</span> Transparència i retiment de comptes
+<TopicHeader tema="transparencia" lang="ca" titulo="Transparència i retiment de comptes" />
 
 Una democràcia també es pot mesurar per com ret comptes: si les administracions publiquen el que
 han de publicar, si el Govern legisla per la via ordinària o per decret, com fa servir el dret de gràcia i com
@@ -107,56 +108,56 @@ SELECT * FROM ${liquidaciones} ORDER BY anio DESC LIMIT 1
 ## Subseccions
 
 <Grid cols=2>
-    <a href="/ca/transparencia/cuentas-municipales" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">🏛️</span>
+    <a href="/ca/transparencia/cuentas-municipales" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Retiment de comptes dels ajuntaments</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Quins ajuntaments no trameten a Hisenda la liquidació del pressupost, el Compte General o el període mitjà de pagament, on són i qui governava quan vencia el termini.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Mostra els ajuntaments →</span>
     </a>
-    <a href="/ca/transparencia/publicidad-activa" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">🪟</span>
+    <a href="/ca/transparencia/publicidad-activa" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Portals de transparència</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Quines administracions publiquen el que els obliga la llei segons les avaluacions oficials (Consell de Transparència i Comissionat de Canàries), i què falta per avaluar.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Mostra qui compleix →</span>
     </a>
-    <a href="/ca/transparencia/decretos-ley" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">📜</span>
+    <a href="/ca/transparencia/decretos-ley" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Decrets llei</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Quants reials decrets llei aprova cada Govern des de 1977, quina part de les normes amb rang de llei es fan per decret i quants en deroga el Congrés.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Mostra els decrets llei →</span>
     </a>
-    <a href="/ca/transparencia/indultos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">⚖️</span>
+    <a href="/ca/transparencia/indultos" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Indults</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Quants indults concedeix cada Govern segons el BOE, com han canviat amb el temps i com es compara cada president i cada partit.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Mostra els indults →</span>
     </a>
-    <a href="/ca/transparencia/presupuestos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">📅</span>
+    <a href="/ca/transparencia/presupuestos" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Pressupostos prorrogats</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Quins anys l'Estat va començar sense Pressupostos Generals aprovats, quants dies va durar la pròrroga i a quin Govern li tocava presentar-los.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Mostra els pressupostos →</span>
     </a>
-    <a href="/ca/transparencia/comparacion-internacional" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">🌍</span>
+    <a href="/ca/transparencia/comparacion-internacional" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Espanya davant d'altres països</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Índexs de percepció de la corrupció, governança, estat de dret i govern obert: on és Espanya respecte a la UE i l'OCDE i com ha canviat amb cada Govern.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Mostra la comparació →</span>
     </a>
-    <a href="/ca/transparencia/contratacion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">📑</span>
+    <a href="/ca/transparencia/contratacion" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Contractació pública</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Volum adjudicat, licitacions amb un únic ofertant, procediments negociats sense publicitat, pes de les pimes i repartiment per administració (OIReScon).</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Mostra la contractació →</span>
     </a>
-    <a href="/ca/transparencia/subvenciones" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">💶</span>
+    <a href="/ca/transparencia/subvenciones" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Subvencions públiques</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Quant es concedeix en concurrència competitiva enfront de concessió directa o nominativa i quines administracions concentren els fons (BDNS / IGAE).</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Mostra les subvencions →</span>
     </a>
-    <a href="/ca/transparencia/consejo-transparencia" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">📨</span>
+    <a href="/ca/transparencia/consejo-transparencia" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Reclamacions d'accés a la informació</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Quantes reclamacions per informació denegada resol el Consell de Transparència, en quantes dóna la raó al ciutadà i quins ministeris n'acumulen més.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Mostra les reclamacions →</span>

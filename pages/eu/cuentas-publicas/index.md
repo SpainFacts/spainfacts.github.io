@@ -3,10 +3,11 @@ description: "Espainiako administrazio publikoen diru-sarrerak, gastuak, defizit
 title: Kontu Publikoak · Espainiaren Urteko Txostena
 og:
   image: https://spainfacts.org/og-spainfacts.png
-i18n_origen: 6a6b81df44af
+i18n_origen: 23ca919a7d17
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import { formatNumber, formatCurrency, formatCompact } from '../../../../../../src/lib/utils.js';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import Comparativa from '../../../../../../src/lib/components/Comparativa.svelte';
@@ -20,7 +21,7 @@ i18n_origen: 6a6b81df44af
     const urtera = (y) => (y == null ? String() : `${y}${urteK(y) ? 'era' : 'ra'}`);
 </script>
 
-# Espainiako kontu publikoak: urteko txostena
+<TopicHeader tema="cuentas-publicas" lang="eu" titulo="Espainiako kontu publikoak: urteko txostena" />
 
 Enpresa baten urteko txostena bezala, baina administrazio publiko guztientzat (Estatua, autonomia-erkidegoak, udalak eta Gizarte Segurantza): *zenbat sartzen du Estatuak? zertan gastatzen da zergadunen dirua? zein da urteko defizita eta nola aldatzen da zor publikoa?*
 
@@ -217,33 +218,33 @@ Fluxu-diagrama honek erakusten du nondik datozen Administrazio Publikoen diru-sa
 
 <Grid cols=2>
     <div class="p-4 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
-        <h3 class="font-bold text-blue-900 dark:text-blue-300 mb-1"><span aria-hidden="true">📥</span> Diru-sarreretan sakondu nahi duzu?</h3>
+        <h3 class="font-bold text-blue-900 dark:text-blue-300 mb-1"><span aria-hidden="true"></span> Diru-sarreretan sakondu nahi duzu?</h3>
         <p class="text-xs text-blue-700 dark:text-blue-400 mb-2">Kontsultatu PFEZ, BEZ, Sozietateak, Kotizazioak eta tasa publikoen bidezko bilketa.</p>
-        <a href="/eu/cuentas-publicas/ingresos" class="text-xs font-bold text-blue-600 dark:text-blue-300 hover:underline">
+        <a href="/eu/cuentas-publicas/ingresos" class="sf-subtopic-card no-underline">
             Ikusi Diru-sarrera Publikoei buruzko txosten osoa →
         </a>
     </div>
 
     <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800">
-        <h3 class="font-bold text-purple-900 dark:text-purple-300 mb-1"><span aria-hidden="true">📤</span> Gastuen xehetasuna ikusi nahi duzu?</h3>
+        <h3 class="font-bold text-purple-900 dark:text-purple-300 mb-1"><span aria-hidden="true"></span> Gastuen xehetasuna ikusi nahi duzu?</h3>
         <p class="text-xs text-purple-700 dark:text-purple-400 mb-2">Jakin zenbat gastatzen duen Estatuak biztanleko Osasunean, Pentsioetan, Hezkuntzan eta Defentsan.</p>
-        <a href="/eu/cuentas-publicas/gastos" class="text-xs font-bold text-purple-600 dark:text-purple-300 hover:underline">
+        <a href="/eu/cuentas-publicas/gastos" class="sf-subtopic-card no-underline">
             Ikusi Gastuei eta Biztanleko Kostuari buruzko txosten osoa →
         </a>
     </div>
 
     <div class="p-4 rounded-lg bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800">
-        <h3 class="font-bold text-teal-900 dark:text-teal-300 mb-1"><span aria-hidden="true">🏛️</span> Zenbat enplegatu publiko daude?</h3>
+        <h3 class="font-bold text-teal-900 dark:text-teal-300 mb-1"><span aria-hidden="true"></span> Zenbat enplegatu publiko daude?</h3>
         <p class="text-xs text-teal-700 dark:text-teal-400 mb-2">Zenbat diren administrazio eta lurralde bakoitzean, nola aldatu diren, zenbat kobratzen duten sektore pribatuarekin alderatuta eta zenbat balio duten.</p>
-        <a href="/eu/cuentas-publicas/empleo-publico" class="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline">
+        <a href="/eu/cuentas-publicas/empleo-publico" class="sf-subtopic-card no-underline">
             Ikusi Enplegu Publikoari buruzko txostena →
         </a>
     </div>
 
     <div class="p-4 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
-        <h3 class="font-bold text-amber-900 dark:text-amber-300 mb-1"><span aria-hidden="true">👵</span> Zenbat balio dute pentsioek?</h3>
+        <h3 class="font-bold text-amber-900 dark:text-amber-300 mb-1"><span aria-hidden="true"></span> Zenbat balio dute pentsioek?</h3>
         <p class="text-xs text-amber-700 dark:text-amber-400 mb-2">Batez besteko pentsioa inflazioa kenduta, afiliatuak pentsioko, gastua BPGaren ehunekotan EBrekin alderatuta eta erkidegoen arteko aldeak.</p>
-        <a href="/eu/cuentas-publicas/pensiones" class="text-xs font-bold text-amber-700 dark:text-amber-300 hover:underline">
+        <a href="/eu/cuentas-publicas/pensiones" class="sf-subtopic-card no-underline">
             Ikusi Pentsioei buruzko txostena →
         </a>
     </div>

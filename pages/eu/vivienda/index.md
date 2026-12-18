@@ -3,10 +3,11 @@ title: Etxebizitza
 description: "Etxebizitzaren prezioa Espainian inflazioa kenduta, alokairua, salerosketak eta hipotekak 1.000 biztanleko, obra berria eta etxe batek zenbat urteko soldata balio duen, erkidego eta probintziaka."
 og:
   image: https://spainfacts.org/og-spainfacts.png
-i18n_origen: f97a78f90884
+i18n_origen: b0a4bf3c627d
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import MapaEspana from '../../../../../../src/lib/components/MapaEspana.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
@@ -101,7 +102,7 @@ FROM mother.vivienda_precio_tasado
 WHERE nivel = 'pais' AND euros_m2_real IS NOT NULL
 ```
 
-# 🏠 Etxebizitza
+<TopicHeader tema="vivienda" lang="eu" titulo="Etxebizitza" />
 
 Zenbat balio duen Espainian etxe bat erosteak edo alokatzeak, zenbat saltzen diren eta zenbat eraikitzen diren. Prezioak **inflazioa kenduta** erakusten dira ({urteko(precio.slice(-1)[0]?.anio_base)} eurotan) eta eragiketak **1.000 biztanleko**, urteak eta lurraldeak alderatu ahal izateko.
 
@@ -221,28 +222,28 @@ Metro koadroaren prezio erreala azken hiruhilekoan. Sakatu erkidego batean haren
 </DataTable>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/eu/vivienda/precios" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💶</span> Prezioak</p>
+    <a href="/eu/vivienda/precios" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Prezioak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Tasazio-balioa erkidego, probintzia eta udalerriaren arabera, eta INEren Etxebizitzaren Prezioen Indizea, berria eta bigarren eskukoa, inflazioa kenduta.</p>
     </a>
-    <a href="/eu/vivienda/alquiler" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔑</span> Alokairua</p>
+    <a href="/eu/vivienda/alquiler" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Alokairua</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Alokairu mediana erkidego, probintzia eta udalerriaren arabera, PFEZaren datuekin, eta zenbat etxebizitza alokatzen diren.</p>
     </a>
-    <a href="/eu/vivienda/compraventas" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">📝</span> Salerosketak eta hipotekak</p>
+    <a href="/eu/vivienda/compraventas" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Salerosketak eta hipotekak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Saldutako eta hipotekatutako etxebizitzak 1.000 biztanleko, obra berria bigarren eskukoaren aldean eta hipotekaren batez besteko zenbatekoa.</p>
     </a>
-    <a href="/eu/vivienda/construccion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏗️</span> Obra berria</p>
+    <a href="/eu/vivienda/construccion" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Obra berria</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Urtero hasten eta amaitzen diren etxebizitza libreak 1.000 biztanleko, 1991tik.</p>
     </a>
-    <a href="/eu/vivienda/esfuerzo" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Ahalegina</p>
+    <a href="/eu/vivienda/esfuerzo" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Ahalegina</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Etxebizitza batek zenbat urteko soldata balio duen eta soldataren zer zati joaten den alokairura, erkidegoka.</p>
     </a>
-    <a href="/eu/vivienda/vivienda-publica" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏘️</span> Alokairuko etxebizitza publikoa</p>
+    <a href="/eu/vivienda/vivienda-publica" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Alokairuko etxebizitza publikoa</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Alokairuko etxebizitza publikoak 1.000 biztanleko, erkidego, probintzia eta udalerriaren arabera, Herbehereekin, Austriarekin, Frantziarekin eta Europako batez bestekoarekin alderatuta, eta alderdika.</p>
     </a>
     <a href="/eu/vivienda/parque-y-tenencia" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">

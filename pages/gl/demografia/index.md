@@ -1,12 +1,13 @@
 ---
 title: Demografía
 description: "Poboación de España con datos oficiais do INE: crecemento, natalidade e fecundidade, avellentamento, repartición territorial, homes e mulleres e fogares, por comunidade e provincia."
-i18n_origen: 40f356804380
+i18n_origen: 680dbbbc2811
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
 </script>
@@ -43,7 +44,7 @@ LIMIT 1
 SELECT min(anio) AS anio FROM ${anual} WHERE anio > (SELECT max(anio) FROM ${anual} WHERE vegetativo_1000 >= 0)
 ```
 
-# 👪 Demografía
+<TopicHeader tema="demografia" lang="gl" titulo="Demografía" />
 
 Cantos somos, cantos nacen e morren, canto medra a poboación e por que, como avellenta e como se reparte polo territorio. Todas as cifras son oficiais do INE e danse por habitante ou en porcentaxe para poder comparar anos e territorios.
 
@@ -129,28 +130,28 @@ En {crecimiento_ultimo[0]?.anio} a poboación medrou {formatNumber(crecimiento_u
 ## Explora
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/gl/demografia/evolucion-poblacion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">📈</span> Evolución da poboación</p>
+    <a href="/gl/demografia/evolucion-poblacion" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Evolución da poboación</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Poboación desde 1971, crecemento anual por 1.000 habitantes e canto achegan nacementos, defuncións e migración en cada comunidade.</p>
     </a>
-    <a href="/gl/demografia/natalidad" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-pink-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">👶</span> Natalidade e fecundidade</p>
+    <a href="/gl/demografia/natalidad" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Natalidade e fecundidade</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Nacementos e defuncións por 1.000 habitantes, fillos por muller, idade das nais e nacementos de nai estranxeira, por comunidade e provincia.</p>
     </a>
-    <a href="/gl/demografia/estructura-edades" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-rose-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔺</span> Idades e avellentamento</p>
+    <a href="/gl/demografia/estructura-edades" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Idades e avellentamento</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Pirámides de poboación de España, cada comunidade e cada provincia; maiores de 65 e de 80 anos, dependencia e idade media.</p>
     </a>
-    <a href="/gl/demografia/distribucion-territorial" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-emerald-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🗺️</span> Repartición territorial</p>
+    <a href="/gl/demografia/distribucion-territorial" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Repartición territorial</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Que provincias gañan e perden poboación, o peso de cada comunidade e a porcentaxe de nados no estranxeiro en cada provincia.</p>
     </a>
-    <a href="/gl/demografia/poblacion-sexo" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-purple-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Homes e mulleres</p>
+    <a href="/gl/demografia/poblacion-sexo" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Homes e mulleres</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Homes por cada 100 mulleres segundo a idade, ao longo do tempo e en cada provincia.</p>
     </a>
-    <a href="/gl/demografia/hogares" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏠</span> Fogares</p>
+    <a href="/gl/demografia/hogares" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Fogares</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Tamaño medio do fogar e fogares dunha soa persoa, por comunidade e provincia.</p>
     </a>
     <a href="/gl/demografia/familias" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-pink-400 no-underline">

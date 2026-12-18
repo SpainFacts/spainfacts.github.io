@@ -1,12 +1,13 @@
 ---
 title: Mobility
 description: "Mobility in Spain: cars sold and on the road by engine type, the shift to electric cars, charging points, passengers on metro, bus and rail, and airport passengers."
-i18n_origen: e6e352b921bd
+i18n_origen: c8ee44bf91f7
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
 </script>
@@ -73,7 +74,7 @@ WHERE t.clave = 'total'
 ORDER BY t.mes
 ```
 
-# 🚦 Mobility
+<TopicHeader tema="movilidad" lang="en" titulo="Mobility" />
 
 How people get around in Spain: the cars being bought and the ones on the road, the progress of electric cars, where you can charge, how many passengers use public transport and how many pass through the airports.
 
@@ -121,36 +122,36 @@ How people get around in Spain: the cars being bought and the ones on the road, 
 </Grid>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose my-6">
-    <a href="/en/movilidad/coche-electrico" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚡</span> Electric cars</p>
+    <a href="/en/movilidad/coche-electrico" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Electric cars</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">New cars by engine type every month since 2015, electric share by province and CO2 emissions.</p>
     </a>
-    <a href="/en/movilidad/marcas-y-modelos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚗</span> Best-selling makes and models</p>
+    <a href="/en/movilidad/marcas-y-modelos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Best-selling makes and models</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Monthly ranking of cars, motorbikes, vans, trucks and buses by make, model and group, filterable by engine and by channel (private buyers or fleets).</p>
     </a>
-    <a href="/en/movilidad/parque" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white">🅿️ Vehicle fleet</p>
+    <a href="/en/movilidad/parque" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white">Vehicle fleet</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">The vehicles on the road today: engine, environmental label, age and most common models, by province and municipality.</p>
     </a>
-    <a href="/en/movilidad/camiones-y-autobuses" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚚</span> Trucks and buses</p>
+    <a href="/en/movilidad/camiones-y-autobuses" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Trucks and buses</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Registrations by engine type, the rise of the electric bus, best-selling groups and the age of those on the road.</p>
     </a>
-    <a href="/en/movilidad/flotas-e-impuestos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏝️</span> The fleet tax havens</p>
+    <a href="/en/movilidad/flotas-e-impuestos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> The fleet tax havens</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Villages of a few dozen residents with thousands of company cars: where fleets are registered to pay less vehicle tax.</p>
     </a>
-    <a href="/en/movilidad/recarga" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔌</span> Charging points</p>
+    <a href="/en/movilidad/recarga" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Charging points</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Map of public charging points by power and operator, and plug-in cars per point in each province.</p>
     </a>
-    <a href="/en/movilidad/transporte-publico" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚇</span> Public transport</p>
+    <a href="/en/movilidad/transporte-publico" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Public transport</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Metro, bus, Cercanías commuter rail, AVE high-speed rail and air passengers every month, and the metro in the seven cities that have one.</p>
     </a>
-    <a href="/en/movilidad/aeropuertos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">✈️</span> Airports</p>
+    <a href="/en/movilidad/aeropuertos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Airports</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Passengers, flights and cargo at every AENA airport since 2004, how much traffic is domestic or international, and how they compare with the big European airports.</p>
     </a>
 </div>
@@ -158,20 +159,20 @@ How people get around in Spain: the cars being bought and the ones on the road, 
 ## Infrastructure
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/en/movilidad/carreteras" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🛣️</span> Roads</p>
+    <a href="/en/movilidad/carreteras" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Roads</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Map of every road by who runs it (the State, the region or the provincial council), which ones are toll roads, how many vehicles use each section, and the comparison with Europe.</p>
     </a>
-    <a href="/en/movilidad/ferrocarril" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚆</span> Railway network</p>
+    <a href="/en/movilidad/ferrocarril" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Railway network</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Map of every railway line and of how many passenger trains run each day on every section and through every station, compared with Europe.</p>
     </a>
-    <a href="/en/movilidad/gasolineras" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⛽</span> Petrol stations and fuel</p>
+    <a href="/en/movilidad/gasolineras" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Petrol stations and fuel</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">The 11,500 petrol stations by brand and group, towns with none, the price of diesel and petrol since 2007 in real euros, and taxes compared with the EU.</p>
     </a>
-    <a href="/en/movilidad/oleoductos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🛢️</span> Oil and gas pipelines</p>
+    <a href="/en/movilidad/oleoductos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Oil and gas pipelines</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Exolum's oil pipeline network, how much fuel goes by pipe, ship or lorry, the gas pipelines and regasification plants, and where the gas comes from.</p>
     </a>
     <a href="/en/movilidad/seguridad-vial" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">

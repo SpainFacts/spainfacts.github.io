@@ -90,17 +90,9 @@ WHERE anios_salario IS NOT NULL
 ORDER BY anio, nombre
 ```
 
-<div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-    <a href="/analisis" class="text-blue-600 dark:text-blue-400 hover:underline no-underline">← Análisis en datos</a>
-    <span>·</span>
-    <span class="rounded-full bg-amber-100 dark:bg-amber-950/60 px-2.5 py-0.5 text-amber-800 dark:text-amber-300">Vivienda y Salarios</span>
-    <span>·</span>
-    <a href="/vivienda/esfuerzo" class="hover:underline text-gray-600 dark:text-gray-400 no-underline">Ver panel permanente de esfuerzo →</a>
-</div>
+# La brecha entre vivienda y salarios: cuántos años de sueldo cuesta comprar o alquilar
 
-# 🏠 La brecha entre vivienda y salarios: cuántos años de sueldo cuesta comprar o alquilar
-
-El debate sobre el acceso a la vivienda en España suele mezclarse con cifras nominales que no descuentan la inflación o con medias nacionales que ocultan diferencias enormes entre comunidades autónomas. Al cruzar el **valor tasado de un piso tipo de 90 m²** (Ministerio de Vivienda), el **alquiler mediano declarado en el IRPF** (SERPAVI) y el **salario bruto anual medio** de cada territorio (Encuesta Trimestral de Coste Laboral del INE), es posible medir exactamente cuánto esfuerzo salarial exige hoy tener casa frente a las dos últimas décadas.
+En {hitos[0]?.anio_ult}, una vivienda de 90 m² equivalía a **{formatNumber(hitos[0]?.anios_ult, 1)} años de salario bruto medio** en España. En {ccaa[0]?.comunidad}, la comunidad con mayor esfuerzo, eran **{formatNumber(ccaa[0]?.anios_salario, 1)} años**.
 
 <Grid cols=4>
     <KpiCard

@@ -1,7 +1,7 @@
 ---
 title: "La transformació elèctrica d'Espanya: del carbó a superar el 50 % renovable"
 description: "Com ha canviat el mix elèctric espanyol des del 2007 segons Red Eléctrica: el desplegament eòlic i solar, el tancament del carbó i l'enfonsament de les emissions de CO₂ per kWh."
-i18n_origen: db82420b35b1
+i18n_origen: c0dafac35e03
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -90,17 +90,9 @@ SELECT * FROM mother.internacional_ultimo
 WHERE indicador_id = 'electricidad_renovable'
 ```
 
-<div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-    <a href="/ca/analisis" class="text-blue-600 dark:text-blue-400 hover:underline no-underline">← Anàlisi en dades</a>
-    <span>·</span>
-    <span class="rounded-full bg-emerald-100 dark:bg-emerald-950/60 px-2.5 py-0.5 text-emerald-800 dark:text-emerald-300">Energia i Transició</span>
-    <span>·</span>
-    <a href="/ca/energia-clima/mix-electrico" class="hover:underline text-gray-600 dark:text-gray-400 no-underline">Veure panell permanent del mix elèctric →</a>
-</div>
+# La transformació elèctrica d'Espanya: del carbó a superar el 50 % renovable
 
-# ⚡ La transformació elèctrica d'Espanya: del carbó a superar el 50 % renovable
-
-En menys de dues dècades, el sistema elèctric espanyol ha viscut un dels canvis estructurals més ràpids d'Europa. Segons les sèries oficials de **Red Eléctrica de España (REE)** des del {hitos[0]?.anio_inicio}, la generació renovable ha passat del **{formatNumber(hitos[0]?.renov_inicio, 1)} %** al **{formatNumber(hitos[0]?.cuota_renovable_pct, 1)} %** el {hitos[0]?.anio}, mentre que el carbó —que aportava una quarta part de l'electricitat del país ({formatNumber(hitos[0]?.carbon_inicio, 1)} %)— s'ha tornat testimonial ({formatNumber(hitos[0]?.cuota_carbon_pct, 1)} %).
+La generació renovable va passar del **{formatNumber(hitos[0]?.renov_inicio, 1)} %** el {hitos[0]?.anio_inicio} al **{formatNumber(hitos[0]?.cuota_renovable_pct, 1)} %** el {hitos[0]?.anio}. En el mateix període, el carbó va passar del **{formatNumber(hitos[0]?.carbon_inicio, 1)} %** al **{formatNumber(hitos[0]?.cuota_carbon_pct, 1)} %**, segons Red Eléctrica.
 
 <Grid cols=4>
     <KpiCard

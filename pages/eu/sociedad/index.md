@@ -3,10 +3,11 @@ title: Gizartea
 description: "Kriminalitatea, osasuna, immigrazioa, errenta eta pobrezia, hezkuntza eta hauteskundeak Espainian, datu ofizialekin, biztanleko eta EBrekin alderatuta."
 og:
   image: https://spainfacts.org/og-spainfacts.png
-i18n_origen: b5a51b86957e
+i18n_origen: fd372efe8beb
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
     // Urteen atzizkiak (euskara): 2021ean, 2022an, 2011n · 2021eko, 2022ko · 2010etik, 2020tik
@@ -80,7 +81,7 @@ WHERE nivel = 'pais' AND tipo = '02'
 ORDER BY fecha
 ```
 
-# 👥 Gizartea
+<TopicHeader tema="sociedad" lang="eu" titulo="Gizartea" />
 
 Nola bizi garen Espainian: segurtasuna, osasuna, kanpotik datorren biztanleria, errenta, hezkuntza eta botoa, zifra ofizialekin eta ondo irakurtzeko behar den testuinguruarekin.
 
@@ -152,32 +153,32 @@ Nola bizi garen Espainian: segurtasuna, osasuna, kanpotik datorren biztanleria, 
 </Grid>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/eu/sociedad/criminalidad" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-red-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚨</span> Kriminalitatea</p>
+    <a href="/eu/sociedad/criminalidad" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Kriminalitatea</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Delitu ezagunak motaren, erkidegoaren, probintziaren eta udalerriaren arabera 2010etik, zibergaizkilekeria eta kondenatuak nazionalitatearen arabera, haien testuinguruarekin.</p>
     </a>
-    <a href="/eu/sociedad/salud" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🩺</span> Osasuna</p>
+    <a href="/eu/sociedad/salud" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Osasuna</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Bizi-itxaropena, heriotza-kausak eta gehiegizko hilkortasuna, eta osasun-sistema: itxaron-zerrendak, medikuak, oheak eta gastua.</p>
     </a>
-    <a href="/eu/sociedad/inmigracion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🌍</span> Immigrazioa</p>
+    <a href="/eu/sociedad/inmigracion" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Immigrazioa</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Atzerritar biztanleria erkidegoaren eta jatorriaren arabera, migrazio-saldoa, etorrera irregularrak, asiloa eta naturalizazioak.</p>
     </a>
-    <a href="/eu/sociedad/desigualdad" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💶</span> Errenta, pobrezia eta desberdintasuna</p>
+    <a href="/eu/sociedad/desigualdad" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Errenta, pobrezia eta desberdintasuna</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Etxeen errenta inflazioa kenduta, pobrezia-arriskua, AROPE, Gini eta S80/S20 erkidegoaren, adinaren eta udalerriaren arabera, eta EBrekiko konparazioa.</p>
     </a>
-    <a href="/eu/sociedad/educacion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-indigo-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🎓</span> Hezkuntza</p>
+    <a href="/eu/sociedad/educacion" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Hezkuntza</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Eskola-uzte goiztiarra, helduen ikasketa-maila, ez ikasten ez lanean ari diren gazteak, biztanleko eta ikasleko gastua, LH eta PISA, EBrekin alderatuta eta erkidegoka.</p>
     </a>
-    <a href="/eu/sociedad/publico-privado" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-orange-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏥</span> Publikoa eta pribatua</p>
+    <a href="/eu/sociedad/publico-privado" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Publikoa eta pribatua</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Osasun eta hezkuntza publikoen zein zati ematen den enpresa eta zentro pribatuen bidez: itunak, emakida-ospitaleak, aseguruak, itunpekoa, LH eta unibertsitate pribatuak.</p>
     </a>
-    <a href="/eu/sociedad/elecciones" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🗳️</span> Hauteskundeak</p>
+    <a href="/eu/sociedad/elecciones" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Hauteskundeak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Hauteskunde orokorrak 1977tik, europarrak eta udal-hauteskundeak: parte-hartzea, botoa alderdi eta blokearen arabera, zatiketa, eserlekuko botoak eta irabazlea probintzia eta udalerri bakoitzean.</p>
     </a>
     <a href="/eu/sociedad/justicia-y-prisiones" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">

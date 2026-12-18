@@ -1,19 +1,20 @@
 ---
 description: "Ingresos, gastos, déficit e débeda das administracións públicas españolas, por habitante, descontada a inflación e en porcentaxe do PIB."
 title: Contas Públicas · O Informe Anual de España
-i18n_origen: 6a6b81df44af
+i18n_origen: 23ca919a7d17
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import { formatNumber, formatCurrency, formatCompact } from '../../../../../../src/lib/utils.js';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import Comparativa from '../../../../../../src/lib/components/Comparativa.svelte';
     import SankeyPresupuesto from '../../../../../../src/lib/components/SankeyPresupuesto.svelte';
 </script>
 
-# Contas públicas de España: o informe anual
+<TopicHeader tema="cuentas-publicas" lang="gl" titulo="Contas públicas de España: o informe anual" />
 
 Como a memoria anual dunha empresa, pero para o conxunto das administracións públicas (Estado, comunidades autónomas, concellos e Seguridade Social): *canto ingresa o Estado? en que se gasta o diñeiro dos contribuíntes? cal é o déficit anual e como evoluciona a débeda pública?*
 
@@ -210,33 +211,33 @@ Este diagrama de fluxo amosa de onde proveñen os ingresos das administracións 
 
 <Grid cols=2>
     <div class="p-4 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
-        <h3 class="font-bold text-blue-900 dark:text-blue-300 mb-1"><span aria-hidden="true">📥</span> Queres afondar nos ingresos?</h3>
+        <h3 class="font-bold text-blue-900 dark:text-blue-300 mb-1"><span aria-hidden="true"></span> Queres afondar nos ingresos?</h3>
         <p class="text-xs text-blue-700 dark:text-blue-400 mb-2">Consulta a recadación por IRPF, IVE, Sociedades, cotizacións e taxas públicas.</p>
-        <a href="/gl/cuentas-publicas/ingresos" class="text-xs font-bold text-blue-600 dark:text-blue-300 hover:underline">
+        <a href="/gl/cuentas-publicas/ingresos" class="sf-subtopic-card no-underline">
             Ver o informe completo de ingresos públicos →
         </a>
     </div>
 
     <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800">
-        <h3 class="font-bold text-purple-900 dark:text-purple-300 mb-1"><span aria-hidden="true">📤</span> Queres ver o detalle dos gastos?</h3>
+        <h3 class="font-bold text-purple-900 dark:text-purple-300 mb-1"><span aria-hidden="true"></span> Queres ver o detalle dos gastos?</h3>
         <p class="text-xs text-purple-700 dark:text-purple-400 mb-2">Descobre canto gasta o Estado por habitante en sanidade, pensións, educación e defensa.</p>
-        <a href="/gl/cuentas-publicas/gastos" class="text-xs font-bold text-purple-600 dark:text-purple-300 hover:underline">
+        <a href="/gl/cuentas-publicas/gastos" class="sf-subtopic-card no-underline">
             Ver o informe completo de gastos e custo por habitante →
         </a>
     </div>
 
     <div class="p-4 rounded-lg bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800">
-        <h3 class="font-bold text-teal-900 dark:text-teal-300 mb-1"><span aria-hidden="true">🏛️</span> Cantos empregados públicos hai?</h3>
+        <h3 class="font-bold text-teal-900 dark:text-teal-300 mb-1"><span aria-hidden="true"></span> Cantos empregados públicos hai?</h3>
         <p class="text-xs text-teal-700 dark:text-teal-400 mb-2">Cantos son en cada administración e territorio, como evolucionaron, canto cobran fronte ao sector privado e canto custan.</p>
-        <a href="/gl/cuentas-publicas/empleo-publico" class="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline">
+        <a href="/gl/cuentas-publicas/empleo-publico" class="sf-subtopic-card no-underline">
             Ver o informe de emprego público →
         </a>
     </div>
 
     <div class="p-4 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
-        <h3 class="font-bold text-amber-900 dark:text-amber-300 mb-1"><span aria-hidden="true">👵</span> Canto custan as pensións?</h3>
+        <h3 class="font-bold text-amber-900 dark:text-amber-300 mb-1"><span aria-hidden="true"></span> Canto custan as pensións?</h3>
         <p class="text-xs text-amber-700 dark:text-amber-400 mb-2">Pensión media descontada a inflación, afiliados por pensión, gasto en % do PIB fronte á UE e diferenzas entre comunidades.</p>
-        <a href="/gl/cuentas-publicas/pensiones" class="text-xs font-bold text-amber-700 dark:text-amber-300 hover:underline">
+        <a href="/gl/cuentas-publicas/pensiones" class="sf-subtopic-card no-underline">
             Ver o informe de pensións →
         </a>
     </div>

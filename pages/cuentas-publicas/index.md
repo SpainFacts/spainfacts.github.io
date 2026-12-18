@@ -6,35 +6,14 @@ og:
 ---
 
 <script>
+    import TopicHeader from '../../../../../src/lib/components/TopicHeader.svelte';
     import { formatNumber, formatCurrency, formatCompact } from '../../../../../src/lib/utils.js';
     import KpiCard from '../../../../../src/lib/components/KpiCard.svelte';
     import Comparativa from '../../../../../src/lib/components/Comparativa.svelte';
     import SankeyPresupuesto from '../../../../../src/lib/components/SankeyPresupuesto.svelte';
 </script>
 
-<div class="sf-topic-banner not-prose">
-    <div class="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-        <a href="/" class="hover:underline text-slate-500 dark:text-slate-400 no-underline">Inicio</a>
-        <span>/</span>
-        <span class="font-semibold" style="color: var(--sf-topic-color)">Cuentas públicas</span>
-    </div>
-    <div class="flex items-start gap-3.5">
-        <div class="sf-icon-box mt-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
-        </div>
-        <div>
-            <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white m-0">Cuentas públicas de España: el informe anual</h1>
-            <p class="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed m-0">
-                Como la memoria anual de una empresa, pero para el conjunto de las administraciones públicas (Estado, comunidades autónomas, ayuntamientos y Seguridad Social): <em>¿cuánto ingresa el Estado? ¿en qué se gasta el dinero de los contribuyentes? ¿cuál es el déficit anual y cómo evoluciona la deuda pública?</em>
-            </p>
-        </div>
-    </div>
-    <div class="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">Por habitante</span>
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">Euros constantes y % PIB</span>
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">IGAE · Banco de España · Eurostat</span>
-    </div>
-</div>
+<TopicHeader tema="cuentas-publicas" lang="es" titulo="Cuentas públicas de España: el informe anual" />
 
 ```sql base_deflactor
 -- Año cuyos euros se usan como referencia (último año completo con IPC)

@@ -3,10 +3,11 @@ title: Habitatge
 description: "Preu de l'habitatge a Espanya descomptada la inflació, lloguer, compravendes i hipoteques per 1.000 habitants, obra nova i quants anys de salari costa una casa, per comunitat i província."
 og:
   image: https://spainfacts.org/og-spainfacts.png
-i18n_origen: f97a78f90884
+i18n_origen: b0a4bf3c627d
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import MapaEspana from '../../../../../../src/lib/components/MapaEspana.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
@@ -94,7 +95,7 @@ FROM mother.vivienda_precio_tasado
 WHERE nivel = 'pais' AND euros_m2_real IS NOT NULL
 ```
 
-# 🏠 Habitatge
+<TopicHeader tema="vivienda" lang="ca" titulo="Habitatge" />
 
 Quant costa comprar o llogar una casa a Espanya, quantes se'n venen i quantes se'n construeixen. Els preus es mostren **descomptada la inflació** (en euros de {precio.slice(-1)[0]?.anio_base}) i les operacions **per cada 1.000 habitants**, per poder comparar anys i territoris.
 
@@ -214,28 +215,28 @@ Preu real del metre quadrat en l'últim trimestre. Fes clic en una comunitat per
 </DataTable>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/ca/vivienda/precios" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💶</span> Preus</p>
+    <a href="/ca/vivienda/precios" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Preus</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Valor taxat per comunitat, província i municipi i l'Índex de Preus d'Habitatge de l'INE, nou i de segona mà, descomptada la inflació.</p>
     </a>
-    <a href="/ca/vivienda/alquiler" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔑</span> Lloguer</p>
+    <a href="/ca/vivienda/alquiler" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Lloguer</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Lloguer medià per comunitat, província i municipi amb les dades de l'IRPF, i quants habitatges es lloguen.</p>
     </a>
-    <a href="/ca/vivienda/compraventas" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">📝</span> Compravendes i hipoteques</p>
+    <a href="/ca/vivienda/compraventas" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Compravendes i hipoteques</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Habitatges venuts i hipotecats per 1.000 habitants, obra nova davant de segona mà i import mitjà de la hipoteca.</p>
     </a>
-    <a href="/ca/vivienda/construccion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏗️</span> Obra nova</p>
+    <a href="/ca/vivienda/construccion" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Obra nova</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Habitatges lliures que es comencen i s'acaben cada any per 1.000 habitants, des del 1991.</p>
     </a>
-    <a href="/ca/vivienda/esfuerzo" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Esforç</p>
+    <a href="/ca/vivienda/esfuerzo" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Esforç</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Quants anys de salari costa un habitatge i quina part del sou se'n va en el lloguer, per comunitat.</p>
     </a>
-    <a href="/ca/vivienda/vivienda-publica" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏘️</span> Habitatge públic de lloguer</p>
+    <a href="/ca/vivienda/vivienda-publica" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Habitatge públic de lloguer</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Habitatges públics de lloguer per 1.000 habitants per comunitat, província i municipi, davant dels Països Baixos, Àustria, França i la mitjana europea, i per partit.</p>
     </a>
     <a href="/ca/vivienda/parque-y-tenencia" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">

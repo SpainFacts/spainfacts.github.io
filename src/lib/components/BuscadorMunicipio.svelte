@@ -114,7 +114,7 @@
 <svelte:head>{@html scriptPrevio}</svelte:head>
 
 <div class="buscador-municipio not-prose relative max-w-xl my-4">
-    <label for="buscador-municipio" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">{t('buscador.label', lang)}</label>
+    <label for="buscador-municipio" class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">{t('buscador.municipio', lang)}</label>
     <input
         id="buscador-municipio"
         type="search"

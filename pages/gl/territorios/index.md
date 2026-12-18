@@ -1,12 +1,13 @@
 ---
 title: Territorios
 description: "España por comunidades autónomas e provincias: poboación, contas públicas e débeda de cada administración."
-i18n_origen: 469da43c634a
+i18n_origen: 9c37920410c9
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import MapaEspana from '../../../../../../src/lib/components/MapaEspana.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
@@ -55,7 +56,7 @@ SELECT max(anio_base) AS anio_base FROM mother.deflactor
 SELECT max(anio) AS anio FROM mother.ccaa_cuentas_resumen WHERE cod_ccaa <= '17'
 ```
 
-# 🗺️ España, territorio a territorio
+<TopicHeader tema="territorios" lang="gl" titulo="España, territorio a territorio" />
 
 España é un Estado descentralizado: as **comunidades autónomas** xestionan a sanidade, a educación e boa parte dos servizos sociais, e os **concellos** e as **deputacións** ocúpanse dos servizos de proximidade. Escolle unha comunidade no mapa para ver a súa poboación, as súas contas e a súa débeda, e baixa desde aí a cada provincia.
 
@@ -83,8 +84,8 @@ España é un Estado descentralizado: as **comunidades autónomas** xestionan a 
 </Grid>
 
 <div class="not-prose my-4 flex flex-wrap gap-2">
-    <a href="/gl/territorios/municipios" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-sm font-semibold text-white no-underline">🔎 Busca o teu municipio: poboación, contas do concello e quen goberna</a>
-    <a href="/gl/territorios/suelos" class="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white no-underline" style="background:#92400e">🟫 Solos agrarios: arxilosos, francos ou areosos, pH e materia orgánica</a>
+    <a href="/gl/territorios/municipios" class="sf-subtopic-card no-underline">Busca o teu municipio: poboación, contas do concello e quen goberna</a>
+    <a href="/gl/territorios/suelos" class="sf-subtopic-card no-underline" style="background:#92400e">Solos agrarios: arxilosos, francos ou areosos, pH e materia orgánica</a>
 </div>
 
 ## Mapa de comunidades autónomas

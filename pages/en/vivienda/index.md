@@ -1,12 +1,13 @@
 ---
 title: Housing
 description: "House prices in Spain adjusted for inflation, rents, sales and mortgages per 1,000 inhabitants, new builds and how many years of salary a home costs, by region and province."
-i18n_origen: f97a78f90884
+i18n_origen: b0a4bf3c627d
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import MapaEspana from '../../../../../../src/lib/components/MapaEspana.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
@@ -94,7 +95,7 @@ FROM mother.vivienda_precio_tasado
 WHERE nivel = 'pais' AND euros_m2_real IS NOT NULL
 ```
 
-# 🏠 Housing
+<TopicHeader tema="vivienda" lang="en" titulo="Housing" />
 
 How much it costs to buy or rent a home in Spain, how many are sold and how many are built. Prices are shown **adjusted for inflation** (in {precio.slice(-1)[0]?.anio_base} euros) and transactions **per 1,000 inhabitants**, so that years and areas can be compared.
 
@@ -214,28 +215,28 @@ Real price per square metre in the latest quarter. Click on a region to see its 
 </DataTable>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/en/vivienda/precios" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💶</span> Prices</p>
+    <a href="/en/vivienda/precios" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Prices</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Appraised value by region, province and municipality and the INE House Price Index, new and second-hand, adjusted for inflation.</p>
     </a>
-    <a href="/en/vivienda/alquiler" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔑</span> Rent</p>
+    <a href="/en/vivienda/alquiler" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Rent</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Median rent by region, province and municipality from income tax data, and how many homes are rented out.</p>
     </a>
-    <a href="/en/vivienda/compraventas" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">📝</span> Sales and mortgages</p>
+    <a href="/en/vivienda/compraventas" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Sales and mortgages</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Homes sold and mortgaged per 1,000 inhabitants, new builds versus second-hand and average mortgage amount.</p>
     </a>
-    <a href="/en/vivienda/construccion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏗️</span> New builds</p>
+    <a href="/en/vivienda/construccion" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> New builds</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Open-market homes started and completed each year per 1,000 inhabitants, since 1991.</p>
     </a>
-    <a href="/en/vivienda/esfuerzo" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Affordability</p>
+    <a href="/en/vivienda/esfuerzo" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Affordability</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">How many years of salary a home costs and what share of pay goes on rent, by region.</p>
     </a>
-    <a href="/en/vivienda/vivienda-publica" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏘️</span> Public rental housing</p>
+    <a href="/en/vivienda/vivienda-publica" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Public rental housing</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Public rental homes per 1,000 inhabitants by region, province and municipality, compared with the Netherlands, Austria, France and the European average, and by party.</p>
     </a>
     <a href="/en/vivienda/parque-y-tenencia" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">

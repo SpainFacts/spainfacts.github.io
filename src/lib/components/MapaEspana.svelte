@@ -306,6 +306,7 @@
         posicionar(ev);
     }
     $: filaActiva = puntoActivo !== null ? filas[puntoActivo] : activo !== null ? porId.get(activo) : null;
+    $: primeraForma = new Map((dibujo ? [...dibujo.formas, ...dibujo.recuadros.flatMap(r=>r.formas)] : []).slice().reverse().map(f=>[f.id,f]));
     $: formasActivas = activo !== null && dibujo ? [...dibujo.formas, ...dibujo.recuadros.flatMap((r) => r.formas)].filter((f) => f.id === activo) : [];
     // valor bajo el ratón, marcado en la leyenda
     $: marca = !categorico && filaActiva && value && r_ok(Number(filaActiva[value])) ? Number(filaActiva[value]) : null;
@@ -342,7 +343,8 @@
                         stroke-width="0.6"
                         style={link && porId.get(f.id)?.[link] ? 'cursor:pointer' : ''}
                         role="button"
-                        tabindex="0"
+                        tabindex={primeraForma.get(f.id) === f ? 0 : -1}
+                        aria-hidden={primeraForma.get(f.id) !== f}
                         aria-label={etiquetaFila(porId.get(f.id), f.id)}
                         aria-pressed={activo === f.id}
                         on:mousemove={(e) => mover(e, f.id)}
@@ -363,7 +365,8 @@
                             stroke-width="0.6"
                             style={link && porId.get(f.id)?.[link] ? 'cursor:pointer' : ''}
                             role="button"
-                            tabindex="0"
+                            tabindex={primeraForma.get(f.id) === f ? 0 : -1}
+                            aria-hidden={primeraForma.get(f.id) !== f}
                             aria-label={etiquetaFila(porId.get(f.id), f.id)}
                             aria-pressed={activo === f.id}
                             on:mousemove={(e) => mover(e, f.id)}

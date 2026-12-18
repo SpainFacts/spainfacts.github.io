@@ -1,12 +1,13 @@
 ---
 title: Regions
 description: "Spain by autonomous community and province: population, public accounts and debt of each administration."
-i18n_origen: 469da43c634a
+i18n_origen: 9c37920410c9
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import MapaEspana from '../../../../../../src/lib/components/MapaEspana.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
@@ -55,7 +56,7 @@ SELECT max(anio_base) AS anio_base FROM mother.deflactor
 SELECT max(anio) AS anio FROM mother.ccaa_cuentas_resumen WHERE cod_ccaa <= '17'
 ```
 
-# 🗺️ Spain, region by region
+<TopicHeader tema="territorios" lang="en" titulo="Spain, region by region" />
 
 Spain is a decentralised state: the **autonomous communities** run healthcare, education and much of social services, while **town councils** and **provincial councils** (diputaciones) handle local services. Choose a community on the map to see its population, accounts and debt, and drill down from there to each province.
 
@@ -83,8 +84,8 @@ Spain is a decentralised state: the **autonomous communities** run healthcare, e
 </Grid>
 
 <div class="not-prose my-4 flex flex-wrap gap-2">
-    <a href="/en/territorios/municipios" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-sm font-semibold text-white no-underline">🔎 Find your municipality: population, council accounts and who governs</a>
-    <a href="/en/territorios/suelos" class="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white no-underline" style="background:#92400e">🟫 Agricultural soils: clay, loam or sandy, pH and organic matter</a>
+    <a href="/en/territorios/municipios" class="sf-subtopic-card no-underline">Find your municipality: population, council accounts and who governs</a>
+    <a href="/en/territorios/suelos" class="sf-subtopic-card no-underline" style="background:#92400e">Agricultural soils: clay, loam or sandy, pH and organic matter</a>
 </div>
 
 ## Map of autonomous communities

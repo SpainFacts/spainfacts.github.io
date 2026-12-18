@@ -1,6 +1,9 @@
 <script>
+    import { browser } from "$app/environment";
     import { page } from "$app/stores";
     import { IDIOMAS, idiomaDeRuta, rutaEnIdioma, enlace, t } from "../i18n.js";
+    import { VIDA_PAGINAS } from "../vida-paginas.js";
+    import { etiquetasNavegacion } from "../navegacion.js";
 
     $: lang = idiomaDeRuta($page.url.pathname);
 
@@ -18,6 +21,7 @@
     ];
 
     const enlacesExploracion = [
+        { href: "/comparar", texto: etiquetasNavegacion.comparar },
         { href: "/varios/ciudades", texto: { es: "Ciudades de España y Europa", en: "Spanish & European cities", ca: "Ciutats d’Espanya i d’Europa", gl: "Cidades de España e de Europa", eu: "Espainiako eta Europako hiriak" } },
         { href: "/varios/espana-en-el-mundo", texto: { es: "España en el mundo", en: "Spain in the world", ca: "Espanya al món", gl: "España no mundo", eu: "Espainia munduan" } },
         { href: "/varios/espana-en-europa", texto: { es: "España en Europa", en: "Spain in Europe", ca: "Espanya a Europa", gl: "España en Europa", eu: "Espainia Europan" } },
@@ -72,7 +76,7 @@
                 {#each Object.entries(IDIOMAS) as [cod, info]}
                     <!-- data-sveltekit-reload: cada idioma es una app de SvelteKit aparte (tools/build-idioma.mjs) -->
                     <a
-                        href={rutaEnIdioma($page.url.pathname, cod)}
+                        href={rutaEnIdioma($page.url.pathname, cod) + (browser ? $page.url.search + $page.url.hash : '')}
                         data-sveltekit-reload
                         class="rounded-md px-2.5 py-1 text-xs font-semibold no-underline transition-colors {cod === lang
                             ? 'bg-blue-600 text-white shadow-sm'
@@ -186,6 +190,21 @@
                 </ul>
             </div>
         </div>
+
+        <section class="mt-10 border-t border-[var(--sf-border)] pt-6">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white">
+                {etiquetasNavegacion.herramientas[lang]}
+            </h2>
+            <ul class="mt-3 grid list-none grid-cols-1 gap-x-6 gap-y-2 p-0 text-sm sm:grid-cols-2 lg:grid-cols-4">
+                {#each VIDA_PAGINAS.filter(p => p.href !== "/comparar") as item}
+                    <li>
+                        <a href={enlace(item.href, lang)} class="text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 no-underline">
+                            {item.titulo[lang] ?? item.titulo.es}
+                        </a>
+                    </li>
+                {/each}
+            </ul>
+        </section>
 
         <div class="mt-12 border-t border-gray-200 pt-6 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <p>{t("footer.licencia", lang)}</p>

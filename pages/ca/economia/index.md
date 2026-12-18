@@ -1,12 +1,13 @@
 ---
 title: Economia
 description: "PIB per habitant, creixement, comerç exterior, sectors, ocupació, salaris, atur i inflació a Espanya, descomptada la inflació i en proporció a la població."
-i18n_origen: 21e2042a9bd3
+i18n_origen: 62129ff141da
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import { formatNumber } from '../../../../../../src/lib/utils.js';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
 </script>
@@ -72,7 +73,7 @@ WHERE s.anio = (SELECT max(anio) FROM mother.economia_sectores)
 ORDER BY crecimiento DESC
 ```
 
-# 📊 Economia
+<TopicHeader tema="economia" lang="ca" titulo="Economia" />
 
 Com evoluciona l'economia espanyola. Seguint el criteri de tot el web, el que depèn de la mida del país es mostra **per habitant** i el que es mesura en euros, **descomptada la inflació** (en euros del {pib_trim[0]?.anio_base}).
 
@@ -226,36 +227,36 @@ Salari mitjà mensual brut descomptada la inflació. [Creixement, sectors i deci
 </Grid>
 
 <Grid cols=3>
-    <a href="/ca/economia/comercio-exterior" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🚢</span> Comerç exterior</div>
+    <a href="/ca/economia/comercio-exterior" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Comerç exterior</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Exportacions, importacions i saldo exterior sobre el PIB</div>
     </a>
-    <a href="/ca/economia/paro" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">👷</span> Atur</div>
+    <a href="/ca/economia/paro" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Atur</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Sèrie històrica de l'EPA</div>
     </a>
-    <a href="/ca/economia/ipc" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🛒</span> Inflació</div>
+    <a href="/ca/economia/ipc" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Inflació</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Índex de preus de consum i preu de l'energia</div>
     </a>
-    <a href="/ca/economia/turismo" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏖️</span> Turisme</div>
+    <a href="/ca/economia/turismo" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Turisme</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Turistes per habitant, la seva despesa real i en % del PIB, hotels i habitatges turístics</div>
     </a>
-    <a href="/ca/economia/empresas" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏢</span> Empreses, emprenedoria i R+D</div>
+    <a href="/ca/economia/empresas" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Empreses, emprenedoria i R+D</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Empreses per habitant i mida, societats creades i dissoltes, concursos, autònoms i despesa en R+D davant d'Europa</div>
     </a>
-    <a href="/ca/economia/sector-primario" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🌾</span> Agricultura, ramaderia i pesca</div>
+    <a href="/ca/economia/sector-primario" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Agricultura, ramaderia i pesca</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">L'horta d'Europa: oli, cítrics, fruites i hortalisses, porcí, vi i pesca, i el lloc d'Espanya a la UE</div>
     </a>
-    <a href="/ca/economia/industria" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏭</span> Indústria</div>
+    <a href="/ca/economia/industria" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Indústria</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Cotxes, rajoles, alimentació, tren i aerogeneradors: on destaca Espanya i quanta indústria té davant la UE</div>
     </a>
-    <a href="/ca/economia/construccion" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏗️</span> Construcció</div>
+    <a href="/ca/economia/construccion" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Construcció</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">La bombolla del 2007, l'enfonsament i la recuperació: ocupació, obra pública licitada, habitatges visats i ciment davant la UE</div>
     </a>
     <a href="/ca/economia/afiliacion-y-contratos" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">

@@ -1,0 +1,30 @@
+version: 2
+models:
+  - name: comparador_territorios
+    description: "Indicadores territoriales en formato largo: filtrar nivel e indicador y buscar el último periodo común de los territorios. Renta en euros constantes; vivienda en años de salario bruto para 90 m²; turismo en noches hoteleras por habitante de años completos. No sumar indicadores ni formar un ranking global."
+    columns:
+      - name: nivel
+        tests:
+          - accepted_values:
+              values: [ccaa, provincia]
+      - name: cod
+        tests: [not_null]
+      - name: periodo
+        tests: [not_null]
+      - name: valor
+        tests: [not_null]
+  - name: vida_observaciones
+    description: "Gasto medio por hogar por CCAA y grupo (EPF, euros corrientes); transiciones EPA (personas, ambos sexos); proyecciones de hogares por tamaño; uso de Internet de 16–74 años (%). Filtrar tema, territorio y categoría. No sumar totales ni mezclar unidades."
+    columns:
+      - name: cod_serie
+        tests: [not_null]
+      - name: periodo
+        tests: [not_null]
+      - name: valor
+        tests: [not_null]
+      - name: url_fuente
+        tests: [not_null]
+      - name: tema
+        tests:
+          - accepted_values:
+              values: [epf, flujos, hogares, digital]

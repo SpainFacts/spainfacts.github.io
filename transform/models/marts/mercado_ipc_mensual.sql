@@ -1,5 +1,5 @@
--- IPC de España, una fila por mes desde 2002 (INE, IPC base 2025, tabla 76130
--- de grupos especiales):
+-- IPC de España, una fila por mes desde 2002: general canónico (INE 76125)
+-- y grupos especiales (INE 76130), unidos por el mes observado.
 --   indice / var_anual / var_mensual: índice general;
 --   subyacente: general sin alimentos no elaborados ni productos energéticos;
 --   energia: productos energéticos (electricidad, gas, carburantes...);
@@ -37,11 +37,19 @@ ancho as (
     group by 1
 ),
 
+canonico as (
+    select g.mes, g.indice, g.var_anual, g.var_mensual,
+        e.subyacente, e.energia, e.alimentos_sin_elaborar,
+        e.alimentos_elaborados, e.bienes_industriales, e.servicios
+    from {{ ref('stg_ipc_general') }} g
+    left join ancho e using (mes)
+),
+
 medias as (
     select
         avg(indice) filter (where year(mes) = 2008) as m2008,
         avg(indice) filter (where year(mes) = 2019) as m2019
-    from ancho
+    from canonico
 )
 
 select
@@ -59,6 +67,6 @@ select
     100 * a.indice / m.m2008 as indice_2008,
     100 * a.indice / m.m2019 as indice_2019,
     100 * (1 - m.m2019 / a.indice) as perdida_poder_compra_2019
-from ancho a
+from canonico a
 cross join medias m
 where a.indice is not null

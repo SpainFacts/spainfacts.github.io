@@ -1,12 +1,13 @@
 ---
 title: Medios de comunicación
 description: "Medios de comunicación en España en datos: canto diñeiro público reciben as radiotelevisións públicas e os medios privados en publicidade institucional e subvencións, por habitante, por comunidade e por partido."
-i18n_origen: 04e7dfd80d80
+i18n_origen: ae7fe75ef60a
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
 </script>
@@ -34,7 +35,7 @@ GROUP BY s.anio
 ORDER BY s.anio
 ```
 
-# <span aria-hidden="true">📰</span> Medios de comunicación
+<TopicHeader tema="medios" lang="gl" titulo="Medios de comunicación" />
 
 Que relación económica teñen as administracións cos medios de comunicación: canto custan as radiotelevisións públicas, canto se gasta en publicidade institucional e en que grupos, e que medios privados reciben subvencións. Sempre por habitante e descontada a inflación.
 
@@ -77,24 +78,24 @@ Que relación económica teñen as administracións cos medios de comunicación:
 </div>
 
 <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-    <a href="/gl/medios/dinero-publico" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💶</span> Diñeiro público nos medios</p>
+    <a href="/gl/medios/dinero-publico" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Diñeiro público nos medios</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">RTVE e as televisións autonómicas por comunidade e custo por punto de audiencia, publicidade institucional e comercial do Estado por Goberno e por grupo mediático, e subvencións a medios privados cos seus beneficiarios.</p>
     </a>
-    <a href="/gl/medios/buscador" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔎</span> Quen recibe que</p>
+    <a href="/gl/medios/buscador" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Quen recibe que</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Busca un medio e mira canto diñeiro público recibiu, de que administracións e por que: publicidade, contratos e subvencións, pagamento a pagamento.</p>
     </a>
-    <a href="/gl/medios/confianza" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🤝</span> Confianza e consumo de noticias</p>
+    <a href="/gl/medios/confianza" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Confianza e consumo de noticias</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Canto confían os españois nas noticias e en cada medio, como se informan, cantos pagan por noticias e cantos as evitan, fronte ao resto da UE.</p>
     </a>
-    <a href="/gl/medios/libertad-pluralismo" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🗽</span> Liberdade de prensa e pluralismo</p>
+    <a href="/gl/medios/libertad-pluralismo" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Liberdade de prensa e pluralismo</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">A posición de España na clasificación de Reporteiros Sen Fronteiras, os riscos para o pluralismo e as alertas sobre xornalistas do Consello de Europa.</p>
     </a>
-    <a href="/gl/medios/sector" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">📉</span> O negocio dos medios</p>
+    <a href="/gl/medios/sector" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> O negocio dos medios</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Canto se le, se ve e se escoita, canto se inviste en publicidade e en que soporte, canta xente traballa nos medios e canto pesa o diñeiro público.</p>
     </a>
 </div>

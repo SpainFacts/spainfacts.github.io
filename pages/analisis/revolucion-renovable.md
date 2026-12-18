@@ -89,17 +89,9 @@ SELECT * FROM mother.internacional_ultimo
 WHERE indicador_id = 'electricidad_renovable'
 ```
 
-<div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-    <a href="/analisis" class="text-blue-600 dark:text-blue-400 hover:underline no-underline">← Análisis en datos</a>
-    <span>·</span>
-    <span class="rounded-full bg-emerald-100 dark:bg-emerald-950/60 px-2.5 py-0.5 text-emerald-800 dark:text-emerald-300">Energía y Transición</span>
-    <span>·</span>
-    <a href="/energia-clima/mix-electrico" class="hover:underline text-gray-600 dark:text-gray-400 no-underline">Ver panel permanente del mix eléctrico →</a>
-</div>
+# La transformación eléctrica de España: del carbón a superar el 50 % renovable
 
-# ⚡ La transformación eléctrica de España: del carbón a superar el 50 % renovable
-
-En menos de dos décadas, el sistema eléctrico español ha vivido uno de los cambios estructurales más rápidos de Europa. Según las series oficiales de **Red Eléctrica de España (REE)** desde {hitos[0]?.anio_inicio}, la generación renovable ha pasado del **{formatNumber(hitos[0]?.renov_inicio, 1)} %** al **{formatNumber(hitos[0]?.cuota_renovable_pct, 1)} %** en {hitos[0]?.anio}, mientras que el carbón —que aportaba una cuarta parte de la electricidad del país ({formatNumber(hitos[0]?.carbon_inicio, 1)} %)— se ha vuelto testimonial ({formatNumber(hitos[0]?.cuota_carbon_pct, 1)} %).
+La generación renovable pasó del **{formatNumber(hitos[0]?.renov_inicio, 1)} %** en {hitos[0]?.anio_inicio} al **{formatNumber(hitos[0]?.cuota_renovable_pct, 1)} %** en {hitos[0]?.anio}. En ese periodo, la cuota del carbón pasó del **{formatNumber(hitos[0]?.carbon_inicio, 1)} %** al **{formatNumber(hitos[0]?.cuota_carbon_pct, 1)} %**, según Red Eléctrica.
 
 <Grid cols=4>
     <KpiCard

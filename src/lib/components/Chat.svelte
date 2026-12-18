@@ -19,6 +19,7 @@
     import { DECISOR_PROPIO_DISPONIBLE } from "../chat/locales.js";
     import { markdownSeguro } from "../chat/markdown.js";
     import ChatGrafico from "./ChatGrafico.svelte";
+    import RespuestasRapidas from './RespuestasRapidas.svelte';
 
     $: lang = idiomaDeRuta($page.url.pathname);
 
@@ -393,6 +394,7 @@
         <p class="rounded-md border border-red-300 bg-red-50 dark:bg-red-950/40 dark:border-red-800 px-3 py-2 text-sm">{t("chat.catalogoError", lang)} ({errorCatalogo})</p>
     {/if}
 
+    <RespuestasRapidas />
     <!-- Conversación -->
     <div bind:this={lista} class="space-y-3 max-h-[70vh] overflow-y-auto overflow-x-hidden" aria-live="polite">
         {#if !mensajes.length}

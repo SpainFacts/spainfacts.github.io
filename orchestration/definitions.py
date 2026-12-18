@@ -24,6 +24,7 @@ from dagster import (
     define_asset_job,
 )
 from dagster_dbt import DagsterDbtTranslator, DbtCliResource, DbtProject, dbt_assets
+from ingestion.vida import vida
 from dagster_dlt import DagsterDltResource, dlt_assets
 
 from ingestion.aemet import aemet
@@ -144,6 +145,11 @@ def _pipeline_motherduck(nombre: str) -> dlt.Pipeline:
 
 @dlt_assets(dlt_source=ine(), dlt_pipeline=_pipeline_motherduck("ine"), name="ine", group_name="ingesta")
 def ine_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
+    yield from dlt_resource.run(context=context)
+
+
+@dlt_assets(dlt_source=vida(), dlt_pipeline=_pipeline_motherduck("vida"), name="vida", group_name="ingesta")
+def vida_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
     yield from dlt_resource.run(context=context)
 
 
@@ -313,7 +319,7 @@ def migracion_assets(context: AssetExecutionContext, dlt_resource: DagsterDltRes
 
 # Paro, IPC y precios de la energía: EPA, IPC (INE), paro registrado (SEPE),
 # Eurostat y Boletín Petrolero de la Comisión Europea.
-@dlt_assets(dlt_source=mercado(), dlt_pipeline=_pipeline_motherduck("mercado"), name="mercado", group_name="ingesta_mensual")
+@dlt_assets(dlt_source=mercado(), dlt_pipeline=_pipeline_motherduck("mercado"), name="mercado", group_name="ingesta")
 def mercado_assets(context: AssetExecutionContext, dlt_resource: DagsterDltResource):
     yield from dlt_resource.run(context=context)
 
@@ -889,7 +895,7 @@ class _Translator(DagsterDbtTranslator):
             nombre = dbt_resource_props["name"]
             # Temas con fuente dlt propia: la source dbt raw_<tema> se carga con el pipeline <tema>
             tema = dbt_resource_props.get("source_name", "").removeprefix("raw_")
-            if tema in PIPELINE_POR_TEMA:
+            if tema in PIPELINE_POR_TEMA or tema == 'vida':
                 return AssetKey(f"dlt_{tema}_{nombre}")
             fuente = "ine" if nombre.startswith("ine_") else "eurostat"
             return AssetKey(f"dlt_{fuente}_{nombre}")
@@ -898,6 +904,8 @@ class _Translator(DagsterDbtTranslator):
 
 @dbt_assets(manifest=dbt_project.manifest_path, dagster_dbt_translator=_Translator())
 def transform_assets(context: AssetExecutionContext, dbt: DbtCliResource):
+    # La frescura no forma parte de `dbt build`: verificarla antes de transformar.
+    dbt.cli(["source", "freshness", "--select", "source:raw_vida.ine_vida"]).wait()
     # `build` = run + test: si un test falla, el asset falla y no se publica la web
     yield from dbt.cli(["build"], context=context).stream()
 
@@ -967,7 +975,7 @@ schedule_cargos = ScheduleDefinition(
 )
 
 defs = Definitions(
-    assets=[ine_assets, eurostat_assets, miteco_assets, observatorios_assets, incendios_assets, ree_assets, emisiones_assets, ree_visiona_assets, aemet_assets, bde_assets, dgt_assets, recarga_assets, almacenamiento_assets, hacienda_ccaa_assets, gem_assets, alcaldes_assets, conprel_assets, hacienda_transparencia_assets, empleo_publico_assets, criminalidad_assets, migracion_assets, mercado_assets, vivienda_assets, pensiones_assets, renta_assets, educacion_assets, turismo_assets, demografia_assets, clima_assets, empresas_assets, sanidad_assets, sanidad_privada_assets, educacion_privada_assets, elecciones_assets, internacional_assets, ciudades_assets, transparencia_gobierno_assets, transparencia_internacional_assets, transparencia_publicidad_activa_assets, pa_registros_assets, pa_contratos_assets, pa_bdns_assets, vivienda_publica_assets, medios_publicidad_assets, medios_subvenciones_assets, medios_subvenciones_pv_assets, medios_publicidad_territorial_assets, medios_contratos_assets, medios_contratos_ccaa_assets, primario_assets, industria_assets, construccion_assets, diputados_inmuebles_assets, medios_sector_assets, medios_confianza_assets, medios_libertad_assets, sermas_assets, gasto_oculto_assets, aena_assets, carburantes_assets, oleoductos_assets, carreteras_assets, ferrocarril_assets, suelos_assets,
+    assets=[vida_assets, ine_assets, eurostat_assets, miteco_assets, observatorios_assets, incendios_assets, ree_assets, emisiones_assets, ree_visiona_assets, aemet_assets, bde_assets, dgt_assets, recarga_assets, almacenamiento_assets, hacienda_ccaa_assets, gem_assets, alcaldes_assets, conprel_assets, hacienda_transparencia_assets, empleo_publico_assets, criminalidad_assets, migracion_assets, mercado_assets, vivienda_assets, pensiones_assets, renta_assets, educacion_assets, turismo_assets, demografia_assets, clima_assets, empresas_assets, sanidad_assets, sanidad_privada_assets, educacion_privada_assets, elecciones_assets, internacional_assets, ciudades_assets, transparencia_gobierno_assets, transparencia_internacional_assets, transparencia_publicidad_activa_assets, pa_registros_assets, pa_contratos_assets, pa_bdns_assets, vivienda_publica_assets, medios_publicidad_assets, medios_subvenciones_assets, medios_subvenciones_pv_assets, medios_publicidad_territorial_assets, medios_contratos_assets, medios_contratos_ccaa_assets, primario_assets, industria_assets, construccion_assets, diputados_inmuebles_assets, medios_sector_assets, medios_confianza_assets, medios_libertad_assets, sermas_assets, gasto_oculto_assets, aena_assets, carburantes_assets, oleoductos_assets, carreteras_assets, ferrocarril_assets, suelos_assets,
         deuda_assets, impuestos_assets, nomina_assets, financiacion_assets, defensa_assets, fondosue_assets, balance_assets, afiliacion_assets, condiciones_assets, productividad_assets, riqueza_assets, costevida_assets, exterior_assets, ciencia_assets, justicia_assets, proteccion_assets, dependencia_assets, genero_assets, jovenes_assets, habitos_assets, universidad_assets, escuela_assets, primaria_assets, digital_assets, partidos_assets, familias_assets, aire_assets, residuos_assets, catastrofes_assets, luz_assets, parquevivienda_assets, desahucios_assets, vial_assets, cargos_assets, corporaciones_assets, congreso_assets,
         transform_assets, deploy_web],
     jobs=[actualizacion_diaria, actualizacion_mensual, actualizacion_cargos],

@@ -1,7 +1,7 @@
 ---
 title: "A fenda entre vivenda e salarios: cantos anos de soldo custa mercar ou alugar"
 description: "Análise da evolución real dos prezos de compra e alugueiro fronte aos salarios brutos en España e por comunidade autónoma, con datos do Ministerio de Vivenda e do INE."
-i18n_origen: 3001d864626b
+i18n_origen: 82f964a7773c
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -91,17 +91,9 @@ WHERE anios_salario IS NOT NULL
 ORDER BY anio, nombre
 ```
 
-<div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-    <a href="/gl/analisis" class="text-blue-600 dark:text-blue-400 hover:underline no-underline">← Análise en datos</a>
-    <span>·</span>
-    <span class="rounded-full bg-amber-100 dark:bg-amber-950/60 px-2.5 py-0.5 text-amber-800 dark:text-amber-300">Vivenda e Salarios</span>
-    <span>·</span>
-    <a href="/gl/vivienda/esfuerzo" class="hover:underline text-gray-600 dark:text-gray-400 no-underline">Ver panel permanente de esforzo →</a>
-</div>
+# A fenda entre vivenda e salarios: cantos anos de soldo custa mercar ou alugar
 
-# 🏠 A fenda entre vivenda e salarios: cantos anos de soldo custa mercar ou alugar
-
-O debate sobre o acceso á vivenda en España adoita mesturar cifras nominais que non descontan a inflación con medias nacionais que agochan diferenzas enormes entre comunidades autónomas. Ao cruzar o **valor taxado dun piso tipo de 90 m²** (Ministerio de Vivenda), o **alugueiro mediano declarado no IRPF** (SERPAVI) e o **salario bruto anual medio** de cada territorio (Enquisa Trimestral de Custo Laboral do INE), é posible medir exactamente canto esforzo salarial esixe hoxe ter casa fronte ás dúas últimas décadas.
+En {hitos[0]?.anio_ult}, unha vivenda de 90 m² equivalía a **{formatNumber(hitos[0]?.anios_ult, 1)} anos de salario bruto medio** en España. En {ccaa[0]?.comunidad}, a comunidade con maior esforzo, eran **{formatNumber(ccaa[0]?.anios_salario, 1)} anos**.
 
 <Grid cols=4>
     <KpiCard

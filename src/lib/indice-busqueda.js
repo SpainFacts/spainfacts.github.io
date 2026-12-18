@@ -3,6 +3,7 @@
 // (3) Indicadores clave y (4) Comunidades autónomas, provincias y principales municipios.
 
 import { enlace } from './i18n.js';
+import { VIDA_PAGINAS } from './vida-paginas.js';
 
 export const normalizarTexto = (s) =>
 	String(s ?? '')
@@ -246,6 +247,7 @@ export const ARTICULOS_ANALISIS = [
 ];
 
 export const TEMAS_Y_SECCIONES = [
+    ...VIDA_PAGINAS,
 	// Grandes temas (siempre visibles)
 	{
 		href: '/territorios',
@@ -1145,13 +1147,14 @@ export function buscarGlobal(consulta, { lang = 'es', municipios = [] } = {}) {
 	const resMunicipios = [];
 	for (let i = 0; i < listaMun.length; i++) {
 		const m = listaMun[i];
-		const puntos = puntuarTexto(tokens, m.municipio, `${m.provincia} ciudad municipio ayuntamiento`);
+		const nombreMunicipio = String(m.cod_mun) === "15030" ? "A Coruña" : m.municipio;
+		const puntos = puntuarTexto(tokens, nombreMunicipio, `${m.provincia} ciudad municipio ayuntamiento`);
 		if (puntos > 0) {
 			resMunicipios.push({
 				categoria: 'municipios',
 				href: `${enlace('/territorios/municipios', lang)}?m=${m.cod_mun}`,
 				icono: '🏘️',
-				titulo: m.municipio,
+				titulo: nombreMunicipio,
 				subtitulo: m.provincia,
 				poblacion: Number(m.poblacion) || 0,
 				puntos

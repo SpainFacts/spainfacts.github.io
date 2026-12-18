@@ -1,195 +1,234 @@
 <script>
-    import { Logo } from "@evidence-dev/core-components";
     import CustomKebabMenu from "./CustomKebabMenu.svelte";
     import BuscadorGlobal from "./BuscadorGlobal.svelte";
     import { cargarTodosMunicipios } from "../indice-busqueda.js";
+    import { VIDA_PAGINAS } from "../vida-paginas.js";
+    import { etiquetasNavegacion, gruposTemas } from "../navegacion.js";
     import { page } from "$app/stores";
-    import { idiomaDeRuta, rutaBase, enlace, t } from "../i18n.js";
-
-    export let data = {};
+    import { IDIOMAS, idiomaDeRuta, rutaBase, rutaEnIdioma, enlace, t } from "../i18n.js";
+    import { getThemeStores } from "../themes/themes.js";
 
     let isMenuOpen = false;
     let buscadorAbierto = false;
-
-    // Macro-categories curated for USAFacts structure:
-    // Temas siempre visibles + sección de Análisis (blog de datos) + herramientas en «Más»
-    const enlacesBase = [
-        { href: "/territorios", clave: "menu.territorios" },
-        { href: "/demografia", clave: "menu.demografia" },
-        { href: "/economia", clave: "menu.economia" },
-        { href: "/vivienda", clave: "menu.vivienda" },
-        { href: "/cuentas-publicas", clave: "menu.cuentas" },
-        { href: "/energia-clima", clave: "menu.energia" },
-        { href: "/movilidad", clave: "menu.movilidad" },
-        { href: "/sociedad", clave: "menu.sociedad" },
-        { href: "/analisis", clave: "menu.analisis", esAnalisis: true },
-        { href: "/transparencia", clave: "menu.transparencia" },
-        { href: "/medios", clave: "menu.medios" },
+    let menuTemas;
+    let menuHerramientas;
+    let menuTerritorios;
+    let botonMenu;
+    let cabecera;
+    let menuMovil;
+    const { cycleAppearance, themesConfig, activeAppearance } = getThemeStores();
+    const principales = [
+        { href: "/comparar", etiqueta: "comparar" },
+        { href: "/analisis", clave: "menu.analisis" }
+    ];
+    const territorios = [
+        { href: '/territorios', titulo: {es:'Comunidades y provincias',en:'Regions and provinces',ca:'Comunitats i províncies',gl:'Comunidades e provincias',eu:'Erkidegoak eta probintziak'} },
+        { href: '/territorios/municipios', clave:'buscador.municipios' },
+        { href: '/varios/ciudades', titulo: {es:'Ciudades',en:'Cities',ca:'Ciutats',gl:'Cidades',eu:'Hiriak'} },
+        { href: '/varios/mapas', titulo: {es:'España en mapas',en:'Spain in maps',ca:'Espanya en mapes',gl:'España en mapas',eu:'Espainia mapetan'} }
+    ];
+    const herramientas = [
         { href: "/varios", clave: "menu.varios" },
         { href: "/chat", clave: "menu.chat" },
-        { href: "/fuentes", clave: "menu.fuentes" },
+        { href: "/fuentes", clave: "menu.fuentes" }
     ];
     $: lang = idiomaDeRuta($page.url.pathname);
-    $: navLinks = enlacesBase.map((l) => ({ ...l, base: l.href, href: enlace(l.href, lang), label: t(l.clave, lang) }));
-    $: navLinksMain = navLinks.filter((l) => !["/transparencia", "/medios", "/varios", "/chat", "/fuentes"].includes(l.base));
-    $: navLinksMore = navLinks.filter((l) => ["/transparencia", "/medios", "/varios", "/chat", "/fuentes"].includes(l.base));
+    $: ruta = rutaBase($page.url.pathname);
+    $: herramientasVida = VIDA_PAGINAS.filter(p => p.href !== "/comparar");
 
-    function toggleMenu() {
-        isMenuOpen = !isMenuOpen;
+    function etiqueta(item, idioma) {
+        return item.clave ? t(item.clave, idioma) : item.etiqueta
+            ? etiquetasNavegacion[item.etiqueta][idioma] : (item.nombre ?? item.titulo)[idioma] ?? (item.nombre ?? item.titulo).es;
     }
-
-    // «Más» es un <details>: el navegador no lo cierra al navegar (SvelteKit no recarga
-    // la página) ni al pulsar fuera, y se quedaba abierto tapando el contenido
-    let menuMas;
-    $: $page.url.pathname, menuMas && (menuMas.open = false);
+    function activo(base, actual) {
+        return actual === base || actual.startsWith(base + "/");
+    }
+    function cerrar() {
+        isMenuOpen = false;
+        if (menuTemas) menuTemas.open = false;
+        if (menuTerritorios) menuTerritorios.open = false;
+        if (menuHerramientas) menuHerramientas.open = false;
+    }
+    $: ruta, cerrar();
     function clicGlobal(e) {
-        if (menuMas?.open && !menuMas.contains(e.target)) menuMas.open = false;
+        if (menuTerritorios?.open && !menuTerritorios.contains(e.target)) menuTerritorios.open = false;
+        if (menuTemas?.open && !menuTemas.contains(e.target)) menuTemas.open = false;
+        if (menuHerramientas?.open && !menuHerramientas.contains(e.target)) menuHerramientas.open = false;
+        if (isMenuOpen && !e.composedPath().includes(cabecera)) cerrar();
     }
-
-    // Escape cierra el menú móvil y devuelve el foco al botón que lo abrió
-    let botonMenu;
     function teclaGlobal(e) {
-        if (e.key === "Escape" && menuMas?.open) menuMas.open = false;
-        if (e.key === "Escape" && isMenuOpen) {
+        if (e.key !== "Escape") return;
+        const abierto = menuMovil?.querySelector("details[open]") ??
+            [menuTemas,menuTerritorios,menuHerramientas].find(menu => menu?.open);
+        if (abierto) {
+            abierto.open = false;
+            abierto.querySelector("summary")?.focus();
+        } else if (isMenuOpen) {
             isMenuOpen = false;
             botonMenu?.focus();
         }
     }
-
-    // Se compara sin el prefijo de idioma
-    function isLinkActive(pathname, href) {
-        const ruta = rutaBase(pathname);
-        if (href === "/") {
-            return ruta === "/";
-        }
-        return ruta.startsWith(href);
+    function salirDelMenu(e) {
+        if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
+    }
+    function cambiarIdioma(e) {
+        const nuevo = e.currentTarget.value;
+        try { localStorage.setItem("idioma", nuevo); } catch {}
+        window.location.assign(rutaEnIdioma($page.url.pathname, nuevo) + location.search + location.hash);
     }
 </script>
 
 <svelte:window on:keydown={teclaGlobal} on:click={clicGlobal} />
 
-<header
-    class="bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 sticky top-0 z-50 transition-colors duration-200"
->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
-            <div class="flex items-center min-w-0">
-                <!-- Mobile menu button -->
-                <div class="-ml-2 mr-2 flex items-center xl:hidden">
-                    <button
-                        type="button"
-                        class="inline-flex items-center justify-center p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        aria-controls="mobile-menu"
-                        aria-expanded={isMenuOpen}
-                        bind:this={botonMenu}
-                        on:click={toggleMenu}
-                    >
-                        <span class="sr-only">{isMenuOpen ? t("menu.cerrar", lang) : t("menu.abrir", lang)}</span>
-                        {#if isMenuOpen}
-                            <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                        {:else}
-                            <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                            </svg>
-                        {/if}
-                    </button>
-                </div>
-
-                <!-- Brand Logo & Name -->
-                <a href={enlace("/", lang)} class="flex-shrink-0 flex items-center gap-2 group rounded-md" aria-label={t("menu.inicio", lang)}>
-                    <span class="font-extrabold text-lg tracking-tight text-gray-900 dark:text-white flex items-center gap-1">
-                        Spain<span class="sf-brand-accent">Facts</span>
-                    </span>
-                </a>
-
-                <!-- Desktop Navigation Menu (visible from xl: 1280px+) -->
-                <nav class="hidden xl:ml-4 xl:flex xl:items-center xl:gap-0.5" aria-label={t("menu.principal", lang)}>
-                    {#each navLinksMain as link}
-                        {@const active = isLinkActive($page.url.pathname, link.base)}
-                        <a
-                            href={link.href}
-                            aria-current={active ? "page" : undefined}
-                            class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[13px] font-medium whitespace-nowrap transition-all duration-150 {active
-                                ? 'text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-950/50 font-semibold'
-                                : link.esAnalisis
-                                  ? 'text-indigo-700 dark:text-indigo-300 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100/80 dark:hover:bg-indigo-900/50 font-semibold'
-                                  : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-800/60'}"
-                        >
-                            {#if link.esAnalisis}
-                                <span class="h-1.5 w-1.5 rounded-full bg-indigo-500" aria-hidden="true"></span>
-                            {/if}
-                            {link.label}
-                        </a>
-                    {/each}
-                    <details class="relative" bind:this={menuMas}>
-                        <summary class="cursor-pointer list-none rounded-lg px-2 py-1.5 text-[13px] font-medium whitespace-nowrap text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-300 dark:hover:bg-gray-800/60 dark:hover:text-white">
-                            {t("menu.otras", lang)} ▾
+<header bind:this={cabecera} class="sf-header sticky top-0 z-50 border-b border-[var(--sf-border)] backdrop-blur-md print:hidden">
+    <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between gap-2">
+            <div class="flex min-w-0 items-center gap-2 lg:gap-5">
+                <button type="button" class="nav-icon lg:hidden" aria-label={isMenuOpen ? t("menu.cerrar", lang) : t("menu.abrir", lang)}
+                    aria-expanded={isMenuOpen} aria-controls="mobile-menu" bind:this={botonMenu}
+                    on:click={() => (isMenuOpen = !isMenuOpen)}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        {#if isMenuOpen}<path d="M6 6l12 12M18 6L6 18" />{:else}<path d="M4 6h16M4 12h16M4 18h16" />{/if}
+                    </svg>
+                </button>
+                <a href={enlace("/", lang)} class="brand" aria-label={t("menu.inicio", lang)} on:click={cerrar}>Spain<span class="sf-brand-accent">Facts</span></a>
+                <nav class="hidden items-center gap-1 lg:flex" aria-label={t("menu.principal", lang)}>
+                    <details class="nav-disclosure" bind:this={menuTemas} on:focusout={salirDelMenu}>
+                        <summary class:nav-active={gruposTemas.some(grupo => grupo.enlaces.some(p => activo(p.href, ruta)))}>
+                            {etiquetasNavegacion.temas[lang]} <span class="chevron" aria-hidden="true">⌄</span>
                         </summary>
-                        <div class="absolute right-0 top-full z-50 mt-2 min-w-56 rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg dark:border-gray-700 dark:bg-gray-900">
-                            {#each navLinksMore as link}
-                                {@const active = isLinkActive($page.url.pathname, link.base)}
-                                <a
-                                    href={link.href}
-                                    aria-current={active ? "page" : undefined}
-                                    on:click={() => (menuMas.open = false)}
-                                    class="block rounded-lg px-3 py-2 text-sm font-medium {active
-                                        ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300'
-                                        : 'text-gray-700 hover:bg-gray-50 dark:text-gray-200 dark:hover:bg-gray-800'}"
-                                >
-                                    {link.label}
-                                </a>
+                        <div class="nav-panel topics-panel">
+                            {#each gruposTemas as grupo}
+                                <div class="space-y-1">
+                                    <h2 class="group-title">{grupo.titulo[lang]}</h2>
+                                    {#each grupo.enlaces as item}
+                                        <a class="panel-link" class:current={activo(item.href, ruta)} href={enlace(item.href, lang)}
+                                            aria-current={ruta === item.href ? "page" : undefined} on:click={cerrar}>{etiqueta(item, lang)}</a>
+                                    {/each}
+                                </div>
+                            {/each}
+                        </div>
+                    </details>
+                    <details class="nav-disclosure" bind:this={menuTerritorios} on:focusout={salirDelMenu}>
+                        <summary class:nav-active={territorios.some(item=>activo(item.href,ruta))}>{t("menu.territorios",lang)} <span class="chevron" aria-hidden="true">⌄</span></summary>
+                        <div class="nav-panel tools-panel">
+                            {#each territorios as item}
+                                <a class="panel-link" href={enlace(item.href,lang)} on:click={cerrar}>{etiqueta(item,lang)}</a>
+                            {/each}
+                        </div>
+                    </details>
+                    {#each principales as item}
+                        <a class="nav-link" class:nav-active={activo(item.href, ruta)} href={enlace(item.href, lang)}
+                            aria-current={ruta === item.href ? "page" : undefined} on:click={cerrar}>{etiqueta(item, lang)}</a>
+                    {/each}
+                    <details class="nav-disclosure" bind:this={menuHerramientas} on:focusout={salirDelMenu}>
+                        <summary class:nav-active={[...herramientas, ...herramientasVida].some(p => activo(p.href, ruta))}>
+                            {etiquetasNavegacion.herramientas[lang]} <span class="chevron" aria-hidden="true">⌄</span>
+                        </summary>
+                        <div class="nav-panel tools-panel">
+                            {#each [...herramientas, ...herramientasVida] as item}
+                                <a class="panel-link" class:current={activo(item.href, ruta)} href={enlace(item.href, lang)}
+                                    aria-current={ruta === item.href ? "page" : undefined} on:click={cerrar}>{etiqueta(item, lang)}</a>
                             {/each}
                         </div>
                     </details>
                 </nav>
             </div>
-
-            <!-- Actions: Global Search (⌘K) + Kebab Menu -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <button
-                    type="button"
-                    on:click={() => (buscadorAbierto = true)}
-                    on:mouseenter={() => cargarTodosMunicipios()}
-                    on:focus={() => cargarTodosMunicipios()}
-                    aria-label={t("menu.buscar", lang)}
-                    class="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-gray-50/90 px-2.5 py-1.5 text-xs font-medium text-gray-600 transition-colors hover:border-blue-400 hover:bg-white hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800/80 dark:text-gray-300 dark:hover:border-blue-500 dark:hover:text-white"
-                >
-                    <svg class="h-4 w-4 text-gray-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-                    </svg>
-                    <span class="hidden sm:inline">{t("menu.buscar", lang)}</span>
-                    <kbd class="hidden md:inline-block rounded border border-gray-300 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-gray-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-400">
-                        ⌘K
-                    </kbd>
+            <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+                <button type="button" class="nav-icon" aria-label={t("menu.buscar", lang)} title={t("menu.buscar", lang)}
+                    on:click={() => { cerrar(); buscadorAbierto = true; }}
+                    on:mouseenter={() => cargarTodosMunicipios()} on:focus={() => cargarTodosMunicipios()}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
                 </button>
+                <label class="language-control">
+                    <span class="sr-only">{t("menu.idioma", lang)}</span>
+                    <select value={lang} on:change={cambiarIdioma}>
+                            {#each Object.entries(IDIOMAS) as [codigo, info]}
+                            <option value={codigo} lang={codigo} title={info.nombre}>{info.corto}</option>
+                        {/each}
+                    </select>
+                </label>
+                {#if $themesConfig.appearance.switcher}
+                    <button type="button" class="nav-icon" aria-label={etiquetasNavegacion.apariencia[lang]}
+                        title={etiquetasNavegacion.apariencia[lang]} on:click={cycleAppearance}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            {#if $activeAppearance === "dark"}<path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/>
+                            {:else}<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>{/if}
+                        </svg>
+                    </button>
+                {/if}
                 <CustomKebabMenu />
             </div>
         </div>
     </div>
-
-    <!-- Mobile menu, show/hide based on menu state -->
     {#if isMenuOpen}
-        <nav class="xl:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-4 pt-2 pb-4 space-y-1 shadow-lg" id="mobile-menu" aria-label={t("menu.principal", lang)}>
-            {#each navLinks as link}
-                {@const active = isLinkActive($page.url.pathname, link.base)}
-                <a
-                    href={link.href}
-                    aria-current={active ? "page" : undefined}
-                    class="flex items-center justify-between px-3 py-2.5 rounded-lg text-base font-medium transition-colors {active
-                        ? 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 font-semibold'
-                        : 'text-gray-700 dark:text-gray-200 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800'}"
-                    on:click={() => (isMenuOpen = false)}
-                >
-                    <span>{link.label}</span>
-                    {#if link.esAnalisis}
-                        <span class="rounded-full bg-indigo-100 dark:bg-indigo-950 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:text-indigo-300">Blog</span>
-                    {/if}
-                </a>
+        <nav bind:this={menuMovil} id="mobile-menu" class="mobile-panel lg:hidden" aria-label={t("menu.principal", lang)}>
+            <details class="mobile-group">
+                <summary>{t("menu.territorios",lang)}</summary>
+                {#each territorios as item}
+                    <a class="panel-link" href={enlace(item.href,lang)} on:click={cerrar}>{etiqueta(item,lang)}</a>
+                {/each}
+            </details>
+            {#each principales as item}
+                <a class="panel-link" class:current={activo(item.href, ruta)} href={enlace(item.href, lang)}
+                    aria-current={ruta === item.href ? "page" : undefined} on:click={cerrar}>{etiqueta(item, lang)}</a>
             {/each}
+            <details class="mobile-group">
+                <summary>{etiquetasNavegacion.temas[lang]}</summary>
+                {#each gruposTemas as grupo}
+                    <div class="mobile-topic-group">
+                        <h2 class="group-title">{grupo.titulo[lang]}</h2>
+                        {#each grupo.enlaces as item}
+                            <a class="panel-link" class:current={activo(item.href, ruta)} href={enlace(item.href, lang)}
+                                aria-current={ruta === item.href ? "page" : undefined} on:click={cerrar}>{etiqueta(item, lang)}</a>
+                        {/each}
+                    </div>
+                {/each}
+            </details>
+            <details class="mobile-group">
+                <summary>{etiquetasNavegacion.herramientas[lang]}</summary>
+                {#each [...herramientas, ...herramientasVida] as item}
+                    <a class="panel-link" class:current={activo(item.href, ruta)} href={enlace(item.href, lang)}
+                        aria-current={ruta === item.href ? "page" : undefined} on:click={cerrar}>{etiqueta(item, lang)}</a>
+                {/each}
+            </details>
         </nav>
     {/if}
 </header>
 
 <BuscadorGlobal bind:abierto={buscadorAbierto} />
+
+<style>
+    .sf-header { color: #374151; background: var(--sf-bg-card, white); }
+    .brand { white-space: nowrap; font-size: 1.25rem; font-weight: 800; letter-spacing: -.055em; color: inherit; text-decoration: none; }
+    .nav-link, .nav-disclosure > summary, .mobile-group > summary {
+        display: flex; align-items: center; gap: .35rem; padding: .5rem .65rem;
+        border-radius: .55rem; font-size: .9rem; font-weight: 600; white-space: nowrap;
+        cursor: pointer; color: inherit; text-decoration: none;
+    }
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .nav-link:hover, .nav-disclosure > summary:hover, .nav-icon:hover, .panel-link:hover, .mobile-group > summary:hover { background: var(--sf-bg-subtle, #e5e7eb); }
+    .nav-active, .current { color: #2563eb !important; background: #2563eb12; }
+    .nav-disclosure { position: relative; }
+    .chevron { font-size: 1rem; line-height: .8; }
+    .nav-panel { position: absolute; top: calc(100% + .5rem); padding: .65rem; border: 1px solid var(--sf-border, #d1d5db); border-radius: .85rem; background: var(--sf-bg-card, white); box-shadow: 0 12px 30px #0002; }
+    .topics-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; width: 40rem; left: 0; }
+    .group-title { padding: .5rem .65rem; font-size: .75rem; font-weight: 700; color: var(--sf-accent, #2563eb); }
+    .mobile-topic-group { margin: .25rem 0 .5rem; border-top: 1px solid var(--sf-border, #d1d5db); }
+    .tools-panel { width: 17rem; right: 0; max-height: 65vh; overflow-y: auto; }
+    .panel-link { display: block; padding: .55rem .65rem; border-radius: .5rem; font-size: .875rem; font-weight: 500; color: inherit; text-decoration: none; }
+    .nav-icon { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: .55rem; color: inherit; }
+    .nav-icon svg { width: 1.25rem; height: 1.25rem; }
+    .language-control select { background: transparent; color: inherit; border: 1px solid var(--sf-border, #d1d5db); border-radius: .5rem; padding: .3rem .15rem .3rem .35rem; font-size: .75rem; cursor: pointer; }
+    .language-control option { background: white; color: #111827; }
+    .mobile-panel { border-top: 1px solid var(--sf-border, #d1d5db); padding: .5rem .75rem 1rem; max-height: calc(100dvh - 4rem); overflow-y: auto; }
+    .mobile-group > summary { justify-content: space-between; }
+    .mobile-group > summary::after { content: "⌄"; }
+    .mobile-group[open] > summary::after { transform: rotate(180deg); }
+    .mobile-group .panel-link { margin-left: .75rem; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    :global(.theme-dark) .sf-header { color: #e5e7eb; }
+    :global(.theme-dark) .nav-active, :global(.theme-dark) .current { color: #93c5fd !important; }
+    @media(min-width:1024px){button[aria-controls="mobile-menu"],.mobile-panel{display:none}}
+</style>

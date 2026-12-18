@@ -8,6 +8,7 @@
 
     import Compartir from "./Compartir.svelte";
     export let title = "";
+    export let contexto = "";
     export let value = null;
     export let formattedValue = "";
     export let unit = "";
@@ -76,7 +77,14 @@
     }
     // La cifra y su unidad corta («16,1 %», «3,4 M€») no se parten en dos líneas
     $: displayValue = String(formattedValue || valorEnIdioma(value, lang)).replace(/(\d) (?=\S{1,4}$)/u, "$1 ");
-    $: periodoTexto = [period, changePeriod].filter(Boolean).join(" · ");
+    function periodoLegible(valor, idioma) {
+        return String(valor ?? '').replace(/\b(\d{4})-[TQ]([1-4])\b/g, (_, anio, n) => ({
+            es: n + '.º trimestre de ' + anio, en: 'Q' + n + ' ' + anio,
+            ca: n + ['','r','n','r','t'][n] + ' trimestre de ' + anio,
+            gl: n + '.º trimestre de ' + anio, eu: anio + 'ko ' + n + '. hiruhilekoa'
+        })[idioma]);
+    }
+    $: periodoTexto = periodoLegible(period, lang);
 
     // Compute change sign & number
     $: numChange = typeof change === "number" ? change : parseFloat(change);
@@ -321,12 +329,12 @@
 <div class="kpi-card group relative flex min-w-0 flex-col rounded-xl border border-[var(--sf-border)] border-t-[3px] border-t-[var(--sf-topic-color,var(--sf-accent))] bg-[var(--sf-bg-card)] p-4 shadow-xs transition-all duration-200 hover:shadow-md sm:p-5">
     <div>
         <!-- Card Header: Title & Source -->
-        <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="kpi-heading flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                 {title}
             </span>
             {#if source && enFuentes}
-                <span class="inline-flex items-center rounded border border-[var(--sf-border)] px-1.5 py-0.5 text-[10px] font-medium bg-[var(--sf-bg-subtle)] text-gray-600 dark:text-gray-300">
+                <span class="inline-flex items-center rounded border border-[var(--sf-border)] px-1.5 py-0.5 text-xs font-medium bg-[var(--sf-bg-subtle)] text-gray-600 dark:text-gray-300">
                     {source}
                 </span>
             {:else if source}
@@ -334,7 +342,7 @@
                 <a
                     href={`${enlace('/fuentes/', lang)}?fuente=${encodeURIComponent(source)}`}
                     title={t('fuente.ver', lang)}
-                    class="inline-flex items-center rounded border border-[var(--sf-border)] px-1.5 py-0.5 text-[10px] font-medium bg-[var(--sf-bg-subtle)] text-gray-600 underline decoration-gray-300 underline-offset-2 transition-colors hover:border-[var(--sf-accent)] hover:text-[var(--sf-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-300 dark:decoration-gray-600"
+                    class="inline-flex items-center rounded border border-[var(--sf-border)] px-1.5 py-0.5 text-xs font-medium bg-[var(--sf-bg-subtle)] text-gray-600 underline decoration-gray-300 underline-offset-2 transition-colors hover:border-[var(--sf-accent)] hover:text-[var(--sf-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-gray-300 dark:decoration-gray-600"
                 >
                     {source}<span class="sr-only">: {t('fuente.ver', lang)}</span>
                 </a>
@@ -354,7 +362,7 @@
         </div>
 
         <!-- Variation / Change Badge & Comparison Text -->
-        <div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 tabular-nums">
+        <div class="mt-2 flex flex-wrap min-w-0 items-center gap-2 tabular-nums">
             {#if isChangeValid}
                 <span class="inline-flex shrink-0 items-center gap-0.5 rounded-md px-2 py-0.5 text-xs font-semibold {changeColorClass}">
                     <span class="sr-only">{t('kpi.variacion', lang)}:</span>
@@ -370,8 +378,9 @@
                     {isPositiveChange ? '+' : ''}{cambioTexto}{changeUnit ? ` ${changeUnit}` : ''}
                 </span>
             {/if}
+            {#if isChangeValid && changePeriod}<span class="text-sm">{changePeriod}</span>{/if}
             {#if periodoTexto}
-                <span class="min-w-0 text-sm leading-snug text-gray-500 dark:text-gray-400" title={periodoTexto}>
+                <span class="w-full text-sm text-gray-600 dark:text-gray-300" title={periodoTexto}>
                     {periodoTexto}
                 </span>
             {/if}
@@ -456,7 +465,8 @@
         </div>
     {/if}
 
-    <div class="mt-auto flex items-center justify-between gap-2 border-t border-[var(--sf-border)] pt-3">
+    {#if contexto}<p class="text-sm my-2 font-medium">{contexto}</p>{/if}
+    <div class="kpi-actions mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[var(--sf-border)] pt-3">
         <div class="flex items-center gap-1.5">
         {#if sparklineDisponible}
             <button
@@ -477,7 +487,7 @@
                 class="inline-flex min-h-8 items-center text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 style="color: var(--sf-topic-color, var(--sf-accent));"
             >
-                {t('kpi.detalle', lang)}<span class="sr-only">: {title}</span>
+                {t(sparklineDisponible ? 'kpi.verEvolucion' : 'kpi.detalle', lang)}<span class="sr-only">: {title}</span>
                 <svg class="ml-1 h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
                     <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.09a.75.75 0 011.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
                 </svg>

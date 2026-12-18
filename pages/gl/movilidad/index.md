@@ -1,5 +1,5 @@
 ---
-i18n_origen: e6e352b921bd
+i18n_origen: c8ee44bf91f7
 title: Mobilidade
 description: "Mobilidade en España: coches que se venden e circulan por tipo de motor, transición ao coche eléctrico, puntos de recarga, viaxeiros de metro, autobús e tren, e pasaxeiros dos aeroportos."
 og:
@@ -7,6 +7,7 @@ og:
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
 </script>
@@ -73,7 +74,7 @@ WHERE t.clave = 'total'
 ORDER BY t.mes
 ```
 
-# 🚦 Mobilidade
+<TopicHeader tema="movilidad" lang="gl" titulo="Mobilidade" />
 
 Como nos movemos en España: os coches que se compran e os que circulan, o avance do coche eléctrico, onde se pode recargar, cantos viaxeiros usan o transporte público e cantos pasaxeiros pasan polos aeroportos.
 
@@ -121,36 +122,36 @@ Como nos movemos en España: os coches que se compran e os que circulan, o avanc
 </Grid>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose my-6">
-    <a href="/gl/movilidad/coche-electrico" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚡</span> Coche eléctrico</p>
+    <a href="/gl/movilidad/coche-electrico" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Coche eléctrico</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Turismos novos por tipo de motor cada mes desde 2015, cota de eléctricos por provincia e emisións de CO2.</p>
     </a>
-    <a href="/gl/movilidad/marcas-y-modelos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚗</span> Marcas e modelos máis vendidos</p>
+    <a href="/gl/movilidad/marcas-y-modelos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Marcas e modelos máis vendidos</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Clasificación mensual de coches, motos, furgonetas, camións e autobuses por marca, modelo e grupo, filtrable por motor e por canle (particulares ou frotas).</p>
     </a>
-    <a href="/gl/movilidad/parque" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white">🅿️ Parque de vehículos</p>
+    <a href="/gl/movilidad/parque" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white">Parque de vehículos</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Os vehículos que circulan hoxe: motor, etiqueta ambiental, antigüidade e modelos máis comúns, por provincia e concello.</p>
     </a>
-    <a href="/gl/movilidad/camiones-y-autobuses" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚚</span> Camións e autobuses</p>
+    <a href="/gl/movilidad/camiones-y-autobuses" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Camións e autobuses</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Matriculacións por tipo de motor, avance do autobús eléctrico, grupos máis vendidos e antigüidade dos que circulan.</p>
     </a>
-    <a href="/gl/movilidad/flotas-e-impuestos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏝️</span> Os paraísos fiscais das frotas</p>
+    <a href="/gl/movilidad/flotas-e-impuestos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Os paraísos fiscais das frotas</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Aldeas de unhas decenas de veciños con miles de coches de empresa: onde se matriculan as frotas para pagar menos imposto de circulación.</p>
     </a>
-    <a href="/gl/movilidad/recarga" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔌</span> Puntos de recarga</p>
+    <a href="/gl/movilidad/recarga" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Puntos de recarga</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Mapa dos puntos públicos por potencia e operador, e coches enchufables por punto en cada provincia.</p>
     </a>
-    <a href="/gl/movilidad/transporte-publico" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚇</span> Transporte público</p>
+    <a href="/gl/movilidad/transporte-publico" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Transporte público</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Viaxeiros de metro, autobús, Cercanías, AVE e avión cada mes, e o metro das sete cidades que o teñen.</p>
     </a>
-    <a href="/gl/movilidad/aeropuertos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">✈️</span> Aeroportos</p>
+    <a href="/gl/movilidad/aeropuertos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Aeroportos</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Pasaxeiros, voos e mercadorías de cada aeroporto de AENA desde 2004, canto tráfico é nacional ou internacional e como se comparan cos grandes aeroportos europeos.</p>
     </a>
 </div>
@@ -158,20 +159,20 @@ Como nos movemos en España: os coches que se compran e os que circulan, o avanc
 ## Infraestruturas
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/gl/movilidad/carreteras" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🛣️</span> Estradas</p>
+    <a href="/gl/movilidad/carreteras" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Estradas</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Mapa de todas as estradas segundo as xestione o Estado, a comunidade ou a deputación, cales son de peaxe, cantos vehículos pasan por cada tramo e a comparación con Europa.</p>
     </a>
-    <a href="/gl/movilidad/ferrocarril" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚆</span> Rede de ferrocarril</p>
+    <a href="/gl/movilidad/ferrocarril" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Rede de ferrocarril</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Mapa de todas as vías de tren e de cantos trens de viaxeiros pasan ao día por cada tramo e estación, coa comparación con Europa.</p>
     </a>
-    <a href="/gl/movilidad/gasolineras" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⛽</span> Gasolineiras e carburantes</p>
+    <a href="/gl/movilidad/gasolineras" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Gasolineiras e carburantes</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">As 11.500 gasolineiras por marca e grupo, vilas sen ningunha, prezo do gasóleo e da gasolina desde 2007 en euros reais e impostos fronte á UE.</p>
     </a>
-    <a href="/gl/movilidad/oleoductos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🛢️</span> Oleodutos e gasodutos</p>
+    <a href="/gl/movilidad/oleoductos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Oleodutos e gasodutos</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">A rede de oleodutos de Exolum, canto combustible vai por tubo, barco ou camión, os gasodutos e regasificadoras e de onde vén o gas.</p>
     </a>
     <a href="/gl/movilidad/seguridad-vial" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">

@@ -1,7 +1,7 @@
 ---
 title: "The gap between housing and wages: how many years of pay it takes to buy or rent"
 description: "Analysis of the real evolution of purchase and rental prices compared to gross wages in Spain and by autonomous community, with data from the Ministry of Housing and the INE."
-i18n_origen: 3001d864626b
+i18n_origen: 82f964a7773c
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -91,17 +91,9 @@ WHERE anios_salario IS NOT NULL
 ORDER BY anio, nombre
 ```
 
-<div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-    <a href="/en/analisis" class="text-blue-600 dark:text-blue-400 hover:underline no-underline">← Data Analysis</a>
-    <span>·</span>
-    <span class="rounded-full bg-amber-100 dark:bg-amber-950/60 px-2.5 py-0.5 text-amber-800 dark:text-amber-300">Housing & Wages</span>
-    <span>·</span>
-    <a href="/en/vivienda/esfuerzo" class="hover:underline text-gray-600 dark:text-gray-400 no-underline">View permanent affordability dashboard →</a>
-</div>
+# The gap between housing and wages: how many years of pay it takes to buy or rent
 
-# 🏠 The gap between housing and wages: how many years of pay it takes to buy or rent
-
-The debate over housing affordability in Spain often mixes nominal figures that ignore inflation with national averages that hide vast differences across regions. By combining the **appraised value of a standard 90 m² flat** (Ministry of Housing), the **median rent declared in income tax** (SERPAVI) and the **average annual gross salary** in each territory (INE Quarterly Labour Cost Survey), we can measure exactly how much wage effort housing requires today compared to the last two decades.
+In {hitos[0]?.anio_ult}, a 90 m² home cost the equivalent of **{formatNumber(hitos[0]?.anios_ult, 1)} years of average gross pay** in Spain. In {ccaa[0]?.comunidad}, the region with the highest ratio, it was **{formatNumber(ccaa[0]?.anios_salario, 1)} years**.
 
 <Grid cols=4>
     <KpiCard

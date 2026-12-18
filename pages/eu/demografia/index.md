@@ -1,12 +1,13 @@
 ---
 title: Demografia
 description: "Espainiako biztanleria INEren datu ofizialekin: hazkundea, jaiotza-tasa eta ugalkortasuna, zahartzea, lurralde-banaketa, gizonak eta emakumeak eta etxeak, erkidego eta probintziaka."
-i18n_origen: 40f356804380
+i18n_origen: 680dbbbc2811
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
     // Urteen atzizkiak (euskara): 2021ean, 2022an, 2011n · 2021eko, 2022ko · 2010etik, 2020tik
@@ -50,7 +51,7 @@ LIMIT 1
 SELECT min(anio) AS anio FROM ${anual} WHERE anio > (SELECT max(anio) FROM ${anual} WHERE vegetativo_1000 >= 0)
 ```
 
-# 👪 Demografia
+<TopicHeader tema="demografia" lang="eu" titulo="Demografia" />
 
 Zenbat garen, zenbat jaiotzen eta hiltzen diren, zenbat hazten den biztanleria eta zergatik, nola zahartzen den eta nola banatzen den lurraldean. Zifra guztiak INEren ofizialak dira, eta biztanleko edo ehunekotan ematen dira, urteak eta lurraldeak alderatu ahal izateko.
 
@@ -136,28 +137,28 @@ Biztanleria {formatNumber(crecimiento_ultimo[0]?.crecimiento_1000, 1)} pertsona 
 ## Arakatu
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/eu/demografia/evolucion-poblacion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">📈</span> Biztanleriaren bilakaera</p>
+    <a href="/eu/demografia/evolucion-poblacion" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Biztanleriaren bilakaera</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Biztanleria 1971tik, urteko hazkundea 1.000 biztanleko eta zenbat ekartzen duten jaiotzek, heriotzek eta migrazioak erkidego bakoitzean.</p>
     </a>
-    <a href="/eu/demografia/natalidad" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-pink-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">👶</span> Jaiotza-tasa eta ugalkortasuna</p>
+    <a href="/eu/demografia/natalidad" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Jaiotza-tasa eta ugalkortasuna</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Jaiotzak eta heriotzak 1.000 biztanleko, seme-alabak emakumeko, amen adina eta ama atzerritarren jaiotzak, erkidego eta probintziaka.</p>
     </a>
-    <a href="/eu/demografia/estructura-edades" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-rose-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔺</span> Adinak eta zahartzea</p>
+    <a href="/eu/demografia/estructura-edades" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Adinak eta zahartzea</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Espainiako, erkidego bakoitzeko eta probintzia bakoitzeko biztanleria-piramideak; 65 eta 80 urtetik gorakoak, mendekotasuna eta batez besteko adina.</p>
     </a>
-    <a href="/eu/demografia/distribucion-territorial" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-emerald-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🗺️</span> Lurralde-banaketa</p>
+    <a href="/eu/demografia/distribucion-territorial" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Lurralde-banaketa</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Zein probintziak irabazten eta galtzen duten biztanleria, erkidego bakoitzaren pisua eta atzerrian jaiotakoen ehunekoa probintzia bakoitzean.</p>
     </a>
-    <a href="/eu/demografia/poblacion-sexo" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-purple-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Gizonak eta emakumeak</p>
+    <a href="/eu/demografia/poblacion-sexo" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Gizonak eta emakumeak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Gizonak 100 emakumeko, adinaren arabera, denboran zehar eta probintzia bakoitzean.</p>
     </a>
-    <a href="/eu/demografia/hogares" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏠</span> Etxeak</p>
+    <a href="/eu/demografia/hogares" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Etxeak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Etxeen batez besteko tamaina eta pertsona bakarreko etxeak, erkidego eta probintziaka.</p>
     </a>
     <a href="/eu/demografia/familias" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-pink-400 no-underline">

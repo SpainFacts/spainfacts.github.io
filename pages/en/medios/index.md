@@ -1,12 +1,13 @@
 ---
 title: The media
 description: "The media in Spain in data: how much public money public broadcasters and private media receive in institutional advertising and subsidies, per inhabitant, by region and by party."
-i18n_origen: 04e7dfd80d80
+i18n_origen: ae7fe75ef60a
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
 </script>
@@ -34,7 +35,7 @@ GROUP BY s.anio
 ORDER BY s.anio
 ```
 
-# <span aria-hidden="true">📰</span> The media
+<TopicHeader tema="medios" lang="en" titulo="The media" />
 
 The financial relationship between public administrations and the media: how much public broadcasters cost, how much is spent on institutional advertising and with which groups, and which private media receive subsidies. Always per inhabitant and adjusted for inflation.
 
@@ -77,24 +78,24 @@ The financial relationship between public administrations and the media: how muc
 </div>
 
 <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-    <a href="/en/medios/dinero-publico" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💶</span> Public money in the media</p>
+    <a href="/en/medios/dinero-publico" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Public money in the media</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">RTVE and the regional broadcasters by region and cost per audience share point, central government institutional and commercial advertising by government and by media group, and subsidies to private media with their recipients.</p>
     </a>
-    <a href="/en/medios/buscador" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔎</span> Who gets what</p>
+    <a href="/en/medios/buscador" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Who gets what</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Search for a media outlet and see how much public money it has received, from which administrations and why: advertising, contracts and subsidies, payment by payment.</p>
     </a>
-    <a href="/en/medios/confianza" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🤝</span> Trust and news consumption</p>
+    <a href="/en/medios/confianza" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Trust and news consumption</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">How much Spaniards trust the news and each outlet, how they get informed, how many pay for news and how many avoid it, compared with the rest of the EU.</p>
     </a>
-    <a href="/en/medios/libertad-pluralismo" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🗽</span> Press freedom and pluralism</p>
+    <a href="/en/medios/libertad-pluralismo" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Press freedom and pluralism</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Spain's position in the Reporters Without Borders index, the risks to pluralism and the Council of Europe's alerts about journalists.</p>
     </a>
-    <a href="/en/medios/sector" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">📉</span> The media business</p>
+    <a href="/en/medios/sector" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> The media business</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">How much is read, watched and listened to, how much is invested in advertising and in which medium, how many people work in the media and how much weight public money carries.</p>
     </a>
 </div>

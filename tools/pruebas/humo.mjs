@@ -41,6 +41,14 @@ const IDIOMAS = ['en', 'ca', 'gl', 'eu'];
 
 /** Comprobaciones extra por ruta: { h2, texto } */
 const ESPECIALES = {
+    ...Object.fromEntries(['', ...IDIOMAS.map(lang => '/' + lang)].map(prefijo => [
+        prefijo + '/territorios/municipios/?m=15030', { h2: 'A Coruña', texto: 'Anabel' }
+    ])),
+    '/vida/coste-de-vida/': { texto: 'Inflación de tu cesta' },
+    '/comparar/': { texto: 'Último periodo común' },
+    '/economia/transiciones-laborales/': { texto: 'Parados → Ocupados' },
+    '/demografia/hogares-futuros/': { texto: 'Proyección, no observación' },
+    '/sociedad/brecha-digital/': { texto: 'Fuente oficial' },
 	// Se rompió en producción: al entrar con ?m= la página mostraba «undefined»
 	'/territorios/municipios/?m=41091': { h2: 'Sevilla' },
 	'/territorios/municipios/?m=08019': { h2: 'Barcelona' },
@@ -147,7 +155,7 @@ function servir(dir) {
 			if (req.method === 'HEAD') return res.end();
 			createReadStream(f).pipe(res);
 		});
-		srv.listen(0, '127.0.0.1', () => ok(srv));
+		srv.listen(Number(process.env.HUMO_PUERTO ?? 0), '127.0.0.1', () => ok(srv));
 	});
 }
 

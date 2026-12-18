@@ -1,7 +1,7 @@
 ---
 title: "Espainiako eraldaketa elektrikoa: ikatzetik % 50 berriztagarria gainditzera"
 description: "Nola aldatu den Espainiako mix elektrikoa 2007tik Red Eléctricaren arabera: hedapen eoliko eta eguzki-fotovoltaikoa, ikatzaren itxiera eta kWh bakoitzeko CO₂ isurien amiltzea."
-i18n_origen: db82420b35b1
+i18n_origen: c0dafac35e03
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -90,17 +90,9 @@ SELECT * FROM mother.internacional_ultimo
 WHERE indicador_id = 'electricidad_renovable'
 ```
 
-<div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-    <a href="/eu/analisis" class="text-blue-600 dark:text-blue-400 hover:underline no-underline">← Datuetan oinarritutako analisia</a>
-    <span>·</span>
-    <span class="rounded-full bg-emerald-100 dark:bg-emerald-950/60 px-2.5 py-0.5 text-emerald-800 dark:text-emerald-300">Energia eta Trantsizioa</span>
-    <span>·</span>
-    <a href="/eu/energia-clima/mix-electrico" class="hover:underline text-gray-600 dark:text-gray-400 no-underline">Ikusi mix elektrikoaren panel iraunkorra →</a>
-</div>
+# Espainiako eraldaketa elektrikoa: ikatzetik % 50 berriztagarria gainditzera
 
-# ⚡ Espainiako eraldaketa elektrikoa: ikatzetik % 50 berriztagarria gainditzera
-
-Bi hamarkada baino gutxiagoan, Espainiako sistema elektrikoak Europako egiturazko aldaketa azkarrenetako bat bizi izan du. **Red Eléctrica de España (REE)** erakundearen serie ofizialen arabera ({hitos[0]?.anio_inicio}tik), sorkuntza berriztagarria **% {formatNumber(hitos[0]?.renov_inicio, 1)}tik** **% {formatNumber(hitos[0]?.cuota_renovable_pct, 1)}ra** igaro da {hitos[0]?.anio}(e)n; ikatza, berriz —herrialdeko elektrizitatearen laurdena ematen zuena (% {formatNumber(hitos[0]?.carbon_inicio, 1)})—, ia desagertu egin da (% {formatNumber(hitos[0]?.cuota_carbon_pct, 1)}).
+Sorkuntza berriztagarria **% {formatNumber(hitos[0]?.renov_inicio, 1)}** izatetik {hitos[0]?.anio_inicio}an **% {formatNumber(hitos[0]?.cuota_renovable_pct, 1)}** izatera igaro zen {hitos[0]?.anio}an. Epe berean, ikatzaren kuota **% {formatNumber(hitos[0]?.carbon_inicio, 1)}** izatetik **% {formatNumber(hitos[0]?.cuota_carbon_pct, 1)}** izatera jaitsi zen, Red Eléctricaren arabera.
 
 <Grid cols=4>
     <KpiCard

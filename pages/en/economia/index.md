@@ -1,12 +1,13 @@
 ---
 title: Economy
 description: "GDP per inhabitant, growth, foreign trade, sectors, employment, wages, unemployment and inflation in Spain, adjusted for inflation and in proportion to population."
-i18n_origen: 21e2042a9bd3
+i18n_origen: 62129ff141da
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import { formatNumber } from '../../../../../../src/lib/utils.js';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
 </script>
@@ -72,7 +73,7 @@ WHERE s.anio = (SELECT max(anio) FROM mother.economia_sectores)
 ORDER BY crecimiento DESC
 ```
 
-# 📊 Economy
+<TopicHeader tema="economia" lang="en" titulo="Economy" />
 
 How the Spanish economy is changing. In line with the approach used across the whole site, anything that depends on the size of the country is shown **per inhabitant**, and anything measured in euros is shown **adjusted for inflation** (in {pib_trim[0]?.anio_base} euros).
 
@@ -226,36 +227,36 @@ Average gross monthly wage adjusted for inflation. [Growth, sectors and deciles 
 </Grid>
 
 <Grid cols=3>
-    <a href="/en/economia/comercio-exterior" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🚢</span> Foreign trade</div>
+    <a href="/en/economia/comercio-exterior" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Foreign trade</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Exports, imports and external balance as a share of GDP</div>
     </a>
-    <a href="/en/economia/paro" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">👷</span> Unemployment</div>
+    <a href="/en/economia/paro" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Unemployment</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Historical series from the EPA (Labour Force Survey)</div>
     </a>
-    <a href="/en/economia/ipc" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🛒</span> Inflation</div>
+    <a href="/en/economia/ipc" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Inflation</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Consumer price index and energy prices</div>
     </a>
-    <a href="/en/economia/turismo" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏖️</span> Tourism</div>
+    <a href="/en/economia/turismo" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Tourism</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Tourists per inhabitant, their real spending and as a % of GDP, hotels and tourist flats</div>
     </a>
-    <a href="/en/economia/empresas" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏢</span> Businesses, entrepreneurship and R&D</div>
+    <a href="/en/economia/empresas" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Businesses, entrepreneurship and R&D</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Businesses per inhabitant and by size, companies created and dissolved, insolvencies, self-employed workers and R&D spending compared with Europe</div>
     </a>
-    <a href="/en/economia/sector-primario" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🌾</span> Agriculture, livestock and fishing</div>
+    <a href="/en/economia/sector-primario" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Agriculture, livestock and fishing</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Europe's market garden: olive oil, citrus, fruit and vegetables, pigs, wine and fishing, and Spain's place in the EU</div>
     </a>
-    <a href="/en/economia/industria" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏭</span> Industry</div>
+    <a href="/en/economia/industria" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Industry</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Cars, tiles, food, trains and wind turbines: where Spain stands out and how much industry it has compared with the EU</div>
     </a>
-    <a href="/en/economia/construccion" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏗️</span> Construction</div>
+    <a href="/en/economia/construccion" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Construction</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">The 2007 bubble, the collapse and the recovery: employment, public works tendered, housing permits and cement compared with the EU</div>
     </a>
     <a href="/en/economia/afiliacion-y-contratos" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">

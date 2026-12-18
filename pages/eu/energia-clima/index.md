@@ -1,17 +1,18 @@
 ---
 title: Energia eta klima
 description: Trantsizio ekologikoa, sorkuntza elektrikoaren mixa eta berotegi-efektuko gasen isuriak Espainian.
-i18n_origen: 22fe637732aa
+i18n_origen: 82d5adcf13f2
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatDecimal } from '../../../../../../src/lib/utils.js';
 </script>
 
-# 🌱 Energia, klima eta trantsizio ekologikoa
+<TopicHeader tema="energia-clima" lang="eu" titulo="Energia, klima eta trantsizio ekologikoa" />
 
 {resumen_ultimo[0]?.anio}. urtean, berriztagarriek Espainiako elektrizitatearen {formatDecimal(resumen_ultimo[0]?.cuota_renovable_pct)} % sortu zuten, Red Eléctricaren arabera. Atal honek sistema elektrikoaren zifra ofizialak, berotegi-efektuko gasen isuriak eta instalatutako potentzia berriztagarriaren bilakaera aurkezten ditu.
 
@@ -231,14 +232,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-green-300 dark:hover:border-green-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-950/60 text-green-600 dark:text-green-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            ⚡
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Sorkuntza elektrikoaren mixa</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Elektrizitate-mixaren azterketa sakona: eolikoaren eta eguzki FVaren gorakada, ikatzaren itxiera, gas naturalarekiko mendekotasuna eta nuklearraren papera.
         </p>
     </div>
-    <a href="/eu/energia-clima/mix-electrico" class="text-sm font-semibold text-green-700 dark:text-green-400 hover:underline inline-flex items-center">
+    <a href="/eu/energia-clima/mix-electrico" class="sf-subtopic-card no-underline">
         Ikusi elektrizitate-mixaren txostena →
     </a>
 </div>
@@ -246,14 +246,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-amber-300 dark:hover:border-amber-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🏭
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Isuriak eta deskarbonizazioa</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Berotegi-efektuko gasen banakapena sektoreka: zergatik den garraioa egiteke dagoen erronka handia eta nola ari den elektrizitatea deskarbonizatzen.
         </p>
     </div>
-    <a href="/eu/energia-clima/emisiones" class="text-sm font-semibold text-amber-700 dark:text-amber-400 hover:underline inline-flex items-center">
+    <a href="/eu/energia-clima/emisiones" class="sf-subtopic-card no-underline">
         Ikusi isurien txostena →
     </a>
 </div>
@@ -261,14 +260,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-sky-300 dark:hover:border-sky-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            💧
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Ur-erreserbak eta urtegiak</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Urtegien asteko egoera arroka: zenbat ur dagoen, nola dagoen iazkoarekin eta azken hamarkadako batez bestekoarekin alderatuta.
         </p>
     </div>
-    <a href="/eu/energia-clima/embalses" class="text-sm font-semibold text-sky-700 dark:text-sky-400 hover:underline inline-flex items-center">
+    <a href="/eu/energia-clima/embalses" class="sf-subtopic-card no-underline">
         Ikusi urtegien egoera →
     </a>
 </div>
@@ -276,14 +274,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-orange-300 dark:hover:border-orange-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🌡️
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Beroa eta tenperaturak</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Beroaren eguneko mapa probintziaka: tenperatura maximoa egun bakoitzeko batez besteko historikotik zenbat aldentzen den, errekorrak eta 1991tik aurrerako joera.
         </p>
     </div>
-    <a href="/eu/energia-clima/calor" class="text-sm font-semibold text-red-600 dark:text-red-400 hover:underline inline-flex items-center">
+    <a href="/eu/energia-clima/calor" class="sf-subtopic-card no-underline">
         Ikusi beroaren mapa →
     </a>
 </div>
@@ -291,14 +288,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-red-300 dark:hover:border-red-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🔥
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Baso-suteak</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             2000tik urtero erretako hektareak, Natura 2000 Sarearen barruan zenbat erretzen den, aurtengo suteen mapa eta sateliteek detektatutako foku aktiboak.
         </p>
     </div>
-    <a href="/eu/energia-clima/incendios" class="text-sm font-semibold text-red-600 dark:text-red-400 hover:underline inline-flex items-center">
+    <a href="/eu/energia-clima/incendios" class="sf-subtopic-card no-underline">
         Ikusi suteen mapa →
     </a>
 </div>
@@ -306,14 +302,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-teal-300 dark:hover:border-teal-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-teal-100 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            📡
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Sistema elektrikoa, orain</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Zuzenean 5 minuturo: Espainiako, Penintsulako, Balear Uharteetako, Kanarietako, Ceutako eta Melillako eskaria, % berriztagarria eta CO₂ intentsitatea, inguruko herrialdeekiko trukeak eta argindarraren prezioa.
         </p>
     </div>
-    <a href="/eu/energia-clima/directo" class="text-sm font-semibold text-teal-700 dark:text-teal-400 hover:underline inline-flex items-center">
+    <a href="/eu/energia-clima/directo" class="sf-subtopic-card no-underline">
         Ikusi sistema zuzenean →
     </a>
 </div>
@@ -321,14 +316,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-yellow-300 dark:hover:border-yellow-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-yellow-100 dark:bg-yellow-950/60 text-yellow-600 dark:text-yellow-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🏆
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Sistema elektrikoaren errekorrak</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             2015etik aurrerako maximo eta minimo historikoak, REEren 5 minuturoko datuekin: eskaria, eguzki-energia, eolikoa, berriztagarrien kuota, isuriak, prezioak eta trukeak, eta errekor bakoitza noiz hautsi zen.
         </p>
     </div>
-    <a href="/eu/energia-clima/records" class="text-sm font-semibold text-yellow-700 dark:text-yellow-400 hover:underline inline-flex items-center">
+    <a href="/eu/energia-clima/records" class="sf-subtopic-card no-underline">
         Ikusi errekorrak →
     </a>
 </div>
@@ -336,14 +330,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🗺️
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Zentral elektrikoak</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Espainiako zentral guztien mapa teknologiaren eta potentziaren arabera: martxan daudenak, obretan edo izapidetzen daudenak eta dagoeneko itxi zirenak, beren jabearekin eta datekin.
         </p>
     </div>
-    <a href="/eu/energia-clima/centrales" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center">
+    <a href="/eu/energia-clima/centrales" class="sf-subtopic-card no-underline">
         Ikusi zentralen mapa →
     </a>
 </div>
@@ -351,14 +344,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-violet-300 dark:hover:border-violet-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-violet-100 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🔋
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Biltegiratzea</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Ponpaketa hidraulikoa eta bateriak: zenbat energia gordetzen eta itzultzen duten, non dauden eta konexio-baimena duten proiektuak 2030eko helburuaren aldean.
         </p>
     </div>
-    <a href="/eu/energia-clima/almacenamiento" class="text-sm font-semibold text-violet-600 dark:text-violet-400 hover:underline inline-flex items-center">
+    <a href="/eu/energia-clima/almacenamiento" class="sf-subtopic-card no-underline">
         Ikusi biltegiratzea →
     </a>
 </div>
@@ -366,14 +358,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-blue-300 dark:hover:border-blue-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🔌
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Elektrifikazioa</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Industriaren, garraioaren, etxeen eta zerbitzuen energiaren zenbat den jada elektrizitatea, nola berotzen diren etxeak probintzia bakoitzean eta zenbat bero-ponpa dauden.
         </p>
     </div>
-    <a href="/eu/energia-clima/electrificacion" class="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center">
+    <a href="/eu/energia-clima/electrificacion" class="sf-subtopic-card no-underline">
         Ikusi elektrifikazioa →
     </a>
 </div>
