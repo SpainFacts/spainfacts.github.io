@@ -1,12 +1,13 @@
 ---
 title: Territoris
 description: "Espanya per comunitats autònomes i províncies: població, comptes públics i deute de cada administració."
-i18n_origen: 469da43c634a
+i18n_origen: 9c37920410c9
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import MapaEspana from '../../../../../../src/lib/components/MapaEspana.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
@@ -55,7 +56,7 @@ SELECT max(anio_base) AS anio_base FROM mother.deflactor
 SELECT max(anio) AS anio FROM mother.ccaa_cuentas_resumen WHERE cod_ccaa <= '17'
 ```
 
-# 🗺️ Espanya, territori a territori
+<TopicHeader tema="territorios" lang="ca" titulo="Espanya, territori a territori" />
 
 Espanya és un Estat descentralitzat: les **comunitats autònomes** gestionen la sanitat, l'educació i bona part dels serveis socials, i els **ajuntaments** i les **diputacions** s'ocupen dels serveis de proximitat. Tria una comunitat al mapa per veure'n la població, els comptes i el deute, i baixa des d'allà a cada província.
 
@@ -83,8 +84,8 @@ Espanya és un Estat descentralitzat: les **comunitats autònomes** gestionen la
 </Grid>
 
 <div class="not-prose my-4 flex flex-wrap gap-2">
-    <a href="/ca/territorios/municipios" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-sm font-semibold text-white no-underline">🔎 Cerca el teu municipi: població, comptes de l'ajuntament i qui governa</a>
-    <a href="/ca/territorios/suelos" class="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white no-underline" style="background:#92400e">🟫 Sòls agraris: argilosos, francs o sorrencs, pH i matèria orgànica</a>
+    <a href="/ca/territorios/municipios" class="sf-subtopic-card no-underline">Cerca el teu municipi: població, comptes de l'ajuntament i qui governa</a>
+    <a href="/ca/territorios/suelos" class="sf-subtopic-card no-underline" style="background:#92400e">Sòls agraris: argilosos, francs o sorrencs, pH i matèria orgànica</a>
 </div>
 
 ## Mapa de comunitats autònomes

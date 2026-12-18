@@ -50,7 +50,7 @@
         }
         // Carga completa, no goto(): cada idioma se compila como una app de SvelteKit aparte
         // (tools/build-idioma.mjs) y el router de esta no conoce las rutas de los otros idiomas
-        window.location.assign(rutaEnIdioma($page.url.pathname, nuevo) + location.search);
+        window.location.assign(rutaEnIdioma($page.url.pathname, nuevo) + location.search + location.hash);
     }
 
     $: themeLabel = t(`tema.${$selectedAppearance}`, lang);
@@ -105,7 +105,7 @@
         </DropdownMenu.Group>
         <DropdownMenu.Separator />
         <DropdownMenu.Group>
-            <DropdownMenu.Label class="text-xs font-medium bg-transparent text-gray-500 dark:text-gray-400">Paleta de color</DropdownMenu.Label>
+            <DropdownMenu.Label class="text-xs font-medium bg-transparent text-gray-500 dark:text-gray-400">{{ es:'Paleta de color', en:'Colour palette', ca:'Paleta de colors', gl:'Paleta de cores', eu:'Kolore-paleta' }[lang]}</DropdownMenu.Label>
             {#each Object.values(PALETAS) as p}
                 <DropdownMenu.Item on:click={() => cambiarPaleta(p.id)}>
                     <span class="inline-flex items-center gap-2 {p.id === $paletaActiva ? 'font-semibold' : ''}">

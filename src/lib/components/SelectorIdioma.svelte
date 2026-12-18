@@ -16,7 +16,7 @@
         }
         // Carga completa, no goto(): cada idioma se compila como una app de SvelteKit aparte
         // (tools/build-idioma.mjs) y el router de esta no conoce las rutas de los otros idiomas
-        window.location.assign(rutaEnIdioma(ruta, nuevo) + location.search);
+        window.location.assign(rutaEnIdioma(ruta, nuevo) + location.search + location.hash);
     }
 </script>
 

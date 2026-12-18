@@ -1,5 +1,5 @@
 ---
-i18n_origen: 22fe637732aa
+i18n_origen: 82d5adcf13f2
 title: Enerxía e Clima
 description: Transición ecolóxica, mix de xeración eléctrica e emisións de gases de efecto invernadoiro en España.
 og:
@@ -7,11 +7,12 @@ og:
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatDecimal } from '../../../../../../src/lib/utils.js';
 </script>
 
-# 🌱 Enerxía, Clima e Transición Ecolóxica
+<TopicHeader tema="energia-clima" lang="gl" titulo="Enerxía, Clima e Transición Ecolóxica" />
 
 En {resumen_ultimo[0]?.anio}, as renovables xeraron o {formatDecimal(resumen_ultimo[0]?.cuota_renovable_pct)} % da electricidade en España, segundo Red Eléctrica. Esta sección presenta as cifras oficiais do sistema eléctrico, as emisións de gases de efecto invernadoiro e a evolución da potencia instalada renovable.
 
@@ -231,14 +232,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-green-300 dark:hover:border-green-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-950/60 text-green-600 dark:text-green-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            ⚡
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Mix de xeración eléctrica</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Análise en profundidade do mix eléctrico: o auxe da eólica e a solar FV, o peche do carbón, a dependencia do gas natural e o papel da nuclear.
         </p>
     </div>
-    <a href="/gl/energia-clima/mix-electrico" class="text-sm font-semibold text-green-700 dark:text-green-400 hover:underline inline-flex items-center">
+    <a href="/gl/energia-clima/mix-electrico" class="sf-subtopic-card no-underline">
         Ver informe do mix eléctrico →
     </a>
 </div>
@@ -246,14 +246,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-amber-300 dark:hover:border-amber-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🏭
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Emisións e descarbonización</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Desagregación sectorial dos gases de efecto invernadoiro: por que o transporte é o gran reto pendente e como a electricidade xa se está a descarbonizar.
         </p>
     </div>
-    <a href="/gl/energia-clima/emisiones" class="text-sm font-semibold text-amber-700 dark:text-amber-400 hover:underline inline-flex items-center">
+    <a href="/gl/energia-clima/emisiones" class="sf-subtopic-card no-underline">
         Ver informe de emisións →
     </a>
 </div>
@@ -261,14 +260,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-sky-300 dark:hover:border-sky-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            💧
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Reservas de auga e encoros</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Estado semanal dos encoros por conca: canta auga hai, como está fronte ao ano pasado e fronte á media da última década.
         </p>
     </div>
-    <a href="/gl/energia-clima/embalses" class="text-sm font-semibold text-sky-700 dark:text-sky-400 hover:underline inline-flex items-center">
+    <a href="/gl/energia-clima/embalses" class="sf-subtopic-card no-underline">
         Ver o estado dos encoros →
     </a>
 </div>
@@ -276,14 +274,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-orange-300 dark:hover:border-orange-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🌡️
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Calor e temperaturas</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             O mapa diario da calor por provincia: canto se afasta a temperatura máxima da media histórica de cada día, os récords e a tendencia desde 1991.
         </p>
     </div>
-    <a href="/gl/energia-clima/calor" class="text-sm font-semibold text-red-600 dark:text-red-400 hover:underline inline-flex items-center">
+    <a href="/gl/energia-clima/calor" class="sf-subtopic-card no-underline">
         Ver o mapa da calor →
     </a>
 </div>
@@ -291,14 +288,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-red-300 dark:hover:border-red-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🔥
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Incendios forestais</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Hectáreas queimadas cada ano desde 2000, canto arde dentro da Rede Natura 2000, o mapa dos incendios deste ano e os focos activos detectados por satélite.
         </p>
     </div>
-    <a href="/gl/energia-clima/incendios" class="text-sm font-semibold text-red-600 dark:text-red-400 hover:underline inline-flex items-center">
+    <a href="/gl/energia-clima/incendios" class="sf-subtopic-card no-underline">
         Ver o mapa de incendios →
     </a>
 </div>
@@ -306,14 +302,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-teal-300 dark:hover:border-teal-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-teal-100 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            📡
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">O sistema eléctrico, agora</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             En directo cada 5 minutos: demanda, % renovable e intensidade de CO₂ de España, a Península, Baleares, Canarias, Ceuta e Melilla, intercambios cos países veciños e o prezo da luz.
         </p>
     </div>
-    <a href="/gl/energia-clima/directo" class="text-sm font-semibold text-teal-700 dark:text-teal-400 hover:underline inline-flex items-center">
+    <a href="/gl/energia-clima/directo" class="sf-subtopic-card no-underline">
         Ver o sistema en directo →
     </a>
 </div>
@@ -321,14 +316,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-yellow-300 dark:hover:border-yellow-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-yellow-100 dark:bg-yellow-950/60 text-yellow-600 dark:text-yellow-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🏆
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Récords do sistema eléctrico</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Máximos e mínimos históricos desde 2015 con datos de REE cada 5 minutos: demanda, solar, eólica, cota renovable, emisións, prezos e intercambios, e cando se bateu cada récord.
         </p>
     </div>
-    <a href="/gl/energia-clima/records" class="text-sm font-semibold text-yellow-700 dark:text-yellow-400 hover:underline inline-flex items-center">
+    <a href="/gl/energia-clima/records" class="sf-subtopic-card no-underline">
         Ver os récords →
     </a>
 </div>
@@ -336,14 +330,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🗺️
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Centrais eléctricas</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             O mapa de todas as centrais de España por tecnoloxía e potencia: as que funcionan, as que están en obras ou en tramitación e as que xa pecharon, co seu propietario e as súas datas.
         </p>
     </div>
-    <a href="/gl/energia-clima/centrales" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center">
+    <a href="/gl/energia-clima/centrales" class="sf-subtopic-card no-underline">
         Ver o mapa de centrais →
     </a>
 </div>
@@ -351,14 +344,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-violet-300 dark:hover:border-violet-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-violet-100 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🔋
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Almacenamento</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Bombeo hidráulico e baterías: canta enerxía gardan e devolven, onde están e os proxectos con permiso de conexión fronte ao obxectivo de 2030.
         </p>
     </div>
-    <a href="/gl/energia-clima/almacenamiento" class="text-sm font-semibold text-violet-600 dark:text-violet-400 hover:underline inline-flex items-center">
+    <a href="/gl/energia-clima/almacenamiento" class="sf-subtopic-card no-underline">
         Ver o almacenamento →
     </a>
 </div>
@@ -366,14 +358,13 @@ ORDER BY anio ASC, sector ASC
 <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-sm flex flex-col justify-between hover:border-blue-300 dark:hover:border-blue-700 transition-all">
     <div>
         <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xl mb-4" aria-hidden="true">
-            🔌
-        </div>
+            </div>
         <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Electrificación</h3>
         <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
             Canta enerxía da industria, o transporte, os fogares e os servizos é xa electricidade, como se quentan as casas en cada provincia e cantas bombas de calor hai.
         </p>
     </div>
-    <a href="/gl/energia-clima/electrificacion" class="text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center">
+    <a href="/gl/energia-clima/electrificacion" class="sf-subtopic-card no-underline">
         Ver a electrificación →
     </a>
 </div>

@@ -1,12 +1,13 @@
 ---
 title: Municipis
 description: "Cerca qualsevol municipi d'Espanya: població, comptes de l'ajuntament i comparació amb municipis de la seva mida."
-i18n_origen: 7105d542a4b5
+i18n_origen: 6613940e15cf
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import FichaMunicipio from '../../../../../../../src/lib/components/FichaMunicipio.svelte';
     import KpiCard from '../../../../../../../src/lib/components/KpiCard.svelte';
     import BuscadorMunicipio from '../../../../../../../src/lib/components/BuscadorMunicipio.svelte';
     import MapaBarrios from '../../../../../../../src/lib/components/MapaBarrios.svelte';
@@ -29,22 +30,22 @@ og:
 </script>
 
 ```sql lista_municipios
-SELECT m.cod_mun, m.municipio, p.nombre AS provincia, m.poblacion
+SELECT m.cod_mun, CASE WHEN m.cod_mun = '15030' THEN 'A Coruña' ELSE m.municipio END AS municipio, p.nombre AS provincia, m.poblacion
 FROM mother.poblacion_municipios m
 LEFT JOIN mother.territorios p ON p.nivel = 'provincia' AND p.cod = m.cod_prov
 WHERE m.anio = (SELECT max(anio) FROM mother.poblacion_municipios)
 ORDER BY m.poblacion DESC
 ```
 
-# 🏘️ El teu municipi en dades
+# Dades del municipi
 
-Cerca qualsevol dels més de 8.100 municipis d'Espanya. L'enllaç de la pàgina canvia amb la teva tria, així que el pots compartir tal qual.
+Cerca un municipi per consultar-ne les dades i compartir-ne la fitxa.
 
 <BuscadorMunicipio opciones={lista_municipios} name="municipio" defecto="28079" listo={mun[0]?.cod_mun} />
 
 ```sql mun
 SELECT
-    m.cod_mun, m.municipio, m.poblacion, m.anio,
+    m.cod_mun, CASE WHEN m.cod_mun = '15030' THEN 'A Coruña' ELSE m.municipio END AS municipio, m.poblacion, m.anio,
     p.nombre AS provincia, '/ca' || p.ruta AS provincia_ruta,
     c.nombre AS ccaa, '/ca' || c.ruta AS ccaa_ruta
 FROM mother.poblacion_municipios m
@@ -87,15 +88,19 @@ SELECT
 
 ## {mun[0]?.municipio ?? '…'}
 
-<p class="text-sm text-gray-500"><a href="/ca/territorios">Territoris</a> › <a href={mun[0]?.ccaa_ruta}>{mun[0]?.ccaa ?? '…'}</a> › <a href={mun[0]?.provincia_ruta}>{mun[0]?.provincia ?? '…'}</a> › {mun[0]?.municipio ?? '…'}</p>
+<p class="text-sm text-gray-500"><a href={mun[0]?.provincia_ruta}>{mun[0]?.provincia ?? '…'}</a> · <a href={mun[0]?.ccaa_ruta}>{mun[0]?.ccaa ?? '…'}</a></p>
 
 {#if inputs.municipio === '34120'}
 
-<p><strong>Persona destacada:</strong> Jonatan.</p>
+<p class="mb-4 mt-2"><strong>Persona destacada:</strong> Jonatan.</p>
+
+{:else if inputs.municipio === '15030'}
+
+<p class="mb-4 mt-2"><strong>Persona destacada:</strong> Anabel.</p>
 
 {/if}
 
-<Grid cols=3>
+<div class="sf-municipio-resumen not-prose">
     <KpiCard
         title="Població"
         value={mun[0]?.poblacion}
@@ -112,6 +117,8 @@ SELECT
         unit="%"
         direction="positive-up"
         sparklineData={serie_poblacion.slice(-10)}
+        chartUnit="hab."
+        chartMultiplier={1}
     />
     <KpiCard
         title="Posició a Espanya per població"
@@ -119,7 +126,12 @@ SELECT
         formattedValue="núm. {formatNumber(poblacion_contexto[0]?.puesto, 0)}"
         period="de {formatNumber(lista_municipios.length, 0)} municipis"
     />
-</Grid>
+</div>
+
+<FichaMunicipio municipio={mun[0]} opciones={lista_municipios}
+    disponibles={[cuentas_ultimo.length > 0, tr_obl.length > 0, renta_mun.length > 0 || paro_mun.length > 0, barrios_renta.length > 1 || barrios_elecciones.length > 0, tur_vut_mun.length > 0 && tur_vut_mun.slice(-1)[0]?.viviendas != null, !!suelo_toda, true, alcalde.length > 0 && elec_mun_gen.length > 0, alcalde.length > 0, true]} />
+
+<span id="poblacion"></span>
 
 <LineChart
     data={serie_poblacion}
@@ -273,6 +285,8 @@ FROM mother.local_deuda_municipio
 WHERE cod_mun = '${inputs.municipio}' AND deuda_eur_hab_real IS NOT NULL
 ORDER BY fecha
 ```
+
+<span id="cuentas"></span>
 
 ## Comptes de l'ajuntament
 
@@ -476,13 +490,13 @@ WHERE tipo_entidad = 'Ayuntamiento' AND cod_mun = '${inputs.municipio}'
 ```sql tr_obl
 SELECT obligacion_nombre AS obligacion, periodo, strftime(fecha_plazo, '%d/%m/%Y') AS plazo, estado,
     CASE estado
-        WHEN 'en_plazo' THEN '✅ En plazo'
-        WHEN 'consta' THEN '✅ Consta'
-        WHEN 'fuera_plazo' THEN '🟠 Fuera de plazo'
-        WHEN 'no_consta' THEN '🔴 No consta'
-        WHEN 'con_registros' THEN CASE WHEN n_fuera_plazo = 0 THEN '✅ Todo en plazo'
-            ELSE '🟠 ' || n_fuera_plazo || ' de ' || n_total || ' fuera de plazo' END
-        WHEN 'sin_registros' THEN '⚪ Sin registros'
+        WHEN 'en_plazo' THEN 'En plazo'
+        WHEN 'consta' THEN 'Consta'
+        WHEN 'fuera_plazo' THEN 'Fuera de plazo'
+        WHEN 'no_consta' THEN 'No consta'
+        WHEN 'con_registros' THEN CASE WHEN n_fuera_plazo = 0 THEN 'Todo en plazo'
+            ELSE '' || n_fuera_plazo || ' de ' || n_total || ' fuera de plazo' END
+        WHEN 'sin_registros' THEN 'Sin registros'
         ELSE estado END AS situacion,
     dias_retraso, mediana_dias, gobernante_en_plazo, familia_en_plazo, url_fuente,
     100 * puntuacion AS nota
@@ -517,6 +531,8 @@ QUALIFY row_number() OVER (PARTITION BY evaluador ORDER BY orden_periodo DESC) =
 ```
 
 {#if tr_obl.length > 0}
+
+<span id="transparencia"></span>
 
 ## Transparència
 
@@ -600,6 +616,8 @@ Tots els ajuntaments, el mètode i la comparació per partit són a [Publicitat 
 {/if}
 
 {#if renta_mun.length > 0 || paro_mun.length > 0}
+
+<span id="renta"></span>
 
 ## Renda i atur
 
@@ -742,9 +760,13 @@ ORDER BY quintil
 
 {#if barrios_renta.length > 1 || barrios_elecciones.length > 0}
 
+<span id="barrios"></span>
+
 ## Barri a barri
 
 Cada taca és una **secció censal**, la unitat més petita de l'estadística oficial: unes 1.000-2.500 persones que voten al mateix col·legi. Passa el ratolí per sobre per veure'n la xifra.
+
+<Details title="Explora els mapes per secció">
 
 {#if barrios_renta.length > 1}
 
@@ -857,6 +879,8 @@ Cada taca és una **secció censal**, la unitat més petita de l'estadística of
 
 <p class="text-xs text-gray-500">Seccions censals: contorns de l'INE de l'any de cada dada, sobre el carrerer de l'IGN. Renda: Atles de Distribució de Renda de les Llars de l'INE, que talla les seccions més riques i les més pobres a un mateix valor màxim i mínim (per això porten al davant «≥» o «≤»). Vots: resultats per mesa del Ministeri de l'Interior sumats per secció, sense el vot dels residents a l'estranger. Els percentatges de vot són sobre vots vàlids (candidatures i en blanc). Les seccions es parteixen o es renumeren quan canvia la seva població, així que alguna pot quedar en gris si no hi ha dada d'aquell any. Autonòmiques: dades per mesa de cada comunitat (Interior no les publica), sumades per secció. Astúries només publica les de Gijón i Extremadura les de Càceres.</p>
 
+</Details>
+
 {/if}
 
 ```sql tur_vut_mun
@@ -873,6 +897,8 @@ ORDER BY v.periodo
 ```
 
 {#if tur_vut_mun.length > 0 && tur_vut_mun.slice(-1)[0]?.viviendas != null}
+
+<span id="turismo"></span>
 
 ## Habitatges turístics
 
@@ -914,6 +940,8 @@ WHERE cultivo = 'Toda la superficie agraria'
 ```
 
 {#if suelo_toda}
+
+<span id="suelo"></span>
 
 ## Sòl agrari
 
@@ -998,6 +1026,8 @@ El {formatNumber(suelo_toda.pct_agraria, 0)} % del terme municipal és superfíc
 <p class="text-xs text-gray-500">Capa arable (0-30 cm) del model SoilGrids (ISRIC), amb cel·les de 250 m, sobre la superfície agrària del mapa CORINE Land Cover 2018. Als municipis petits la xifra surt de molt poques cel·les: serveix per fer-se'n una idea, no substitueix una anàlisi de sòl de la parcel·la. Comparació amb la resta d'Espanya i d'Europa a <a href="/ca/territorios/suelos">sòls agraris</a>.</p>
 
 {/if}
+
+<span id="seguridad"></span>
 
 ## Seguretat
 
@@ -1096,6 +1126,8 @@ ORDER BY fecha
 
 {#if elec_mun_gen.length > 0}
 
+<span id="elecciones"></span>
+
 ## Eleccions
 
 <Grid cols=2>
@@ -1122,6 +1154,8 @@ ORDER BY fecha
 </DataTable>
 
 {/if}
+
+<span id="alcaldia"></span>
 
 ## Qui governa?
 
@@ -1182,6 +1216,8 @@ ORDER BY fecha
 {/if}
 
 ---
+
+<span id="fuentes"></span>
 
 ## Fonts oficials
 

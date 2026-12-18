@@ -1,12 +1,13 @@
 ---
 title: Vivenda
 description: "Prezo da vivenda en España descontada a inflación, aluguer, compravendas e hipotecas por 1.000 habitantes, obra nova e cantos anos de salario custa unha casa, por comunidade e provincia."
-i18n_origen: f97a78f90884
+i18n_origen: b0a4bf3c627d
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import MapaEspana from '../../../../../../src/lib/components/MapaEspana.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
@@ -94,7 +95,7 @@ FROM mother.vivienda_precio_tasado
 WHERE nivel = 'pais' AND euros_m2_real IS NOT NULL
 ```
 
-# 🏠 Vivenda
+<TopicHeader tema="vivienda" lang="gl" titulo="Vivenda" />
 
 Canto custa comprar ou alugar unha casa en España, cantas se venden e cantas se constrúen. Os prezos móstranse **descontada a inflación** (en euros de {precio.slice(-1)[0]?.anio_base}) e as operacións **por cada 1.000 habitantes**, para poder comparar anos e territorios.
 
@@ -214,28 +215,28 @@ Prezo real do metro cadrado no último trimestre. Preme nunha comunidade para ve
 </DataTable>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/gl/vivienda/precios" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💶</span> Prezos</p>
+    <a href="/gl/vivienda/precios" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Prezos</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Valor taxado por comunidade, provincia e municipio e o Índice de Prezos de Vivenda do INE, nova e de segunda man, descontada a inflación.</p>
     </a>
-    <a href="/gl/vivienda/alquiler" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔑</span> Aluguer</p>
+    <a href="/gl/vivienda/alquiler" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Aluguer</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Aluguer mediano por comunidade, provincia e municipio cos datos do IRPF, e cantas vivendas se alugan.</p>
     </a>
-    <a href="/gl/vivienda/compraventas" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">📝</span> Compravendas e hipotecas</p>
+    <a href="/gl/vivienda/compraventas" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Compravendas e hipotecas</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Vivendas vendidas e hipotecadas por 1.000 habitantes, obra nova fronte a segunda man e importe medio da hipoteca.</p>
     </a>
-    <a href="/gl/vivienda/construccion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏗️</span> Obra nova</p>
+    <a href="/gl/vivienda/construccion" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Obra nova</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Vivendas libres que se comezan e se rematan cada ano por 1.000 habitantes, desde 1991.</p>
     </a>
-    <a href="/gl/vivienda/esfuerzo" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Esforzo</p>
+    <a href="/gl/vivienda/esfuerzo" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Esforzo</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Cantos anos de salario custa unha vivenda e que parte do soldo se vai no aluguer, por comunidade.</p>
     </a>
-    <a href="/gl/vivienda/vivienda-publica" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏘️</span> Vivenda pública en aluguer</p>
+    <a href="/gl/vivienda/vivienda-publica" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Vivenda pública en aluguer</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Vivendas públicas en aluguer por 1.000 habitantes por comunidade, provincia e municipio, fronte aos Países Baixos, Austria, Francia e a media europea, e por partido.</p>
     </a>
     <a href="/gl/vivienda/parque-y-tenencia" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">

@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: raw_vida
+    schema: raw
+    tables:
+      - name: ine_vida
+        description: "INE: EPF 73991, flujos EPA 66257, proyecciones de hogares 54562, Internet 45877. Escalas normalizadas."
+        loaded_at_field: "cast(extraido_en as timestamp)"
+        freshness:
+          warn_after: {count: 3, period: day}
+          error_after: {count: 10, period: day}

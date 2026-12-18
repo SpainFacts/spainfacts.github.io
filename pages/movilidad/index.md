@@ -6,6 +6,7 @@ og:
 ---
 
 <script>
+    import TopicHeader from '../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../src/lib/utils.js';
 </script>
@@ -72,29 +73,7 @@ WHERE t.clave = 'total'
 ORDER BY t.mes
 ```
 
-<div class="sf-topic-banner not-prose">
-    <div class="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-        <a href="/" class="hover:underline text-slate-500 dark:text-slate-400 no-underline">Inicio</a>
-        <span>/</span>
-        <span class="font-semibold" style="color: var(--sf-topic-color)">Movilidad</span>
-    </div>
-    <div class="flex items-start gap-3.5">
-        <div class="sf-icon-box mt-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h0"/><path d="M16 15h0"/></svg>
-        </div>
-        <div>
-            <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white m-0">Movilidad</h1>
-            <p class="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed m-0">
-                Cómo nos movemos en España: los coches que se compran y los que circulan, el avance del coche eléctrico, dónde se puede recargar, cuántos viajeros usan el transporte público y cuántos pasajeros pasan por los aeropuertos.
-            </p>
-        </div>
-    </div>
-    <div class="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">Por 1.000 habitantes</span>
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">Provincias y municipios</span>
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">DGT · INE · AENA · MITECO</span>
-    </div>
-</div>
+<TopicHeader tema="movilidad" lang="es" titulo="Movilidad" />
 
 <Grid cols=4>
     <KpiCard

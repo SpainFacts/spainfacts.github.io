@@ -1,12 +1,13 @@
 ---
 title: Ekonomia
 description: "BPG biztanleko, hazkundea, kanpo-merkataritza, sektoreak, enplegua, soldatak, langabezia eta inflazioa Espainian, inflazioa kenduta eta biztanleriaren arabera."
-i18n_origen: 21e2042a9bd3
+i18n_origen: 62129ff141da
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import { formatNumber } from '../../../../../../src/lib/utils.js';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
 </script>
@@ -72,7 +73,7 @@ WHERE s.anio = (SELECT max(anio) FROM mother.economia_sectores)
 ORDER BY crecimiento DESC
 ```
 
-# 📊 Ekonomia
+<TopicHeader tema="economia" lang="eu" titulo="Ekonomia" />
 
 Nola ari den bilakatzen Espainiako ekonomia. Webgune osoko irizpideari jarraituz, herrialdearen tamainaren araberakoa dena **biztanleko** erakusten da, eta eurotan neurtzen dena, **inflazioa kenduta** ({pib_trim[0]?.anio_base}. urteko eurotan).
 
@@ -226,36 +227,36 @@ Hileko batez besteko soldata gordina, inflazioa kenduta. [Hazkundea, sektoreak e
 </Grid>
 
 <Grid cols=3>
-    <a href="/eu/economia/comercio-exterior" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🚢</span> Kanpo-merkataritza</div>
+    <a href="/eu/economia/comercio-exterior" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Kanpo-merkataritza</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Esportazioak, inportazioak eta kanpo-saldoa BPGarekiko</div>
     </a>
-    <a href="/eu/economia/paro" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">👷</span> Langabezia</div>
+    <a href="/eu/economia/paro" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Langabezia</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">EPAren serie historikoa</div>
     </a>
-    <a href="/eu/economia/ipc" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🛒</span> Inflazioa</div>
+    <a href="/eu/economia/ipc" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Inflazioa</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Kontsumoko prezioen indizea eta energiaren prezioa</div>
     </a>
-    <a href="/eu/economia/turismo" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏖️</span> Turismoa</div>
+    <a href="/eu/economia/turismo" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Turismoa</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Turistak biztanleko, haien gastu erreala eta BPGaren % gisa, hotelak eta etxebizitza turistikoak</div>
     </a>
-    <a href="/eu/economia/empresas" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏢</span> Enpresak, ekintzailetza eta I+G</div>
+    <a href="/eu/economia/empresas" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Enpresak, ekintzailetza eta I+G</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Enpresak biztanleko eta tamainaren arabera, sortutako eta desegindako sozietateak, konkurtsoak, autonomoak eta I+Gko gastua Europarekin alderatuta</div>
     </a>
-    <a href="/eu/economia/sector-primario" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🌾</span> Nekazaritza, abeltzaintza eta arrantza</div>
+    <a href="/eu/economia/sector-primario" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Nekazaritza, abeltzaintza eta arrantza</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Europako baratza: oliba-olioa, zitrikoak, frutak eta barazkiak, txerrikiak, ardoa eta arrantza, eta Espainiaren postua EBn</div>
     </a>
-    <a href="/eu/economia/industria" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏭</span> Industria</div>
+    <a href="/eu/economia/industria" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Industria</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Autoak, azulejuak, elikagaiak, trena eta aerosorgailuak: non nabarmentzen den Espainia eta zenbat industria duen EBrekin alderatuta</div>
     </a>
-    <a href="/eu/economia/construccion" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏗️</span> Eraikuntza</div>
+    <a href="/eu/economia/construccion" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Eraikuntza</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">2007ko burbuila, kolapsoa eta susperraldia: enplegua, lizitatutako obra publikoa, ikus-onetsitako etxebizitzak eta zementua EBrekin alderatuta</div>
     </a>
     <a href="/eu/economia/afiliacion-y-contratos" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">

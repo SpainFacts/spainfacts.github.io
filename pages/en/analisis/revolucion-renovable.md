@@ -1,7 +1,7 @@
 ---
 title: "Spain's electricity transformation: from coal to over 50% renewable"
 description: "How Spain's electricity mix has changed since 2007 according to Red Eléctrica: wind and solar deployment, the coal phase-out and the collapse of CO₂ emissions per kWh."
-i18n_origen: db82420b35b1
+i18n_origen: c0dafac35e03
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -90,17 +90,9 @@ SELECT * FROM mother.internacional_ultimo
 WHERE indicador_id = 'electricidad_renovable'
 ```
 
-<div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-    <a href="/en/analisis" class="text-blue-600 dark:text-blue-400 hover:underline no-underline">← Data Analysis</a>
-    <span>·</span>
-    <span class="rounded-full bg-emerald-100 dark:bg-emerald-950/60 px-2.5 py-0.5 text-emerald-800 dark:text-emerald-300">Energy & Transition</span>
-    <span>·</span>
-    <a href="/en/energia-clima/mix-electrico" class="hover:underline text-gray-600 dark:text-gray-400 no-underline">View permanent electricity mix dashboard →</a>
-</div>
+# Spain's electricity transformation: from coal to over 50% renewable
 
-# ⚡ Spain's electricity transformation: from coal to over 50% renewable
-
-In less than two decades, Spain's power system has undergone one of the fastest structural shifts in Europe. According to official series from **Red Eléctrica de España (REE)** since {hitos[0]?.anio_inicio}, renewable generation has risen from **{formatNumber(hitos[0]?.renov_inicio, 1)} %** to **{formatNumber(hitos[0]?.cuota_renovable_pct, 1)} %** in {hitos[0]?.anio}, while coal —which supplied a quarter of the country's electricity ({formatNumber(hitos[0]?.carbon_inicio, 1)} %)— has become residual ({formatNumber(hitos[0]?.cuota_carbon_pct, 1)} %).
+Renewable generation rose from **{formatNumber(hitos[0]?.renov_inicio, 1)} %** in {hitos[0]?.anio_inicio} to **{formatNumber(hitos[0]?.cuota_renovable_pct, 1)} %** in {hitos[0]?.anio}. Over the same period, coal’s share fell from **{formatNumber(hitos[0]?.carbon_inicio, 1)} %** to **{formatNumber(hitos[0]?.cuota_carbon_pct, 1)} %**, according to Red Eléctrica.
 
 <Grid cols=4>
     <KpiCard

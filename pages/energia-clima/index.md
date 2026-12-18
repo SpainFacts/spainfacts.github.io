@@ -6,33 +6,12 @@ og:
 ---
 
 <script>
+    import TopicHeader from '../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../src/lib/components/KpiCard.svelte';
     import { formatDecimal } from '../../../../../src/lib/utils.js';
 </script>
 
-<div class="sf-topic-banner not-prose">
-    <div class="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-        <a href="/" class="hover:underline text-slate-500 dark:text-slate-400 no-underline">Inicio</a>
-        <span>/</span>
-        <span class="font-semibold" style="color: var(--sf-topic-color)">Energía y Clima</span>
-    </div>
-    <div class="flex items-start gap-3.5">
-        <div class="sf-icon-box mt-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <div>
-            <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white m-0">Energía, Clima y Transición Ecológica</h1>
-            <p class="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed m-0">
-                En {resumen_ultimo[0]?.anio}, las renovables generaron el {formatDecimal(resumen_ultimo[0]?.cuota_renovable_pct)} % de la electricidad en España, según Red Eléctrica. Esta sección presenta las cifras oficiales del sistema eléctrico, las emisiones de gases de efecto invernadero y la evolución de la potencia instalada renovable.
-            </p>
-        </div>
-    </div>
-    <div class="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">Por habitante y %</span>
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">Tiempo real (REE 5 min)</span>
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">REE · MITECO · AEMET · Eurostat</span>
-    </div>
-</div>
+<TopicHeader tema="energia-clima" lang="es" titulo="Energía, Clima y Transición Ecológica" />
 
 ```sql resumen_ultimo
 SELECT * FROM mother.energia_resumen_anual_mix

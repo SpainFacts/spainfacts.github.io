@@ -1,7 +1,7 @@
 ---
 title: "A transformación eléctrica de España: do carbón a superar o 50 % renovable"
 description: "Como cambiou o mix eléctrico español desde 2007 segundo Red Eléctrica: o despregamento eólico e solar, o peche do carbón e o esfarelamento das emisións de CO₂ por kWh."
-i18n_origen: db82420b35b1
+i18n_origen: c0dafac35e03
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -90,17 +90,9 @@ SELECT * FROM mother.internacional_ultimo
 WHERE indicador_id = 'electricidad_renovable'
 ```
 
-<div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-    <a href="/gl/analisis" class="text-blue-600 dark:text-blue-400 hover:underline no-underline">← Análise en datos</a>
-    <span>·</span>
-    <span class="rounded-full bg-emerald-100 dark:bg-emerald-950/60 px-2.5 py-0.5 text-emerald-800 dark:text-emerald-300">Enerxía e Transición</span>
-    <span>·</span>
-    <a href="/gl/energia-clima/mix-electrico" class="hover:underline text-gray-600 dark:text-gray-400 no-underline">Ver panel permanente do mix eléctrico →</a>
-</div>
+# A transformación eléctrica de España: do carbón a superar o 50 % renovable
 
-# ⚡ A transformación eléctrica de España: do carbón a superar o 50 % renovable
-
-En menos de dúas décadas, o sistema eléctrico español viviu un dos cambios estruturais máis rápidos de Europa. Segundo as series oficiais de **Red Eléctrica de España (REE)** desde {hitos[0]?.anio_inicio}, a xeración renovable pasou do **{formatNumber(hitos[0]?.renov_inicio, 1)} %** ao **{formatNumber(hitos[0]?.cuota_renovable_pct, 1)} %** en {hitos[0]?.anio}, mentres que o carbón —que achegaba unha cuarta parte da electricidade do país ({formatNumber(hitos[0]?.carbon_inicio, 1)} %)— se volveu testemuñal ({formatNumber(hitos[0]?.cuota_carbon_pct, 1)} %).
+A xeración renovable pasou do **{formatNumber(hitos[0]?.renov_inicio, 1)} %** en {hitos[0]?.anio_inicio} ao **{formatNumber(hitos[0]?.cuota_renovable_pct, 1)} %** en {hitos[0]?.anio}. No mesmo período, o carbón pasou do **{formatNumber(hitos[0]?.carbon_inicio, 1)} %** ao **{formatNumber(hitos[0]?.cuota_carbon_pct, 1)} %**, segundo Red Eléctrica.
 
 <Grid cols=4>
     <KpiCard

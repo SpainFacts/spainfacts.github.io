@@ -749,3 +749,64 @@ aside.hidden.lg\:block.w-48 > div.fixed > * {
 	pointer-events: auto !important;
 }
 
+
+/* Portada editorial. Las cuatro cifras principales se leen sin abrir el detalle. */
+.sf-cifras, .sf-mapas, .sf-historias {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1rem 0;
+}
+.sf-cifras .kpi-card {padding: 1rem; box-shadow: none; border-top-width: 2px}
+.sf-cifras .kpi-heading {align-items: start; flex-direction: column; gap: .25rem}
+.sf-cifras .kpi-heading > span {letter-spacing: .035em}
+.sf-cifras .kpi-card .text-3xl {font-size: clamp(1.35rem, 2.2vw, 2rem); line-height: 1.15}
+.sf-cifras .kpi-actions {margin-top:auto; padding-top:.5rem}
+.sf-cifras .kpi-card svg.h-20 {height: 3.2rem}
+.sf-desplegable summary {cursor:pointer;color:var(--sf-accent);font-weight:600;padding:.5rem 0}
+.sf-mapas {grid-template-columns: minmax(0, 1.65fr) minmax(0,1fr); gap:2rem}
+.sf-mapas > div {min-width:0}
+.sf-mapas p {font-size:.875rem;line-height:1.55}
+.sf-historias {grid-template-columns: 1.35fr 1fr; gap:1.25rem 2rem}
+.sf-historias a {display:flex;flex-direction:column;justify-content:center;gap:.55rem;border-top:2px solid var(--sf-border);padding:1rem 0;color:inherit;text-decoration:none}
+.sf-historias a:first-child {grid-row:span 2; background:var(--sf-bg-subtle); padding:1.75rem;border-radius:.9rem;border:none}
+.sf-historias a:hover strong {text-decoration:underline;text-underline-offset:.2em}
+.sf-historias small {color:var(--sf-accent);font-weight:600}
+.sf-historias strong {font-size:1.3rem;line-height:1.25}
+.sf-historias a:first-child strong {font-size:clamp(1.5rem,3vw,2.4rem)}
+.sf-historias span {font-size:1rem; line-height:1.55}
+@media(max-width: 950px) {
+  .sf-cifras {grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .sf-mapas {grid-template-columns:minmax(0,1fr);gap:1rem}
+}
+@media(max-width: 640px) {
+  .sf-cifras .kpi-card {padding:.65rem;overflow-wrap:anywhere}
+  .sf-cifras .kpi-card .text-sm {font-size:.8rem;line-height:1.25}
+  .sf-cifras .kpi-card .text-3xl {font-size:clamp(1.05rem,4.7vw,1.35rem)}
+  .sf-cifras .kpi-card svg.h-20 {height:2.1rem}
+  .sf-cifras .kpi-card .mt-3 {margin-top:.4rem;padding-top:.45rem}
+  .sf-cifras .kpi-actions {gap:.2rem;padding-top:.2rem}
+  .sf-cifras .kpi-heading {min-height:3rem}
+  .sf-cifras .kpi-card .mt-2 {gap:.25rem;margin-top:.25rem}
+  .sf-historias {grid-template-columns:1fr;gap:.6rem}
+  .sf-historias a:first-child {padding:1.1rem}
+  .sf-historias a {padding:.7rem 0}
+  .sf-historias strong {font-size:1.15rem}
+}
+
+.sf-municipio-resumen {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1rem;
+  margin-block:1.2rem;
+}
+.sf-municipio-resumen + .ficha {margin-top:1rem}
+#evidence-main-article span[id] {scroll-margin-top:5rem}
+@media(max-width: 760px) {
+  .sf-municipio-resumen {grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+  .sf-municipio-resumen .kpi-card {padding:.75rem}
+  .sf-municipio-resumen .kpi-card:first-child {grid-column:span 2}
+  .sf-municipio-resumen .kpi-card:not(:first-child) .text-3xl {font-size:1.35rem}
+  .sf-municipio-resumen .kpi-card .text-sm {font-size:.82rem}
+  .sf-municipio-resumen .kpi-card svg.h-20 {height:2.75rem}
+}

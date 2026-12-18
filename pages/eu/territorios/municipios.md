@@ -1,12 +1,13 @@
 ---
 title: Udalerriak
 description: "Bilatu Espainiako edozein udalerri: biztanleria, udalaren kontuak eta tamaina bereko udalerriekiko alderaketa."
-i18n_origen: 7105d542a4b5
+i18n_origen: 6613940e15cf
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import FichaMunicipio from '../../../../../../../src/lib/components/FichaMunicipio.svelte';
     import KpiCard from '../../../../../../../src/lib/components/KpiCard.svelte';
     import BuscadorMunicipio from '../../../../../../../src/lib/components/BuscadorMunicipio.svelte';
     import MapaBarrios from '../../../../../../../src/lib/components/MapaBarrios.svelte';
@@ -41,22 +42,22 @@ og:
 </script>
 
 ```sql lista_municipios
-SELECT m.cod_mun, m.municipio, p.nombre AS provincia, m.poblacion
+SELECT m.cod_mun, CASE WHEN m.cod_mun = '15030' THEN 'A Coruña' ELSE m.municipio END AS municipio, p.nombre AS provincia, m.poblacion
 FROM mother.poblacion_municipios m
 LEFT JOIN mother.territorios p ON p.nivel = 'provincia' AND p.cod = m.cod_prov
 WHERE m.anio = (SELECT max(anio) FROM mother.poblacion_municipios)
 ORDER BY m.poblacion DESC
 ```
 
-# 🏘️ Zure udalerria datutan
+# Udalerriaren datuak
 
-Bilatu Espainiako 8.100 udalerri baino gehiagoetako edozein. Orriaren esteka zure aukeraren arabera aldatzen da, beraz, bere horretan parteka dezakezu.
+Bilatu udalerri bat haren datuak ikusteko eta fitxa partekatzeko.
 
 <BuscadorMunicipio opciones={lista_municipios} name="municipio" defecto="28079" listo={mun[0]?.cod_mun} />
 
 ```sql mun
 SELECT
-    m.cod_mun, m.municipio, m.poblacion, m.anio,
+    m.cod_mun, CASE WHEN m.cod_mun = '15030' THEN 'A Coruña' ELSE m.municipio END AS municipio, m.poblacion, m.anio,
     p.nombre AS provincia, '/eu' || p.ruta AS provincia_ruta,
     c.nombre AS ccaa, '/eu' || c.ruta AS ccaa_ruta
 FROM mother.poblacion_municipios m
@@ -99,15 +100,19 @@ SELECT
 
 ## {mun[0]?.municipio ?? '…'}
 
-<p class="text-sm text-gray-500"><a href="/eu/territorios">Lurraldeak</a> › <a href={mun[0]?.ccaa_ruta}>{mun[0]?.ccaa ?? '…'}</a> › <a href={mun[0]?.provincia_ruta}>{mun[0]?.provincia ?? '…'}</a> › {mun[0]?.municipio ?? '…'}</p>
+<p class="text-sm text-gray-500"><a href={mun[0]?.provincia_ruta}>{mun[0]?.provincia ?? '…'}</a> · <a href={mun[0]?.ccaa_ruta}>{mun[0]?.ccaa ?? '…'}</a></p>
 
 {#if inputs.municipio === '34120'}
 
-<p><strong>Pertsona nabarmena:</strong> Jonatan.</p>
+<p class="mb-4 mt-2"><strong>Pertsona nabarmena:</strong> Jonatan.</p>
+
+{:else if inputs.municipio === '15030'}
+
+<p class="mb-4 mt-2"><strong>Pertsona nabarmena:</strong> Anabel.</p>
 
 {/if}
 
-<Grid cols=3>
+<div class="sf-municipio-resumen not-prose">
     <KpiCard
         title="Biztanleria"
         value={mun[0]?.poblacion}
@@ -124,6 +129,8 @@ SELECT
         unit="%"
         direction="positive-up"
         sparklineData={serie_poblacion.slice(-10)}
+        chartUnit="hab."
+        chartMultiplier={1}
     />
     <KpiCard
         title="Postua Espainian biztanleriaren arabera"
@@ -131,7 +138,12 @@ SELECT
         formattedValue="{formatNumber(poblacion_contexto[0]?.puesto, 0)}."
         period="{formatNumber(lista_municipios.length, 0)} udaleritik"
     />
-</Grid>
+</div>
+
+<FichaMunicipio municipio={mun[0]} opciones={lista_municipios}
+    disponibles={[cuentas_ultimo.length > 0, tr_obl.length > 0, renta_mun.length > 0 || paro_mun.length > 0, barrios_renta.length > 1 || barrios_elecciones.length > 0, tur_vut_mun.length > 0 && tur_vut_mun.slice(-1)[0]?.viviendas != null, !!suelo_toda, true, alcalde.length > 0 && elec_mun_gen.length > 0, alcalde.length > 0, true]} />
+
+<span id="poblacion"></span>
 
 <LineChart
     data={serie_poblacion}
@@ -285,6 +297,8 @@ FROM mother.local_deuda_municipio
 WHERE cod_mun = '${inputs.municipio}' AND deuda_eur_hab_real IS NOT NULL
 ORDER BY fecha
 ```
+
+<span id="cuentas"></span>
 
 ## Udalaren kontuak
 
@@ -488,13 +502,13 @@ WHERE tipo_entidad = 'Ayuntamiento' AND cod_mun = '${inputs.municipio}'
 ```sql tr_obl
 SELECT obligacion_nombre AS obligacion, periodo, strftime(fecha_plazo, '%d/%m/%Y') AS plazo, estado,
     CASE estado
-        WHEN 'en_plazo' THEN '✅ En plazo'
-        WHEN 'consta' THEN '✅ Consta'
-        WHEN 'fuera_plazo' THEN '🟠 Fuera de plazo'
-        WHEN 'no_consta' THEN '🔴 No consta'
-        WHEN 'con_registros' THEN CASE WHEN n_fuera_plazo = 0 THEN '✅ Todo en plazo'
-            ELSE '🟠 ' || n_fuera_plazo || ' de ' || n_total || ' fuera de plazo' END
-        WHEN 'sin_registros' THEN '⚪ Sin registros'
+        WHEN 'en_plazo' THEN 'En plazo'
+        WHEN 'consta' THEN 'Consta'
+        WHEN 'fuera_plazo' THEN 'Fuera de plazo'
+        WHEN 'no_consta' THEN 'No consta'
+        WHEN 'con_registros' THEN CASE WHEN n_fuera_plazo = 0 THEN 'Todo en plazo'
+            ELSE '' || n_fuera_plazo || ' de ' || n_total || ' fuera de plazo' END
+        WHEN 'sin_registros' THEN 'Sin registros'
         ELSE estado END AS situacion,
     dias_retraso, mediana_dias, gobernante_en_plazo, familia_en_plazo, url_fuente,
     100 * puntuacion AS nota
@@ -529,6 +543,8 @@ QUALIFY row_number() OVER (PARTITION BY evaluador ORDER BY orden_periodo DESC) =
 ```
 
 {#if tr_obl.length > 0}
+
+<span id="transparencia"></span>
 
 ## Gardentasuna
 
@@ -611,6 +627,8 @@ Udal guztiak, metodoa eta alderdien araberako alderaketa [Publizitate aktiboa](/
 {/if}
 
 {#if renta_mun.length > 0 || paro_mun.length > 0}
+
+<span id="renta"></span>
 
 ## Errenta eta langabezia
 
@@ -753,9 +771,13 @@ ORDER BY quintil
 
 {#if barrios_renta.length > 1 || barrios_elecciones.length > 0}
 
+<span id="barrios"></span>
+
 ## Auzoz auzo
 
 Orban bakoitza **errolda-sekzio** bat da, estatistika ofizialeko unitaterik txikiena: hautesleku berean bozkatzen duten 1.000-2.500 pertsona inguru. Pasatu sagua gainetik bakoitzaren zifra ikusteko.
+
+<Details title="Errolda atalen mapak aztertu">
 
 {#if barrios_renta.length > 1}
 
@@ -868,6 +890,8 @@ Orban bakoitza **errolda-sekzio** bat da, estatistika ofizialeko unitaterik txik
 
 <p class="text-xs text-gray-500">Errolda-sekzioak: datu bakoitzaren urteko INEren mugak, IGNren kale-mapa gainean. Errenta: INEren Etxeen Errenta Banaketaren Atlasa; sekzio aberatsenak eta pobreenak gehieneko eta gutxieneko balio berean mozten ditu (horregatik daramate aurrean «≥» edo «≤»). Botoak: Barne Ministerioaren emaitzak mahaika, sekzioka batuta, atzerrian bizi direnen botorik gabe. Botoen ehunekoak baliozko botoen gainekoak dira (hautagaitzak eta zuriak). Sekzioak zatitu edo berriro zenbakitzen dira biztanleria aldatzen denean; beraz, batzuk grisez ager daitezke urte horretako daturik ez badago. Autonomia-hauteskundeak: erkidego bakoitzaren mahaikako datuak (Barne Ministerioak ez ditu argitaratzen), sekzioka batuta. Asturiasek Gijóngoak baino ez ditu argitaratzen, eta Extremadurak Cácereskoak.</p>
 
+</Details>
+
 {/if}
 
 ```sql tur_vut_mun
@@ -884,6 +908,8 @@ ORDER BY v.periodo
 ```
 
 {#if tur_vut_mun.length > 0 && tur_vut_mun.slice(-1)[0]?.viviendas != null}
+
+<span id="turismo"></span>
 
 ## Etxebizitza turistikoak
 
@@ -925,6 +951,8 @@ WHERE cultivo = 'Toda la superficie agraria'
 ```
 
 {#if suelo_toda}
+
+<span id="suelo"></span>
 
 ## Nekazaritza-lurzorua
 
@@ -1009,6 +1037,8 @@ Udal-mugartearen {formatNumber(suelo_toda.pct_agraria, 0)} % nekazaritza-azalera
 <p class="text-xs text-gray-500">SoilGrids ereduaren (ISRIC) goiko geruza landua (0-30 cm), 250 m-ko gelaxkekin, CORINE Land Cover 2018 maparen nekazaritza-azaleraren gainean. Udalerri txikietan zifra gelaxka gutxi batzuetatik ateratzen da: ideia bat egiteko balio du, ez du lursailaren lurzoru-analisirik ordezten. Espainiako gainerakoekin eta Europarekin alderaketa: <a href="/eu/territorios/suelos">nekazaritza-lurzoruak</a>.</p>
 
 {/if}
+
+<span id="seguridad"></span>
 
 ## Segurtasuna
 
@@ -1107,6 +1137,8 @@ ORDER BY fecha
 
 {#if elec_mun_gen.length > 0}
 
+<span id="elecciones"></span>
+
 ## Hauteskundeak
 
 <Grid cols=2>
@@ -1133,6 +1165,8 @@ ORDER BY fecha
 </DataTable>
 
 {/if}
+
+<span id="alcaldia"></span>
 
 ## Nork gobernatzen du?
 
@@ -1193,6 +1227,8 @@ ORDER BY fecha
 {/if}
 
 ---
+
+<span id="fuentes"></span>
 
 ## Iturri ofizialak
 

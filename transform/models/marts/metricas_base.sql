@@ -15,7 +15,9 @@ with catalogo as (
 ine as (
     select c.metrica_id, s.date as periodo, s.value as valor
     from (
-        select cod_serie, date, value from {{ ref('stg_ine_ipc') }}
+        select 'IPC290751' as cod_serie, mes as date, indice as value from {{ ref('stg_ipc_general') }}
+        union all
+        select 'IPC290750', mes, var_anual from {{ ref('stg_ipc_general') }}
         union all
         select cod_serie, date, value from {{ ref('stg_ine_paro') }}
     ) s

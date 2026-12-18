@@ -1,5 +1,5 @@
 ---
-i18n_origen: 21e2042a9bd3
+i18n_origen: 62129ff141da
 title: Economía
 description: "PIB por habitante, crecemento, comercio exterior, sectores, emprego, salarios, paro e inflación en España, descontada a inflación e en proporción á poboación."
 og:
@@ -7,6 +7,7 @@ og:
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import { formatNumber } from '../../../../../../src/lib/utils.js';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
 </script>
@@ -72,7 +73,7 @@ WHERE s.anio = (SELECT max(anio) FROM mother.economia_sectores)
 ORDER BY crecimiento DESC
 ```
 
-# 📊 Economía
+<TopicHeader tema="economia" lang="gl" titulo="Economía" />
 
 Como evoluciona a economía española. Seguindo o criterio de toda a web, o que depende do tamaño do país móstrase **por habitante** e o que se mide en euros, **descontada a inflación** (en euros de {pib_trim[0]?.anio_base}).
 
@@ -226,36 +227,36 @@ Salario medio mensual bruto descontada a inflación. [Crecemento, sectores e dec
 </Grid>
 
 <Grid cols=3>
-    <a href="/gl/economia/comercio-exterior" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🚢</span> Comercio exterior</div>
+    <a href="/gl/economia/comercio-exterior" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Comercio exterior</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Exportacións, importacións e saldo exterior sobre o PIB</div>
     </a>
-    <a href="/gl/economia/paro" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">👷</span> Paro</div>
+    <a href="/gl/economia/paro" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Paro</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Serie histórica da EPA</div>
     </a>
-    <a href="/gl/economia/ipc" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🛒</span> Inflación</div>
+    <a href="/gl/economia/ipc" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Inflación</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Índice de prezos de consumo e prezo da enerxía</div>
     </a>
-    <a href="/gl/economia/turismo" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏖️</span> Turismo</div>
+    <a href="/gl/economia/turismo" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Turismo</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Turistas por habitante, o seu gasto real e en % do PIB, hoteis e vivendas turísticas</div>
     </a>
-    <a href="/gl/economia/empresas" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏢</span> Empresas, emprendemento e I+D</div>
+    <a href="/gl/economia/empresas" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Empresas, emprendemento e I+D</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Empresas por habitante e tamaño, sociedades creadas e disoltas, concursos, autónomos e gasto en I+D fronte a Europa</div>
     </a>
-    <a href="/gl/economia/sector-primario" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🌾</span> Agricultura, gandaría e pesca</div>
+    <a href="/gl/economia/sector-primario" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Agricultura, gandaría e pesca</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">A horta de Europa: aceite, cítricos, froitas e hortalizas, porcino, viño e pesca, e o posto de España na UE</div>
     </a>
-    <a href="/gl/economia/industria" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏭</span> Industria</div>
+    <a href="/gl/economia/industria" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Industria</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">Coches, azulexos, alimentación, tren e aeroxeradores: onde destaca España e canta industria ten fronte á UE</div>
     </a>
-    <a href="/gl/economia/construccion" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">
-        <div class="font-semibold"><span aria-hidden="true">🏗️</span> Construción</div>
+    <a href="/gl/economia/construccion" class="sf-subtopic-card no-underline">
+        <div class="font-semibold"><span aria-hidden="true"></span> Construción</div>
         <div class="text-sm text-gray-600 dark:text-gray-400">A burbulla de 2007, o derrubamento e a recuperación: emprego, obra pública licitada, vivendas visadas e cemento fronte á UE</div>
     </a>
     <a href="/gl/economia/afiliacion-y-contratos" class="block rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-blue-400 no-underline">

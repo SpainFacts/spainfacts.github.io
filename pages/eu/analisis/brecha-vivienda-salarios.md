@@ -1,7 +1,7 @@
 ---
 title: "Etxebizitzaren eta soldaten arteko arrakala: zenbat urteko soldata behar da erosteko edo alokatzeko"
 description: "Erosketa- eta alokairu-prezioen benetako bilakaeraren analisia soldata gordinen aldean Espainian eta autonomia-erkidegoz erkidego, Etxebizitza Ministerioaren eta INEren datuekin."
-i18n_origen: 3001d864626b
+i18n_origen: 82f964a7773c
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -91,17 +91,9 @@ WHERE anios_salario IS NOT NULL
 ORDER BY anio, nombre
 ```
 
-<div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-    <a href="/eu/analisis" class="text-blue-600 dark:text-blue-400 hover:underline no-underline">← Datuetan oinarritutako analisia</a>
-    <span>·</span>
-    <span class="rounded-full bg-amber-100 dark:bg-amber-950/60 px-2.5 py-0.5 text-amber-800 dark:text-amber-300">Etxebizitza eta Soldatak</span>
-    <span>·</span>
-    <a href="/eu/vivienda/esfuerzo" class="hover:underline text-gray-600 dark:text-gray-400 no-underline">Ikusi ahaleginaren panel iraunkorra →</a>
-</div>
+# Etxebizitzaren eta soldaten arteko arrakala: zenbat urteko soldata behar da erosteko edo alokatzeko
 
-# 🏠 Etxebizitzaren eta soldaten arteko arrakala: zenbat urteko soldata behar da erosteko edo alokatzeko
-
-Espainian etxebizitza eskuratzeari buruzko eztabaidan maiz nahasten dira inflazioa kentzen ez duten zifra nominalak eta autonomia-erkidegoen arteko alde handiak ezkutatzen dituzten batez besteko nazionalak. **90 m²-ko etxebizitza baten tasazio-balioa** (Etxebizitza Ministerioa), **PFEZan aitortutako alokairu medianoa** (SERPAVI) eta lurralde bakoitzeko **urteko batez besteko soldata gordina** (INEren Hiruhilekoko Lan Kostuaren Inkesta) gurutzatuz, zehazki neur daiteke zenbateko soldata-ahalegina eskatzen duen gaur etxea izateak azken bi hamarkaden aldean.
+{hitos[0]?.anio_ult}an, 90 m²-ko etxebizitza batek **batez besteko {formatNumber(hitos[0]?.anios_ult, 1)} urteko soldata gordina** balio zuen Espainian. Ahalegin handiena eskatzen zuen erkidegoan, {ccaa[0]?.comunidad}, **{formatNumber(ccaa[0]?.anios_salario, 1)} urte** ziren.
 
 <Grid cols=4>
     <KpiCard

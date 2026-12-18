@@ -1,12 +1,13 @@
 ---
 title: Lurraldeak
 description: "Espainia autonomia-erkidegoka eta probintziaka: biztanleria, kontu publikoak eta administrazio bakoitzaren zorra."
-i18n_origen: 469da43c634a
+i18n_origen: 9c37920410c9
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import MapaEspana from '../../../../../../src/lib/components/MapaEspana.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
@@ -57,7 +58,7 @@ SELECT max(anio_base) AS anio_base FROM mother.deflactor
 SELECT max(anio) AS anio FROM mother.ccaa_cuentas_resumen WHERE cod_ccaa <= '17'
 ```
 
-# 🗺️ Espainia, lurraldez lurralde
+<TopicHeader tema="territorios" lang="eu" titulo="Espainia, lurraldez lurralde" />
 
 Espainia Estatu deszentralizatua da: **autonomia-erkidegoek** osasuna, hezkuntza eta gizarte-zerbitzuen zati handi bat kudeatzen dituzte, eta **udalek** eta **diputazioek** hurbileko zerbitzuez arduratzen dira. Aukeratu erkidego bat mapan haren biztanleria, kontuak eta zorra ikusteko, eta jaitsi hortik probintzia bakoitzera.
 
@@ -85,8 +86,8 @@ Espainia Estatu deszentralizatua da: **autonomia-erkidegoek** osasuna, hezkuntza
 </Grid>
 
 <div class="not-prose my-4 flex flex-wrap gap-2">
-    <a href="/eu/territorios/municipios" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-sm font-semibold text-white no-underline">🔎 Bilatu zure udalerria: biztanleria, udalaren kontuak eta nork gobernatzen duen</a>
-    <a href="/eu/territorios/suelos" class="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white no-underline" style="background:#92400e">🟫 Nekazaritza-lurzoruak: buztintsuak, frankoak edo hareatsuak, pH-a eta materia organikoa</a>
+    <a href="/eu/territorios/municipios" class="sf-subtopic-card no-underline">Bilatu zure udalerria: biztanleria, udalaren kontuak eta nork gobernatzen duen</a>
+    <a href="/eu/territorios/suelos" class="sf-subtopic-card no-underline" style="background:#92400e">Nekazaritza-lurzoruak: buztintsuak, frankoak edo hareatsuak, pH-a eta materia organikoa</a>
 </div>
 
 ## Autonomia-erkidegoen mapa

@@ -6,6 +6,7 @@ og:
 ---
 
 <script>
+    import TopicHeader from '../../../../../src/lib/components/TopicHeader.svelte';
     import MapaEspana from '../../../../../src/lib/components/MapaEspana.svelte';
     import KpiCard from '../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../src/lib/utils.js';
@@ -54,29 +55,7 @@ SELECT max(anio_base) AS anio_base FROM mother.deflactor
 SELECT max(anio) AS anio FROM mother.ccaa_cuentas_resumen WHERE cod_ccaa <= '17'
 ```
 
-<div class="sf-topic-banner not-prose">
-    <div class="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-        <a href="/" class="hover:underline text-slate-500 dark:text-slate-400 no-underline">Inicio</a>
-        <span>/</span>
-        <span class="font-semibold" style="color: var(--sf-topic-color)">Territorios</span>
-    </div>
-    <div class="flex items-start gap-3.5">
-        <div class="sf-icon-box mt-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
-        </div>
-        <div>
-            <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white m-0">España, territorio a territorio</h1>
-            <p class="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed m-0">
-                España es un Estado descentralizado: las <strong>comunidades autónomas</strong> gestionan la sanidad, la educación y buena parte de los servicios sociales, y los <strong>ayuntamientos</strong> y <strong>diputaciones</strong> se ocupan de los servicios de proximidad. Elige una comunidad en el mapa para ver su población, sus cuentas y su deuda, y baja desde ahí a cada provincia.
-            </p>
-        </div>
-    </div>
-    <div class="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">19 CCAA y Ciudades Autónomas</span>
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">52 Provincias · +8.100 Municipios</span>
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">INE · Hacienda · Banco de España</span>
-    </div>
-</div>
+<TopicHeader tema="territorios" lang="es" titulo="España, territorio a territorio" />
 
 <Grid cols=3>
     <KpiCard

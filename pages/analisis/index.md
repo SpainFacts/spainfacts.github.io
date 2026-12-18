@@ -6,6 +6,7 @@ og:
 ---
 
 <script>
+    import TopicHeader from '../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber } from '../../../../../src/lib/utils.js';
 </script>
@@ -38,70 +39,7 @@ WHERE NOT anio_en_curso
 ORDER BY anio
 ```
 
-<div class="sf-topic-banner not-prose">
-    <div class="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-        <a href="/" class="hover:underline text-slate-500 dark:text-slate-400 no-underline">Inicio</a>
-        <span>/</span>
-        <span class="font-semibold" style="color: var(--sf-topic-color)">Análisis</span>
-    </div>
-    <div class="flex items-start gap-3.5">
-        <div class="sf-icon-box mt-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        </div>
-        <div>
-            <h1 class="font-editorial text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white m-0">Análisis y reportajes en datos</h1>
-            <p class="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed m-0">
-                Mientras que las secciones principales de SpainFacts mantienen siempre visibles las series estructurales del país, este espacio reúne <strong>investigaciones a fondo y cruces de datos</strong> sobre cuestiones concretas del debate público. Todas las piezas siguen la misma regla: fuentes oficiales documentadas, datos ajustados por población e inflación y contexto sin opinión partidista.
-            </p>
-        </div>
-    </div>
-    <div class="mt-4 pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">Cruces de fuentes públicas</span>
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">Por habitante y euros reales</span>
-        <span class="inline-flex items-center gap-1 rounded-md bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300">Trazabilidad completa</span>
-    </div>
-</div>
-
-<Grid cols=4>
-    <KpiCard
-        title="Diputados que declaran alquileres"
-        value={caseros_kpi[0]?.pct_alquila}
-        formattedValue="{formatNumber(caseros_kpi[0]?.pct_alquila, 1)} %"
-        period="{formatNumber(caseros_kpi[0]?.n_alquila, 0)} diputados · {formatNumber(caseros_kpi[0]?.pct_dos_viviendas, 1)} % tiene 2+ viviendas"
-        source="Congreso / AEAT"
-        href="/varios/diputados-caseros"
-    />
-    <KpiCard
-        title="Esfuerzo para comprar vivienda"
-        value={esfuerzo_kpi.slice(-1)[0]?.anios_salario}
-        formattedValue="{formatNumber(esfuerzo_kpi.slice(-1)[0]?.anios_salario, 1)} años"
-        period="de salario bruto íntegro para 90 m² ({esfuerzo_kpi.slice(-1)[0]?.anio})"
-        direction="positive-down"
-        source="MIVAU / INE"
-        href="/analisis/brecha-vivienda-salarios"
-        sparklineData={esfuerzo_kpi.map(d => ({...d, y: d.anios_salario}))}
-    />
-    <KpiCard
-        title="Electricidad de origen renovable"
-        value={renovables_kpi.slice(-1)[0]?.valor}
-        formattedValue="{formatNumber(renovables_kpi.slice(-1)[0]?.valor, 1)} %"
-        period="del mix anual en {renovables_kpi.slice(-1)[0]?.anio} (frente al {formatNumber(renovables_kpi[0]?.valor, 1)} % en {renovables_kpi[0]?.anio})"
-        direction="positive-up"
-        source="REE"
-        href="/analisis/revolucion-renovable"
-        sparklineData={renovables_kpi}
-    />
-    <KpiCard
-        title="Leyes aprobadas por decreto-ley"
-        value={decretos_kpi.slice(-1)[0]?.pct_rdl}
-        formattedValue="{formatNumber(decretos_kpi.slice(-1)[0]?.pct_rdl, 0)} %"
-        period="{formatNumber(decretos_kpi.slice(-1)[0]?.rdl, 0)} reales decretos-ley en {decretos_kpi.slice(-1)[0]?.anio}"
-        direction="positive-down"
-        source="BOE"
-        href="/transparencia/decretos-ley"
-        sparklineData={decretos_kpi.map(d => ({...d, y: d.pct_rdl}))}
-    />
-</Grid>
+<TopicHeader mostrarPreguntas={false} tema="analisis" lang="es" titulo="Análisis y reportajes en datos" />
 
 ## En foco · Nuevos análisis
 
@@ -151,12 +89,8 @@ ORDER BY anio
                 <span>·</span>
                 <span>Especial en datos</span>
             </div>
-            <h3 class="font-editorial mt-3 text-xl font-bold text-slate-900 dark:text-white leading-snug">
-                La brecha de la vivienda: cuántos años de sueldo cuesta comprar o alquilar un piso
-            </h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Comparamos la evolución real de los salarios con el precio tasado del metro cuadrado y el alquiler mediano del IRPF: por qué en Baleares, Madrid o Canarias el esfuerzo multiplica al del interior peninsular.
-            </p>
+            <h3 class="font-editorial mt-3 text-xl font-bold text-slate-900 dark:text-white leading-snug">¿Cuántos años de sueldo cuesta comprar una vivienda?</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Una vivienda de 90 m² equivalía a {formatNumber(esfuerzo_kpi.slice(-1)[0]?.anios_salario, 1)} años de salario bruto medio en {esfuerzo_kpi.slice(-1)[0]?.anio}.</p>
         </div>
         <span class="sf-card-cta">
             Leer el análisis completo →
@@ -170,12 +104,8 @@ ORDER BY anio
                 <span>·</span>
                 <span>Especial en datos</span>
             </div>
-            <h3 class="font-editorial mt-3 text-xl font-bold text-slate-900 dark:text-white leading-snug">
-                La gran transformación eléctrica: cómo el sol y el viento desplazaron al carbón
-            </h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                En quince años España cerró casi todo su carbón y multiplicó la generación solar y eólica, desplomando las emisiones eléctricas. Sin embargo, el transporte concentra ya casi un tercio de todo el CO₂ del país.
-            </p>
+            <h3 class="font-editorial mt-3 text-xl font-bold text-slate-900 dark:text-white leading-snug">¿Cómo cambiaron las renovables el sistema eléctrico?</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Las renovables aportaron el {formatNumber(renovables_kpi.slice(-1)[0]?.valor, 1)} % de la generación en {renovables_kpi.slice(-1)[0]?.anio}.</p>
         </div>
         <span class="sf-card-cta">
             Leer el análisis completo →
@@ -330,6 +260,47 @@ ORDER BY anio
         <span class="sf-card-cta">Ver investigación →</span>
     </a>
 </div>
+
+<Grid cols=4>
+    <KpiCard
+        title="Diputados que declaran alquileres"
+        value={caseros_kpi[0]?.pct_alquila}
+        formattedValue="{formatNumber(caseros_kpi[0]?.pct_alquila, 1)} %"
+        period="{formatNumber(caseros_kpi[0]?.n_alquila, 0)} diputados · {formatNumber(caseros_kpi[0]?.pct_dos_viviendas, 1)} % tiene 2+ viviendas"
+        source="Congreso / AEAT"
+        href="/varios/diputados-caseros"
+    />
+    <KpiCard
+        title="Esfuerzo para comprar vivienda"
+        value={esfuerzo_kpi.slice(-1)[0]?.anios_salario}
+        formattedValue="{formatNumber(esfuerzo_kpi.slice(-1)[0]?.anios_salario, 1)} años"
+        period="de salario bruto íntegro para 90 m² ({esfuerzo_kpi.slice(-1)[0]?.anio})"
+        direction="positive-down"
+        source="MIVAU / INE"
+        href="/analisis/brecha-vivienda-salarios"
+        sparklineData={esfuerzo_kpi.map(d => ({...d, y: d.anios_salario}))}
+    />
+    <KpiCard
+        title="Electricidad de origen renovable"
+        value={renovables_kpi.slice(-1)[0]?.valor}
+        formattedValue="{formatNumber(renovables_kpi.slice(-1)[0]?.valor, 1)} %"
+        period="del mix anual en {renovables_kpi.slice(-1)[0]?.anio} (frente al {formatNumber(renovables_kpi[0]?.valor, 1)} % en {renovables_kpi[0]?.anio})"
+        direction="positive-up"
+        source="REE"
+        href="/analisis/revolucion-renovable"
+        sparklineData={renovables_kpi}
+    />
+    <KpiCard
+        title="Leyes aprobadas por decreto-ley"
+        value={decretos_kpi.slice(-1)[0]?.pct_rdl}
+        formattedValue="{formatNumber(decretos_kpi.slice(-1)[0]?.pct_rdl, 0)} %"
+        period="{formatNumber(decretos_kpi.slice(-1)[0]?.rdl, 0)} reales decretos-ley en {decretos_kpi.slice(-1)[0]?.anio}"
+        direction="positive-down"
+        source="BOE"
+        href="/transparencia/decretos-ley"
+        sparklineData={decretos_kpi.map(d => ({...d, y: d.pct_rdl}))}
+    />
+</Grid>
 
 <div class="sf-sources-footer">
 

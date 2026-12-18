@@ -112,9 +112,9 @@
         role="dialog"
         aria-modal="true"
         aria-label={t("buscador.label", lang)}
-        on:click|self={cerrar}
     >
-        <div class="w-full max-w-2xl overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900">
+        <button type="button" class="absolute inset-0" tabindex="-1" aria-label={t("menu.cerrar", lang)} on:click={cerrar}></button>
+        <div class="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900">
             <!-- Barra de entrada -->
             <div class="relative flex items-center border-b border-gray-200 px-4 py-3 dark:border-gray-800">
                 <svg class="h-5 w-5 shrink-0 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -157,7 +157,15 @@
                                 on:click={() => ir(op)}
                             >
                                 <span class="flex items-center gap-2.5 min-w-0">
-                                    <span class="text-base shrink-0" aria-hidden="true">{op.icono}</span>
+                                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                    {#if op.categoria==='municipios' || op.categoria==='territorios'}
+                                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>
+                                    {:else if op.categoria==='indicadores'}
+                                        <path d="M4 20V9m8 11V4m8 16v-7"/>
+                                    {:else}
+                                        <path d="M4 12h16m-7-7 7 7-7 7"/>
+                                    {/if}
+                                </svg>
                                     <span class="font-semibold truncate">{op.titulo}</span>
                                 </span>
                                 {#if op.categoria === "municipios"}

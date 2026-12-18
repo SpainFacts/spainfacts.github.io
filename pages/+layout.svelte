@@ -78,7 +78,7 @@
 
 <a href="#evidence-main-article" class="saltar-contenido" on:click={saltarAlContenido}>{t("saltar", lang)}</a>
 
-<Header {data} />
+<Header />
 
 <div data-tema={temaActual}>
     <EvidenceDefaultLayout

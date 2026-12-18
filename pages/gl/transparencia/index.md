@@ -1,5 +1,5 @@
 ---
-i18n_origen: f0c00f57bf0b
+i18n_origen: a83b841006ee
 title: Transparencia
 description: "Como render contas as administracións españolas: obrigas de información dos concellos, portais de transparencia, decretos lei, indultos, orzamentos prorrogados e a posición de España nos índices internacionais de integridade, por Goberno e por partido."
 og:
@@ -7,11 +7,12 @@ og:
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber } from '../../../../../../src/lib/utils.js';
 </script>
 
-# <span aria-hidden="true">🔍</span> Transparencia e rendición de contas
+<TopicHeader tema="transparencia" lang="gl" titulo="Transparencia e rendición de contas" />
 
 Unha democracia pódese medir tamén por como render contas: se as administracións publican o que
 deben, se o Goberno lexisla pola vía ordinaria ou por decreto, como usa o dereito de graza e como
@@ -107,56 +108,56 @@ SELECT * FROM ${liquidaciones} ORDER BY anio DESC LIMIT 1
 ## Subseccións
 
 <Grid cols=2>
-    <a href="/gl/transparencia/cuentas-municipales" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">🏛️</span>
+    <a href="/gl/transparencia/cuentas-municipales" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Rendición de contas dos concellos</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Que concellos non lle remiten a Facenda a liquidación do orzamento, a Conta Xeral ou o período medio de pagamento, onde están e quen gobernaba cando vencía o prazo.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ver os concellos →</span>
     </a>
-    <a href="/gl/transparencia/publicidad-activa" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">🪟</span>
+    <a href="/gl/transparencia/publicidad-activa" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Portais de transparencia</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Que administracións publican o que lles obriga a lei segundo as avaliacións oficiais (Consello de Transparencia e Comisionado de Canarias), e que falta por avaliar.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ver quen cumpre →</span>
     </a>
-    <a href="/gl/transparencia/decretos-ley" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">📜</span>
+    <a href="/gl/transparencia/decretos-ley" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Decretos lei</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Cantos reais decretos lei aproba cada Goberno desde 1977, que parte das normas con rango de lei se fan por decreto e cantos derroga o Congreso.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ver os decretos lei →</span>
     </a>
-    <a href="/gl/transparencia/indultos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">⚖️</span>
+    <a href="/gl/transparencia/indultos" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Indultos</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Cantos indultos concede cada Goberno segundo o BOE, como cambiaron co tempo e como se compara cada presidente e cada partido.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ver os indultos →</span>
     </a>
-    <a href="/gl/transparencia/presupuestos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">📅</span>
+    <a href="/gl/transparencia/presupuestos" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Orzamentos prorrogados</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Que anos comezou o Estado sen Orzamentos Xerais aprobados, cantos días durou a prórroga e a que Goberno lle tocaba presentalos.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ver os orzamentos →</span>
     </a>
-    <a href="/gl/transparencia/comparacion-internacional" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">🌍</span>
+    <a href="/gl/transparencia/comparacion-internacional" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">España fronte a outros países</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Índices de percepción da corrupción, gobernanza, Estado de dereito e goberno aberto: onde está España respecto da UE e da OCDE e como cambiou con cada Goberno.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ver a comparación →</span>
     </a>
-    <a href="/gl/transparencia/contratacion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">📑</span>
+    <a href="/gl/transparencia/contratacion" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Contratación pública</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Volume adxudicado, licitacións cun único ofertante, procedementos negociados sen publicidade, peso das pemes e repartición por administración (OIReScon).</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ver a contratación →</span>
     </a>
-    <a href="/gl/transparencia/subvenciones" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">💶</span>
+    <a href="/gl/transparencia/subvenciones" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Subvencións públicas</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Canto se concede en concorrencia competitiva fronte a concesión directa ou nominativa e que administracións concentran os fondos (BDNS / IGAE).</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ver as subvencións →</span>
     </a>
-    <a href="/gl/transparencia/consejo-transparencia" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 hover:border-blue-400 dark:hover:border-blue-600 transition-colors no-underline">
-        <span class="text-3xl" aria-hidden="true">📨</span>
+    <a href="/gl/transparencia/consejo-transparencia" class="sf-subtopic-card no-underline">
+        <span class="text-3xl" aria-hidden="true"></span>
         <h3 class="mt-3 text-lg font-bold text-gray-900 dark:text-white">Reclamacións de acceso á información</h3>
         <p class="mb-0 text-sm text-gray-600 dark:text-gray-400">Cantas reclamacións por información denegada resolve o Consello de Transparencia, en cantas lle dá a razón ao cidadán e que ministerios acumulan máis.</p>
         <span class="mt-4 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Ver as reclamacións →</span>

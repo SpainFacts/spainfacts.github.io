@@ -1,12 +1,13 @@
 ---
 title: Mugikortasuna
 description: "Mugikortasuna Espainian: motor motaren arabera saltzen eta zirkulatzen duten autoak, auto elektrikorako trantsizioa, karga-puntuak, metro, autobus eta treneko bidaiariak, eta aireportuetako bidaiariak."
-i18n_origen: e6e352b921bd
+i18n_origen: c8ee44bf91f7
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
 </script>
@@ -73,7 +74,7 @@ WHERE t.clave = 'total'
 ORDER BY t.mes
 ```
 
-# 🚦 Mugikortasuna
+<TopicHeader tema="movilidad" lang="eu" titulo="Mugikortasuna" />
 
 Nola mugitzen garen Espainian: erosten diren autoak eta zirkulatzen dutenak, auto elektrikoaren aurrerapena, non karga daitekeen, zenbat bidaiarik erabiltzen duten garraio publikoa eta zenbat bidaiari igarotzen diren aireportuetatik.
 
@@ -121,36 +122,36 @@ Nola mugitzen garen Espainian: erosten diren autoak eta zirkulatzen dutenak, aut
 </Grid>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose my-6">
-    <a href="/eu/movilidad/coche-electrico" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚡</span> Auto elektrikoa</p>
+    <a href="/eu/movilidad/coche-electrico" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Auto elektrikoa</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Turismo berriak motor motaren arabera hilero 2015etik, elektrikoen kuota probintziaka eta CO2 isuriak.</p>
     </a>
-    <a href="/eu/movilidad/marcas-y-modelos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚗</span> Marka eta modelo salduenak</p>
+    <a href="/eu/movilidad/marcas-y-modelos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Marka eta modelo salduenak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Auto, moto, furgoneta, kamioi eta autobusen hileko sailkapena markaren, modeloaren eta taldearen arabera, motorraren eta kanalaren arabera iragazgarria (partikularrak edo flotak).</p>
     </a>
-    <a href="/eu/movilidad/parque" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white">🅿️ Ibilgailu-parkea</p>
+    <a href="/eu/movilidad/parque" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white">Ibilgailu-parkea</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Gaur egun zirkulatzen duten ibilgailuak: motorra, ingurumen-etiketa, antzinatasuna eta modelo ohikoenak, probintziaka eta udalerrika.</p>
     </a>
-    <a href="/eu/movilidad/camiones-y-autobuses" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚚</span> Kamioiak eta autobusak</p>
+    <a href="/eu/movilidad/camiones-y-autobuses" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Kamioiak eta autobusak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Matrikulazioak motor motaren arabera, autobus elektrikoaren aurrerapena, talde salduenak eta zirkulatzen dutenen antzinatasuna.</p>
     </a>
-    <a href="/eu/movilidad/flotas-e-impuestos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏝️</span> Flotentzako paradisu fiskalak</p>
+    <a href="/eu/movilidad/flotas-e-impuestos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Flotentzako paradisu fiskalak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Hamarka bizilagun eta milaka enpresa-auto dituzten herriak: non matrikulatzen diren flotak zirkulazio-zerga gutxiago ordaintzeko.</p>
     </a>
-    <a href="/eu/movilidad/recarga" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔌</span> Karga-puntuak</p>
+    <a href="/eu/movilidad/recarga" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Karga-puntuak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Puntu publikoen mapa potentziaren eta operadorearen arabera, eta auto entxufagarriak puntu bakoitzeko probintzia bakoitzean.</p>
     </a>
-    <a href="/eu/movilidad/transporte-publico" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚇</span> Garraio publikoa</p>
+    <a href="/eu/movilidad/transporte-publico" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Garraio publikoa</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Metro, autobus, Cercanías (aldiriko trenak), AVE eta hegazkineko bidaiariak hilero, eta metroa duten zazpi hirietako metroa.</p>
     </a>
-    <a href="/eu/movilidad/aeropuertos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">✈️</span> Aireportuak</p>
+    <a href="/eu/movilidad/aeropuertos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Aireportuak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">AENAren aireportu bakoitzeko bidaiariak, hegaldiak eta salgaiak 2004tik, trafikoaren zenbat den barnekoa edo nazioartekoa eta Europako aireportu handiekin nola alderatzen diren.</p>
     </a>
 </div>
@@ -158,20 +159,20 @@ Nola mugitzen garen Espainian: erosten diren autoak eta zirkulatzen dutenak, aut
 ## Azpiegiturak
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/eu/movilidad/carreteras" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🛣️</span> Errepideak</p>
+    <a href="/eu/movilidad/carreteras" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Errepideak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Errepide guztien mapa, Estatuak, erkidegoak edo aldundiak kudeatzen dituen arabera, zeintzuk diren ordainpekoak, zati bakoitzetik zenbat ibilgailu igarotzen diren eta Europarekiko alderaketa.</p>
     </a>
-    <a href="/eu/movilidad/ferrocarril" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚆</span> Trenbide-sarea</p>
+    <a href="/eu/movilidad/ferrocarril" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Trenbide-sarea</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Trenbide guztien mapa eta egunero zati eta geltoki bakoitzetik zenbat bidaiari-tren igarotzen diren, Europarekin alderatuta.</p>
     </a>
-    <a href="/eu/movilidad/gasolineras" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⛽</span> Gasolindegiak eta erregaiak</p>
+    <a href="/eu/movilidad/gasolineras" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Gasolindegiak eta erregaiak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">11.500 gasolindegiak markaren eta taldearen arabera, bat ere ez duten herriak, gasolioaren eta gasolinaren prezioa 2007tik euro errealetan eta zergak EBrekin alderatuta.</p>
     </a>
-    <a href="/eu/movilidad/oleoductos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🛢️</span> Oliobideak eta gasbideak</p>
+    <a href="/eu/movilidad/oleoductos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Oliobideak eta gasbideak</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Exolumen oliobide-sarea, zenbat erregai doan hodiz, itsasontziz edo kamioiz, gasbideak eta birgasifikazio-plantak, eta gasa nondik datorren.</p>
     </a>
     <a href="/eu/movilidad/seguridad-vial" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">

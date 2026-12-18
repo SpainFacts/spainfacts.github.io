@@ -3,17 +3,18 @@ description: "Ingressos, despeses, dèficit i deute de les administracions públ
 title: Comptes Públics · L'informe anual d'Espanya
 og:
   image: https://spainfacts.org/og-spainfacts.png
-i18n_origen: 6a6b81df44af
+i18n_origen: 23ca919a7d17
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import { formatNumber, formatCurrency, formatCompact } from '../../../../../../src/lib/utils.js';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import Comparativa from '../../../../../../src/lib/components/Comparativa.svelte';
     import SankeyPresupuesto from '../../../../../../src/lib/components/SankeyPresupuesto.svelte';
 </script>
 
-# Comptes públics d'Espanya: l'informe anual
+<TopicHeader tema="cuentas-publicas" lang="ca" titulo="Comptes públics d'Espanya: l'informe anual" />
 
 Com la memòria anual d'una empresa, però per al conjunt de les administracions públiques (Estat, comunitats autònomes, ajuntaments i Seguretat Social): *quant ingressa l'Estat? en què es gasten els diners dels contribuents? quin és el dèficit anual i com evoluciona el deute públic?*
 
@@ -210,33 +211,33 @@ Aquest diagrama de flux mostra d'on provenen els ingressos de les administracion
 
 <Grid cols=2>
     <div class="p-4 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
-        <h3 class="font-bold text-blue-900 dark:text-blue-300 mb-1"><span aria-hidden="true">📥</span> Vols aprofundir en els ingressos?</h3>
+        <h3 class="font-bold text-blue-900 dark:text-blue-300 mb-1"><span aria-hidden="true"></span> Vols aprofundir en els ingressos?</h3>
         <p class="text-xs text-blue-700 dark:text-blue-400 mb-2">Consulta la recaptació per IRPF, IVA, Societats, cotitzacions i taxes públiques.</p>
-        <a href="/ca/cuentas-publicas/ingresos" class="text-xs font-bold text-blue-600 dark:text-blue-300 hover:underline">
+        <a href="/ca/cuentas-publicas/ingresos" class="sf-subtopic-card no-underline">
             Mostra l'informe complet d'ingressos públics →
         </a>
     </div>
 
     <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800">
-        <h3 class="font-bold text-purple-900 dark:text-purple-300 mb-1"><span aria-hidden="true">📤</span> Vols veure el detall de les despeses?</h3>
+        <h3 class="font-bold text-purple-900 dark:text-purple-300 mb-1"><span aria-hidden="true"></span> Vols veure el detall de les despeses?</h3>
         <p class="text-xs text-purple-700 dark:text-purple-400 mb-2">Descobreix quant gasta l'Estat per habitant en sanitat, pensions, educació i defensa.</p>
-        <a href="/ca/cuentas-publicas/gastos" class="text-xs font-bold text-purple-600 dark:text-purple-300 hover:underline">
+        <a href="/ca/cuentas-publicas/gastos" class="sf-subtopic-card no-underline">
             Mostra l'informe complet de despeses i cost per habitant →
         </a>
     </div>
 
     <div class="p-4 rounded-lg bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800">
-        <h3 class="font-bold text-teal-900 dark:text-teal-300 mb-1"><span aria-hidden="true">🏛️</span> Quants empleats públics hi ha?</h3>
+        <h3 class="font-bold text-teal-900 dark:text-teal-300 mb-1"><span aria-hidden="true"></span> Quants empleats públics hi ha?</h3>
         <p class="text-xs text-teal-700 dark:text-teal-400 mb-2">Quants són a cada administració i territori, com han evolucionat, quant cobren davant del sector privat i quant costen.</p>
-        <a href="/ca/cuentas-publicas/empleo-publico" class="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline">
+        <a href="/ca/cuentas-publicas/empleo-publico" class="sf-subtopic-card no-underline">
             Mostra l'informe d'ocupació pública →
         </a>
     </div>
 
     <div class="p-4 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
-        <h3 class="font-bold text-amber-900 dark:text-amber-300 mb-1"><span aria-hidden="true">👵</span> Quant costen les pensions?</h3>
+        <h3 class="font-bold text-amber-900 dark:text-amber-300 mb-1"><span aria-hidden="true"></span> Quant costen les pensions?</h3>
         <p class="text-xs text-amber-700 dark:text-amber-400 mb-2">Pensió mitjana descomptada la inflació, afiliats per pensió, despesa en % del PIB davant la UE i diferències entre comunitats.</p>
-        <a href="/ca/cuentas-publicas/pensiones" class="text-xs font-bold text-amber-700 dark:text-amber-300 hover:underline">
+        <a href="/ca/cuentas-publicas/pensiones" class="sf-subtopic-card no-underline">
             Mostra l'informe de pensions →
         </a>
     </div>

@@ -1,19 +1,20 @@
 ---
 description: "Revenue, spending, deficit and debt of Spain's general government, per inhabitant, adjusted for inflation and as a percentage of GDP."
 title: Public Accounts · Spain's Annual Report
-i18n_origen: 6a6b81df44af
+i18n_origen: 23ca919a7d17
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import { formatNumber, formatCurrency, formatCompact } from '../../../../../../src/lib/utils.js';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import Comparativa from '../../../../../../src/lib/components/Comparativa.svelte';
     import SankeyPresupuesto from '../../../../../../src/lib/components/SankeyPresupuesto.svelte';
 </script>
 
-# Spain's public accounts: the annual report
+<TopicHeader tema="cuentas-publicas" lang="en" titulo="Spain's public accounts: the annual report" />
 
 Like a company's annual report, but for general government as a whole (central government, regions, local councils and Social Security): *how much does the State take in? What is taxpayers' money spent on? What is the annual deficit and how is public debt evolving?*
 
@@ -210,33 +211,33 @@ This flow diagram shows where general government revenue comes from and which sp
 
 <Grid cols=2>
     <div class="p-4 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
-        <h3 class="font-bold text-blue-900 dark:text-blue-300 mb-1"><span aria-hidden="true">📥</span> Want to dig deeper into revenue?</h3>
+        <h3 class="font-bold text-blue-900 dark:text-blue-300 mb-1"><span aria-hidden="true"></span> Want to dig deeper into revenue?</h3>
         <p class="text-xs text-blue-700 dark:text-blue-400 mb-2">See what is collected through personal income tax, VAT, corporation tax, social contributions and public fees.</p>
-        <a href="/en/cuentas-publicas/ingresos" class="text-xs font-bold text-blue-600 dark:text-blue-300 hover:underline">
+        <a href="/en/cuentas-publicas/ingresos" class="sf-subtopic-card no-underline">
             See the full Public Revenue report →
         </a>
     </div>
 
     <div class="p-4 rounded-lg bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800">
-        <h3 class="font-bold text-purple-900 dark:text-purple-300 mb-1"><span aria-hidden="true">📤</span> Want to see spending in detail?</h3>
+        <h3 class="font-bold text-purple-900 dark:text-purple-300 mb-1"><span aria-hidden="true"></span> Want to see spending in detail?</h3>
         <p class="text-xs text-purple-700 dark:text-purple-400 mb-2">Find out how much the State spends per inhabitant on health, pensions, education and defence.</p>
-        <a href="/en/cuentas-publicas/gastos" class="text-xs font-bold text-purple-600 dark:text-purple-300 hover:underline">
+        <a href="/en/cuentas-publicas/gastos" class="sf-subtopic-card no-underline">
             See the full report on Spending and Cost per Inhabitant →
         </a>
     </div>
 
     <div class="p-4 rounded-lg bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800">
-        <h3 class="font-bold text-teal-900 dark:text-teal-300 mb-1"><span aria-hidden="true">🏛️</span> How many public employees are there?</h3>
+        <h3 class="font-bold text-teal-900 dark:text-teal-300 mb-1"><span aria-hidden="true"></span> How many public employees are there?</h3>
         <p class="text-xs text-teal-700 dark:text-teal-400 mb-2">How many work in each administration and region, how their numbers have changed, what they earn compared with the private sector and how much they cost.</p>
-        <a href="/en/cuentas-publicas/empleo-publico" class="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline">
+        <a href="/en/cuentas-publicas/empleo-publico" class="sf-subtopic-card no-underline">
             See the Public Employment report →
         </a>
     </div>
 
     <div class="p-4 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
-        <h3 class="font-bold text-amber-900 dark:text-amber-300 mb-1"><span aria-hidden="true">👵</span> How much do pensions cost?</h3>
+        <h3 class="font-bold text-amber-900 dark:text-amber-300 mb-1"><span aria-hidden="true"></span> How much do pensions cost?</h3>
         <p class="text-xs text-amber-700 dark:text-amber-400 mb-2">Average pension adjusted for inflation, contributors per pension, spending as a % of GDP compared with the EU and differences between regions.</p>
-        <a href="/en/cuentas-publicas/pensiones" class="text-xs font-bold text-amber-700 dark:text-amber-300 hover:underline">
+        <a href="/en/cuentas-publicas/pensiones" class="sf-subtopic-card no-underline">
             See the Pensions report →
         </a>
     </div>

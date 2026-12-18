@@ -1,12 +1,13 @@
 ---
 title: Komunikabideak
 description: "Espainiako komunikabideak datuetan: zenbat diru publiko jasotzen duten irrati-telebista publikoek eta komunikabide pribatuek erakunde-publizitatean eta diru-laguntzetan, biztanleko, erkidegoka eta alderdika."
-i18n_origen: 04e7dfd80d80
+i18n_origen: ae7fe75ef60a
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
 </script>
@@ -33,7 +34,7 @@ WHERE NOT s.parcial
 GROUP BY s.anio
 ORDER BY s.anio
 ```
-# <span aria-hidden="true">📰</span> Komunikabideak
+<TopicHeader tema="medios" lang="eu" titulo="Komunikabideak" />
 
 Zer harreman ekonomiko duten administrazioek komunikabideekin: zenbat kostatzen diren irrati-telebista publikoak, zenbat gastatzen den erakunde-publizitatean eta zein taldetan, eta zein komunikabide pribatuk jasotzen dituzten diru-laguntzak. Beti biztanleko eta inflazioa kenduta.
 
@@ -76,24 +77,24 @@ Zer harreman ekonomiko duten administrazioek komunikabideekin: zenbat kostatzen 
 </div>
 
 <div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-    <a href="/eu/medios/dinero-publico" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💶</span> Diru publikoa komunikabideetan</p>
+    <a href="/eu/medios/dinero-publico" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Diru publikoa komunikabideetan</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">RTVE eta telebista autonomikoak erkidegoka eta audientzia-puntuko kostua, Estatuaren erakunde- eta merkataritza-publizitatea Gobernuka eta komunikazio-taldeka, eta komunikabide pribatuentzako diru-laguntzak, onuradunekin.</p>
     </a>
-    <a href="/eu/medios/buscador" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔎</span> Nork zer jasotzen duen</p>
+    <a href="/eu/medios/buscador" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Nork zer jasotzen duen</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Bilatu komunikabide bat eta ikusi zenbat diru publiko jaso duen, zein administraziotatik eta zergatik: publizitatea, kontratuak eta diru-laguntzak, ordainketaz ordainketa.</p>
     </a>
-    <a href="/eu/medios/confianza" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🤝</span> Konfiantza eta albisteen kontsumoa</p>
+    <a href="/eu/medios/confianza" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Konfiantza eta albisteen kontsumoa</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Zenbaterainoko konfiantza duten espainiarrek albisteetan eta komunikabide bakoitzean, nola informatzen diren, zenbatek ordaintzen duten albisteengatik eta zenbatek saihesten dituzten, EBko gainerako herrialdeekin alderatuta.</p>
     </a>
-    <a href="/eu/medios/libertad-pluralismo" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🗽</span> Prentsa-askatasuna eta aniztasuna</p>
+    <a href="/eu/medios/libertad-pluralismo" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Prentsa-askatasuna eta aniztasuna</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Espainiaren postua Mugarik Gabeko Kazetarien sailkapenean, aniztasunerako arriskuak eta Europako Kontseiluak kazetariei buruz emandako alertak.</p>
     </a>
-    <a href="/eu/medios/sector" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">📉</span> Komunikabideen negozioa</p>
+    <a href="/eu/medios/sector" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Komunikabideen negozioa</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Zenbat irakurtzen, ikusten eta entzuten den, zenbat inbertitzen den publizitatean eta zein euskarritan, zenbat jendek egiten duen lan komunikabideetan eta zenbateko pisua duen diru publikoak.</p>
     </a>
 </div>

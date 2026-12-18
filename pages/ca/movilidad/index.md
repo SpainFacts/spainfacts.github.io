@@ -1,12 +1,13 @@
 ---
 title: Mobilitat
 description: "Mobilitat a Espanya: cotxes que es venen i circulen per tipus de motor, transició al cotxe elèctric, punts de recàrrega, viatgers de metro, autobús i tren, i passatgers dels aeroports."
-i18n_origen: e6e352b921bd
+i18n_origen: c8ee44bf91f7
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
 </script>
@@ -73,7 +74,7 @@ WHERE t.clave = 'total'
 ORDER BY t.mes
 ```
 
-# 🚦 Mobilitat
+<TopicHeader tema="movilidad" lang="ca" titulo="Mobilitat" />
 
 Com ens movem a Espanya: els cotxes que es compren i els que circulen, l'avenç del cotxe elèctric, on es pot recarregar, quants viatgers fan servir el transport públic i quants passatgers passen pels aeroports.
 
@@ -121,36 +122,36 @@ Com ens movem a Espanya: els cotxes que es compren i els que circulen, l'avenç 
 </Grid>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose my-6">
-    <a href="/ca/movilidad/coche-electrico" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚡</span> Cotxe elèctric</p>
+    <a href="/ca/movilidad/coche-electrico" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Cotxe elèctric</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Turismes nous per tipus de motor cada mes des del 2015, quota d'elèctrics per província i emissions de CO2.</p>
     </a>
-    <a href="/ca/movilidad/marcas-y-modelos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚗</span> Marques i models més venuts</p>
+    <a href="/ca/movilidad/marcas-y-modelos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Marques i models més venuts</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Rànquing mensual de cotxes, motos, furgonetes, camions i autobusos per marca, model i grup, filtrable per motor i per canal (particulars o flotes).</p>
     </a>
-    <a href="/ca/movilidad/parque" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white">🅿️ Parc de vehicles</p>
+    <a href="/ca/movilidad/parque" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white">Parc de vehicles</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Els vehicles que circulen avui: motor, etiqueta ambiental, antiguitat i models més comuns, per província i municipi.</p>
     </a>
-    <a href="/ca/movilidad/camiones-y-autobuses" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚚</span> Camions i autobusos</p>
+    <a href="/ca/movilidad/camiones-y-autobuses" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Camions i autobusos</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Matriculacions per tipus de motor, avenç de l'autobús elèctric, grups més venuts i antiguitat dels que circulen.</p>
     </a>
-    <a href="/ca/movilidad/flotas-e-impuestos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏝️</span> Els paradisos fiscals de les flotes</p>
+    <a href="/ca/movilidad/flotas-e-impuestos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Els paradisos fiscals de les flotes</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Pobles d'unes desenes de veïns amb milers de cotxes d'empresa: on es matriculen les flotes per pagar menys impost de circulació.</p>
     </a>
-    <a href="/ca/movilidad/recarga" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔌</span> Punts de recàrrega</p>
+    <a href="/ca/movilidad/recarga" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Punts de recàrrega</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Mapa dels punts públics per potència i operador, i cotxes endollables per punt a cada província.</p>
     </a>
-    <a href="/ca/movilidad/transporte-publico" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚇</span> Transport públic</p>
+    <a href="/ca/movilidad/transporte-publico" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Transport públic</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Viatgers de metro, autobús, Rodalies, AVE i avió cada mes, i el metro de les set ciutats que en tenen.</p>
     </a>
-    <a href="/ca/movilidad/aeropuertos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">✈️</span> Aeroports</p>
+    <a href="/ca/movilidad/aeropuertos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Aeroports</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Passatgers, vols i mercaderies de cada aeroport d'AENA des del 2004, quant trànsit és nacional o internacional i com es comparen amb els grans aeroports europeus.</p>
     </a>
 </div>
@@ -158,20 +159,20 @@ Com ens movem a Espanya: els cotxes que es compren i els que circulen, l'avenç 
 ## Infraestructures
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/ca/movilidad/carreteras" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🛣️</span> Carreteres</p>
+    <a href="/ca/movilidad/carreteras" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Carreteres</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Mapa de totes les carreteres segons les gestioni l'Estat, la comunitat o la diputació, quines són de peatge, quants vehicles passen per cada tram i la comparació amb Europa.</p>
     </a>
-    <a href="/ca/movilidad/ferrocarril" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚆</span> Xarxa de ferrocarril</p>
+    <a href="/ca/movilidad/ferrocarril" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Xarxa de ferrocarril</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Mapa de totes les vies de tren i de quants trens de viatgers passen cada dia per cada tram i estació, amb la comparació amb Europa.</p>
     </a>
-    <a href="/ca/movilidad/gasolineras" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⛽</span> Gasolineres i carburants</p>
+    <a href="/ca/movilidad/gasolineras" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Gasolineres i carburants</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Les 11.500 gasolineres per marca i grup, pobles sense cap, preu del gasoil i la gasolina des del 2007 en euros reals i impostos davant la UE.</p>
     </a>
-    <a href="/ca/movilidad/oleoductos" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🛢️</span> Oleoductes i gasoductes</p>
+    <a href="/ca/movilidad/oleoductos" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Oleoductes i gasoductes</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">La xarxa d'oleoductes d'Exolum, quant combustible va per canonada, vaixell o camió, els gasoductes i les regasificadores i d'on ve el gas.</p>
     </a>
     <a href="/ca/movilidad/seguridad-vial" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">

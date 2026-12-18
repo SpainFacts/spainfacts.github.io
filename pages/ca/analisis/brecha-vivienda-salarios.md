@@ -1,7 +1,7 @@
 ---
 title: "La bretxa entre habitatge i salaris: quants anys de sou costa comprar o llogar"
 description: "Anàlisi de l'evolució real dels preus de compra i lloguer enfront dels salaris bruts a Espanya i per comunitat autònoma, amb dades del Ministeri d'Habitatge i de l'INE."
-i18n_origen: 3001d864626b
+i18n_origen: 82f964a7773c
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
@@ -91,17 +91,9 @@ WHERE anios_salario IS NOT NULL
 ORDER BY anio, nombre
 ```
 
-<div class="not-prose mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-500 dark:text-gray-400">
-    <a href="/ca/analisis" class="text-blue-600 dark:text-blue-400 hover:underline no-underline">← Anàlisi en dades</a>
-    <span>·</span>
-    <span class="rounded-full bg-amber-100 dark:bg-amber-950/60 px-2.5 py-0.5 text-amber-800 dark:text-amber-300">Habitatge i Salaris</span>
-    <span>·</span>
-    <a href="/ca/vivienda/esfuerzo" class="hover:underline text-gray-600 dark:text-gray-400 no-underline">Veure panell permanent d'esforç →</a>
-</div>
+# La bretxa entre habitatge i salaris: quants anys de sou costa comprar o llogar
 
-# 🏠 La bretxa entre habitatge i salaris: quants anys de sou costa comprar o llogar
-
-El debat sobre l'accés a l'habitatge a Espanya sol barrejar xifres nominals que no descompten la inflació amb mitjanes nacionals que amaguen diferències enormes entre comunitats autònomes. En creuar el **valor taxat d'un pis tipus de 90 m²** (Ministeri d'Habitatge), el **lloguer medià declarat a l'IRPF** (SERPAVI) i el **salari brut anual mitjà** de cada territori (Enquesta Trimestral de Cost Laboral de l'INE), es pot mesurar exactament quin esforç salarial exigeix avui tenir casa enfront de les dues últimes dècades.
+El {hitos[0]?.anio_ult}, un habitatge de 90 m² equivalia a **{formatNumber(hitos[0]?.anios_ult, 1)} anys de salari brut mitjà** a Espanya. A {ccaa[0]?.comunidad}, la comunitat amb més esforç, eren **{formatNumber(ccaa[0]?.anios_salario, 1)} anys**.
 
 <Grid cols=4>
     <KpiCard

@@ -20,6 +20,12 @@
 
     $: listaMunicipiosEfectiva = (opciones && opciones.length) ? opciones : municipiosExtra;
 
+    const sugerencias = {
+        es: ['Madrid','Vivienda','Paro','Salarios'], en: ['Madrid','Housing','Unemployment','Wages'],
+        ca: ['Madrid','Habitatge','Atur','Salaris'], gl: ['Madrid','Vivenda','Paro','Salarios'],
+        eu: ['Madril','Etxebizitza','Langabezia','Soldatak']
+    };
+    let campo;
     let texto = "";
     let abierto = false;
     let activo = 0;
@@ -70,6 +76,7 @@
     }
 
     function tecla(e) {
+        if (e.key === 'Escape') { abierto = false; return; }
         if (!listaPlana.length) return;
         if (e.key === "ArrowDown") {
             activo = (activo + 1) % listaPlana.length;
@@ -95,7 +102,7 @@
             </svg>
         </span>
         <input
-            id="buscador-inicio"
+            id="buscador-inicio" bind:this={campo}
             type="search"
             autocomplete="off"
             placeholder={t("buscador.inicio.ph", lang)}
@@ -111,13 +118,20 @@
                 activo = 0;
             }}
             on:focus={() => (abierto = true)}
-            on:blur={() => setTimeout(() => (abierto = false), 160)}
+            on:blur={(e) => { if (!e.relatedTarget?.closest?.(".sf-sugerencias")) setTimeout(() => (abierto = false), 160); }}
             on:keydown={tecla}
         />
     </div>
     <span class="sr-only" role="status">
         {!busqueda.vacio ? tf("buscador.encontrados", lang, { n: listaPlana.length }) : ""}
     </span>
+    {#if abierto && !texto.trim()}
+        <div on:focusout={(e) => { if (e.relatedTarget !== campo && !e.currentTarget.contains(e.relatedTarget)) abierto=false; }} class="sf-sugerencias absolute z-30 mt-2 flex flex-wrap gap-2 rounded-xl bg-white p-3 text-gray-900 shadow-xl dark:bg-gray-900 dark:text-white">
+            {#each sugerencias[lang] as tema}
+                <button type="button" class="rounded-lg border px-3 py-2 text-sm" on:mousedown|preventDefault on:click={() => { texto=tema; activo=0; campo.focus(); abierto=true; }}>{tema}</button>
+            {/each}
+        </div>
+    {/if}
     {#if abierto && listaPlana.length}
         <div
             id="buscador-inicio-lista"
@@ -144,7 +158,15 @@
                             on:mousedown|preventDefault={() => ir(op)}
                         >
                             <span class="flex items-center gap-2.5 min-w-0">
-                                <span class="text-base shrink-0" aria-hidden="true">{op.icono}</span>
+                                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                    {#if op.categoria==='municipios' || op.categoria==='territorios'}
+                                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>
+                                    {:else if op.categoria==='indicadores'}
+                                        <path d="M4 20V9m8 11V4m8 16v-7"/>
+                                    {:else}
+                                        <path d="M4 12h16m-7-7 7 7-7 7"/>
+                                    {/if}
+                                </svg>
                                 <span class="font-semibold text-gray-900 dark:text-white truncate">{op.titulo}</span>
                             </span>
                             {#if op.categoria === "municipios"}

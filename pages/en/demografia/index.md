@@ -1,12 +1,13 @@
 ---
 title: Demography
 description: "Spain's population from official INE data: growth, births and fertility, ageing, territorial distribution, men and women, and households, by autonomous community and province."
-i18n_origen: 40f356804380
+i18n_origen: 680dbbbc2811
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
 </script>
@@ -43,7 +44,7 @@ LIMIT 1
 SELECT min(anio) AS anio FROM ${anual} WHERE anio > (SELECT max(anio) FROM ${anual} WHERE vegetativo_1000 >= 0)
 ```
 
-# 👪 Demography
+<TopicHeader tema="demografia" lang="en" titulo="Demography" />
 
 How many of us there are, how many are born and die, how much the population grows and why, how it is ageing and how it is spread across the country. All figures are official INE data and are given per inhabitant or as percentages so that years and territories can be compared.
 
@@ -129,28 +130,28 @@ In {crecimiento_ultimo[0]?.anio} the population grew by {formatNumber(crecimient
 ## Explore
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/en/demografia/evolucion-poblacion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">📈</span> Population trends</p>
+    <a href="/en/demografia/evolucion-poblacion" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Population trends</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Population since 1971, annual growth per 1,000 inhabitants and how much births, deaths and migration contribute in each region.</p>
     </a>
-    <a href="/en/demografia/natalidad" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-pink-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">👶</span> Births and fertility</p>
+    <a href="/en/demografia/natalidad" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Births and fertility</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Births and deaths per 1,000 inhabitants, children per woman, mothers' age and births to foreign mothers, by region and province.</p>
     </a>
-    <a href="/en/demografia/estructura-edades" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-rose-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🔺</span> Age and ageing</p>
+    <a href="/en/demografia/estructura-edades" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Age and ageing</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Population pyramids for Spain, each region and each province; people over 65 and over 80, dependency and median age.</p>
     </a>
-    <a href="/en/demografia/distribucion-territorial" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-emerald-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🗺️</span> Territorial distribution</p>
+    <a href="/en/demografia/distribucion-territorial" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Territorial distribution</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Which provinces gain and lose population, the weight of each region and the percentage of foreign-born residents in each province.</p>
     </a>
-    <a href="/en/demografia/poblacion-sexo" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-purple-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">⚖️</span> Men and women</p>
+    <a href="/en/demografia/poblacion-sexo" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Men and women</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Men per 100 women by age, over time and in each province.</p>
     </a>
-    <a href="/en/demografia/hogares" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-amber-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏠</span> Households</p>
+    <a href="/en/demografia/hogares" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Households</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Average household size and one-person households, by region and province.</p>
     </a>
     <a href="/en/demografia/familias" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-pink-400 no-underline">

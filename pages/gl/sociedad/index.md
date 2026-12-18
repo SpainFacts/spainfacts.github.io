@@ -1,12 +1,13 @@
 ---
 title: Sociedade
 description: "Criminalidade, saúde, inmigración, renda e pobreza, educación e eleccións en España con datos oficiais, por habitante e comparados coa UE."
-i18n_origen: b5a51b86957e
+i18n_origen: fd372efe8beb
 og:
   image: https://spainfacts.org/og-spainfacts.png
 ---
 
 <script>
+    import TopicHeader from '../../../../../../src/lib/components/TopicHeader.svelte';
     import KpiCard from '../../../../../../src/lib/components/KpiCard.svelte';
     import { formatNumber, formatCompact } from '../../../../../../src/lib/utils.js';
 </script>
@@ -73,7 +74,7 @@ WHERE nivel = 'pais' AND tipo = '02'
 ORDER BY fecha
 ```
 
-# 👥 Sociedade
+<TopicHeader tema="sociedad" lang="gl" titulo="Sociedade" />
 
 Como vivimos en España: a seguridade, a saúde, a poboación que chega de fóra, a renda, a educación e o voto, coas cifras oficiais e o contexto necesario para lelas ben.
 
@@ -145,32 +146,32 @@ Como vivimos en España: a seguridade, a saúde, a poboación que chega de fóra
 </Grid>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 not-prose my-6">
-    <a href="/gl/sociedad/criminalidad" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-red-400 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🚨</span> Criminalidade</p>
+    <a href="/gl/sociedad/criminalidad" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Criminalidade</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Delitos coñecidos por tipo, comunidade, provincia e municipio desde 2010, cibercriminalidade e condenados por nacionalidade co seu contexto.</p>
     </a>
-    <a href="/gl/sociedad/salud" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🩺</span> Saúde</p>
+    <a href="/gl/sociedad/salud" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Saúde</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Esperanza de vida, causas de morte e exceso de mortalidade, e o sistema sanitario: listas de espera, médicos, camas e gasto.</p>
     </a>
-    <a href="/gl/sociedad/inmigracion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🌍</span> Inmigración</p>
+    <a href="/gl/sociedad/inmigracion" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Inmigración</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Poboación estranxeira por comunidade e orixe, saldo migratorio, chegadas irregulares, asilo e nacionalizacións.</p>
     </a>
-    <a href="/gl/sociedad/desigualdad" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">💶</span> Renda, pobreza e desigualdade</p>
+    <a href="/gl/sociedad/desigualdad" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Renda, pobreza e desigualdade</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Renda dos fogares descontada a inflación, risco de pobreza, AROPE, Gini e S80/S20 por comunidade, idade e municipio, e comparación coa UE.</p>
     </a>
-    <a href="/gl/sociedad/educacion" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-indigo-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🎓</span> Educación</p>
+    <a href="/gl/sociedad/educacion" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Educación</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Abandono escolar temperán, nivel de estudos dos adultos, mozos que nin estudan nin traballan, gasto por habitante e por alumno, FP e PISA, fronte á UE e por comunidade.</p>
     </a>
-    <a href="/gl/sociedad/publico-privado" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-orange-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🏥</span> Público e privado</p>
+    <a href="/gl/sociedad/publico-privado" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Público e privado</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Canto da sanidade e da educación públicas se presta a través de empresas e centros privados: concertos, hospitais de concesión, seguros, concertada, FP e universidades privadas.</p>
     </a>
-    <a href="/gl/sociedad/elecciones" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-blue-500 no-underline">
-        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true">🗳️</span> Eleccións</p>
+    <a href="/gl/sociedad/elecciones" class="sf-subtopic-card no-underline">
+        <p class="text-lg font-bold text-gray-900 dark:text-white"><span aria-hidden="true"></span> Eleccións</p>
         <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Xerais desde 1977, europeas e municipais: participación, voto por partido e bloque, fragmentación, votos por escano e gañador en cada provincia e municipio.</p>
     </a>
     <a href="/gl/sociedad/justicia-y-prisiones" class="block rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 hover:border-teal-500 no-underline">
