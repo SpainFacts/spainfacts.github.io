@@ -88,3 +88,6 @@ static-extra/geo/espana.pmtiles*
 /build-ca/
 /build-gl/
 /build-eu/
+
+tools/mcp/lib/
+tools/mcp/*.tgz

@@ -63,8 +63,8 @@ jobs:
       - name: Install dependencies
         run: |
           for intento in 1 2 3; do
-            npm install && exit 0
-            echo "npm install falló (intento $intento), reintentando en 20 s"
+            npm ci && exit 0
+            echo "npm ci falló (intento $intento), reintentando en 20 s"
             sleep 20
           done
           exit 1
@@ -163,8 +163,8 @@ jobs:
       - name: Install dependencies
         run: |
           for intento in 1 2 3; do
-            npm install && exit 0
-            echo "npm install falló (intento $intento), reintentando en 20 s"
+            npm ci && exit 0
+            echo "npm ci falló (intento $intento), reintentando en 20 s"
             sleep 20
           done
           exit 1
@@ -226,8 +226,8 @@ jobs:
       - name: Install dependencies
         run: |
           for intento in 1 2 3; do
-            npm install && exit 0
-            echo "npm install falló (intento $intento), reintentando en 20 s"
+            npm ci && exit 0
+            echo "npm ci falló (intento $intento), reintentando en 20 s"
             sleep 20
           done
           exit 1
@@ -318,8 +318,8 @@ jobs:
       - name: Install dependencies
         run: |
           for intento in 1 2 3; do
-            npm install && exit 0
-            echo "npm install falló (intento $intento), reintentando en 20 s"
+            npm ci && exit 0
+            echo "npm ci falló (intento $intento), reintentando en 20 s"
             sleep 20
           done
           exit 1
@@ -351,7 +351,8 @@ jobs:
       - name: Comprobar traducciones
         run: |
           node tools/i18n/comprobar.mjs
-          node tools/i18n/estado.mjs
+          node tools/i18n/estado.mjs --estricto
+          npm run test:unit
 
       - name: Prueba estática (lang, títulos, enlaces internos, undefined/NaN)
         run: node tools/pruebas/estatico.mjs

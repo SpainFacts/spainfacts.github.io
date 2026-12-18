@@ -15,12 +15,16 @@
 // sitio», en la portada) la lee con Number(version) y con otro texto la portada da error 500.
 const concurrency = Number(process.env.PRERENDER_CONCURRENCIA ?? 4);
 const version = process.env.SPAINFACTS_VERSION;
+const parcial = process.env.BUILD_PARCIAL === '1' || process.env.SPAINFACTS_404_RAPIDO === '1';
 
 export default {
 	kit: {
 		prerender: {
 			concurrency,
-			handleHttpError: 'warn',
+			handleHttpError: parcial ? ({ status, message }) => {
+				if (status !== 404) throw new Error(message);
+				console.warn(message);
+			} : 'fail',
 			handleMissingId: 'warn'
 		},
 		...(version ? { version: { name: version } } : {})

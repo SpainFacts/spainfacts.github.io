@@ -9,6 +9,7 @@ const aqui = path.dirname(fileURLToPath(import.meta.url));
 const transporte = new StdioClientTransport({
 	command: process.execPath,
 	args: [path.join(aqui, 'servidor.mjs'), ...process.argv.slice(2)],
+	env: { ...process.env },
 	stderr: 'inherit'
 });
 const cliente = new Client({ name: 'prueba', version: '0.0.0' });
@@ -32,10 +33,18 @@ await caso('buscar paro juvenil', 'buscar_tablas', { texto: 'paro juvenil' }, (r
 await caso('describir', 'describir_tabla', { tabla: 'mother.ccaa_deuda' }, (r) => r.includes('"columnas"'));
 await caso('tabla inexistente', 'describir_tabla', { tabla: 'mother.no_existe' }, (r) => r.includes('error'));
 await caso('consulta', 'consultar_sql', { sql: 'SELECT count(*) AS n FROM mother.ccaa_deuda' }, (r) => /"n":\s*\d/.test(r));
+await caso('procedencia y SQL ejecutado', 'consultar_sql', { sql: 'SELECT count(*) AS n FROM MOTHER.CCAA_DEUDA' }, (r) => {
+    const p=JSON.parse(r).procedencia;
+    return p.tablas.some(t=>t.nombre==='ccaa_deuda') && /LIMIT 1000/.test(p.sql) && p.sql_solicitado.includes('MOTHER.CCAA_DEUDA');
+});
 await caso('bloquea escritura', 'consultar_sql', { sql: 'DROP TABLE mother.ccaa_deuda' }, (r) => r.includes('error'));
 await caso('bloquea ficheros', 'consultar_sql', { sql: "SELECT * FROM read_csv('/etc/passwd')" }, (r) => r.includes('error'));
 await caso('bloquea ruta directa', 'consultar_sql', { sql: "SELECT * FROM 'C:/Windows/win.ini'" }, (r) => r.includes('error'));
 await caso('bloquea dos órdenes', 'consultar_sql', { sql: 'SELECT 1; SELECT 2' }, (r) => r.includes('error'));
+await caso('actualizar snapshot', 'actualizar_datos', {}, r=>r.includes('snapshot_id') || r.includes('Modo local'));
+if (process.env.SPAINFACTS_INE_COMMAND) {
+    await caso('federación INE', 'ine_select_operation', {params:{queries:['EPF']}}, r=>r.includes('Presupuestos Familiares') && r.includes('directo'));
+}
 
 await cliente.close();
 console.log(fallos ? `${fallos} fallos` : 'Todo bien');

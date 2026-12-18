@@ -7,6 +7,10 @@
 // y escribe un SELECT sencillo sobre ellas (consultar_sql).
 
 export const URL_WEB = 'https://spainfacts.org';
+// Versión del formato de chat/catalogo.json. Subirla solo cuando un cambio rompa a quien lee
+// el catálogo (quitar o renombrar campos): el paquete npm spainfacts-mcp lleva una copia de
+// este fichero y, si el catálogo publicado es más nuevo, pide actualizar en vez de fallar.
+export const FORMATO_CATALOGO = 1;
 const MAX_FILAS_MODELO = 60; // filas que se le devuelven al modelo
 const MAX_FILAS_GRAFICO = 5000;
 

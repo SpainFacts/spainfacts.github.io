@@ -70,7 +70,7 @@ try {
 	for (const d of ['build', salida]) rmSync(d, { recursive: true, force: true });
 	const script = opcion('--normal') ? 'build' : 'build:strict';
 	// Los enlaces a páginas que no están en este build (otros idiomas, o las que deja fuera --paginas)
-	// dan 404 al prerenderizar: svelte.config.js los deja en aviso (handleHttpError: 'warn') y
+	// dan 404 al prerenderizar: svelte.config.js solo admite avisos para esos 404 y
 	// SPAINFACTS_404_RAPIDO hace que no se pinten ni se rastreen (patches/@evidence-dev+evidence)
 	const r = spawnSync('npm', ['run', script], { stdio: 'inherit', shell: true, env: { ...process.env, SPAINFACTS_404_RAPIDO: '1' } });
 	process.exitCode = r.status ?? 1;

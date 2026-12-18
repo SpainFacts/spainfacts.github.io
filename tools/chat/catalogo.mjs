@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { DuckDBInstance } from '@duckdb/node-api';
+import { FORMATO_CATALOGO } from '../../src/lib/chat/herramientas.js';
 
 const args = process.argv.slice(2);
 const valor = (n, porDefecto) => {
@@ -302,6 +303,7 @@ if (embeddings && fs.existsSync(RUTA_CLASIFICADOR)) {
 }
 
 const catalogo = {
+	formato: FORMATO_CATALOGO,
 	generado: new Date().toISOString(),
 	...(embeddings ? { embeddings } : {}),
 	...(clasificador ? { clasificador } : {}),

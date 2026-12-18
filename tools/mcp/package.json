@@ -1,12 +1,50 @@
 {
   "name": "spainfacts-mcp",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Servidor MCP para consultar los datos de SpainFacts desde Claude Code, Claude Desktop u otros clientes MCP",
+  "version": "0.2.0",
+  "description": "MCP server to query Spain's official public data from spainfacts.org in Claude Code, Codex, GitHub Copilot, Cursor and other MCP clients. Runs locally with DuckDB.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "spain",
+    "españa",
+    "open-data",
+    "datos-abiertos",
+    "duckdb",
+    "claude",
+    "copilot",
+    "codex"
+  ],
+  "homepage": "https://spainfacts.org",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SpainFacts/spainfacts.github.io.git",
+    "directory": "tools/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/SpainFacts/spainfacts.github.io/issues"
+  },
+  "license": "MIT",
   "type": "module",
-  "bin": { "spainfacts-mcp": "servidor.mjs" },
-  "scripts": { "start": "node servidor.mjs" },
-  "engines": { "node": ">=20" },
+  "bin": {
+    "spainfacts-mcp": "servidor.mjs"
+  },
+  "files": [
+    "servidor.mjs",
+    "lib/herramientas.js",
+    "README.md",
+    "LICENSE",
+    "snapshot.mjs",
+    "ine.mjs"
+  ],
+  "scripts": {
+    "start": "node servidor.mjs",
+    "test": "node prueba.mjs",
+    "prepack": "node copiar-herramientas.mjs",
+    "postpack": "node copiar-herramientas.mjs --borrar"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@duckdb/node-api": "^1.4.2-r.1",
     "@modelcontextprotocol/sdk": "^1.32.0",

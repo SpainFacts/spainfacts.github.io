@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cesta, periodoComun, csv } from '../../src/lib/vida.js';
 import { estadoFuente, cambios } from '../publicacion.mjs';
+import { validarRuta, serializar } from '../mcp/snapshot.mjs';
 
 test('cesta ponderada, categorías equivalentes y cobertura incompleta',()=>{
  const g=[{categoria:'Alimentos',gasto:300},{categoria:'Servicios de educación',gasto:100}];
@@ -26,6 +27,17 @@ test('detecta revisiones sin periodo nuevo y no inventa cambios',()=>{
  const a={tablas:[{nombre:'x',hash:'a',ultimo:'2025'}]};
  assert.deepEqual(cambios(a,a),[]);
  assert.equal(cambios({tablas:[{nombre:'x',hash:'b',ultimo:'2025'}]},a)[0].tipo,'revision_o_correccion');
+});
+test('las rutas MCP no escapan de su caché',()=>{
+ assert.throws(()=>validarRuta('data/mother/../../secret.parquet'));
+ assert.throws(()=>validarRuta('https://otro/x.parquet'));
+ assert.equal(validarRuta('data/mother/x/abc/x.parquet'),'data/mother/x/abc/x.parquet');
+});
+test('actualizaciones y consultas MCP se serializan incluso tras un fallo',async()=>{
+ const queue=serializar(), order=[];
+ const first=queue(async()=>{order.push(1);throw Error('esperado');});
+ const second=queue(async()=>{order.push(2);});
+ await assert.rejects(first);await second;assert.deepEqual(order,[1,2]);
 });
 test('CSV conserva comillas, saltos y metadatos',()=>{
  assert.equal(csv([{valor:2,fuente:'INE "tabla"'}]),'\ufeff"valor","fuente"\r\n"2","INE ""tabla"""');
