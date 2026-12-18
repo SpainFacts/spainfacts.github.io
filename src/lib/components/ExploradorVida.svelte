@@ -1,5 +1,5 @@
 <script>
-    import { onMount } from 'svelte';
+    import { onMount, tick } from 'svelte';
     import { replaceState } from '$app/navigation';
     import { page } from '$app/stores';
     import { idiomaDeRuta } from '../i18n.js';
@@ -11,7 +11,7 @@
     $: tx = n => vtexto(lang, n);
     $: filas = Array.from(data ?? []);
     $: territorios = [...new Set(filas.map(f => f.territorio))].sort();
-    let territorio = '', categoria = '', mounted = false;
+    let territorio = '', categoria = '';
     $: if (territorios.length && !territorios.includes(territorio)) territorio = territorios.includes('Total Nacional') ? 'Total Nacional' : territorios[0];
     $: categorias = [...new Set(filas.filter(f => f.territorio === territorio).map(f => f.categoria))].sort();
     $: if (categorias.length && !categorias.includes(categoria)) categoria = categorias.includes('Parados → Ocupados') ? 'Parados → Ocupados' : categorias.includes('1') ? '1' : categorias[0];
@@ -19,19 +19,24 @@
     $: ultima = seleccion.at(-1);
     onMount(() => {
         const q = new URLSearchParams(location.search);
-        territorio = q.get('territorio') ?? territorio; categoria = q.get('categoria') ?? categoria; mounted = true;
+        territorio = q.get('territorio') ?? territorio;
+        categoria = q.get('categoria') ?? categoria;
     });
-    function sincronizar(territorio,categoria) {
-        const url = new URL(location.href); url.searchParams.set('territorio', territorio); url.searchParams.set('categoria', categoria);
+    async function sincronizar() {
+        // Al montar solo leemos la URL. Tras una selección, espera a que Svelte
+        // ajuste también la categoría a las opciones del territorio nuevo.
+        await tick();
+        const url = new URL(location.href);
+        url.searchParams.set('territorio', territorio);
+        url.searchParams.set('categoria', categoria);
         replaceState(url, $page.state);
     }
-    $: if (mounted) sincronizar(territorio,categoria);
 </script>
 
 <section class="vida-panel">
     <div class="vida-filtros">
-        <label>{tx(0)}<select bind:value={territorio}>{#each territorios as t}<option>{t}</option>{/each}</select></label>
-        <label>{tx(1)}<select bind:value={categoria}>{#each categorias as c}<option>{c}</option>{/each}</select></label>
+        <label>{tx(0)}<select bind:value={territorio} on:change={sincronizar}>{#each territorios as t}<option>{t}</option>{/each}</select></label>
+        <label>{tx(1)}<select bind:value={categoria} on:change={sincronizar}>{#each categorias as c}<option>{c}</option>{/each}</select></label>
     </div>
     {#if ultima}
         {#if ultima.es_proyeccion}<p class="vida-aviso">{tx(7)} · {ultima.periodo_txt}</p>{/if}
